@@ -9,7 +9,7 @@
  * を並べて見せる。容器の横の「水の量メーター」は、入った水の量だけを表す。
  */
 
-const { SHAPES, WaterTank, N, EPS } = window.WaterEngine;
+const { SHAPES, WaterTank, N, EPS, WALL_VIEW, drawWalls } = window.WaterEngine;
 
 const DEPTH = 10;       // 奥行き (cm)
 const RATE_MIN = 10;
@@ -345,6 +345,9 @@ function drawTank(t) {
     }
   }
   ctx.stroke();
+  drawWalls(ctx, tk, X, Y, scale);
+  ctx.strokeStyle = '#3d4852';
+  ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(X(0), Y(H));
   ctx.lineTo(X(0), Y(0));
@@ -359,7 +362,8 @@ function drawTank(t) {
     const len = f.top - f.bottom;
     if (len < 0.05) continue;
     const fw = 0.22;
-    drawStream(ctx, X(f.dir > 0 ? f.x : f.x - fw), Y(f.top), fw * scale, len * scale);
+    const x0 = f.x + f.dir * WALL_VIEW / 2;
+    drawStream(ctx, X(f.dir > 0 ? x0 : x0 - fw), Y(f.top), fw * scale, len * scale);
   }
 
   // 注ぐ水

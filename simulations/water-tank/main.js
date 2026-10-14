@@ -6,7 +6,7 @@
  * 水の計算（容器の形・水の流れ方）は assets/water-engine.js にまとめてある。
  */
 
-const { SHAPES, WaterTank, N, EPS } = window.WaterEngine;
+const { SHAPES, WaterTank, N, EPS, WALL_VIEW, drawWalls } = window.WaterEngine;
 
 // ---------- 設定 ----------
 const DEPTH = 10;       // 奥行き (cm)
@@ -317,6 +317,8 @@ function drawStage() {
   }
   ctx.stroke();
 
+  drawWalls(ctx, tank, X, Y, scale);
+
   // 外わく
   ctx.beginPath();
   ctx.moveTo(X(0), Y(H));
@@ -333,7 +335,8 @@ function drawStage() {
     const len = f.top - f.bottom;
     if (len < 0.05) continue;
     const width = 0.22;
-    const x = f.dir > 0 ? f.x : f.x - width;
+    const x0 = f.x + f.dir * WALL_VIEW / 2;
+    const x = f.dir > 0 ? x0 : x0 - width;
     drawStream(ctx, X(x), Y(f.top), width * scale, len * scale);
   }
 
@@ -645,6 +648,7 @@ function drawThumb(canvas, shape) {
     if (b.g[k] > 0) ctx.fillRect(X(x) - 0.2, Y(b.g[k]), sc / N + 0.4, b.g[k] * sc);
     if (b.c[k] < b.H) ctx.fillRect(X(x) - 0.2, Y(b.H), sc / N + 0.4, (b.H - b.c[k]) * sc);
   }
+  drawWalls(ctx, b, X, Y, sc, { minPx: 2, fill: '#9aa5b1', stroke: false });
   ctx.strokeStyle = '#3d4852';
   ctx.lineWidth = 2;
   ctx.beginPath();
