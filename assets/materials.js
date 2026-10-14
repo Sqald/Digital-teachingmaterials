@@ -7,4 +7,10 @@ window.MATERIALS = [
     path: '/simulations/water-tank/',
     tag: '関数・グラフ',
   },
+  {
+    id: 'water-volume',
+    title: '水の量と水面の高さ',
+    path: '/simulations/water-volume/',
+    tag: '関数・グラフ',
+  },
 ];
