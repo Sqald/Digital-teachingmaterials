@@ -1,0 +1,163 @@
+'use strict';
+
+// 生徒側：授業の状態を数秒おきに確認して、先生が選んだ教材を表示する。
+
+const POLL_MS = 3000;
+const CODE_RE = /^\d{6}$/;
+
+const $ = (id) => document.getElementById(id);
+const frame = $('frame');
+
+const room = {
+  code: null,
+  material: undefined, // 表示中の教材 id（null は待機）
+  timer: 0,
+  failures: 0,
+};
+
+function codeFromUrl() {
+  const q = new URLSearchParams(location.search).get('code');
+  if (q && CODE_RE.test(q)) return q;
+  const m = location.pathname.match(/^\/c\/(\d{6})\/?$/);
+  return m ? m[1] : null;
+}
+
+function showJoin(message = '') {
+  clearTimeout(room.timer);
+  room.code = null;
+  room.material = undefined;
+  frame.hidden = true;
+  frame.removeAttribute('src');
+  $('roomView').hidden = true;
+  $('joinView').hidden = false;
+  $('joinError').textContent = message;
+  $('joinBtn').disabled = false;
+  if (location.pathname !== '/class/' || location.search) history.replaceState(null, '', '/class/');
+  document.title = '授業に参加 | デジタル教材';
+  $('codeInput').focus();
+}
+
+async function fetchState(code) {
+  const res = await fetch(`/api/classes/${code}`, { cache: 'no-store' });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function join(code) {
+  $('joinBtn').disabled = true;
+  $('joinError').textContent = '';
+  let state;
+  try {
+    state = await fetchState(code);
+  } catch {
+    showJoin('つながりませんでした。もう一度ためしてね。');
+    return;
+  }
+  if (!state) {
+    showJoin('その授業コードは見つかりませんでした。');
+    return;
+  }
+  room.code = code;
+  room.failures = 0;
+  history.replaceState(null, '', `/class/?code=${code}`);
+  $('roomCode').textContent = code;
+  $('joinView').hidden = true;
+  $('roomView').hidden = false;
+  apply(state);
+  schedule();
+}
+
+function apply(state) {
+  if (state.material !== room.material) {
+    room.material = state.material;
+    const m = (window.MATERIALS || []).find((x) => x.id === state.material);
+    if (m) {
+      frame.src = m.path;
+      frame.hidden = false;
+      $('waiting').hidden = true;
+      $('roomTitle').textContent = m.title;
+      document.title = `${m.title} | 授業`;
+    } else {
+      frame.hidden = true;
+      frame.removeAttribute('src');
+      $('waiting').hidden = false;
+      $('roomTitle').textContent = '';
+      document.title = '授業 | デジタル教材';
+    }
+  }
+  const focus = !!state.focus;
+  $('focus').hidden = !focus;
+  frame.inert = focus;
+  if (focus && document.activeElement === frame) frame.blur();
+}
+
+function setStatus(text, bad = false) {
+  const el = $('roomStatus');
+  el.textContent = text;
+  el.classList.toggle('bad', bad);
+}
+
+function schedule(delay = POLL_MS) {
+  clearTimeout(room.timer);
+  room.timer = setTimeout(poll, delay);
+}
+
+async function poll() {
+  const code = room.code;
+  if (!code) return;
+  try {
+    const state = await fetchState(code);
+    if (code !== room.code) return;
+    if (!state) {
+      showJoin('授業が終わりました。');
+      return;
+    }
+    room.failures = 0;
+    setStatus('');
+    apply(state);
+  } catch {
+    room.failures++;
+    if (room.failures >= 2) setStatus('接続をやり直しています…', true);
+  }
+  schedule(room.failures ? Math.min(POLL_MS * (1 + room.failures), 15000) : POLL_MS);
+}
+
+// 教材ページの「← もくじ」は授業中は不要なので隠す（同じサイト内なので触れる）
+frame.addEventListener('load', () => {
+  try {
+    const link = frame.contentDocument.querySelector('.back-link');
+    if (link) link.remove();
+  } catch {
+    /* 別サイトのページなら何もしない */
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && room.code) schedule(0);
+});
+
+$('codeInput').addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+});
+
+$('joinForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const code = $('codeInput').value.trim();
+  if (!CODE_RE.test(code)) {
+    $('joinError').textContent = '6けたの数字を入れてね。';
+    return;
+  }
+  join(code);
+});
+
+$('leaveBtn').addEventListener('click', () => showJoin());
+
+const initial = codeFromUrl();
+if (initial) {
+  $('codeInput').value = initial;
+  $('joinView').hidden = false;
+  join(initial);
+} else {
+  showJoin();
+}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先生用 授業パネル | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <style>
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+    }
+    .start {
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .start h2 { margin: 0 0 6px; }
+    .start p { margin: 0 0 24px; color: var(--ink-soft); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .btn:hover { background: var(--bg); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 14px 32px;
+    }
+    .btn.primary:hover { background: #1868b5; }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+    .btn.small { padding: 6px 12px; font-size: 0.88rem; }
+    .btn.danger { color: #b42318; border-color: #f1c4bf; }
+    .btn.danger.solid { background: #b42318; border-color: #b42318; color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .wrap { padding: 16px; }
+    }
+
+    .label { font-size: 0.85rem; color: var(--ink-soft); font-weight: 700; margin-bottom: 6px; }
+    .code-big {
+      font-size: clamp(3rem, 8vw, 4.6rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .url-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .url {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.9rem;
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 6px 10px;
+      overflow-wrap: anywhere;
+    }
+    .qr { margin-top: 16px; }
+    .qr img, .qr canvas { display: block; width: 168px; height: 168px; }
+    .end-row { margin-top: 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .end-row .note { font-size: 0.85rem; color: var(--ink-soft); }
+
+    .focus-btn {
+      width: 100%;
+      padding: 22px;
+      border-radius: 16px;
+      border: 0;
+      background: #1f2933;
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+    }
+    .focus-btn:hover { background: #111820; }
+    .focus-btn.on { background: #e2703a; }
+    .focus-btn.on:hover { background: #c95f2c; }
+    .focus-note { margin: 6px 0 20px; font-size: 0.85rem; color: var(--ink-soft); text-align: center; }
+
+    .materials { display: grid; gap: 10px; }
+    .material {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .material:hover { border-color: #b9c4cf; }
+    .material.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .material .dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid #b9c4cf; flex: 0 0 auto;
+    }
+    .material.active .dot { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 2px #fff; }
+    .material .tag { margin-left: auto; font-size: 0.78rem; color: var(--ink-soft); font-weight: 400; }
+    .material .open {
+      font-size: 0.8rem;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .status { margin-top: 14px; font-size: 0.82rem; color: var(--ink-soft); min-height: 1.4em; }
+    .status.bad { color: #c2410c; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="/">← もくじ</a>
+    <h1>先生用 授業パネル</h1>
+  </header>
+
+  <main class="wrap">
+    <section class="panel start" id="startView" hidden>
+      <h2>授業をはじめる</h2>
+      <p>授業コードを発行します。生徒は「授業に参加」からコードを入れると、ここで選んだ教材が自動で開きます。</p>
+      <button class="btn primary" id="startBtn" type="button">授業コードを発行する</button>
+      <div class="status" id="startStatus" role="alert"></div>
+    </section>
+
+    <section class="grid" id="classView" hidden>
+      <div class="panel">
+        <div class="label">授業コード</div>
+        <div class="code-big" id="code"></div>
+        <div class="url-row">
+          <span class="url" id="url"></span>
+          <button class="btn small" id="copyBtn" type="button">URLをコピー</button>
+        </div>
+        <div class="qr" id="qr"></div>
+        <div class="end-row" id="endRow">
+          <button class="btn small danger" id="endBtn" type="button">授業を終わる</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <button class="focus-btn" id="focusBtn" type="button">👀 前に集中</button>
+        <div class="focus-note" id="focusNote">押すと、生徒の画面がかくれて「前を向こう！」と表示されます</div>
+
+        <div class="label">生徒に出す教材</div>
+        <div class="materials" id="materials"></div>
+        <div class="status" id="status" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/assets/materials.js"></script>
+  <script src="/teacher/teacher.js"></script>
+</body>
+</html>

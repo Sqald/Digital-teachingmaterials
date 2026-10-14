@@ -22,6 +22,21 @@
       font-size: 1.05rem;
     }
 
+    .hero-actions { margin-top: 20px; }
+    .join-link {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .join-link:hover { background: #1868b5; }
+    footer a { color: var(--ink-soft); }
+
     .section {
       max-width: 1100px;
       margin: 0 auto;
@@ -101,6 +116,9 @@
   <header class="hero">
     <h1>デジタル教材</h1>
     <p>授業で使える数学のシミュレーション集。動かして、確かめて、納得しよう。</p>
+    <div class="hero-actions">
+      <a class="join-link" href="class/">授業に参加する →</a>
+    </div>
   </header>
 
   <main class="section">
@@ -127,6 +145,6 @@
     </div>
   </main>
 
-  <footer>Digital Teaching Materials</footer>
+  <footer>Digital Teaching Materials ・ <a href="teacher/">先生用 授業パネル</a></footer>
 </body>
 </html>

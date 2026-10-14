@@ -1,0 +1,168 @@
+/*
+ * 授業モードの API（Cloudflare Pages Functions + D1）
+ *
+ *   POST   /api/classes          授業をはじめる → { code, token }
+ *   GET    /api/classes/:code    授業の状態     → { code, material, focus, updatedAt }
+ *   PUT    /api/classes/:code    状態を変える（先生のみ） body: { material?, focus? }
+ *   DELETE /api/classes/:code    授業を終わる（先生のみ）
+ *
+ * 先生の操作には、授業をはじめたときに返す token を
+ * Authorization: Bearer <token> で付ける。
+ * D1 のバインディング名は DB。テーブルは最初のアクセスで自動作成する。
+ */
+
+const CLASS_TTL_MS = 12 * 60 * 60 * 1000; // 授業コードの有効期限
+const CODE_RE = /^\d{6}$/;
+const MATERIAL_RE = /^[a-z0-9-]{1,64}$/;
+
+let schemaReady = null;
+
+function ensureSchema(db) {
+  if (!schemaReady) {
+    schemaReady = db
+      .prepare(
+        `CREATE TABLE IF NOT EXISTS classes (
+          code TEXT PRIMARY KEY,
+          token_hash TEXT NOT NULL,
+          material TEXT,
+          focus INTEGER NOT NULL DEFAULT 0,
+          updated_at INTEGER NOT NULL,
+          created_at INTEGER NOT NULL
+        )`
+      )
+      .run()
+      .catch((err) => {
+        schemaReady = null;
+        throw err;
+      });
+  }
+  return schemaReady;
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function randomHex(bytes) {
+  const arr = crypto.getRandomValues(new Uint8Array(bytes));
+  return [...arr].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function randomCode() {
+  const n = crypto.getRandomValues(new Uint32Array(1))[0] % 900000;
+  return String(100000 + n);
+}
+
+function publicState(row) {
+  return {
+    code: row.code,
+    material: row.material ?? null,
+    focus: !!row.focus,
+    updatedAt: row.updated_at,
+  };
+}
+
+async function findClass(db, code) {
+  const row = await db
+    .prepare('SELECT * FROM classes WHERE code = ?')
+    .bind(code)
+    .first();
+  if (!row || Date.now() - row.created_at > CLASS_TTL_MS) return null;
+  return row;
+}
+
+async function isTeacher(request, row) {
+  const auth = request.headers.get('Authorization') || '';
+  const m = auth.match(/^Bearer ([0-9a-f]{64})$/);
+  return !!m && (await sha256(m[1])) === row.token_hash;
+}
+
+async function createClass(db) {
+  const now = Date.now();
+  await db.prepare('DELETE FROM classes WHERE created_at < ?').bind(now - CLASS_TTL_MS).run();
+  const token = randomHex(32);
+  const tokenHash = await sha256(token);
+  for (let tries = 0; tries < 10; tries++) {
+    const code = randomCode();
+    const res = await db
+      .prepare(
+        'INSERT OR IGNORE INTO classes (code, token_hash, material, focus, updated_at, created_at) VALUES (?, ?, NULL, 0, ?, ?)'
+      )
+      .bind(code, tokenHash, now, now)
+      .run();
+    if (res.meta.changes === 1) {
+      return json({ code, token, material: null, focus: false, updatedAt: now }, 201);
+    }
+  }
+  return json({ error: '授業コードを作れませんでした。もう一度ためしてください。' }, 503);
+}
+
+async function updateClass(db, request, row) {
+  if (!(await isTeacher(request, row))) return json({ error: 'forbidden' }, 403);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: 'bad request' }, 400);
+  }
+  let material = row.material;
+  let focus = row.focus;
+  if ('material' in body) {
+    if (body.material !== null && !(typeof body.material === 'string' && MATERIAL_RE.test(body.material))) {
+      return json({ error: 'bad material' }, 400);
+    }
+    material = body.material;
+  }
+  if ('focus' in body) {
+    if (typeof body.focus !== 'boolean') return json({ error: 'bad focus' }, 400);
+    focus = body.focus ? 1 : 0;
+  }
+  const now = Date.now();
+  await db
+    .prepare('UPDATE classes SET material = ?, focus = ?, updated_at = ? WHERE code = ?')
+    .bind(material, focus, now, row.code)
+    .run();
+  return json(publicState({ ...row, material, focus, updated_at: now }));
+}
+
+async function deleteClass(db, request, row) {
+  if (!(await isTeacher(request, row))) return json({ error: 'forbidden' }, 403);
+  await db.prepare('DELETE FROM classes WHERE code = ?').bind(row.code).run();
+  return json({ ok: true });
+}
+
+export async function onRequest({ request, env, params }) {
+  if (!env.DB) return json({ error: 'D1 binding "DB" is not configured' }, 500);
+  await ensureSchema(env.DB);
+
+  const raw = params.path;
+  const parts = Array.isArray(raw) ? raw : raw ? [raw] : [];
+  const method = request.method;
+
+  if (parts.length === 0) {
+    if (method === 'POST') return createClass(env.DB);
+    return json({ error: 'method not allowed' }, 405);
+  }
+
+  const code = parts[0];
+  if (parts.length !== 1 || !CODE_RE.test(code)) return json({ error: 'not found' }, 404);
+
+  const row = await findClass(env.DB, code);
+  if (!row) return json({ error: 'not found' }, 404);
+
+  if (method === 'GET') return json(publicState(row));
+  if (method === 'PUT') return updateClass(env.DB, request, row);
+  if (method === 'DELETE') return deleteClass(env.DB, request, row);
+  return json({ error: 'method not allowed' }, 405);
+}

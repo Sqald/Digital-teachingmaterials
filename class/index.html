@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業に参加 | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <style>
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; }
+
+    /* 参加フォーム */
+    .join {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    .join-card {
+      width: min(440px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 28px 28px;
+      text-align: center;
+    }
+    .join-card h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .join-card p { margin: 0 0 20px; color: var(--ink-soft); font-size: 0.95rem; }
+    .code-input {
+      width: 100%;
+      font: inherit;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-align: center;
+      padding: 10px 0 10px 0.3em;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .code-input:focus { outline: none; border-color: var(--accent); background: #fff; }
+    .join-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .join-btn:disabled { background: #9aa5b1; cursor: default; }
+    .join-error {
+      min-height: 1.5em;
+      margin-top: 12px;
+      color: #c2410c;
+      font-size: 0.92rem;
+    }
+    .join-foot { margin-top: 18px; font-size: 0.85rem; }
+
+    /* 授業中 */
+    .room { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    .room-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .room-bar .code { font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+    .room-bar .title { opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .room-bar .status { margin-left: auto; font-size: 0.8rem; opacity: 0.75; white-space: nowrap; }
+    .room-bar .status.bad { color: #fbbf24; opacity: 1; }
+    .leave-btn {
+      border: 1px solid rgba(255,255,255,0.35);
+      background: transparent;
+      color: #fff;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .room-stage { position: relative; flex: 1; min-height: 0; }
+    .room-stage iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg);
+    }
+    .waiting, .focus {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .waiting { color: var(--ink-soft); }
+    .waiting .big { font-size: 1.6rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .dots::after {
+      content: '';
+      animation: dots 1.5s steps(4) infinite;
+    }
+    @keyframes dots {
+      0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; }
+    }
+
+    .focus {
+      z-index: 10;
+      background: #1f2933;
+      color: #fff;
+      animation: fade-in 0.25s ease;
+    }
+    .focus .eyes { font-size: 4.5rem; line-height: 1; margin-bottom: 16px; }
+    .focus .big { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 700; letter-spacing: 0.05em; }
+    .focus .sub { margin-top: 8px; font-size: 1.1rem; opacity: 0.8; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <section class="join" id="joinView" hidden>
+    <form class="join-card" id="joinForm" autocomplete="off">
+      <h1>授業に参加</h1>
+      <p>先生から聞いた 6けた の授業コードを入れてね</p>
+      <input class="code-input" id="codeInput" inputmode="numeric" pattern="\d{6}" maxlength="6"
+             placeholder="000000" aria-label="授業コード" required>
+      <button class="join-btn" id="joinBtn" type="submit">参加する</button>
+      <div class="join-error" id="joinError" role="alert"></div>
+      <div class="join-foot"><a href="/">← もくじにもどる</a></div>
+    </form>
+  </section>
+
+  <section class="room" id="roomView" hidden>
+    <div class="room-bar">
+      <span>授業コード <span class="code" id="roomCode"></span></span>
+      <span class="title" id="roomTitle"></span>
+      <span class="status" id="roomStatus"></span>
+      <button class="leave-btn" id="leaveBtn" type="button">退出</button>
+    </div>
+    <div class="room-stage">
+      <div class="waiting" id="waiting">
+        <div class="big">先生が教材をえらぶまで待ってね<span class="dots"></span></div>
+        <div>このままにしておくと、自動で始まります</div>
+      </div>
+      <iframe id="frame" title="教材" hidden></iframe>
+      <div class="focus" id="focus" hidden>
+        <div class="eyes" aria-hidden="true">👀</div>
+        <div class="big">前を向こう！</div>
+        <div class="sub">先生の話を聞いてね</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="/assets/materials.js"></script>
+  <script src="/class/class.js"></script>
+</body>
+</html>
