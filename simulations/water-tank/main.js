@@ -36,6 +36,10 @@ const SHAPES = [
     floors: [[0, 4, 4], [8, 12, 4]] },
   { id: 'bottle', name: '上がせまい形', W: 12, H: 10, pour: 6,
     ceils: [[0, 3, 5], [9, 12, 5]] },
+  { id: 'lshape', name: 'L字型', W: 12, H: 10, pour: 2,
+    ceils: [[4, 12, 4]] },
+  { id: 'lshape-flip', name: 'L字型（上下逆）', W: 12, H: 10, pour: 2,
+    floors: [[4, 12, 6]] },
 ];
 
 function buildShape(shape) {
