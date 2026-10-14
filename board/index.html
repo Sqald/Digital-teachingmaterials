@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>板書計画 | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;700&display=swap">
+  <style>
+    .wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 24px 40px;
+    }
+    @media (max-width: 820px) { .wrap { padding: 12px 16px 32px; } }
+
+    .header-links { margin-left: auto; display: flex; gap: 8px; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+
+    .btn, .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      cursor: pointer;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .btn:hover, .chip:hover { background: var(--bg); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .btn.primary:hover { background: #1868b5; }
+    .btn.danger { color: #b42318; border-color: #f1c4bf; }
+    .chip.active, .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+
+    select, input[type="text"], input[type="number"], textarea {
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+    .toolbar + .toolbar { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .toolbar .grow { flex: 1 1 200px; min-width: 0; }
+    .toolbar .grow input { width: 100%; }
+    .toolbar label { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; color: var(--ink-soft); }
+    .spacer { flex: 1 1 auto; }
+
+    .board-area { margin-top: 14px; }
+    .board-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tools { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+    .tools button {
+      border: 0;
+      background: transparent;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .tools button + button { border-left: 1px solid var(--line); }
+    .tools button.active { background: var(--accent); color: #fff; font-weight: 700; }
+    .zoom { display: inline-flex; align-items: center; gap: 4px; }
+    .zoom .btn { padding: 6px 12px; }
+    #zoomLabel { min-width: 64px; }
+
+    .board-frame {
+      border: 14px solid #8a6440;
+      border-radius: 8px;
+      background: #8a6440;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), var(--shadow);
+    }
+    .board-frame[data-theme="white"] { border-color: #b7bec6; background: #b7bec6; }
+    .board-scroll { overflow: auto; max-height: 75vh; }
+    #board { display: block; touch-action: none; }
+    #board[data-tool="pen"] { cursor: crosshair; }
+    #board[data-tool="eraser"] { cursor: cell; }
+    .tray { height: 10px; margin: 0 6px; background: #6e4f32; border-radius: 0 0 6px 6px; }
+    .board-frame[data-theme="white"] + .tray { background: #9aa3ad; }
+
+    .props { margin-top: 14px; display: grid; gap: 12px; }
+    .label { font-size: 0.82rem; color: var(--ink-soft); font-weight: 700; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    .row > .label { min-width: 72px; }
+    .hint { color: var(--ink-soft); font-size: 0.92rem; margin: 0; }
+    .text-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: start; }
+    @media (max-width: 820px) { .text-grid { grid-template-columns: minmax(0, 1fr); } }
+    .text-grid textarea { width: 100%; min-height: 120px; resize: vertical; line-height: 1.5; }
+    .opts { display: grid; gap: 10px; }
+
+    .swatch {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      background: var(--c);
+      cursor: pointer;
+      box-shadow: inset 0 0 0 3px #28563f;
+    }
+    .board-frame[data-theme="white"] ~ .props .swatch { box-shadow: inset 0 0 0 3px #fff; }
+    .swatch.active { border-color: var(--accent); outline: 3px solid var(--accent-soft); }
+    #sizeNum { width: 72px; }
+
+    .status { font-size: 0.85rem; color: var(--ink-soft); min-height: 1.4em; }
+    .status.bad { color: #c2410c; }
+    .keys { font-size: 0.8rem; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="/">← もくじ</a>
+    <h1>板書計画</h1>
+    <div class="header-links">
+      <a class="back-link" href="/teacher/">授業パネル →</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="toolbar">
+        <label>計画 <select id="planSelect" aria-label="板書計画をえらぶ"></select></label>
+        <button class="btn" id="newPlan" type="button">＋ 新しく作る</button>
+        <button class="btn" id="copyPlan" type="button">複製</button>
+        <button class="btn danger" id="deletePlan" type="button">削除</button>
+        <span class="spacer"></span>
+        <button class="btn primary" id="pngBtn" type="button">PNGで保存</button>
+      </div>
+      <div class="toolbar">
+        <label class="grow">題名 <input type="text" id="title" maxlength="60" placeholder="例）一次関数 第3時"></label>
+        <label>大きさ <select id="boardSize"></select></label>
+        <label>見た目 <select id="theme"></select></label>
+        <label>書体 <select id="font"></select></label>
+        <label><input type="checkbox" id="guides"> 3分割の線（PNGには出ません）</label>
+      </div>
+    </section>
+
+    <section class="board-area">
+      <div class="board-bar">
+        <div class="tools" role="group" aria-label="道具">
+          <button type="button" data-tool="select">✋ 選ぶ・文字</button>
+          <button type="button" data-tool="pen">✏️ 手書き</button>
+          <button type="button" data-tool="eraser">🧽 消しゴム</button>
+        </div>
+        <button class="btn" id="undoBtn" type="button" disabled>↶ 元に戻す</button>
+        <span class="spacer"></span>
+        <div class="zoom" aria-label="拡大縮小">
+          <button class="btn" id="zoomOut" type="button" aria-label="縮小">－</button>
+          <button class="btn" id="zoomLabel" type="button" title="押すと全体表示にもどります">100%</button>
+          <button class="btn" id="zoomIn" type="button" aria-label="拡大">＋</button>
+        </div>
+      </div>
+
+      <div class="board-frame" id="boardFrame">
+        <div class="board-scroll" id="boardScroll">
+          <canvas id="board"></canvas>
+        </div>
+      </div>
+      <div class="tray" aria-hidden="true"></div>
+
+      <div class="panel props">
+        <div class="row">
+          <span class="label">追加</span>
+          <button class="btn" id="addText" type="button">＋ 文字</button>
+          <button class="btn" id="addDate" type="button">日付</button>
+          <button class="btn" id="addAim" type="button">めあて</button>
+          <button class="btn" id="addQ" type="button">問題</button>
+          <button class="btn" id="addSum" type="button">まとめ</button>
+        </div>
+
+        <p class="hint" id="noSel">黒板をダブルクリック（2回タップ）すると、その場所に文字を置けます。置いたものはドラッグで動かせます。</p>
+
+        <div class="opts" id="penPanel" hidden>
+          <p class="hint">黒板の上をなぞると線や図がかけます。</p>
+          <div class="row"><span class="label">色</span><span class="row" id="penColors"></span></div>
+          <div class="row"><span class="label">太さ</span><span class="row" id="penWidths"></span></div>
+        </div>
+
+        <div class="opts" id="eraserPanel" hidden>
+          <p class="hint">手書きの線をなぞると、その線が消えます（文字は「選ぶ」で選んで削除します）。</p>
+          <div class="row"><button class="btn danger" id="clearPen" type="button">手書きを全部消す</button></div>
+        </div>
+
+        <div class="text-grid" id="textPanel" hidden>
+          <textarea id="text" aria-label="文字" placeholder="ここに書いた文字が黒板に出ます（改行もできます）"></textarea>
+          <div class="opts">
+            <div class="row"><span class="label">色</span><span class="row" id="textColors"></span></div>
+            <div class="row">
+              <span class="label">文字の高さ</span>
+              <span class="row" id="sizes"></span>
+              <label class="row"><input type="number" id="sizeNum" min="1" max="50" step="0.5"> cm</label>
+            </div>
+            <div class="row">
+              <span class="label">かざり</span>
+              <button class="chip" id="boldBtn" type="button"><b>太字</b></button>
+              <button class="chip" id="lineBtn" type="button"><u>下線</u></button>
+              <button class="chip" id="boxBtn" type="button">□ 囲み</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="opts" id="strokePanel" hidden>
+          <div class="row"><span class="label">色</span><span class="row" id="strokeColors"></span></div>
+          <div class="row"><span class="label">太さ</span><span class="row" id="strokeWidths"></span></div>
+        </div>
+
+        <div class="row" id="itemActions" hidden>
+          <button class="btn" id="dupBtn" type="button">複製</button>
+          <button class="btn danger" id="delBtn" type="button">削除</button>
+          <span class="keys">矢印キーで少しずつ移動（Shiftで大きく）・Deleteで削除</span>
+        </div>
+
+        <div class="status" id="status" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/board/board.js"></script>
+</body>
+</html>
