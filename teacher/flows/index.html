@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業の流れ | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <style>
+    .wrap {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 16px;
+      align-items: start;
+      max-width: 1700px;
+      margin: 0 auto;
+      padding: 16px 24px 40px;
+    }
+    @media (max-width: 1250px) {
+      .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .side { grid-column: 1 / -1; }
+    }
+    @media (max-width: 820px) {
+      .wrap { grid-template-columns: minmax(0, 1fr); padding: 12px 16px 32px; }
+    }
+    .header-links { margin-left: auto; display: flex; gap: 8px; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+    .label { font-size: 0.82rem; color: var(--ink-soft); font-weight: 700; }
+    .note { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      cursor: pointer;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .btn:hover { background: var(--bg); }
+    .btn:disabled { opacity: 0.4; cursor: default; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .btn.primary:hover { background: #1868b5; }
+    .btn.danger { color: #b42318; border-color: #f1c4bf; }
+    .btn.icon { padding: 5px 9px; }
+
+    select, input[type="text"], input[type="number"], textarea {
+      font: inherit;
+      font-size: 0.95rem;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    /* 左：流れの一覧 */
+    .side { display: grid; gap: 12px; }
+    .flow-list { display: grid; gap: 4px; }
+    .flow-group { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; margin: 8px 0 2px; }
+    .flow-item {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .flow-item:hover { background: var(--bg); }
+    .flow-item.active { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+    .new-flow { display: grid; gap: 6px; }
+    .side-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* 中：ステップの編集 */
+    .editor { display: grid; gap: 12px; }
+    .flow-meta { display: grid; gap: 8px; }
+    .flow-meta input { width: 100%; font-size: 1.1rem; font-weight: 700; }
+    .flow-meta .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .mat-name { font-size: 0.88rem; color: var(--ink-soft); }
+    .mat-name b { color: var(--ink); }
+
+    .step {
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      padding: 12px 14px;
+      display: grid;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .step.active { border-color: var(--warm); box-shadow: 0 0 0 3px #fbe3d4; cursor: default; }
+    .step-head { display: flex; align-items: center; gap: 8px; }
+    .step-num {
+      flex: 0 0 auto;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--bg); font-weight: 700; font-size: 0.9rem;
+    }
+    .step.active .step-num { background: var(--warm); color: #fff; }
+    .step-head input { flex: 1 1 auto; font-weight: 700; }
+    .step textarea { width: 100%; min-height: 64px; resize: vertical; line-height: 1.5; }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px 14px;
+    }
+    .opt { display: grid; gap: 3px; font-size: 0.88rem; align-content: start; }
+    .opt > span:first-child { color: var(--ink-soft); }
+    .opt.changed > span:first-child { color: var(--warm); font-weight: 700; }
+    .opt.bool { grid-template-columns: auto 1fr; align-items: center; gap: 6px; }
+    .opt.bool.changed { color: var(--warm); font-weight: 700; }
+    .opt .unit { display: flex; align-items: center; gap: 6px; }
+    .opt .unit input { width: 90px; }
+    .opt .help { font-size: 0.75rem; color: var(--ink-soft); grid-column: 1 / -1; font-weight: 400; }
+    .step:not(.active) .opts, .step:not(.active) textarea { display: none; }
+    .step:not(.active) .summary { display: block; }
+    .summary { display: none; font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 右：プレビュー */
+    .preview { position: sticky; top: 12px; display: grid; gap: 8px; }
+    .preview-frame {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .preview-frame iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1280px;
+      height: 860px;
+      border: 0;
+      transform-origin: 0 0;
+    }
+
+    .empty { text-align: center; padding: 48px 24px; color: var(--ink-soft); }
+    .status { font-size: 0.85rem; color: var(--ink-soft); min-height: 1.4em; }
+    .status.bad { color: #c2410c; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="/teacher/">← 授業パネル</a>
+    <h1>授業の流れ</h1>
+  </header>
+
+  <main class="wrap">
+    <aside class="panel side">
+      <div>
+        <div class="label">流れの一覧</div>
+        <div class="flow-list" id="flowList"></div>
+      </div>
+      <div class="new-flow">
+        <div class="label">新しく作る</div>
+        <select id="newMaterial" aria-label="教材"></select>
+        <div class="side-row">
+          <button class="btn primary" id="newFlow" type="button">＋ 空から作る</button>
+          <button class="btn" id="newSample" type="button">例から作る</button>
+        </div>
+      </div>
+      <div class="new-flow">
+        <div class="label">ほかのパソコンへ</div>
+        <div class="side-row">
+          <button class="btn" id="exportBtn" type="button">ファイルに書き出す</button>
+          <label class="btn" for="importFile">読み込む</label>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="note">流れはこのブラウザに保存されます。別のパソコンで使うときはファイルで運べます。</p>
+      </div>
+      <div class="status" id="status" role="status"></div>
+    </aside>
+
+    <section class="editor" id="editor"></section>
+
+    <section class="preview panel" id="previewPanel">
+      <div class="label">プレビュー（選んでいるステップ）</div>
+      <div class="preview-frame" id="previewFrame">
+        <iframe id="preview" title="プレビュー"></iframe>
+      </div>
+      <p class="note">プレビューの中でも水を注いだりできます。ステップの設定を変えると、すぐに反映されます。</p>
+    </section>
+  </main>
+
+  <script src="/assets/materials.js"></script>
+  <script src="/assets/steps.js"></script>
+  <script src="/teacher/flows/flows.js"></script>
+</body>
+</html>

@@ -13,8 +13,8 @@
     <h1>水そうに水を入れると？</h1>
   </header>
 
-  <main class="layout">
-    <section class="shapes" aria-label="容器の形">
+  <main class="layout" id="layout">
+    <section class="shapes" id="shapes" aria-label="容器の形">
       <div class="shapes-label">容器の形</div>
       <div class="shape-list" id="shapeList"></div>
     </section>
@@ -36,7 +36,7 @@
           <span class="btn-icon" aria-hidden="true">▶</span><span class="btn-label">注ぐ</span>
         </button>
         <button class="btn" id="resetBtn" type="button">↺ はじめから</button>
-        <div class="speed" role="group" aria-label="速さ">
+        <div class="speed" id="speed" role="group" aria-label="速さ">
           <span class="speed-label">速さ</span>
           <button type="button" data-speed="0.5">×½</button>
           <button type="button" data-speed="1" class="active">×1</button>
@@ -46,8 +46,8 @@
       </div>
     </section>
 
-    <section class="panel graph-panel">
-      <div class="readouts">
+    <section class="panel graph-panel" id="graphPanel">
+      <div class="readouts" id="readouts">
         <div class="readout">
           <div class="readout-label">時間</div>
           <div class="readout-value"><span id="timeText">0.0</span><small>秒</small></div>
@@ -64,7 +64,7 @@
       <div class="canvas-wrap graph-wrap">
         <canvas id="graph"></canvas>
       </div>
-      <div class="graph-tools">
+      <div class="graph-tools" id="graphTools">
         <button class="btn small" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
         <button class="btn small" id="clearPredictBtn" type="button">予想を消す</button>
         <label class="check">
@@ -81,6 +81,8 @@
   </main>
 
   <script src="../../assets/water-engine.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

@@ -62,3 +62,69 @@ button {
   white-space: nowrap;
 }
 .back-link:hover { background: var(--bg); color: var(--ink); }
+
+/* 授業の流れ（assets/steps.js）：発問のバナーと、先生用のステップ操作バー */
+.step-banner {
+  max-width: 1500px;
+  margin: 12px auto 0;
+  padding: 0 24px;
+}
+.step-banner > div:first-child:not([hidden]) + div { margin-top: 2px; }
+.step-banner-title {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--warm);
+}
+.step-banner-msg {
+  background: #fff8e6;
+  border: 2px solid #f3c96b;
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+@media (max-width: 900px) { .step-banner { padding: 0 16px; } }
+
+body.has-step-bar { padding-bottom: 64px; }
+.step-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 10px 16px;
+  background: #1f2933;
+  color: #fff;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+  font-size: 0.92rem;
+}
+.step-bar-name { font-weight: 700; opacity: 0.8; max-width: 22em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.step-bar-btn {
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid #4a5560;
+  background: #2c3843;
+  color: #fff;
+  cursor: pointer;
+}
+.step-bar-btn.primary { background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.step-bar-btn:disabled { opacity: 0.4; cursor: default; }
+.step-bar-select {
+  font: inherit;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #4a5560;
+  background: #fff;
+  color: var(--ink);
+  max-width: min(22em, 60vw);
+}
+.step-bar-sync { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+.step-bar-status { font-size: 0.82rem; opacity: 0.85; }
+.step-bar-status.bad { color: #ffb38a; opacity: 1; }
+.step-bar-close { color: #fff; text-decoration: none; padding: 4px 8px; opacity: 0.7; }
+.step-bar-close:hover { opacity: 1; }

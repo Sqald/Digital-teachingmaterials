@@ -43,6 +43,12 @@ const ui = {
   vMax: 1200,
 };
 
+// 授業の流れ（assets/steps.js）で決まる、今のステップの設定
+const lesson = {
+  rateLock: false,
+  graphs: { v: 'show', h: 'show' }, // show | blank（線を隠す） | hide
+};
+
 // ---------- 準備 ----------
 function niceCeil(v, step) {
   return Math.ceil(v / step) * step;
@@ -107,8 +113,8 @@ function buildTankUI(t) {
 
 function updateTankUI(t) {
   t.el.rate.textContent = t.rate;
-  t.el.minus.disabled = t.rate <= RATE_MIN;
-  t.el.plus.disabled = t.rate >= RATE_MAX;
+  t.el.minus.disabled = lesson.rateLock || t.rate <= RATE_MIN;
+  t.el.plus.disabled = lesson.rateLock || t.rate >= RATE_MAX;
   t.el.vol.textContent = Math.round(t.tank.area * DEPTH).toLocaleString();
   t.el.height.textContent = t.tank.topSurface().toFixed(1);
   t.el.full.hidden = !t.tank.full;
@@ -595,6 +601,8 @@ function drawChart(canvas, opt) {
   ctx.textBaseline = 'top';
   ctx.fillText('時間 (秒)', mL + pw, mT + ph + 20);
 
+  if (lesson.graphs[opt.field] === 'blank') return;
+
   // A を太く、B を細く重ねる（同じ線になっても両方見える）
   tanks.forEach((t, idx) => {
     const pts = t.samples;
@@ -641,11 +649,12 @@ function drawGraphs() {
 // ---------- 操作 ----------
 $('pourBtn').addEventListener('click', () => setPouring(!ui.pouring));
 $('resetBtn').addEventListener('click', resetAll);
+function setSpeed(v) {
+  ui.speed = v;
+  document.querySelectorAll('.speed button').forEach((o) => o.classList.toggle('active', Number(o.dataset.speed) === v));
+}
 document.querySelectorAll('.speed button').forEach((b) => {
-  b.addEventListener('click', () => {
-    ui.speed = Number(b.dataset.speed);
-    document.querySelectorAll('.speed button').forEach((o) => o.classList.toggle('active', o === b));
-  });
+  b.addEventListener('click', () => setSpeed(Number(b.dataset.speed)));
 });
 document.addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement) return;
@@ -660,6 +669,38 @@ for (const t of tanks) {
 }
 buildLegend();
 resetAll();
+
+// 授業の流れのステップが変わったとき（先生の操作）に呼ばれる
+window.Steps.init('water-volume', (v, { entered }) => {
+  if (entered) {
+    let changedShape = false;
+    for (const t of tanks) {
+      const id = t.key === 'a' ? v.shapeA : v.shapeB;
+      if (id && id !== t.shapeId) {
+        t.shapeId = id;
+        t.el.root.querySelector('.shape-select').value = id;
+        setupTank(t);
+        changedShape = true;
+      }
+    }
+    if (changedShape || v.reset) resetAll();
+  }
+  for (const t of tanks) t.el.root.querySelector('.shape-select').disabled = !!v.shapeLock;
+
+  lesson.rateLock = !!v.rateLock;
+  for (const t of tanks) updateTankUI(t);
+
+  if (v.speed) setSpeed(Number(v.speed));
+  document.querySelectorAll('.speed button').forEach((b) => { b.disabled = !!v.speed; });
+
+  lesson.graphs = { v: v.volGraph, h: v.heightGraph };
+  $('volBlock').hidden = v.volGraph === 'hide';
+  $('heightBlock').hidden = v.heightGraph === 'hide';
+  const noGraph = v.volGraph === 'hide' && v.heightGraph === 'hide';
+  $('graphPanel').hidden = noGraph;
+  $('layout').classList.toggle('no-graph', noGraph);
+  $('layout').classList.toggle('hide-readouts', !v.readouts);
+});
 
 let prev = performance.now();
 function frame(now) {

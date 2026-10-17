@@ -11,6 +11,8 @@ const frame = $('frame');
 const room = {
   code: null,
   material: undefined, // 表示中の教材 id（null は待機）
+  view: null,          // 授業の流れの今のステップ（教材ページに渡す）
+  viewKey: '',
   timer: 0,
   failures: 0,
 };
@@ -26,6 +28,8 @@ function showJoin(message = '') {
   clearTimeout(room.timer);
   room.code = null;
   room.material = undefined;
+  room.view = null;
+  room.viewKey = '';
   frame.hidden = true;
   frame.removeAttribute('src');
   $('roomView').hidden = true;
@@ -86,11 +90,29 @@ function apply(state) {
       document.title = '授業 | デジタル教材';
     }
   }
+  const view = state.view || null;
+  const key = JSON.stringify(view);
+  if (key !== room.viewKey) {
+    room.view = view;
+    room.viewKey = key;
+    sendView();
+  }
+
   const focus = !!state.focus;
   $('focus').hidden = !focus;
   frame.inert = focus;
   if (focus && document.activeElement === frame) frame.blur();
 }
+
+// 教材ページへ、授業の流れの今のステップを渡す（読み込み中なら、準備ができたときに渡す）
+function sendView() {
+  if (frame.hidden || !frame.contentWindow) return;
+  frame.contentWindow.postMessage({ type: 'dtm-view', view: room.view }, location.origin);
+}
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
+  if (e.data && e.data.type === 'dtm-ready') sendView();
+});
 
 function setStatus(text, bad = false) {
   const el = $('roomStatus');

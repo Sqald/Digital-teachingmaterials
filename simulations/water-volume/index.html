@@ -13,7 +13,7 @@
     <h1>水の量と水面の高さ</h1>
   </header>
 
-  <main class="layout">
+  <main class="layout" id="layout">
     <section class="panel tanks-panel">
       <div class="tanks" id="tanks"></div>
       <div class="controls">
@@ -22,7 +22,7 @@
         </button>
         <button class="btn" id="resetBtn" type="button">↺ はじめから</button>
         <div class="clock">時間 <b id="timeText">0.0</b> 秒</div>
-        <div class="speed" role="group" aria-label="速さ">
+        <div class="speed" id="speed" role="group" aria-label="速さ">
           <span class="speed-label">速さ</span>
           <button type="button" data-speed="0.5">×½</button>
           <button type="button" data-speed="1" class="active">×1</button>
@@ -33,12 +33,12 @@
       <p class="hint">容器の上をクリック（タップ）すると注ぐ場所を変えられます。注いでいるとちゅうでも、毎秒の量は変えられます。</p>
     </section>
 
-    <section class="panel graph-panel">
-      <div class="graph-block">
+    <section class="panel graph-panel" id="graphPanel">
+      <div class="graph-block" id="volBlock">
         <div class="graph-title">時間と<b>水の量</b></div>
         <div class="canvas-wrap graph-wrap"><canvas id="volGraph"></canvas></div>
       </div>
-      <div class="graph-block">
+      <div class="graph-block" id="heightBlock">
         <div class="graph-title">時間と<b>水面の高さ</b>（いちばん高いところ）</div>
         <div class="canvas-wrap graph-wrap"><canvas id="heightGraph"></canvas></div>
       </div>
@@ -76,6 +76,8 @@
   </template>
 
   <script src="../../assets/water-engine.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

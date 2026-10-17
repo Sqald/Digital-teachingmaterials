@@ -8,7 +8,8 @@ const SYNC_MS = 10000;
 const $ = (id) => document.getElementById(id);
 
 let cls = null;   // { code, token }
-let state = null; // { material, focus }
+let state = null; // { material, focus, view }
+let flowPick = null; // 授業の流れのパネルで選んでいる流れ
 let busy = false;
 let syncTimer = 0;
 
@@ -74,6 +75,98 @@ function render() {
   document.querySelectorAll('.material').forEach((b) => {
     b.classList.toggle('active', (b.dataset.id || null) === state.material);
   });
+  renderFlows();
+}
+
+// 選んでいる教材の「授業の流れ」。ステップを押すと、生徒の画面がそのステップの設定になる
+function renderFlows() {
+  const box = $('flows');
+  box.textContent = '';
+  const mat = window.Steps.material(state.material);
+  $('flowEditLink').href = mat ? `/teacher/flows/?material=${mat.id}` : '/teacher/flows/';
+  if (!mat) {
+    box.append(note('教材を選ぶと、その教材の流れを使えます。'));
+    return;
+  }
+  const flows = window.Steps.loadFlows().filter((f) => f.material === mat.id);
+  if (!flows.length) {
+    box.append(note('この教材の流れはまだありません。「流れを作る・直す」から作れます（グラフを隠す・ここで止める などをステップごとに決められます）。'));
+    return;
+  }
+  const view = state.view;
+  if (view && flows.some((f) => f.id === view.flow)) flowPick = view.flow;
+  if (!flows.some((f) => f.id === flowPick)) flowPick = flows[0].id;
+  const flow = flows.find((f) => f.id === flowPick);
+
+  if (flows.length > 1) {
+    const sel = document.createElement('select');
+    sel.setAttribute('aria-label', '流れ');
+    for (const f of flows) {
+      const o = document.createElement('option');
+      o.value = f.id;
+      o.textContent = f.title || '（無題）';
+      sel.append(o);
+    }
+    sel.value = flow.id;
+    sel.addEventListener('change', () => { flowPick = sel.value; renderFlows(); });
+    box.append(sel);
+  } else {
+    const t = document.createElement('div');
+    t.style.fontWeight = '700';
+    t.textContent = flow.title || '（無題）';
+    box.append(t);
+  }
+
+  const list = document.createElement('div');
+  list.className = 'steps';
+  flow.steps.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'step-btn';
+    b.classList.toggle('active', !!view && view.flow === flow.id && view.step === i);
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(i + 1);
+    const body = document.createElement('span');
+    body.className = 'body';
+    body.textContent = s.title || '（無題）';
+    if (s.message) {
+      const msg = document.createElement('span');
+      msg.className = 'msg';
+      msg.textContent = s.message;
+      body.append(msg);
+    }
+    b.append(num, body);
+    b.addEventListener('click', () => update({ view: window.Steps.viewOf(flow, i) }));
+    list.append(b);
+  });
+  box.append(list);
+
+  const actions = document.createElement('div');
+  actions.className = 'flow-actions';
+  const off = document.createElement('button');
+  off.type = 'button';
+  off.className = 'btn small';
+  off.textContent = '流れを使わない（ふつうの画面）';
+  off.disabled = !view;
+  off.addEventListener('click', () => update({ view: null }));
+  const open = document.createElement('a');
+  open.className = 'btn small';
+  const step = view && view.flow === flow.id ? view.step : 0;
+  open.href = `${mat.path}?flow=${flow.id}&step=${step}`;
+  open.target = '_blank';
+  open.rel = 'noopener';
+  open.textContent = '前の画面で開く ↗';
+  open.title = '先生の画面で、この流れを操作しながら見せられます';
+  actions.append(off, open);
+  box.append(actions);
+}
+
+function note(text) {
+  const p = document.createElement('p');
+  p.className = 'note';
+  p.textContent = text;
+  return p;
 }
 
 function buildMaterials() {
@@ -105,7 +198,9 @@ function buildMaterials() {
       open.addEventListener('click', (e) => e.stopPropagation());
       b.append(open);
     }
-    b.addEventListener('click', () => update({ material: m.id || null }));
+    b.addEventListener('click', () => {
+      if ((m.id || null) !== state.material) update({ material: m.id || null, view: null });
+    });
     list.append(b);
   }
 }
@@ -135,7 +230,7 @@ async function update(patch) {
   try {
     const r = await api('PUT', patch);
     if (r.gone) { showStart('授業コードの有効期限が切れました。新しく発行してください。'); return; }
-    state = { material: r.material, focus: r.focus };
+    state = { material: r.material, focus: r.focus, view: r.view || null };
     render();
     setStatus('生徒の画面には数秒で反映されます');
   } catch {
@@ -159,7 +254,7 @@ async function sync() {
     try {
       const r = await api('GET');
       if (r.gone) { showStart('授業コードの有効期限が切れました。新しく発行してください。'); return; }
-      state = { material: r.material, focus: r.focus };
+      state = { material: r.material, focus: r.focus, view: r.view || null };
       render();
     } catch { /* 次の確認で取り直す */ }
   }
@@ -215,13 +310,18 @@ $('startBtn').addEventListener('click', async () => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const r = await res.json();
     cls = { code: r.code, token: r.token };
-    state = { material: r.material, focus: r.focus };
+    state = { material: r.material, focus: r.focus, view: r.view || null };
     save(cls);
     showClass();
   } catch {
     $('startStatus').textContent = '発行できませんでした。サーバーの設定（D1）を確認してください。';
     $('startBtn').disabled = false;
   }
+});
+
+// 別のタブで流れを作り直したら、すぐ反映する
+window.addEventListener('storage', (e) => {
+  if (e.key === 'dtm-flows' && state) renderFlows();
 });
 
 $('focusBtn').addEventListener('click', () => {
@@ -247,11 +347,11 @@ buildMaterials();
   try {
     const r = await api('GET');
     if (r.gone) { showStart(); return; }
-    state = { material: r.material, focus: r.focus };
+    state = { material: r.material, focus: r.focus, view: r.view || null };
     showClass();
   } catch {
     // 一時的につながらないだけなら、保存したコードのまま表示しておく
-    state = { material: null, focus: false };
+    state = { material: null, focus: false, view: null };
     showClass();
     setStatus('サーバーにつながりません。しばらくして再読み込みしてください。', true);
   }

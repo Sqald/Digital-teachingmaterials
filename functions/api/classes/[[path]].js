@@ -2,8 +2,11 @@
  * 授業モードの API（Cloudflare Pages Functions + D1）
  *
  *   POST   /api/classes          授業をはじめる → { code, token }
- *   GET    /api/classes/:code    授業の状態     → { code, material, focus, updatedAt }
- *   PUT    /api/classes/:code    状態を変える（先生のみ） body: { material?, focus? }
+ *   GET    /api/classes/:code    授業の状態     → { code, material, focus, view, updatedAt }
+ *   PUT    /api/classes/:code    状態を変える（先生のみ） body: { material?, focus?, view? }
+ *
+ * view は「授業の流れ」の今のステップ（assets/steps.js の viewOf の形）。
+ * 中身はそのまま生徒の教材ページに渡す。教材を変えたときは、view を送らなければ空にする。
  *   DELETE /api/classes/:code    授業を終わる（先生のみ）
  *
  * 先生の操作には、授業をはじめたときに返す token を
@@ -14,6 +17,7 @@
 const CLASS_TTL_MS = 12 * 60 * 60 * 1000; // 授業コードの有効期限
 const CODE_RE = /^\d{6}$/;
 const MATERIAL_RE = /^[a-z0-9-]{1,64}$/;
+const VIEW_MAX = 8000; // view を JSON にしたときの最大の長さ
 
 let schemaReady = null;
 
@@ -31,6 +35,8 @@ function ensureSchema(db) {
         )`
       )
       .run()
+      // あとから足した列（すでにあればエラーになるので無視する）
+      .then(() => db.prepare('ALTER TABLE classes ADD COLUMN view TEXT').run().catch(() => {}))
       .catch((err) => {
         schemaReady = null;
         throw err;
@@ -64,11 +70,21 @@ function randomCode() {
   return String(100000 + n);
 }
 
+function parseView(text) {
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
 function publicState(row) {
   return {
     code: row.code,
     material: row.material ?? null,
     focus: !!row.focus,
+    view: parseView(row.view),
     updatedAt: row.updated_at,
   };
 }
@@ -102,7 +118,7 @@ async function createClass(db) {
       .bind(code, tokenHash, now, now)
       .run();
     if (res.meta.changes === 1) {
-      return json({ code, token, material: null, focus: false, updatedAt: now }, 201);
+      return json({ code, token, material: null, focus: false, view: null, updatedAt: now }, 201);
     }
   }
   return json({ error: '授業コードを作れませんでした。もう一度ためしてください。' }, 503);
@@ -118,11 +134,22 @@ async function updateClass(db, request, row) {
   }
   let material = row.material;
   let focus = row.focus;
+  let view = row.view ?? null;
   if ('material' in body) {
     if (body.material !== null && !(typeof body.material === 'string' && MATERIAL_RE.test(body.material))) {
       return json({ error: 'bad material' }, 400);
     }
+    if (body.material !== material) view = null;
     material = body.material;
+  }
+  if ('view' in body) {
+    if (body.view === null) {
+      view = null;
+    } else {
+      if (typeof body.view !== 'object' || Array.isArray(body.view)) return json({ error: 'bad view' }, 400);
+      view = JSON.stringify(body.view);
+      if (view.length > VIEW_MAX) return json({ error: 'view too large' }, 400);
+    }
   }
   if ('focus' in body) {
     if (typeof body.focus !== 'boolean') return json({ error: 'bad focus' }, 400);
@@ -130,10 +157,10 @@ async function updateClass(db, request, row) {
   }
   const now = Date.now();
   await db
-    .prepare('UPDATE classes SET material = ?, focus = ?, updated_at = ? WHERE code = ?')
-    .bind(material, focus, now, row.code)
+    .prepare('UPDATE classes SET material = ?, focus = ?, view = ?, updated_at = ? WHERE code = ?')
+    .bind(material, focus, view, now, row.code)
     .run();
-  return json(publicState({ ...row, material, focus, updated_at: now }));
+  return json(publicState({ ...row, material, focus, view, updated_at: now }));
 }
 
 async function deleteClass(db, request, row) {

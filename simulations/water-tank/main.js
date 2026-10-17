@@ -34,6 +34,13 @@ const ui = {
 };
 const PRED_BINS = 300;
 
+// 授業の流れ（assets/steps.js）で決まる、今のステップの設定
+const lesson = {
+  stopHeight: null,  // この高さで止めて、それ以上は注げない
+  graph: 'show',     // show | blank（線を隠す） | hide（グラフごと隠す）
+  readouts: true,
+};
+
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
 const graph = $('graph');
@@ -74,14 +81,24 @@ function resetAll(keepGhost = true) {
   updateReadouts();
 }
 
-function setPouring(on) {
-  if (on && tank.full) return;
-  ui.pouring = on;
+function atStop() {
+  return lesson.stopHeight !== null && tank.topSurface() >= lesson.stopHeight - 1e-6;
+}
+
+function refreshPourBtn() {
   const btn = $('pourBtn');
+  const on = ui.pouring;
   btn.classList.toggle('pouring', on);
   btn.querySelector('.btn-icon').textContent = on ? '❚❚' : '▶';
-  btn.querySelector('.btn-label').textContent = on ? '止める' : (sim.time > 0 ? 'つづける' : '注ぐ');
-  btn.disabled = tank.full;
+  btn.querySelector('.btn-label').textContent = on ? '止める'
+    : atStop() && !tank.full ? 'ここまで' : (sim.time > 0 ? 'つづける' : '注ぐ');
+  btn.disabled = tank.full || (!on && atStop());
+}
+
+function setPouring(on) {
+  if (on && (tank.full || atStop())) return;
+  ui.pouring = on;
+  refreshPourBtn();
   if (on) {
     ui.stream = { head: tank.H + 1.2, vel: 15, tail: null, tailVel: 0, connected: false };
   } else if (ui.stream) {
@@ -135,8 +152,15 @@ function step(dt) {
   if (ui.pouring && st && st.connected) {
     const simDt = dt * ui.speed;
     const want = AREA_RATE * simDt;
-    const left = tank.pour(want);
-    const used = want - left;
+    let used;
+    if (lesson.stopHeight === null) {
+      used = want - tank.pour(want);
+    } else {
+      // 止める高さをこえすぎないように、少しずつ注いで確かめる
+      used = 0;
+      const chunk = want / 20;
+      for (let k = 0; k < 20 && !atStop() && !tank.full; k++) used += chunk - tank.pour(chunk);
+    }
     sim.time += simDt * (used / want);
     ui.samples.push({ t: sim.time, h: tank.topSurface() });
     spawnSplash(tank.pourX, tank.s[p], 2);
@@ -146,6 +170,9 @@ function step(dt) {
     if (tank.full) {
       setPouring(false);
       showToast('満水になりました！');
+    } else if (atStop()) {
+      setPouring(false);
+      showToast(`${lesson.stopHeight} cm で止めました`);
     }
     updateReadouts();
   }
@@ -391,7 +418,7 @@ function drawStage() {
 
   // いちばん高い水面の線
   const top = tank.topSurface();
-  if (top > 0) {
+  if (top > 0 && lesson.readouts) {
     ctx.save();
     ctx.setLineDash([6, 4]);
     ctx.strokeStyle = '#d0402b';
@@ -554,8 +581,10 @@ function drawGraph() {
   ctx.textBaseline = 'top';
   ctx.fillText('時間 (秒)', mL + pw, mT + ph + 22);
 
+  const blank = lesson.graph === 'blank';
+
   // 前回
-  if (ui.ghost) drawLine(ctx, v, ui.ghost, '#b6bec7', 3, null);
+  if (ui.ghost && !blank) drawLine(ctx, v, ui.ghost, '#b6bec7', 3, null);
 
   // 予想
   if (ui.predict) {
@@ -578,11 +607,11 @@ function drawGraph() {
   }
 
   // 今回
-  drawLine(ctx, v, ui.samples, '#1f7ad1', 3.5, null);
+  if (!blank) drawLine(ctx, v, ui.samples, '#1f7ad1', 3.5, null);
 
   // 今の点
   const last = ui.samples[ui.samples.length - 1];
-  if (last && sim.time > 0) {
+  if (last && sim.time > 0 && !blank) {
     const cx = X(last.t), cy = Y(last.h);
     ctx.save();
     ctx.setLineDash([4, 4]);
@@ -710,18 +739,20 @@ $('keepGhost').addEventListener('change', (e) => {
   if (!e.target.checked) ui.ghost = null;
 });
 
+function setSpeed(v) {
+  ui.speed = v;
+  document.querySelectorAll('.speed button').forEach((o) => o.classList.toggle('active', Number(o.dataset.speed) === v));
+}
 document.querySelectorAll('.speed button').forEach((b) => {
-  b.addEventListener('click', () => {
-    ui.speed = Number(b.dataset.speed);
-    document.querySelectorAll('.speed button').forEach((o) => o.classList.toggle('active', o === b));
-  });
+  b.addEventListener('click', () => setSpeed(Number(b.dataset.speed)));
 });
 
-$('predictBtn').addEventListener('click', () => {
-  ui.predictMode = !ui.predictMode;
-  $('predictBtn').setAttribute('aria-pressed', String(ui.predictMode));
-  graph.style.cursor = ui.predictMode ? 'crosshair' : 'default';
-});
+function setPredictMode(on) {
+  ui.predictMode = on;
+  $('predictBtn').setAttribute('aria-pressed', String(on));
+  graph.style.cursor = on ? 'crosshair' : 'default';
+}
+$('predictBtn').addEventListener('click', () => setPredictMode(!ui.predictMode));
 $('clearPredictBtn').addEventListener('click', () => { ui.predict = null; });
 
 let lastBin = null;
@@ -768,6 +799,33 @@ $('rateText').textContent = RATE;
 $('depthText').textContent = DEPTH;
 buildShapeButtons();
 selectShape(SHAPES[0].id);
+
+// 授業の流れのステップが変わったとき（先生の操作）に呼ばれる
+window.Steps.init('water-tank', (v, { entered }) => {
+  if (entered) {
+    if (v.shape && v.shape !== tank.shape.id) selectShape(v.shape);
+    else if (v.reset) resetAll(true);
+  }
+  $('shapes').hidden = !!v.shapeLock;
+
+  lesson.stopHeight = Number(v.stopHeight) > 0 ? Number(v.stopHeight) : null;
+  if (ui.pouring && atStop()) setPouring(false);
+  refreshPourBtn();
+
+  if (v.speed) setSpeed(Number(v.speed));
+  document.querySelectorAll('.speed button').forEach((b) => { b.disabled = !!v.speed; });
+
+  lesson.graph = v.graph;
+  $('graphPanel').hidden = v.graph === 'hide';
+  $('layout').classList.toggle('no-graph', v.graph === 'hide');
+
+  lesson.readouts = !!v.readouts;
+  $('readouts').hidden = !v.readouts;
+
+  $('graphTools').hidden = v.predict === 'off';
+  if (v.predict === 'off') setPredictMode(false);
+  else if (entered) setPredictMode(v.predict === 'start');
+});
 
 let prev = performance.now();
 function frame(now) {

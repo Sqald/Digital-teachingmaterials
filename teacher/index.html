@@ -38,6 +38,7 @@
       font-size: 1rem;
     }
     .btn:hover { background: var(--bg); }
+    a.btn { text-decoration: none; color: var(--ink); }
     .btn.primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -137,6 +138,38 @@
       white-space: nowrap;
     }
 
+    .flow-head { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; }
+    .flow-link { margin-left: auto; font-size: 0.85rem; }
+    .flows { display: grid; gap: 8px; }
+    .flows .note { font-size: 0.88rem; color: var(--ink-soft); margin: 0; }
+    .flows select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .steps { display: grid; gap: 6px; }
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+    .step-btn:hover { border-color: #b9c4cf; }
+    .step-btn.active { border-color: var(--warm); background: #fdf0e8; font-weight: 700; }
+    .step-btn .num {
+      flex: 0 0 auto;
+      width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--bg); font-size: 0.85rem; font-weight: 700;
+    }
+    .step-btn.active .num { background: var(--warm); color: #fff; }
+    .step-btn .msg { display: block; font-size: 0.8rem; color: var(--ink-soft); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .step-btn .body { min-width: 0; }
+    .flow-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
     .status { margin-top: 14px; font-size: 0.82rem; color: var(--ink-soft); min-height: 1.4em; }
     .status.bad { color: #c2410c; }
   </style>
@@ -145,7 +178,8 @@
   <header class="site-header">
     <a class="back-link" href="/">← もくじ</a>
     <h1>先生用 授業パネル</h1>
-    <a class="back-link" href="/board/" style="margin-left: auto">📝 板書計画 →</a>
+    <a class="back-link" href="/teacher/flows/" style="margin-left: auto">🪜 授業の流れ →</a>
+    <a class="back-link" href="/board/">📝 板書計画 →</a>
   </header>
 
   <main class="wrap">
@@ -176,6 +210,12 @@
 
         <div class="label">生徒に出す教材</div>
         <div class="materials" id="materials"></div>
+
+        <div class="flow-head">
+          <div class="label">授業の流れ（ステップ）</div>
+          <a class="flow-link" href="/teacher/flows/" id="flowEditLink">流れを作る・直す →</a>
+        </div>
+        <div class="flows" id="flows"></div>
         <div class="status" id="status" role="status"></div>
       </div>
     </section>
@@ -183,6 +223,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="/assets/materials.js"></script>
+  <script src="/assets/steps.js"></script>
   <script src="/teacher/teacher.js"></script>
 </body>
 </html>

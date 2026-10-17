@@ -31,6 +31,14 @@
 }
 
 .stage-panel { grid-area: stage; }
+
+/* 授業の流れで「グラフごと隠す」にしたとき */
+.layout.no-graph {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "shapes" "stage";
+}
+.layout.no-graph .stage-panel { width: 100%; max-width: 860px; justify-self: center; }
+.layout.no-graph .shapes { justify-self: center; max-width: 100%; }
 .graph-panel { grid-area: graph; }
 
 /* 形の選択 */
@@ -185,6 +193,7 @@
   cursor: pointer;
   font-size: 0.92rem;
 }
+.speed button:disabled:not(.active) { opacity: 0.35; cursor: default; }
 .speed button.active {
   background: var(--ink);
   color: #fff;
