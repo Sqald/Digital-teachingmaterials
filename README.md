@@ -1,6 +1,6 @@
 # Digital Teaching Materials
 
-授業で使う数学のWebシミュレーション集です。ビルド不要の静的サイト（HTML / CSS / JavaScript のみ）。
+授業で使う数学・理科のWebシミュレーション集です。ビルド不要の静的サイト（HTML / CSS / JavaScript のみ）。
 
 ## 構成
 
@@ -10,7 +10,9 @@ assets/base.css            全ページ共通のスタイル
 assets/materials.js        授業モードで選べる教材の一覧と、ステップごとに変えられる設定（options）
 assets/steps.js            授業の流れ（ステップ）のしくみ（全教材で共通）
 assets/plot.js             座標平面・関数のグラフ・点のドラッグ・予想の手がき（関数の教材で共通）
-assets/sim.css             新しい教材の共通レイアウト（スライダー・式・対応表など）
+assets/sim.css             新しい教材の共通レイアウト（スライダー・式・対応表・隠すおおいなど）
+assets/stats.js            データの活用・確率で共通の計算（平均・中央値・四分位数・度数分布）と例のデータ
+assets/optics.js           光の教材で共通の計算と描画（反射・屈折・プリズムの光線・角度の弧・鏡）
 docs/ROADMAP.md            教材づくりの計画（約110個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
 teacher/                   先生用：授業パネル
@@ -24,6 +26,15 @@ simulations/
   proportion/              比例と反比例
   linear/                  一次関数 y = ax + b
   quadratic-ax2/           関数 y = ax²
+  probability-trials/      確率の実験（大数の法則）
+  histogram/               ヒストグラムと代表値
+  boxplot/                 箱ひげ図と四分位数
+  light-reflection/        光の反射と鏡にうつる像
+  light-refraction/        光の屈折と全反射・プリズム
+  convex-lens/             凸レンズの像
+  spring-force/            力とばねののび（フックの法則）
+  incline-motion/          斜面を下る運動（記録タイマー）
+  mechanical-energy/       力学的エネルギーの保存
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

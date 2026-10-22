@@ -323,6 +323,89 @@
       ctx.restore();
     }
 
+    // 長方形（座標で指定）。ヒストグラムの柱など
+    rect(x1, y1, x2, y2, opts = {}) {
+      const { ctx } = this;
+      const px = Math.min(this.X(x1), this.X(x2));
+      const py = Math.min(this.Y(y1), this.Y(y2));
+      const w = Math.abs(this.X(x2) - this.X(x1));
+      const h = Math.abs(this.Y(y2) - this.Y(y1));
+      ctx.save();
+      if (opts.fill) { ctx.fillStyle = opts.fill; ctx.fillRect(px, py, w, h); }
+      if (opts.stroke) {
+        ctx.strokeStyle = opts.stroke;
+        ctx.lineWidth = opts.width || 1.5;
+        if (opts.dash) ctx.setLineDash(opts.dash);
+        ctx.strokeRect(px, py, w, h);
+      }
+      ctx.restore();
+    }
+
+    // 折れ線・多角形。points は [[x, y], ...]
+    poly(points, opts = {}) {
+      if (points.length < 2) return;
+      const { ctx } = this;
+      ctx.save();
+      if (opts.clip) this.clipPlot();
+      ctx.beginPath();
+      points.forEach(([x, y], i) => (i ? ctx.lineTo(this.X(x), this.Y(y)) : ctx.moveTo(this.X(x), this.Y(y))));
+      if (opts.close) ctx.closePath();
+      if (opts.fill) { ctx.fillStyle = opts.fill; ctx.fill(); }
+      if (opts.color || !opts.fill) {
+        ctx.strokeStyle = opts.color || COLORS.ink;
+        ctx.lineWidth = opts.width || 2;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        if (opts.dash) ctx.setLineDash(opts.dash);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 円（半径は座標の長さ。px: true ならピクセル）
+    circle(x, y, r, opts = {}) {
+      const { ctx } = this;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(this.X(x), this.Y(y), opts.px ? r : r * this.sx, 0, Math.PI * 2);
+      if (opts.fill) { ctx.fillStyle = opts.fill; ctx.fill(); }
+      if (opts.color) {
+        ctx.strokeStyle = opts.color;
+        ctx.lineWidth = opts.width || 2;
+        if (opts.dash) ctx.setLineDash(opts.dash);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 矢印（座標で指定）。光線・力の向きなど
+    vector(x1, y1, x2, y2, opts = {}) {
+      const { ctx } = this;
+      ctx.save();
+      ctx.strokeStyle = opts.color || COLORS.ink;
+      ctx.lineWidth = opts.width || 2.5;
+      ctx.lineCap = 'round';
+      if (opts.dash) ctx.setLineDash(opts.dash);
+      const X1 = this.X(x1), Y1 = this.Y(y1), X2 = this.X(x2), Y2 = this.Y(y2);
+      ctx.beginPath(); ctx.moveTo(X1, Y1); ctx.lineTo(X2, Y2); ctx.stroke();
+      ctx.setLineDash([]);
+      // 矢じりは途中（mid: 0〜1）か先端に
+      const t = opts.mid ?? 1;
+      const hx = X1 + (X2 - X1) * t, hy = Y1 + (Y2 - Y1) * t;
+      const a = Math.atan2(Y2 - Y1, X2 - X1);
+      const s = opts.head || 11;
+      if (Math.hypot(X2 - X1, Y2 - Y1) > s * 0.8) {
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.beginPath();
+        ctx.moveTo(hx + (t < 1 ? s / 2 : 0) * Math.cos(a), hy + (t < 1 ? s / 2 : 0) * Math.sin(a));
+        ctx.lineTo(hx - s * Math.cos(a - 0.38), hy - s * Math.sin(a - 0.38));
+        ctx.lineTo(hx - s * Math.cos(a + 0.38), hy - s * Math.sin(a + 0.38));
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
     // 画面上の点 p（ピクセル）が座標 (x, y) から何ピクセル離れているか
     distPx(p, x, y) {
       return Math.hypot(this.X(x) - p.px, this.Y(y) - p.py);

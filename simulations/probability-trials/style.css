@@ -1,0 +1,32 @@
+.objects button { padding: 8px 12px; }
+
+.toss {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 92px;
+}
+.toss-last {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+.toss-last.hit { background: #fdeee6; border-color: var(--warm); color: #b4471a; }
+.toss-last.die { border-radius: 16px; font-size: 2.6rem; }
+.toss-last.pop { animation: pop 0.25s ease-out; }
+@keyframes pop { from { transform: scale(0.7) rotate(-25deg); } to { transform: none; } }
+.toss-event { font-size: 1rem; }
+.toss-event b { color: #b4471a; }
+
+.faces { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: end; height: 110px; }
+.faces .bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 0.8rem; }
+.faces .bar i { display: block; width: 70%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 1px; }
+.faces .bar span { font-size: 1.2rem; }

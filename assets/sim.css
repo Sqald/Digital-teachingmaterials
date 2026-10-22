@@ -147,3 +147,19 @@ table.values td.now { background: var(--accent-soft); font-weight: 700; }
 .note { font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; color: var(--ink-soft); }
 .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 4px; }
+
+/* グラフや図を隠すときのおおい（.stage に .covered をつける） */
+.stage-cover {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg, #f6f7f9, #f6f7f9 10px, #fff 10px, #fff 20px);
+  color: var(--ink-soft);
+  font-weight: 700;
+  border-radius: 10px;
+}
+.stage.covered .stage-cover { display: flex; }
+
+select.input, .panel select { font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: #fff; max-width: 100%; }
