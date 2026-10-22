@@ -9,6 +9,9 @@ index.html                 トップページ（教材の一覧）
 assets/base.css            全ページ共通のスタイル
 assets/materials.js        授業モードで選べる教材の一覧と、ステップごとに変えられる設定（options）
 assets/steps.js            授業の流れ（ステップ）のしくみ（全教材で共通）
+assets/plot.js             座標平面・関数のグラフ・点のドラッグ・予想の手がき（関数の教材で共通）
+assets/sim.css             新しい教材の共通レイアウト（スライダー・式・対応表など）
+docs/ROADMAP.md            教材づくりの計画（約110個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
 teacher/                   先生用：授業パネル
 teacher/flows/             先生用：授業の流れを作る・直す
@@ -17,6 +20,10 @@ functions/api/classes/     授業モードのAPI（Pages Functions + D1）
 _redirects                 /c/<授業コード> で直接参加できるようにする
 simulations/
   water-tank/              水そうに水を入れると？（水面の高さと時間のグラフ）
+  water-volume/            水の量と水面の高さ
+  proportion/              比例と反比例
+  linear/                  一次関数 y = ax + b
+  quadratic-ax2/           関数 y = ax²
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

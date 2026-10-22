@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一次関数 y = ax + b | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>一次関数 y = ax + b</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage">
+        <canvas id="plane" aria-label="グラフ"></canvas>
+        <div class="stage-tools">
+          <button type="button" id="zoomOut" aria-label="縮小">－</button>
+          <button type="button" id="zoomIn" aria-label="拡大">＋</button>
+        </div>
+      </div>
+      <div class="row">
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="note" id="stageNote"></p>
+      <div id="tableBox">
+        <div class="label">x と y の対応表</div>
+        <div class="table-wrap"><table class="values" id="table"></table></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="seg" role="group" aria-label="直線の決め方" id="modeSeg">
+          <button type="button" data-mode="slider">a と b を動かす</button>
+          <button type="button" data-mode="points">2点で決める</button>
+        </div>
+        <div class="formula" id="formula"></div>
+        <div id="sliders">
+          <div class="slider">
+            <span class="name">a</span>
+            <input type="range" id="aRange" min="-5" max="5" step="0.5" aria-label="傾き a">
+            <span class="val" id="aVal"></span>
+          </div>
+          <div class="slider">
+            <span class="name">b</span>
+            <input type="range" id="bRange" min="-6" max="6" step="0.5" aria-label="切片 b">
+            <span class="val" id="bVal"></span>
+          </div>
+        </div>
+        <p class="note" id="pointsNote" hidden>2つの点 A・B をドラッグして、直線の式を求めよう。</p>
+      </div>
+
+      <div class="panel">
+        <div class="label">見るもの</div>
+        <label class="check"><input type="checkbox" id="triChk" checked> 変化の割合（増加量の三角形）</label>
+        <div class="row" id="runRow">
+          <span class="note">x の増加量</span>
+          <div class="seg" id="runSeg">
+            <button type="button" data-run="1">1</button>
+            <button type="button" data-run="2">2</button>
+            <button type="button" data-run="3">3</button>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="interceptChk" checked> 切片（y 軸との交点）</label>
+        <label class="check"><input type="checkbox" id="propChk"> 比例 y = ax のグラフを重ねる</label>
+        <div class="readout" id="rate"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

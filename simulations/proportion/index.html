@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>比例と反比例 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>比例と反比例</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage">
+        <canvas id="plane" aria-label="グラフ"></canvas>
+        <div class="stage-tools">
+          <button type="button" id="zoomOut" aria-label="縮小">－</button>
+          <button type="button" id="zoomIn" aria-label="拡大">＋</button>
+        </div>
+      </div>
+      <div class="row" id="graphTools">
+        <button class="btn" id="plotBtn" type="button">● 表の点を順にとる</button>
+        <label class="check"><input type="checkbox" id="lineChk" checked> 線でつなぐ</label>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <div id="tableBox">
+        <div class="label">x と y の対応表 <span class="note" id="tableNote"></span></div>
+        <div class="table-wrap"><table class="values" id="table"></table></div>
+      </div>
+      <p class="note">グラフ上の ● をドラッグすると、x の値を変えて y を調べられます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="seg" role="group" aria-label="比例・反比例" id="modeSeg">
+          <button type="button" data-mode="prop">比例</button>
+          <button type="button" data-mode="inv">反比例</button>
+        </div>
+        <div class="formula" id="formula"></div>
+        <div class="slider" id="aSlider">
+          <span class="name">a</span>
+          <input type="range" id="aRange" aria-label="比例定数 a">
+          <span class="val" id="aVal"></span>
+        </div>
+        <p class="note" id="aNote"></p>
+      </div>
+
+      <div class="panel">
+        <div class="label">x の間かく（点のとり方）</div>
+        <div class="seg" role="group" aria-label="x の間かく" id="stepSeg">
+          <button type="button" data-step="1">1 ずつ</button>
+          <button type="button" data-step="0.5">0.5 ずつ</button>
+          <button type="button" data-step="0.1">0.1 ずつ</button>
+        </div>
+        <p class="note">点を細かくとっていくと、線のように見えてきます。</p>
+        <div class="readout" id="tracer"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

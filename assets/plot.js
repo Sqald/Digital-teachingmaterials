@@ -1,0 +1,474 @@
+'use strict';
+
+/*
+ * 座標平面の共通部品（関数のグラフの教材で使う）
+ *
+ *   const plane = new Plot.Plane(canvas, { xmin: -6, xmax: 6, ymin: -6, ymax: 6 });
+ *   plane.begin();            // 大きさを合わせて消す
+ *   plane.grid(); plane.axes();
+ *   plane.func((x) => 2 * x, { color: Plot.COLORS.main });
+ *   plane.point(1, 2, { label: '(1, 2)' });
+ *
+ * 座標は数学の向き（上が +y）。equal: true（既定）のときは、x と y の目もりの長さをそろえ、
+ * 足りない方向の範囲を広げる。
+ */
+(function () {
+  const FONT = '"Hiragino Maru Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif';
+
+  const COLORS = {
+    main: '#1f7ad1',
+    second: '#23885b',
+    third: '#8a4fd1',
+    warm: '#e2703a',
+    red: '#d0402b',
+    ink: '#1f2933',
+    soft: '#5b6672',
+    grid: '#e6e9ed',
+    gridMajor: '#d3d9df',
+    predict: '#e2703a',
+  };
+
+  // 目もりの間かく（1, 2, 5 の10のべき）
+  function niceStep(range, target) {
+    const raw = range / Math.max(1, target);
+    const p = 10 ** Math.floor(Math.log10(raw));
+    for (const m of [1, 2, 5, 10]) if (m * p >= raw) return m * p;
+    return 10 * p;
+  }
+
+  function fmt(v, digits = 2) {
+    const r = Math.round(v * 10 ** digits) / 10 ** digits;
+    return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−');
+  }
+
+  class Plane {
+    constructor(canvas, opts = {}) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.view = { xmin: -6, xmax: 6, ymin: -6, ymax: 6, ...opts };
+      this.equal = opts.equal !== false;
+      this.xLabel = opts.xLabel ?? 'x';
+      this.yLabel = opts.yLabel ?? 'y';
+      this.pad = { l: 8, r: 8, t: 8, b: 8, ...opts.pad };
+      this.w = 0;
+      this.h = 0;
+    }
+
+    setView(v) {
+      Object.assign(this.view, v);
+    }
+
+    // 原点（または指定した点）を中心に拡大・縮小する
+    zoom(factor, cx = 0, cy = 0) {
+      const v = this.view;
+      v.xmin = cx + (v.xmin - cx) * factor;
+      v.xmax = cx + (v.xmax - cx) * factor;
+      v.ymin = cy + (v.ymin - cy) * factor;
+      v.ymax = cy + (v.ymax - cy) * factor;
+    }
+
+    begin() {
+      const c = this.canvas;
+      const rect = c.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (c.width !== w || c.height !== h) {
+        c.width = w;
+        c.height = h;
+      }
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.w = rect.width;
+      this.h = rect.height;
+
+      // 実際に表示する範囲（equal のときは短い方を広げる）
+      const v = this.view;
+      const pw = this.w - this.pad.l - this.pad.r;
+      const ph = this.h - this.pad.t - this.pad.b;
+      let { xmin, xmax, ymin, ymax } = v;
+      if (this.equal) {
+        const sx = pw / (xmax - xmin);
+        const sy = ph / (ymax - ymin);
+        if (sx > sy) {
+          const extra = (pw / sy - (xmax - xmin)) / 2;
+          xmin -= extra; xmax += extra;
+        } else {
+          const extra = (ph / sx - (ymax - ymin)) / 2;
+          ymin -= extra; ymax += extra;
+        }
+      }
+      this.r = { xmin, xmax, ymin, ymax };
+      this.sx = pw / (xmax - xmin);
+      this.sy = ph / (ymax - ymin);
+      this.ctx.clearRect(0, 0, this.w, this.h);
+      return this;
+    }
+
+    X(x) { return this.pad.l + (x - this.r.xmin) * this.sx; }
+    Y(y) { return this.pad.t + (this.r.ymax - y) * this.sy; }
+    toX(px) { return this.r.xmin + (px - this.pad.l) / this.sx; }
+    toY(py) { return this.r.ymax - (py - this.pad.t) / this.sy; }
+
+    // ポインターの位置を座標に
+    eventPos(e) {
+      const rect = this.canvas.getBoundingClientRect();
+      return { x: this.toX(e.clientX - rect.left), y: this.toY(e.clientY - rect.top), px: e.clientX - rect.left, py: e.clientY - rect.top };
+    }
+
+    steps() {
+      const xs = this.view.xStep || niceStep(this.r.xmax - this.r.xmin, this.w / 50);
+      const ys = this.view.yStep || niceStep(this.r.ymax - this.r.ymin, this.h / 50);
+      return { xs, ys };
+    }
+
+    grid() {
+      const { ctx, r } = this;
+      const { xs, ys } = this.steps();
+      ctx.lineWidth = 1;
+      for (let x = Math.ceil(r.xmin / xs) * xs; x <= r.xmax + 1e-9; x += xs) {
+        const major = Math.abs(x / (xs * 5) - Math.round(x / (xs * 5))) < 1e-6;
+        ctx.strokeStyle = major ? COLORS.gridMajor : COLORS.grid;
+        const px = Math.round(this.X(x)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(px, this.Y(r.ymax)); ctx.lineTo(px, this.Y(r.ymin)); ctx.stroke();
+      }
+      for (let y = Math.ceil(r.ymin / ys) * ys; y <= r.ymax + 1e-9; y += ys) {
+        const major = Math.abs(y / (ys * 5) - Math.round(y / (ys * 5))) < 1e-6;
+        ctx.strokeStyle = major ? COLORS.gridMajor : COLORS.grid;
+        const py = Math.round(this.Y(y)) + 0.5;
+        ctx.beginPath(); ctx.moveTo(this.X(r.xmin), py); ctx.lineTo(this.X(r.xmax), py); ctx.stroke();
+      }
+    }
+
+    axes(opts = {}) {
+      const { ctx, r } = this;
+      const { xs, ys } = this.steps();
+      const labelEvery = opts.labelEvery || 1;
+      const ox = Math.min(Math.max(0, r.xmin), r.xmax);
+      const oy = Math.min(Math.max(0, r.ymin), r.ymax);
+      ctx.strokeStyle = COLORS.ink;
+      ctx.fillStyle = COLORS.ink;
+      ctx.lineWidth = 1.6;
+      // x軸・y軸（矢印つき）
+      this.arrow(this.X(r.xmin), this.Y(oy), this.X(r.xmax) - 2, this.Y(oy));
+      this.arrow(this.X(ox), this.Y(r.ymin), this.X(ox), this.Y(r.ymax) + 2);
+
+      ctx.font = `13px ${FONT}`;
+      ctx.fillStyle = COLORS.soft;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      let k = 0;
+      for (let x = Math.ceil(r.xmin / xs) * xs; x <= r.xmax - xs * 0.5; x += xs, k++) {
+        if (Math.abs(x) < 1e-9) continue;
+        const px = this.X(x);
+        ctx.strokeStyle = COLORS.ink;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(px, this.Y(oy) - 3); ctx.lineTo(px, this.Y(oy) + 3); ctx.stroke();
+        if (Math.round(x / xs) % labelEvery === 0) ctx.fillText(fmt(x), px, this.Y(oy) + 5);
+      }
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let y = Math.ceil(r.ymin / ys) * ys; y <= r.ymax - ys * 0.5; y += ys) {
+        if (Math.abs(y) < 1e-9) continue;
+        const py = this.Y(y);
+        ctx.strokeStyle = COLORS.ink;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(this.X(ox) - 3, py); ctx.lineTo(this.X(ox) + 3, py); ctx.stroke();
+        if (Math.round(y / ys) % labelEvery === 0) ctx.fillText(fmt(y), this.X(ox) - 6, py);
+      }
+      ctx.fillStyle = COLORS.ink;
+      ctx.font = `italic 600 15px ${FONT}`;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(this.xLabel, this.X(r.xmax) - 4, this.Y(oy) - 4);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(this.yLabel, this.X(ox) + 7, this.Y(r.ymax) + 2);
+      if (ox === 0 && oy === 0) {
+        ctx.font = `italic 14px ${FONT}`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText('O', this.X(0) - 4, this.Y(0) + 3);
+      }
+    }
+
+    arrow(x1, y1, x2, y2, size = 8) {
+      const { ctx } = this;
+      const a = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - size * Math.cos(a - 0.4), y2 - size * Math.sin(a - 0.4));
+      ctx.lineTo(x2 - size * Math.cos(a + 0.4), y2 - size * Math.sin(a + 0.4));
+      ctx.closePath();
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.fill();
+    }
+
+    // 関数のグラフ。値がとぶところ（反比例の x=0 など）は線を切る
+    func(f, opts = {}) {
+      const { ctx, r } = this;
+      const from = Math.max(r.xmin, opts.from ?? -Infinity);
+      const to = Math.min(r.xmax, opts.to ?? Infinity);
+      if (!(to > from)) return;
+      ctx.save();
+      this.clipPlot();
+      ctx.strokeStyle = opts.color || COLORS.main;
+      ctx.lineWidth = opts.width || 3;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      if (opts.dash) ctx.setLineDash(opts.dash);
+      ctx.beginPath();
+      const n = Math.ceil((this.X(to) - this.X(from)) * 2);
+      const big = (r.ymax - r.ymin) * 4;
+      let pen = false;
+      let prev = null;
+      for (let i = 0; i <= n; i++) {
+        const x = from + ((to - from) * i) / n;
+        const y = f(x);
+        if (!Number.isFinite(y) || Math.abs(y) > big || (prev !== null && Math.abs(y - prev) > big / 2)) {
+          pen = false;
+          prev = Number.isFinite(y) ? y : null;
+          continue;
+        }
+        if (pen) ctx.lineTo(this.X(x), this.Y(y));
+        else { ctx.moveTo(this.X(x), this.Y(y)); pen = true; }
+        prev = y;
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    clipPlot() {
+      const { ctx } = this;
+      ctx.beginPath();
+      ctx.rect(this.pad.l, this.pad.t, this.w - this.pad.l - this.pad.r, this.h - this.pad.t - this.pad.b);
+      ctx.clip();
+    }
+
+    segment(x1, y1, x2, y2, opts = {}) {
+      const { ctx } = this;
+      ctx.save();
+      ctx.strokeStyle = opts.color || COLORS.ink;
+      ctx.lineWidth = opts.width || 2;
+      ctx.lineCap = 'round';
+      if (opts.dash) ctx.setLineDash(opts.dash);
+      ctx.beginPath();
+      ctx.moveTo(this.X(x1), this.Y(y1));
+      ctx.lineTo(this.X(x2), this.Y(y2));
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 画面いっぱいの直線（2点を通る）
+    line(x1, y1, x2, y2, opts = {}) {
+      const { r } = this;
+      if (Math.abs(x2 - x1) < 1e-12) {
+        this.segment(x1, r.ymin, x1, r.ymax, opts);
+        return;
+      }
+      const m = (y2 - y1) / (x2 - x1);
+      this.func((x) => y1 + m * (x - x1), opts);
+    }
+
+    point(x, y, opts = {}) {
+      const { ctx } = this;
+      const px = this.X(x), py = this.Y(y);
+      const rr = opts.r || 6;
+      ctx.save();
+      if (opts.halo) {
+        ctx.fillStyle = opts.halo;
+        ctx.beginPath(); ctx.arc(px, py, rr + 7, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = opts.hollow ? '#fff' : (opts.color || COLORS.main);
+      ctx.strokeStyle = opts.color || COLORS.main;
+      ctx.lineWidth = opts.hollow ? 2.5 : 2;
+      ctx.beginPath(); ctx.arc(px, py, rr, 0, Math.PI * 2); ctx.fill();
+      if (opts.hollow || opts.ring) {
+        ctx.strokeStyle = opts.ring || ctx.strokeStyle;
+        ctx.stroke();
+      }
+      ctx.restore();
+      if (opts.label) {
+        this.text(opts.label, x, y, {
+          color: opts.labelColor || opts.color || COLORS.ink,
+          dx: opts.dx ?? 10,
+          dy: opts.dy ?? -10,
+          align: opts.align || 'left',
+          baseline: 'bottom',
+          bold: true,
+        });
+      }
+    }
+
+    text(str, x, y, opts = {}) {
+      const { ctx } = this;
+      ctx.save();
+      ctx.font = `${opts.bold ? '700 ' : ''}${opts.size || 14}px ${FONT}`;
+      ctx.textAlign = opts.align || 'left';
+      ctx.textBaseline = opts.baseline || 'middle';
+      const px = this.X(x) + (opts.dx || 0);
+      const py = this.Y(y) + (opts.dy || 0);
+      if (opts.bg !== false) {
+        // 線と重なっても読めるように白でふちどる
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = opts.bg || 'rgba(255,255,255,0.92)';
+        ctx.lineJoin = 'round';
+        ctx.strokeText(str, px, py);
+      }
+      ctx.fillStyle = opts.color || COLORS.ink;
+      ctx.fillText(str, px, py);
+      ctx.restore();
+    }
+
+    // 画面上の点 p（ピクセル）が座標 (x, y) から何ピクセル離れているか
+    distPx(p, x, y) {
+      return Math.hypot(this.X(x) - p.px, this.Y(y) - p.py);
+    }
+  }
+
+  /*
+   * 予想の手がき：グラフの上を指やマウスでなぞって線をかく。
+   *   const sketch = new Plot.Sketch(plane);
+   *   sketch.enabled = true;   // かける状態にする
+   *   sketch.draw();           // 描画のたびに呼ぶ
+   */
+  class Sketch {
+    constructor(plane, opts = {}) {
+      this.plane = plane;
+      this.strokes = [];
+      this.enabled = false;
+      this.color = opts.color || COLORS.predict;
+      this.onChange = opts.onChange || (() => {});
+      let cur = null;
+      const c = plane.canvas;
+      c.addEventListener('pointerdown', (e) => {
+        if (!this.enabled) return;
+        e.stopImmediatePropagation();
+        c.setPointerCapture(e.pointerId);
+        const p = plane.eventPos(e);
+        cur = [[p.x, p.y]];
+        this.strokes.push(cur);
+        this.onChange();
+      }, true);
+      c.addEventListener('pointermove', (e) => {
+        if (!this.enabled || !cur) return;
+        e.stopImmediatePropagation();
+        const p = plane.eventPos(e);
+        cur.push([p.x, p.y]);
+        this.onChange();
+      }, true);
+      const end = () => { cur = null; };
+      c.addEventListener('pointerup', end, true);
+      c.addEventListener('pointercancel', end, true);
+    }
+
+    clear() {
+      this.strokes = [];
+      this.onChange();
+    }
+
+    draw() {
+      const { ctx } = this.plane;
+      ctx.save();
+      this.plane.clipPlot();
+      ctx.strokeStyle = this.color;
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.setLineDash([9, 7]);
+      for (const s of this.strokes) {
+        ctx.beginPath();
+        s.forEach(([x, y], i) => (i ? ctx.lineTo(this.plane.X(x), this.plane.Y(y)) : ctx.moveTo(this.plane.X(x), this.plane.Y(y))));
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  /*
+   * 点のドラッグ。handles は { x, y } を返す関数と、動かしたときの処理を持つ。
+   *   Plot.draggable(plane, [
+   *     { get: () => P, set: (x, y) => { P.x = x; P.y = y; }, enabled: () => true },
+   *   ], onChange);
+   */
+  function draggable(plane, handles, onChange) {
+    const c = plane.canvas;
+    let active = null;
+    const hit = (p) => {
+      let best = null;
+      let bestD = 24;
+      for (const h of handles) {
+        if (h.enabled && !h.enabled()) continue;
+        const q = h.get();
+        const d = plane.distPx(p, q.x, q.y);
+        if (d < bestD) { best = h; bestD = d; }
+      }
+      return best;
+    };
+    c.addEventListener('pointerdown', (e) => {
+      const p = plane.eventPos(e);
+      active = hit(p);
+      if (!active) return;
+      c.setPointerCapture(e.pointerId);
+      active.set(p.x, p.y);
+      onChange();
+    });
+    c.addEventListener('pointermove', (e) => {
+      const p = plane.eventPos(e);
+      if (active) {
+        active.set(p.x, p.y);
+        onChange();
+      } else {
+        c.style.cursor = hit(p) ? 'grab' : '';
+      }
+    });
+    const end = () => { active = null; };
+    c.addEventListener('pointerup', end);
+    c.addEventListener('pointercancel', end);
+    return { isDragging: () => !!active };
+  }
+
+  // 分数や負の数を読みやすく表す（HTML）。0.5 刻みなどは分数で
+  function fracHTML(v, maxDen = 4) {
+    if (Number.isInteger(v)) return fmt(v);
+    for (let d = 2; d <= maxDen; d++) {
+      const n = v * d;
+      if (Math.abs(n - Math.round(n)) < 1e-9) {
+        const sign = v < 0 ? '−' : '';
+        return `${sign}<span class="frac"><span>${Math.abs(Math.round(n))}</span><span>${d}</span></span>`;
+      }
+    }
+    return fmt(v);
+  }
+
+  // 数値をテキストで（分数は 1/2 の形）
+  function fracText(v, maxDen = 4) {
+    if (Number.isInteger(v)) return fmt(v);
+    for (let d = 2; d <= maxDen; d++) {
+      const n = v * d;
+      if (Math.abs(n - Math.round(n)) < 1e-9) return `${v < 0 ? '−' : ''}${Math.abs(Math.round(n))}/${d}`;
+    }
+    return fmt(v);
+  }
+
+  function snap(v, step) {
+    return Math.round(v / step) * step;
+  }
+
+  // 画面の大きさが変わったときなどに、次のフレームで1回だけ描き直す
+  function redrawer(draw) {
+    let queued = false;
+    const request = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; draw(); });
+    };
+    window.addEventListener('resize', request);
+    return request;
+  }
+
+  window.Plot = { Plane, Sketch, draggable, COLORS, FONT, niceStep, fmt, fracHTML, fracText, snap, redrawer };
+})();
