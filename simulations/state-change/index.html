@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>状態変化と粒子のモデル | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .views .stage { aspect-ratio: 1 / 1; }
+    .views .cap { text-align: center; font-size: 0.85rem; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>状態変化と粒子のモデル</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="views">
+        <div>
+          <div class="stage"><canvas id="beaker" aria-label="ビーカーのようす"></canvas></div>
+          <div class="cap">見たようす</div>
+        </div>
+        <div>
+          <div class="stage" id="particleStage"><canvas id="particles" aria-label="粒子のモデル"></canvas><div class="stage-cover">粒子のモデルは隠してあります</div></div>
+          <div class="cap">粒子のモデル（拡大）</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="heatBtn">🔥 加熱する</button>
+        <button class="btn" type="button" id="coolBtn">❄ 冷やす</button>
+        <button class="btn" type="button" id="stopBtn">■ 止める</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+        <div class="seg" role="group" aria-label="速さ" id="speedSeg">
+          <button type="button" data-speed="1">ふつう</button>
+          <button type="button" data-speed="4">はやおくり</button>
+        </div>
+      </div>
+      <div class="readout" id="readout"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">物質</div>
+        <div class="seg" role="group" aria-label="物質" id="subSeg">
+          <button type="button" data-sub="water">水</button>
+          <button type="button" data-sub="ethanol">エタノール</button>
+          <button type="button" data-sub="palmitic">パルミチン酸</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label">温度の変化</div>
+        <div class="stage" id="graphStage">
+          <canvas id="plane" aria-label="温度と時間のグラフ"></canvas>
+          <div class="stage-cover">グラフは隠してあります</div>
+        </div>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

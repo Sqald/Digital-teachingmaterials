@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>動点と面積の変化 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .sim { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    @media (max-width: 900px) { .sim { grid-template-columns: minmax(0, 1fr); } }
+    .pieces { margin: 0; padding-left: 1.2em; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>動点と面積の変化</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <select id="presetSel" aria-label="問題"></select>
+      <p class="note" id="problem"></p>
+      <div class="stage"><canvas id="figure" aria-label="図形と動く点"></canvas></div>
+      <div class="slider">
+        <span class="name">x</span>
+        <input type="range" id="xRange" min="0" max="16" step="0.1" aria-label="出発してからの時間">
+        <span class="val" id="xVal"></span>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 動かす</button>
+        <button class="btn" type="button" id="resetBtn">↺ 出発点へ</button>
+      </div>
+      <div class="readout" id="readout"></div>
+    </section>
+
+    <section class="panel">
+      <div class="label">x と y の関係のグラフ</div>
+      <div class="stage" id="graphStage">
+        <canvas id="plane" aria-label="グラフ"></canvas>
+        <div class="stage-cover">グラフは隠してあります</div>
+      </div>
+      <span id="predictTools" class="row">
+        <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+        <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+      </span>
+      <div class="label">x の変域ごとの式</div>
+      <ul class="pieces" id="pieces"></ul>
+    </section>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

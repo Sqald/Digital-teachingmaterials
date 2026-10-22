@@ -514,6 +514,43 @@
     return { isDragging: () => !!active };
   }
 
+  /*
+   * 「✏ 予想をかく」「予想を消す」ボタンと Sketch をつなぐ。
+   *   const predict = Plot.predictTools(sketch);   // id: predictBtn / clearPredictBtn / predictTools
+   *   predict.apply(v.predict, entered);            // 授業の流れ：on | start | off
+   */
+  function predictTools(sketch, opts = {}) {
+    const $ = (id) => document.getElementById(id);
+    const btn = $(opts.btn || 'predictBtn');
+    const clear = $(opts.clear || 'clearPredictBtn');
+    const tools = $(opts.tools || 'predictTools');
+    const onChange = opts.onChange || (() => {});
+    function set(on) {
+      sketch.enabled = on;
+      if (btn) btn.setAttribute('aria-pressed', String(on));
+      sketch.plane.canvas.style.cursor = on ? 'crosshair' : '';
+      onChange();
+    }
+    if (btn) btn.addEventListener('click', () => set(!sketch.enabled));
+    if (clear) clear.addEventListener('click', () => { sketch.clear(); onChange(); });
+    return {
+      set,
+      apply(mode, entered) {
+        if (tools) tools.hidden = mode === 'off';
+        if (mode === 'off') set(false);
+        else if (entered) set(mode === 'start');
+      },
+    };
+  }
+
+  // 答えの数値を「？」にして、押すと開くようにする（hidden が false ならそのまま表示）
+  function hideable(el, html, hidden) {
+    el.classList.toggle('reveal', !!hidden);
+    el.innerHTML = hidden ? '？' : html;
+    el.title = hidden ? '押すと開きます' : '';
+    el.onclick = hidden ? () => { el.innerHTML = html; el.classList.remove('reveal'); el.title = ''; el.onclick = null; } : null;
+  }
+
   // 分数や負の数を読みやすく表す（HTML）。0.5 刻みなどは分数で
   function fracHTML(v, maxDen = 4) {
     if (Number.isInteger(v)) return fmt(v);
@@ -553,5 +590,5 @@
     return request;
   }
 
-  window.Plot = { Plane, Sketch, draggable, COLORS, FONT, niceStep, fmt, fracHTML, fracText, snap, redrawer };
+  window.Plot = { Plane, Sketch, draggable, predictTools, hideable, COLORS, FONT, niceStep, fmt, fracHTML, fracText, snap, redrawer };
 })();

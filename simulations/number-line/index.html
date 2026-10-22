@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正の数・負の数の加法と減法 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    .formula .op { color: var(--warm); }
+    .formula .rewrite { color: var(--ink-soft); font-size: 0.8em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>正の数・負の数の加法と減法（数直線の矢印）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="formula" id="formula"></div>
+      <div class="formula" id="rewrite" style="font-size:1.4rem"></div>
+      <div class="stage">
+        <canvas id="plane" aria-label="数直線"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 矢印で計算する</button>
+      </div>
+      <p class="stage-note">1本目の矢印（青）で 0 から1つ目の数まで進み、2本目の矢印（オレンジ）でたす数・ひく数の分だけ進みます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider">
+          <span class="name" style="font-style:normal;font-size:1rem">1つ目の数</span>
+          <input type="range" id="aRange" min="-8" max="8" step="1" aria-label="1つ目の数">
+          <span class="val" id="aVal"></span>
+        </div>
+        <div class="seg" role="group" aria-label="計算" id="opSeg">
+          <button type="button" data-op="add">＋ たす（加法）</button>
+          <button type="button" data-op="sub">− ひく（減法）</button>
+        </div>
+        <div class="slider">
+          <span class="name" style="font-style:normal;font-size:1rem">2つ目の数</span>
+          <input type="range" id="bRange" min="-8" max="8" step="1" aria-label="2つ目の数">
+          <span class="val" id="bVal"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="rewriteChk" checked> ひき算をたし算になおした式</label>
+      </div>
+      <div class="panel">
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

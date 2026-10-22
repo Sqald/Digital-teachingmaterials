@@ -9,7 +9,7 @@ index.html                 トップページ（教材の一覧）
 assets/base.css            全ページ共通のスタイル
 assets/materials.js        授業モードで選べる教材の一覧と、ステップごとに変えられる設定（options）
 assets/steps.js            授業の流れ（ステップ）のしくみ（全教材で共通）
-assets/plot.js             座標平面・関数のグラフ・点のドラッグ・予想の手がき（関数の教材で共通）
+assets/plot.js             座標平面・関数のグラフ・点のドラッグ・予想の手がき・「押すと開く」答え（ほぼ全教材で共通）
 assets/sim.css             新しい教材の共通レイアウト（スライダー・式・対応表・隠すおおいなど）
 assets/stats.js            データの活用・確率で共通の計算（平均・中央値・四分位数・度数分布）と例のデータ
 assets/optics.js           光の教材で共通の計算と描画（反射・屈折・プリズムの光線・角度の弧・鏡）
@@ -35,6 +35,21 @@ simulations/
   spring-force/            力とばねののび（フックの法則）
   incline-motion/          斜面を下る運動（記録タイマー）
   mechanical-energy/       力学的エネルギーの保存
+  circuit-ohm/             回路と電流・電圧（オームの法則）
+  current-magnetic/        電流が磁界から受ける力（モーター）
+  induction-jhs/           電磁誘導（磁石とコイル）
+  state-change/            状態変化と粒子のモデル
+  solubility/              溶解度曲線と再結晶
+  mass-conservation/       化学変化と質量（金属の酸化・質量保存）
+  transformations/         図形の移動（平行・回転・対称）
+  construction/            基本の作図（コンパスと定規）
+  polygon-angles/          多角形の内角の和・外角の和
+  number-line/             正の数・負の数の加法と減法（数直線）
+  matchstick-pattern/      文字式と規則性（マッチ棒・碁石）
+  balance-equation/        天びんと一次方程式
+  simultaneous-lines/      連立方程式と2つの直線の交点
+  moving-point/            動点と面積の変化
+  diagram-speed/           速さとダイヤグラム
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

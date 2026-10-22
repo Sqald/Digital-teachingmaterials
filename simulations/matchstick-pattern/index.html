@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字式と規則性 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .methods { display: flex; flex-direction: column; gap: 6px; }
+    .methods button { text-align: left; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; font-size: 0.95rem; }
+    .methods button.active { border-color: var(--warm); background: #fdeee6; font-weight: 700; }
+    .methods button:disabled:not(.active) { opacity: 0.45; cursor: default; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>文字式と規則性（マッチ棒・碁石）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="並べ方" id="patternSeg">
+        <button type="button" data-pattern="squares">正方形を横につなぐ</button>
+        <button type="button" data-pattern="triangles">三角形を横につなぐ</button>
+        <button type="button" data-pattern="stones">碁石を正方形に並べる</button>
+      </div>
+      <div class="stage">
+        <canvas id="plane" aria-label="マッチ棒・碁石の並び"></canvas>
+      </div>
+      <div class="formula" id="formula"></div>
+      <div class="readout" id="count"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider">
+          <span class="name">n</span>
+          <input type="range" id="nRange" min="1" max="10" step="1" aria-label="n">
+          <span class="val" id="nVal"></span>
+        </div>
+        <p class="note" id="nNote"></p>
+      </div>
+      <div class="panel">
+        <div class="label">数え方（色分け）</div>
+        <div class="methods" id="methods"></div>
+      </div>
+      <div class="panel" id="tableBox">
+        <div class="label">n と個数 <span class="note" id="tableNote"></span></div>
+        <div class="table-wrap"><table class="values" id="table"></table></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

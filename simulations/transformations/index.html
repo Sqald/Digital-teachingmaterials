@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>図形の移動 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>図形の移動（平行移動・回転移動・対称移動）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="移動の種類" id="modeSeg">
+        <button type="button" data-mode="translate">平行移動</button>
+        <button type="button" data-mode="rotate">回転移動</button>
+        <button type="button" data-mode="reflect">対称移動</button>
+      </div>
+      <div class="stage">
+        <canvas id="plane" aria-label="方眼と図形"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 動かして見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 移動後の図形を予想</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note" id="stageNote"></p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">もとの図形</div>
+        <div class="seg" role="group" aria-label="図形" id="shapeSeg">
+          <button type="button" data-shape="tri">三角形</button>
+          <button type="button" data-shape="flag">旗</button>
+          <button type="button" data-shape="arrow">矢印</button>
+        </div>
+        <div class="slider" id="angleRow">
+          <span class="name" style="font-style:normal;font-size:1rem">回転の角</span>
+          <input type="range" id="angleRange" min="-180" max="180" step="15" aria-label="回転の角">
+          <span class="val" id="angleVal"></span>
+        </div>
+        <label class="check"><input type="checkbox" id="imageChk" checked> 移動した図形を表示</label>
+        <label class="check"><input type="checkbox" id="guideChk" checked> 対応する点を結ぶ線</label>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

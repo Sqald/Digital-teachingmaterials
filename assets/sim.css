@@ -163,3 +163,13 @@ table.values td.now { background: var(--accent-soft); font-weight: 700; }
 .stage.covered .stage-cover { display: flex; }
 
 select.input, .panel select { font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: #fff; max-width: 100%; }
+
+/* 押すと開く答え（Plot.hideable） */
+.reveal { cursor: pointer; }
+b.reveal, span.reveal { display: inline-block; min-width: 2em; text-align: center; border-radius: 6px; background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 6px, #fff 6px, #fff 12px); border: 1px dashed #b9c4cf; }
+
+/* 予想を選ぶボタン（右・左など）と結果 */
+.guess { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.guess .result { font-weight: 700; }
+.guess .result.ok { color: #23885b; }
+.guess .result.ng { color: #b4471a; }
