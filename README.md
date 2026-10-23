@@ -63,6 +63,9 @@ simulations/
   two-dice/                2つのさいころの確率
   sampling/                標本調査
   solids-nets/             立体の展開図・投影図・回転体
+  sound-wave/              音の大小と高低（モノコードとオシロスコープ）
+  pressure-buoyancy/       圧力・水圧・浮力
+  density/                 密度と浮き沈み
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

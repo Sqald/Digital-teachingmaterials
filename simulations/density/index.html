@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>密度と浮き沈み | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.95rem; }
+    #subSel, #liqSel { width: 100%; }
+    table.values td { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>密度と浮き沈み</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage">
+        <canvas id="plane" aria-label="電子てんびん・メスシリンダー・ビーカー"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="dropBtn">液体に入れる</button>
+        <button class="btn" type="button" id="recordBtn">グラフに記録する</button>
+        <button class="btn" type="button" id="clearBtn">記録を消す</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">物質</div>
+        <select id="subSel" aria-label="物質"></select>
+        <div class="slider"><span class="name">体積</span><input type="range" id="volRange" min="2" max="40" step="1" aria-label="体積"><span class="val" id="volVal"></span></div>
+        <div class="label">液体</div>
+        <select id="liqSel" aria-label="液体"></select>
+        <div class="readout" id="readout"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：この液体に入れると？</div>
+        <div class="guess" id="guess">
+          <button class="btn" type="button" data-g="float">浮く</button>
+          <button class="btn" type="button" data-g="sink">沈む</button>
+          <span class="result" id="guessResult"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label">体積と質量のグラフ（傾きが密度）</div>
+        <div class="stage" id="graphStage" style="aspect-ratio: 4 / 3">
+          <canvas id="graph" aria-label="体積と質量のグラフ"></canvas>
+          <div class="stage-cover">グラフは隠してあります</div>
+        </div>
+      </div>
+      <div class="panel" id="tableBox">
+        <div class="label">いろいろな物質の密度〔g/cm³〕</div>
+        <div class="table-wrap"><table class="values" id="table"></table></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
