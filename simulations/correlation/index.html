@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>散布図と相関係数 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    #setSel { width: 100%; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>散布図と相関係数</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage">
+        <canvas id="plane" aria-label="散布図"></canvas>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="クリックしたとき" id="toolSeg">
+          <button type="button" data-tool="add">点を動かす・加える</button>
+          <button type="button" data-tool="del">点を消す</button>
+        </div>
+        <label class="check"><input type="checkbox" id="meanChk"> 平均の線と4つの区画</label>
+        <label class="check"><input type="checkbox" id="regChk"> 回帰直線</label>
+      </div>
+      <p class="stage-note">点をドラッグで動かせます。何もないところを押すと点が加わります。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">データ</div>
+        <select id="setSel" aria-label="データ"></select>
+        <div class="readout" id="readout"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：相関係数 r はどれくらい？</div>
+        <div class="slider"><span class="name">予想 r</span><input type="range" id="guessRange" min="-1" max="1" step="0.1" aria-label="予想した相関係数"><span class="val" id="guessVal"></span></div>
+        <div class="readout" id="guessOut"></div>
+      </div>
+      <div class="panel">
+        <p class="note">相関係数 r は −1 ≦ r ≦ 1。1 に近いほど強い正の相関、−1 に近いほど強い負の相関、0 に近いと相関はほとんどない。</p>
+        <p class="note">r ＝（x と y の共分散）÷（x の標準偏差 × y の標準偏差）</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/stats.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

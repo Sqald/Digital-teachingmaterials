@@ -1684,5 +1684,88 @@
         },
       ],
     },
+    {
+      id: 'trig-ratio',
+      title: '三角比と単位円',
+      path: '/simulations/trig-ratio/',
+      tag: '数Ⅰ 図形と計量',
+      options: [
+        { key: 'mode', label: 'モード', type: 'select', default: '', choices: [['', 'そのまま'], ['circle', '単位円'], ['triangle', '直角三角形']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
+        { key: 'th', label: 'ステップのはじめの角 θ', type: 'number', default: null, unit: '°', help: '0〜180' },
+        { key: 'lock', label: '角を変えられないようにする', type: 'bool', default: false },
+        { key: 'sup', label: '180°−θ の点をはじめから表示', type: 'bool', default: false },
+        { key: 'answer', label: '三角比の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'table', label: 'いろいろな角の表', type: 'select', default: 'show', choices: [['show', '見せる'], ['hideY', '値を隠す（押すと開く）'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: '鈍角の三角比',
+          steps: [
+            { title: '直角三角形で', message: '斜辺の長さを変えても、sin θ・cos θ・tan θ は変わらないかな？',
+              values: { mode: 'triangle', th: 30, answer: 'show', table: 'hide' } },
+            { title: '単位円で考える', message: '単位円の上の点 P の座標を使うと、三角比はどう表せる？',
+              values: { mode: 'circle', th: 30, answer: 'hide', table: 'hide' } },
+            { title: '鈍角に広げよう', message: 'θ を 90° より大きくすると、cos θ・tan θ の符号はどうなる？',
+              values: { mode: 'circle', th: 120, answer: 'hide', table: 'hideY' } },
+            { title: '180°−θ', message: 'θ と 180°−θ の三角比をくらべよう。',
+              values: { mode: 'circle', th: 30, sup: true, answer: 'show', table: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sine-cosine-law',
+      title: '正弦定理・余弦定理',
+      path: '/simulations/sine-cosine-law/',
+      tag: '数Ⅰ 図形と計量',
+      options: [
+        { key: 'mode', label: '定理', type: 'select', default: '', choices: [['', 'そのまま'], ['sine', '正弦定理'], ['cosine', '余弦定理']] },
+        { key: 'modeLock', label: '定理を変えられないようにする', type: 'bool', default: false },
+        { key: 'lock', label: '三角形を動かせないようにする', type: 'bool', default: false },
+        { key: 'proof', label: '説明の図をはじめから表示', type: 'bool', default: false },
+        { key: 'answer', label: '計算した値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '正弦定理と余弦定理',
+          steps: [
+            { title: '何が等しい？', message: 'a÷sin A、b÷sin B、c÷sin C を計算してみよう。三角形を変えると？',
+              values: { mode: 'sine', modeLock: true, answer: 'hide' } },
+            { title: '外接円とのつながり', message: '外接円の直径 2R とくらべよう。説明の図で理由を考えよう。',
+              values: { mode: 'sine', proof: true, answer: 'show' } },
+            { title: '余弦定理', message: '2辺とその間の角から、残りの辺の長さを求める式を確かめよう。',
+              values: { mode: 'cosine', proof: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'correlation',
+      title: '散布図と相関係数',
+      path: '/simulations/correlation/',
+      tag: '数Ⅰ データの分析',
+      options: [
+        { key: 'set', label: 'データ', type: 'select', default: '',
+          choices: [['', 'そのまま'], ['strong', '強い正の相関'], ['weak', '弱い正の相関'], ['none', '相関がほとんどない'], ['neg', '負の相関'], ['outlier', 'はずれ値が1つ']] },
+        { key: 'lock', label: 'データと点を変えられないようにする', type: 'bool', default: false },
+        { key: 'mean', label: '平均の線と4つの区画をはじめから表示', type: 'bool', default: false },
+        { key: 'reg', label: '回帰直線をはじめから表示', type: 'bool', default: false },
+        { key: 'answer', label: '相関係数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想させる）']] },
+      ],
+      samples: [
+        {
+          title: '相関係数をつかもう',
+          steps: [
+            { title: '予想しよう', message: 'この散布図の相関係数 r はどれくらいかな？　スライダーで予想しよう。',
+              values: { set: 'weak', lock: true, answer: 'hide' } },
+            { title: '4つの区画', message: '平均の線で4つに分けたとき、点の多い区画と r の符号にはどんな関係がある？',
+              values: { set: 'neg', mean: true, answer: 'show' } },
+            { title: 'はずれ値', message: 'はずれ値の点を動かしたり消したりすると、r はどう変わる？',
+              values: { set: 'outlier', mean: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

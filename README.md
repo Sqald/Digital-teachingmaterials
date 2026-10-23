@@ -75,6 +75,9 @@ simulations/
   quadratic-function/      二次関数のグラフ（平行移動・平方完成）
   quadratic-maxmin/        二次関数の最大・最小
   quadratic-inequality/    二次方程式・二次不等式とグラフ
+  trig-ratio/              三角比と単位円
+  sine-cosine-law/         正弦定理・余弦定理
+  correlation/             散布図と相関係数
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
