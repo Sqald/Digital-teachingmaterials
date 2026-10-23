@@ -111,6 +111,9 @@ simulations/
   electron-shells/         原子の構造と電子配置・周期律（化学基礎）
   chemical-bonds/          化学結合と分子の形・極性（化学基礎）
   mole/                    物質量と粒子の数（化学基礎）
+  momentum-collision/      運動量の保存と衝突（物理）
+  circular-motion/         等速円運動と向心力（物理）
+  simple-harmonic/         単振動・ばね振り子と単振り子（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

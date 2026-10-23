@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>運動量の保存と衝突 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage canvas { position: absolute; inset: 0; }
+    .slider .name { font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>運動量の保存と衝突</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 5">
+        <canvas id="track" aria-label="2台の台車"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ ぶつける</button>
+        <button class="btn" type="button" id="resetBtn">↺ もどす</button>
+        <div class="row" id="presets">
+          <button class="btn" type="button" data-p="swap">同じ質量・弾性衝突</button>
+          <button class="btn" type="button" data-p="stick">くっつく（e ＝ 0）</button>
+          <button class="btn" type="button" data-p="heavy">重い台車が軽い台車に</button>
+        </div>
+      </div>
+      <div class="label">運動量（左：衝突前、右：衝突後）　右向きを正</div>
+      <div class="stage" style="aspect-ratio: 16 / 6">
+        <canvas id="bars" aria-label="運動量と運動エネルギーの棒グラフ"></canvas>
+      </div>
+      <div class="label">速度と時刻（v-t グラフ）</div>
+      <div class="stage" id="graphStage" style="aspect-ratio: 16 / 6">
+        <canvas id="graph" aria-label="v-t グラフ"></canvas>
+        <div class="stage-cover">グラフは隠してあります</div>
+      </div>
+      <span id="predictTools" class="row">
+        <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+        <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+      </span>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="sliders"></div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note">はねかえり係数 e ＝ −(v₁′ − v₂′)/(v₁ − v₂)。e ＝ 1：弾性衝突、0 ＜ e ＜ 1：非弾性衝突、e ＝ 0：完全非弾性衝突（くっつく）。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
