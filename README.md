@@ -99,6 +99,9 @@ simulations/
   parametric-curves/       媒介変数表示・サイクロイドなど（数C）
   limits/                  数列・関数の極限（数Ⅲ）
   euclid-algorithm/        ユークリッドの互除法（数A）
+  vt-graph/                等加速度直線運動と v-t グラフ（物理基礎）
+  projectile/              落体・放物運動（物理基礎・物理）
+  relative-velocity/       速度の合成と相対速度（物理基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

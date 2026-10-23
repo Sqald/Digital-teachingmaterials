@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>等加速度直線運動と v-t グラフ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .graphs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 700px) { .graphs { grid-template-columns: minmax(0, 1fr); } }
+    .graphs .stage { aspect-ratio: 5 / 4; }
+    .graphs .label { margin-bottom: 2px; }
+    /* 横長のキャンバスが、前にかいた大きさのまま縦にのびないようにする */
+    .stage canvas { position: absolute; inset: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>等加速度直線運動と v-t グラフ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 4">
+        <canvas id="track" aria-label="直線上を動く台車と1秒ごとの位置"></canvas>
+      </div>
+      <div class="slider">
+        <span class="name">t</span>
+        <input type="range" id="tRange" min="0" max="10" step="0.05" aria-label="時刻 t">
+        <span class="val" id="tVal"></span>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 動かす</button>
+        <button class="btn" type="button" id="resetBtn">↺ t ＝ 0 へ</button>
+        <label class="check"><input type="checkbox" id="areaChk"> v-t グラフの面積（変位）</label>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <div class="graphs">
+        <div><div class="label">x-t グラフ（位置）</div><div class="stage" id="xStage"><canvas id="xg" aria-label="x-t グラフ"></canvas><div class="stage-cover">隠してあります</div></div></div>
+        <div><div class="label">v-t グラフ（速度）</div><div class="stage" id="vStage"><canvas id="vg" aria-label="v-t グラフ"></canvas><div class="stage-cover">隠してあります</div></div></div>
+        <div><div class="label">a-t グラフ（加速度）</div><div class="stage" id="aStage"><canvas id="ag" aria-label="a-t グラフ"></canvas><div class="stage-cover">隠してあります</div></div></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">v₀</span><input type="range" id="v0Range" min="-4" max="6" step="0.5" aria-label="初速度 v₀"><span class="val" id="v0Val"></span></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aRange" min="-2" max="2" step="0.25" aria-label="加速度 a"><span class="val" id="aVal"></span></div>
+        <div class="row" id="presets">
+          <button class="btn" type="button" data-v="3" data-a="0">等速</button>
+          <button class="btn" type="button" data-v="0" data-a="1">止まった状態から加速</button>
+          <button class="btn" type="button" data-v="6" data-a="-1">減速して もどる</button>
+        </div>
+        <p class="note">単位：v₀〔m/s〕、a〔m/s²〕。右向きを正とする。</p>
+      </div>
+      <div class="panel">
+        <div class="label">公式</div>
+        <div class="readout">v ＝ v₀ ＋ at<br>x ＝ v₀t ＋ ½at²<br>v² − v₀² ＝ 2ax</div>
+        <div class="readout" id="readout"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
