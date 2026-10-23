@@ -117,6 +117,9 @@ simulations/
   gravitation-kepler/      万有引力とケプラーの法則（物理）
   gas-molecules/           気体分子の運動と圧力・温度（物理）
   heat-engine/             気体の状態変化と熱機関・p-V 図（物理基礎・物理）
+  reaction-stoichiometry/  化学反応の量的関係・過不足（化学基礎）
+  titration/               中和滴定と滴定曲線（化学基礎）
+  redox-cell/              酸化還元・イオン化傾向と電池（化学基礎・化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
