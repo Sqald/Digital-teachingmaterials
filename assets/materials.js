@@ -1166,5 +1166,92 @@
         },
       ],
     },
+    {
+      id: 'similarity',
+      title: '相似な図形の面積比・体積比',
+      path: '/simulations/similarity/',
+      tag: '中3 図形の相似',
+      options: [
+        { key: 'mode', label: '図形', type: 'select', default: '', choices: [['', 'そのまま'], ['plane', '平面図形（三角形）'], ['solid', '立体（立方体）']] },
+        { key: 'k', label: '相似比 1 : k の k', type: 'number', default: null, help: '1〜4（0.5 きざみ）' },
+        { key: 'lock', label: '図形と相似比を変えられないようにする', type: 'bool', default: false },
+        { key: 'tile', label: 'もとの図形がいくつ入るか線で区切る', type: 'bool', default: true },
+        { key: 'ratio', label: '面積比・体積比（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '相似比と面積比・体積比',
+          steps: [
+            { title: '面積は何倍？', message: '三角形を2倍に拡大すると、面積は何倍になるかな？　予想しよう。',
+              values: { mode: 'plane', k: 2, lock: true, tile: false, ratio: 'hide' } },
+            { title: '数えて確かめよう', message: 'もとの三角形がいくつ入るかな？　k を変えて表をうめよう。',
+              values: { mode: 'plane', tile: true, ratio: 'hide' } },
+            { title: '立体では？', message: '立方体を2倍・3倍にすると、体積は何倍？',
+              values: { mode: 'solid', k: 2, tile: true, ratio: 'hide' } },
+            { title: 'まとめ', message: '相似比が 1 : k のとき、面積比・体積比はどうなるかまとめよう。',
+              values: { ratio: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'inscribed-angle',
+      title: '円周角の定理',
+      path: '/simulations/inscribed-angle/',
+      tag: '中3 円',
+      options: [
+        { key: 'mode', label: '点 P の動かし方', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '円周の上'], ['free', '自由（円の内側・外側も）']] },
+        { key: 'modeLock', label: '動かし方を変えられないようにする', type: 'bool', default: false },
+        { key: 'center', label: '中心角をはじめから表示', type: 'bool', default: false },
+        { key: 'q', label: 'もう1つの点 Q をはじめから表示', type: 'bool', default: false },
+        { key: 'diameter', label: 'ステップのはじめに AB を直径にする', type: 'bool', default: false },
+        { key: 'lockAB', label: 'A・B を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '角の大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '円周角はどこでも同じ？',
+          steps: [
+            { title: 'P を動かすと？', message: 'P を円周の上で動かすと、∠APB の大きさはどうなるかな？',
+              values: { mode: 'on', modeLock: true, lockAB: true, answer: 'hide' } },
+            { title: '中心角とくらべよう', message: '中心角 ∠AOB と円周角 ∠APB には、どんな関係がある？',
+              values: { mode: 'on', center: true, q: true, answer: 'show' } },
+            { title: '直径のとき', message: 'AB が直径のとき、∠APB は何度になる？',
+              values: { mode: 'on', diameter: true, center: true, answer: 'hide' } },
+            { title: '円の内側・外側', message: 'P が円の内側や外側にあるとき、∠APB は円周角とくらべて大きい？小さい？',
+              values: { mode: 'free', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pythagoras',
+      title: '三平方の定理',
+      path: '/simulations/pythagoras/',
+      tag: '中3 三平方の定理',
+      options: [
+        { key: 'mode', label: 'モード', type: 'select', default: '', choices: [['', 'そのまま'], ['squares', '3つの正方形'], ['puzzle', '面積パズル']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
+        { key: 'start', label: 'ステップのはじめの三角形', type: 'select', default: '', choices: [['', 'そのまま'], ['right', '直角三角形にする']] },
+        { key: 'lockC', label: '直角三角形に固定する（C を動かせない）', type: 'bool', default: false },
+        { key: 'grid', label: '方眼をはじめから表示', type: 'bool', default: false },
+        { key: 'answer', label: '面積・大小（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '直角三角形の3辺の関係',
+          steps: [
+            { title: '正方形の面積', message: '直角三角形の3辺に正方形をかいたよ。3つの面積にはどんな関係があるかな？',
+              values: { mode: 'squares', start: 'right', lockC: true, grid: true, answer: 'hide' } },
+            { title: '直角でないと？', message: 'C を動かして、直角でないときとくらべよう。',
+              values: { mode: 'squares', start: 'right', answer: 'show' } },
+            { title: 'なぜ成り立つ？', message: '三角形4つを並べかえると、残りの部分はどう変わる？',
+              values: { mode: 'puzzle', modeLock: true, answer: 'hide' } },
+            { title: 'まとめ', message: 'a² ＋ b² ＝ c² が成り立つわけを説明しよう。',
+              values: { mode: 'puzzle', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

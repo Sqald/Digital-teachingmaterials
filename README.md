@@ -57,6 +57,9 @@ simulations/
   area-expansion/          展開と因数分解（面積図）
   square-root/             平方根の大きさ
   quadratic-equation/      二次方程式（平方完成・解の公式・グラフ）
+  similarity/              相似な図形の面積比・体積比
+  inscribed-angle/         円周角の定理
+  pythagoras/              三平方の定理
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

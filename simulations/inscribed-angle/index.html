@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>円周角の定理 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>円周角の定理</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="点 P の動かし方" id="modeSeg">
+        <button type="button" data-mode="on">P は円周の上</button>
+        <button type="button" data-mode="free">P を自由に動かす</button>
+      </div>
+      <div class="stage">
+        <canvas id="plane" aria-label="円と円周角"></canvas>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="centerChk"> 中心角 ∠AOB</label>
+        <label class="check"><input type="checkbox" id="qChk"> もう1つの点 Q</label>
+        <button class="btn" type="button" id="diaBtn">AB を直径にする</button>
+        <button class="btn" type="button" id="playBtn">▶ P を動かす</button>
+      </div>
+      <p class="stage-note">A・B・P（・Q）はドラッグで動かせます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+      <div class="panel">
+        <div class="label">円周角の定理</div>
+        <p class="note">1つの弧に対する円周角の大きさは一定で、その弧に対する中心角の半分である。</p>
+        <p class="note">半円の弧に対する円周角は 90°（直径を1辺とする三角形は直角三角形）。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/geom.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
