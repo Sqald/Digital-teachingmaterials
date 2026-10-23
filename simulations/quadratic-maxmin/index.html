@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二次関数の最大・最小 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.formula { font-size: clamp(1.2rem, 2.4vw, 1.8rem); } #fSel { width: 100%; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>二次関数の最大・最小（定義域・軸が動く）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="動くもの" id="modeSeg">
+        <button type="button" data-mode="domain">定義域が動く</button>
+        <button type="button" data-mode="axis">軸が動く</button>
+      </div>
+      <div class="formula" id="formula"></div>
+      <div class="stage">
+        <canvas id="plane" aria-label="グラフと定義域"></canvas>
+      </div>
+      <div class="slider">
+        <span class="name" id="tName">a</span>
+        <input type="range" id="tRange" min="-4" max="5" step="0.1" aria-label="動かす値">
+        <span class="val" id="tVal"></span>
+      </div>
+      <div class="row">
+        <button class="btn" type="button" id="playBtn">▶ 動かす</button>
+        <label class="check"><input type="checkbox" id="mmChk"> 最大値・最小値を a の関数としてグラフに</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <select id="fSel" aria-label="関数"></select>
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+      <div class="panel" id="mmBox">
+        <div class="label">a と最大値 M・最小値 m</div>
+        <div class="stage" style="aspect-ratio: 4 / 3"><canvas id="mm" aria-label="最大値・最小値のグラフ"></canvas></div>
+        <div class="legend"><span><i style="border-color:#d0402b"></i>最大値 M</span><span><i style="border-color:#1f7ad1"></i>最小値 m</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

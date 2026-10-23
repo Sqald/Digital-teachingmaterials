@@ -72,6 +72,9 @@ simulations/
   force-composition/       力の合成と分解
   work-principle/          仕事の原理（滑車・てこ・斜面）
   energy-conversion/       電力と発熱・エネルギーの変換
+  quadratic-function/      二次関数のグラフ（平行移動・平方完成）
+  quadratic-maxmin/        二次関数の最大・最小
+  quadratic-inequality/    二次方程式・二次不等式とグラフ
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

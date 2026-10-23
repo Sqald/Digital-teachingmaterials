@@ -1601,5 +1601,88 @@
         },
       ],
     },
+    {
+      id: 'quadratic-function',
+      title: '二次関数のグラフ（平行移動・平方完成）',
+      path: '/simulations/quadratic-function/',
+      tag: '数Ⅰ 二次関数',
+      options: [
+        { key: 'mode', label: '式の形', type: 'select', default: '', choices: [['', 'そのまま'], ['vertex', 'y＝a(x−p)²＋q'], ['general', 'y＝ax²＋bx＋c']] },
+        { key: 'lock', label: '式の形・係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'base', label: 'もとの y＝ax² と平行移動の矢印を表示', type: 'bool', default: true },
+        { key: 'answer', label: 'もう一方の形の式・頂点・軸（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '平行移動と平方完成',
+          steps: [
+            { title: '平行移動', message: 'p と q を変えると、グラフはどう動くかな？　頂点はどこ？',
+              values: { mode: 'vertex', base: true, answer: 'show' } },
+            { title: 'グラフをかこう', message: 'y＝x²−4x＋3 のグラフを予想してかこう。',
+              values: { mode: 'general', lock: true, answer: 'hide', graph: 'hide', predict: 'start' } },
+            { title: '平方完成で確かめよう', message: '平方完成して頂点を求め、グラフと見くらべよう。',
+              values: { mode: 'general', answer: 'show', graph: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'quadratic-maxmin',
+      title: '二次関数の最大・最小（定義域・軸が動く）',
+      path: '/simulations/quadratic-maxmin/',
+      tag: '数Ⅰ 二次関数',
+      options: [
+        { key: 'mode', label: '動くもの', type: 'select', default: '', choices: [['', 'そのまま'], ['domain', '定義域が動く'], ['axis', '軸が動く']] },
+        { key: 'f', label: '関数（上から何番目）', type: 'select', default: '', choices: [['', 'そのまま'], ['0', '1番目'], ['1', '2番目'], ['2', '3番目（定義域が動くときだけ）']] },
+        { key: 't', label: 'ステップのはじめの a', type: 'number', default: null },
+        { key: 'lock', label: 'モード・関数を変えられないようにする', type: 'bool', default: false },
+        { key: 'mm', label: '最大値・最小値のグラフをはじめから表示', type: 'bool', default: false },
+        { key: 'answer', label: '最大値・最小値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '定義域が動くときの場合分け',
+          steps: [
+            { title: '最小値を考えよう', message: 'f(x)＝x²−4x＋5（a≦x≦a＋2）の最小値は、a によってどう変わるかな？',
+              values: { mode: 'domain', f: '0', t: -1, lock: true, answer: 'hide' } },
+            { title: '場合分け', message: '軸と定義域の位置関係で、場合を分けよう。',
+              values: { mode: 'domain', f: '0', lock: true, answer: 'show' } },
+            { title: 'グラフで整理', message: '最大値・最小値を a の関数としてグラフに表そう。',
+              values: { mode: 'domain', f: '0', mm: true, answer: 'show' } },
+            { title: '軸が動くとき', message: '今度は定義域が決まっていて、軸が動くよ。',
+              values: { mode: 'axis', f: '0', t: -1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'quadratic-inequality',
+      title: '二次方程式・二次不等式とグラフ',
+      path: '/simulations/quadratic-inequality/',
+      tag: '数Ⅰ 二次関数',
+      options: [
+        { key: 'a', label: 'a', type: 'number', default: null, help: '−2〜2（0 以外）' },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'c', label: 'c', type: 'number', default: null },
+        { key: 'ineq', label: '等号・不等号', type: 'select', default: '', choices: [['', 'そのまま'], ['eq', '＝ 0'], ['gt', '＞ 0'], ['ge', '≧ 0'], ['lt', '＜ 0'], ['le', '≦ 0']] },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '共有点・解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'グラフで二次不等式を解こう',
+          steps: [
+            { title: 'x 軸との共有点', message: 'x²−2x−3＝0 の解は、グラフのどこに表れるかな？',
+              values: { a: 1, b: -2, c: -3, ineq: 'eq', lock: true, answer: 'hide' } },
+            { title: '不等式', message: 'x²−2x−3＞0 の解は？　グラフが x 軸より上にあるところを考えよう。',
+              values: { a: 1, b: -2, c: -3, ineq: 'gt', lock: true, answer: 'hide' } },
+            { title: '判別式と解', message: 'c を変えて、D＝0、D＜0 のときの不等式の解を調べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
