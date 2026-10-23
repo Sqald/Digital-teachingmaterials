@@ -123,6 +123,9 @@ simulations/
   doppler/                 ドップラー効果（物理）
   interference/            波の干渉・水面波とヤングの実験（物理）
   electric-field/          電場と電位・電気力線と等電位線（物理）
+  capacitor-rc/            コンデンサーの充電・放電（物理）
+  induction-lenz/          電磁誘導とレンツの法則・交流（物理）
+  photoelectric/           光電効果（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

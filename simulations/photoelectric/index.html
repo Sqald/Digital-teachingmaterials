@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>光電効果 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>光電効果</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 8">
+        <canvas id="scene" aria-label="金属に光を当てる実験"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="recBtn">● 記録する</button>
+        <button class="btn" type="button" id="clearBtn">記録を消す</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <div class="label">光の振動数 ν と、飛び出す電子の運動エネルギーの最大値 K₀</div>
+      <div class="stage" id="graphStage" style="aspect-ratio: 16 / 7">
+        <canvas id="graph" aria-label="振動数と運動エネルギーのグラフ"></canvas>
+        <div class="stage-cover">グラフは隠してあります</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">金属</div>
+        <div class="seg" role="group" aria-label="金属" id="metalSeg">
+          <button type="button" data-k="Cs">セシウム</button>
+          <button type="button" data-k="Na">ナトリウム</button>
+          <button type="button" data-k="Zn">亜鉛</button>
+          <button type="button" data-k="Pt">白金</button>
+        </div>
+        <div class="label">光の波長 λ〔nm〕</div>
+        <div class="slider"><span class="name">λ</span><input type="range" id="lamRange" min="150" max="750" step="10" aria-label="光の波長"><span class="val" id="lamVal"></span></div>
+        <div class="label">光の強さ</div>
+        <div class="slider"><span class="name">I</span><input type="range" id="intRange" min="1" max="5" step="1" aria-label="光の強さ"><span class="val" id="intVal"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note">光子 1 個のエネルギー E ＝ hν（h ＝ 6.63×10⁻³⁴ J·s）。1 eV ＝ 1.60×10⁻¹⁹ J。波長 λ〔nm〕の光子は約 1240/λ〔eV〕。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

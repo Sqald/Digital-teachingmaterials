@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コンデンサーの充電・放電 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage canvas { position: absolute; inset: 0; }
+    .slider .name { font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>コンデンサーの充電・放電</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="モード" id="modeSeg">
+        <button type="button" data-m="plates">極板と電気容量</button>
+        <button type="button" data-m="rc">RC 回路の充電・放電</button>
+      </div>
+      <div class="stage" style="aspect-ratio: 16 / 8">
+        <canvas id="scene" aria-label="コンデンサーと回路"></canvas>
+      </div>
+      <div class="row" id="rcCtl">
+        <button class="btn primary" type="button" id="chargeBtn">スイッチを a へ（充電）</button>
+        <button class="btn" type="button" id="dischargeBtn">スイッチを b へ（放電）</button>
+        <button class="btn" type="button" id="resetBtn">↺ 0 にもどす</button>
+      </div>
+      <div id="graphBox">
+        <div class="label">コンデンサーの電圧 V<sub>C</sub>（青）と電流 I（赤）</div>
+        <div class="stage" id="graphStage" style="aspect-ratio: 16 / 7">
+          <canvas id="graph" aria-label="電圧と電流のグラフ"></canvas>
+          <div class="stage-cover">グラフは隠してあります</div>
+        </div>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="sliders"></div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
