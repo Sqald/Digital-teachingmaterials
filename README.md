@@ -93,6 +93,9 @@ simulations/
   sequences/               数列と漸化式（数B）
   binomial-normal/         二項分布から正規分布へ（数B）
   confidence-interval/     母平均の推定・信頼区間（数B）
+  vectors/                 ベクトルの演算と内分点（数C）
+  conic-sections/          2次曲線（数C）
+  complex-plane/           複素数平面（数C）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
