@@ -3131,5 +3131,93 @@
         },
       ],
     },
+    {
+      id: 'doppler',
+      title: 'ドップラー効果',
+      path: '/simulations/doppler/',
+      tag: '物理 音',
+      options: [
+        { key: 'vs', label: '音源の速さ〔m/s〕', type: 'number', default: null, help: '0〜450（音速 340）' },
+        { key: 'vo', label: '観測者 A の速さ〔m/s〕（右向きを正）', type: 'number', default: null },
+        { key: 'lock', label: '速さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '聞こえる振動数・波長（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '近づく音・遠ざかる音',
+          steps: [
+            { title: '止まっている音源', message: '音源が止まっているとき、波面はどんな形？',
+              values: { vs: 0, vo: 0, answer: 'hide' } },
+            { title: '音源が動くと', message: '音源が右へ動くと、前の A と後ろの B では波面の間かくはどうなる？　聞こえる音の高さは？',
+              values: { vs: 170, vo: 0, answer: 'hide' } },
+            { title: '音速をこえると', message: '音源が音速より速くなると、波面はどうなる？',
+              values: { vs: 450, vo: 0, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'interference',
+      title: '波の干渉（水面波・ヤングの実験）',
+      path: '/simulations/interference/',
+      tag: '物理 波の干渉',
+      options: [
+        { key: 'mode', label: '実験', type: 'select', default: '', choices: [['', 'そのまま'], ['ripple', '2つの波源（水面波）'], ['young', 'ヤングの実験（光）']] },
+        { key: 'modeLock', label: '実験を変えられないようにする', type: 'bool', default: false },
+        { key: 'lam', label: '水面波：波長〔cm〕', type: 'number', default: null },
+        { key: 'd', label: '水面波：波源の間かく〔cm〕', type: 'number', default: null },
+        { key: 'ylam', label: '光：波長〔nm〕', type: 'number', default: null },
+        { key: 'yd', label: '光：スリットの間かく〔mm〕', type: 'number', default: null },
+        { key: 'L', label: '光：スクリーンまでの距離〔m〕', type: 'number', default: null },
+        { key: 'lock', label: '波長・間かく・距離を変えられないようにする', type: 'bool', default: false },
+        { key: 'lines', label: '強め合う線・弱め合う線を表示', type: 'bool', default: false },
+        { key: 'answer', label: '経路差・判定・Δx（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '干渉と経路差',
+          steps: [
+            { title: '2つの波源', message: '2つの波源から同じ波を出す。大きくゆれる所・ゆれない所はどう並ぶ？　予想して線をかこう。',
+              values: { mode: 'ripple', lam: 2, d: 5, predict: 'start', answer: 'hide' } },
+            { title: '経路差', message: '点 P を動かして、強め合う点・弱め合う点の経路差を調べよう。',
+              values: { mode: 'ripple', lam: 2, d: 5, lines: true, answer: 'show' } },
+            { title: 'ヤングの実験', message: '光でも同じことが起こる。明線の間かくは、波長・d・L でどう変わる？',
+              values: { mode: 'young', ylam: 600, yd: 0.5, L: 1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'electric-field',
+      title: '電場と電位（電気力線・等電位線）',
+      path: '/simulations/electric-field/',
+      tag: '物理 電場と電位',
+      options: [
+        { key: 'preset', label: '電荷の置き方', type: 'select', default: '', choices: [['', 'そのまま'], ['single', '正の電荷 1 つ'], ['dipole', '正と負'], ['same', '正と正'], ['unequal', '＋2 と −1'], ['plates', '平行な極板']] },
+        { key: 'presetLock', label: '置き方を変えられないようにする', type: 'bool', default: false },
+        { key: 'lock', label: '電荷を動かせないようにする', type: 'bool', default: false },
+        { key: 'lines', label: '電気力線を表示', type: 'bool', default: true },
+        { key: 'equi', label: '等電位線を表示', type: 'bool', default: false },
+        { key: 'grid', label: '各点の電場の矢印を表示', type: 'bool', default: false },
+        { key: 'answer', label: 'P の電場・電位・力（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'predict', label: '電気力線の予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '電気力線と等電位線',
+          steps: [
+            { title: '電場の向き', message: '各点の電場の矢印を見よう。＋の試験電荷はどちらに力を受ける？',
+              values: { preset: 'single', lines: false, grid: true, answer: 'hide' } },
+            { title: '電気力線を予想', message: '正と負の電荷のまわりの電気力線を予想してかこう。',
+              values: { preset: 'dipole', lines: false, grid: false, predict: 'start', answer: 'hide' } },
+            { title: '確かめよう', message: '電気力線と等電位線を表示しよう。2つの線はどんな関係？',
+              values: { preset: 'dipole', lines: true, equi: true, answer: 'show' } },
+            { title: '平行な極板', message: '極板の間の電場はどうなっている？',
+              values: { preset: 'plates', lines: true, equi: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

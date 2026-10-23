@@ -120,6 +120,9 @@ simulations/
   reaction-stoichiometry/  化学反応の量的関係・過不足（化学基礎）
   titration/               中和滴定と滴定曲線（化学基礎）
   redox-cell/              酸化還元・イオン化傾向と電池（化学基礎・化学）
+  doppler/                 ドップラー効果（物理）
+  interference/            波の干渉・水面波とヤングの実験（物理）
+  electric-field/          電場と電位・電気力線と等電位線（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
