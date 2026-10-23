@@ -691,7 +691,7 @@ window.Steps.init('water-volume', (v, { entered }) => {
   for (const t of tanks) updateTankUI(t);
 
   if (v.speed) setSpeed(Number(v.speed));
-  document.querySelectorAll('.speed button').forEach((b) => { b.disabled = !!v.speed; });
+  document.querySelectorAll('.speed button').forEach((b) => { b.disabled = !!v.speed && !!v.speedLock; });
 
   lesson.graphs = { v: v.volGraph, h: v.heightGraph };
   $('volBlock').hidden = v.volGraph === 'hide';

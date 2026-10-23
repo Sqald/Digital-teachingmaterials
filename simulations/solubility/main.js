@@ -188,7 +188,8 @@ window.Steps.init('solubility', (v, { entered }) => {
     if (Number.isFinite(num(v.mass))) state.mass = Math.max(0, Math.min(120, num(v.mass)));
     if (Number.isFinite(num(v.temp))) state.temp = Math.max(0, Math.min(80, num(v.temp)));
     state.dir = 0;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   minTemp = Number.isFinite(num(v.coolTo)) ? Math.max(0, Math.min(80, num(v.coolTo))) : 0;
   document.querySelectorAll('#subSeg button').forEach((b) => { b.disabled = !!v.subLock && b.dataset.sub !== state.sub; });

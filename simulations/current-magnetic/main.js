@@ -266,7 +266,7 @@ window.Steps.init('current-magnetic', (v, { entered }) => {
     state.guess = 0;
     state.om = 0;
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   document.querySelectorAll('#curSeg button, #magSeg button').forEach((b) => { b.disabled = !!v.dirLock; });
   $('commChk').disabled = v.commutator !== 'free';
   $('guessBox').hidden = !v.guess;

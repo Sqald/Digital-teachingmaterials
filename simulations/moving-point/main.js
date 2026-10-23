@@ -155,7 +155,8 @@ window.Steps.init('moving-point', (v, { entered }) => {
     if (v.preset) state.preset = v.preset;
     state.x = 0;
     state.playing = false;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   $('presetSel').disabled = !!v.presetLock;
   lesson.graph = v.graph;

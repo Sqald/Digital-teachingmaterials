@@ -279,12 +279,13 @@ update();
 
 // ---------- 授業の流れ ----------
 window.Steps.init('construction', (v, { entered }) => {
-  document.querySelectorAll('#kindSeg button').forEach((b) => { b.disabled = !!v.kind && b.dataset.kind !== v.kind; });
+  document.querySelectorAll('#kindSeg button').forEach((b) => { b.disabled = !!v.kind && !!v.kindLock && b.dataset.kind !== v.kind; });
   startStage = v.process === 'all' ? 99 : 0;
   if (entered) {
     if (v.kind) state.kind = v.kind;
     state.marks = !!v.marks;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     go(startStage, false);
   }
   predict.apply(v.predict, entered);

@@ -227,7 +227,7 @@ window.Steps.init('linear', (v, { entered }) => {
     if (v.triangle !== undefined) state.tri = !!v.triangle;
     state.prop = !!v.showProp;
   }
-  document.querySelectorAll('#modeSeg button').forEach((btn) => { btn.disabled = !!v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((btn) => { btn.disabled = !!v.mode && !!v.modeLock && btn.dataset.mode !== v.mode; });
   $('aRange').disabled = !!v.lock;
   $('bRange').disabled = !!v.lock;
   lesson.formula = !!v.formula;

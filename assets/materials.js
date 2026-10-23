@@ -48,6 +48,7 @@
         { key: 'stopHeight', label: '水面がこの高さになったら止める', type: 'number', default: null, unit: 'cm',
           help: '空らんなら止めません。止めたあとは、次のステップまで注げません' },
         { key: 'speed', label: '速さ', type: 'select', default: '', choices: SPEED_CHOICES },
+        { key: 'speedLock', label: '速さを変えられないようにする', type: 'bool', default: false },
         { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: GRAPH_CHOICES },
         { key: 'readouts', label: '数値（時間・水の量・高さ）を見せる', type: 'bool', default: true },
         { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on',
@@ -81,6 +82,7 @@
         { key: 'rateLock', label: '毎秒の量を変えられないようにする', type: 'bool', default: false },
         { key: 'reset', label: 'ステップのはじめに水を空にする', type: 'bool', default: false },
         { key: 'speed', label: '速さ', type: 'select', default: '', choices: SPEED_CHOICES },
+        { key: 'speedLock', label: '速さを変えられないようにする', type: 'bool', default: false },
         { key: 'volGraph', label: '「水の量」のグラフ', type: 'select', default: 'show', choices: GRAPH_CHOICES },
         { key: 'heightGraph', label: '「水面の高さ」のグラフ', type: 'select', default: 'show', choices: GRAPH_CHOICES },
         { key: 'readouts', label: '数値（水の量・高さ）を見せる', type: 'bool', default: true },
@@ -107,6 +109,7 @@
       options: [
         { key: 'mode', label: '比例・反比例', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['prop', '比例に固定'], ['inv', '反比例に固定']] },
+        { key: 'modeLock', label: '比例・反比例を変えられないようにする', type: 'bool', default: false },
         { key: 'a', label: '比例定数 a', type: 'number', default: null,
           help: 'このステップに入ったときの a（空らんならそのまま）' },
         { key: 'aLock', label: 'a を変えられないようにする', type: 'bool', default: false },
@@ -141,6 +144,7 @@
       options: [
         { key: 'mode', label: '直線の決め方', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['slider', 'a・b のスライダーに固定'], ['points', '2点で決めるに固定']] },
+        { key: 'modeLock', label: '直線の決め方を変えられないようにする', type: 'bool', default: false },
         { key: 'a', label: '傾き a', type: 'number', default: null, help: '空らんならそのまま' },
         { key: 'b', label: '切片 b', type: 'number', default: null, help: '空らんならそのまま' },
         { key: 'lock', label: 'a・b を変えられないようにする', type: 'bool', default: false },
@@ -156,7 +160,7 @@
           title: 'y = ax + b の a と b の意味',
           steps: [
             { title: '比例とくらべよう', message: 'y = 2x + 3 のグラフは、y = 2x のグラフとどんな関係かな？　予想してかこう。',
-              values: { mode: 'slider', a: 2, b: 3, lock: true, showProp: true, triangle: false, table: 'hideY', predict: 'start' } },
+              values: { mode: 'slider', a: 2, b: 3, lock: true, modeLock: true, showProp: true, triangle: false, table: 'hideY', predict: 'start' } },
             { title: 'b を動かそう', message: 'b を変えると、グラフはどう動くかな？',
               values: { mode: 'slider', a: 2, b: 3, showProp: true, triangle: false, table: 'show' } },
             { title: '傾きと変化の割合', message: 'a を変えてみよう。x が 1 増えると、y はいくつ増えるかな？',
@@ -278,6 +282,7 @@
       options: [
         { key: 'mode', label: 'モード', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['one', '箱ひげ図をつくる に固定'], ['match', 'ヒストグラムと対応させる に固定']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
         { key: 'dataset', label: 'データ（つくるモード）', type: 'select', default: '',
           choices: [['', 'そのまま'], ['handball1', 'ハンドボール投げ（1組）'], ['handball2', 'ハンドボール投げ（2組）'],
             ['run50', '50m走'], ['commute', '通学時間'], ['test', '小テスト（山が2つ）']] },
@@ -317,6 +322,7 @@
       options: [
         { key: 'mode', label: 'モード', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['ray', '光の反射 に固定'], ['image', '鏡にうつる像 に固定']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
         { key: 'tilt', label: '鏡の傾き', type: 'number', default: null, unit: '°', help: '−40〜40。空らんならそのまま' },
         { key: 'tiltLock', label: '鏡の傾きを変えられないようにする', type: 'bool', default: false },
         { key: 'answer', label: '反射した光・像（答え）', type: 'select', default: 'show', choices: ANSWER_CHOICES },
@@ -347,6 +353,7 @@
       options: [
         { key: 'mode', label: 'モード', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['boundary', '境界面での屈折 に固定'], ['prism', 'プリズム に固定']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
         { key: 'medium', label: '物質', type: 'select', default: '', choices: [['', 'そのまま'], ['water', '水'], ['glass', 'ガラス']] },
         { key: 'dir', label: '光が進む向き', type: 'select', default: '',
           choices: [['', 'そのまま'], ['down', '空気 → 水・ガラス'], ['up', '水・ガラス → 空気']] },
@@ -363,11 +370,11 @@
           title: '屈折と全反射',
           steps: [
             { title: '空気から水へ', message: '空気から水に入る光は、どちらに曲がるかな？　予想してかこう。',
-              values: { mode: 'boundary', medium: 'water', dir: 'down', lock: true, angle: 40, answer: 'hide', predict: 'start' } },
+              values: { mode: 'boundary', medium: 'water', dir: 'down', lock: true, modeLock: true, angle: 40, answer: 'hide', predict: 'start' } },
             { title: '確かめよう', message: '入射角と屈折角、どちらが大きいかな？　入射角を変えてみよう。',
-              values: { mode: 'boundary', medium: 'water', dir: 'down', lock: true, answer: 'show', critical: false } },
+              values: { mode: 'boundary', medium: 'water', dir: 'down', lock: true, modeLock: true, answer: 'show', critical: false } },
             { title: '水から空気へ', message: '今度は水から空気へ。入射角を大きくしていくと、何が起こるかな？',
-              values: { mode: 'boundary', medium: 'water', dir: 'up', lock: true, angle: 30, answer: 'show', critical: false } },
+              values: { mode: 'boundary', medium: 'water', dir: 'up', lock: true, modeLock: true, angle: 30, answer: 'show', critical: false } },
             { title: 'プリズム', message: '白い光をプリズムに通すと？',
               values: { mode: 'prism', answer: 'show' } },
           ],
@@ -485,6 +492,7 @@
       options: [
         { key: 'mode', label: 'モード', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['pendulum', 'ふりこ に固定'], ['coaster', 'ジェットコースター に固定']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
         { key: 'positionLock', label: 'はなす位置を変えられないようにする', type: 'bool', default: false },
         { key: 'friction', label: 'まさつ・空気の抵抗', type: 'select', default: 'free',
           choices: [['free', '生徒が切りかえられる'], ['off', 'なしに固定'], ['on', 'ありに固定']] },
@@ -518,6 +526,7 @@
       options: [
         { key: 'mode', label: '回路', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['single', '抵抗1つ に固定'], ['series', '直列回路 に固定'], ['parallel', '並列回路 に固定']] },
+        { key: 'modeLock', label: '回路を変えられないようにする', type: 'bool', default: false },
         { key: 'V', label: '電源の電圧', type: 'number', default: null, unit: 'V', help: '0〜12。空らんならそのまま' },
         { key: 'vLock', label: '電圧を変えられないようにする', type: 'bool', default: false },
         { key: 'R1', label: '抵抗 R₁', type: 'number', default: null, unit: 'Ω', help: '5〜40（5きざみ）' },
@@ -553,6 +562,7 @@
       options: [
         { key: 'mode', label: 'モード', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['wire', '磁界の中の導線 に固定'], ['motor', 'モーター に固定']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
         { key: 'current', label: '電流の向き', type: 'select', default: '', choices: [['', 'そのまま'], ['1', '⊙ 手前向き'], ['-1', '⊗ 奥向き']] },
         { key: 'magnet', label: '磁石の向き', type: 'select', default: '', choices: [['', 'そのまま'], ['1', '左が N 極'], ['-1', '左が S 極']] },
         { key: 'dirLock', label: '電流・磁石の向きを変えられないようにする', type: 'bool', default: false },
@@ -685,6 +695,7 @@
       options: [
         { key: 'mode', label: '実験', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['oxide', '金属を加熱する に固定'], ['closed', '密閉した容器 に固定']] },
+        { key: 'modeLock', label: '実験を変えられないようにする', type: 'bool', default: false },
         { key: 'metal', label: '金属', type: 'select', default: '', choices: [['', 'そのまま'], ['cu', '銅'], ['mg', 'マグネシウム']] },
         { key: 'metalLock', label: '金属を変えられないようにする', type: 'bool', default: false },
         { key: 'reset', label: 'ステップのはじめに記録を消す', type: 'bool', default: false },
@@ -719,6 +730,7 @@
       options: [
         { key: 'mode', label: '移動の種類', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['translate', '平行移動 に固定'], ['rotate', '回転移動 に固定'], ['reflect', '対称移動 に固定']] },
+        { key: 'modeLock', label: '移動の種類を変えられないようにする', type: 'bool', default: false },
         { key: 'shape', label: '図形', type: 'select', default: '', choices: [['', 'そのまま'], ['tri', '三角形'], ['flag', '旗'], ['arrow', '矢印']] },
         { key: 'angle', label: '回転の角', type: 'number', default: null, unit: '°', help: '−180〜180（15°きざみ）。正の数は左回り' },
         { key: 'lock', label: '矢印・中心・軸・角を動かせないようにする', type: 'bool', default: false },
@@ -731,7 +743,7 @@
           title: '3つの移動の性質',
           steps: [
             { title: '平行移動を予想', message: '△ABC を矢印の向きに矢印の長さだけ動かした図形を、方眼にかこう。',
-              values: { mode: 'translate', shape: 'tri', lock: true, answer: 'hide', predict: 'start' } },
+              values: { mode: 'translate', shape: 'tri', lock: true, modeLock: true, answer: 'hide', predict: 'start' } },
             { title: '確かめよう', message: '対応する点を結ぶ線分には、どんな性質があるかな？',
               values: { mode: 'translate', answer: 'show', guides: true } },
             { title: '回転移動', message: '点 O を中心に 90° 回転させると？　180° では？',
@@ -750,6 +762,7 @@
       options: [
         { key: 'kind', label: '作図', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['bisector', '垂直二等分線 に固定'], ['angle', '角の二等分線 に固定'], ['perp', '垂線 に固定']] },
+        { key: 'kindLock', label: '作図を変えられないようにする', type: 'bool', default: false },
         { key: 'process', label: 'はじめの表示', type: 'select', default: 'step',
           choices: [['step', '何もかいていない状態から1つずつ'], ['all', '完成した作図']] },
         { key: 'marks', label: '等しい長さ・直角の印を表示', type: 'bool', default: true },
@@ -781,6 +794,7 @@
         { key: 'nLock', label: '頂点の数を変えられないようにする', type: 'bool', default: false },
         { key: 'view', label: '調べる角', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['interior', '内角の和 に固定'], ['exterior', '外角の和 に固定']] },
+        { key: 'viewLock', label: '調べる角を変えられないようにする', type: 'bool', default: false },
         { key: 'sum', label: '角の和（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
         { key: 'table', label: '頂点の数と角の和の表', type: 'select', default: 'show',
           choices: [['show', '見せる'], ['hideY', '数を隠す（押すと開く）'], ['hide', '隠す']] },
@@ -879,6 +893,7 @@
         { key: 'reset', label: 'ステップのはじめに式をもどす', type: 'bool', default: false },
         { key: 'mode', label: '操作のしかた', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['pair', '両方に同じ操作 に固定'], ['free', '片方だけも動かせる に固定']] },
+        { key: 'modeLock', label: '操作のしかたを変えられないようにする', type: 'bool', default: false },
         { key: 'showX', label: '箱 x の重さをはじめから見せる', type: 'bool', default: false },
         { key: 'showXFree', label: '生徒が箱 x の重さを見られる', type: 'bool', default: true },
         { key: 'answer', label: '解（答え）', type: 'select', default: 'show', choices: ANSWER_CHOICES },
@@ -996,6 +1011,7 @@
       options: [
         { key: 'view', label: '調べる角', type: 'select', default: '',
           choices: [['', '生徒が切りかえられる'], ['corr', '同位角 に固定'], ['alt', '錯角 に固定']] },
+        { key: 'viewLock', label: '調べる角を変えられないようにする', type: 'bool', default: false },
         { key: 'start', label: 'ステップのはじめの直線 m', type: 'select', default: '',
           choices: [['', 'そのまま'], ['parallel', 'ℓ と平行'], ['tilt', 'かたむいている']] },
         { key: 'lockParallel', label: 'ℓ と m をいつも平行にする（m を動かせない）', type: 'bool', default: false },

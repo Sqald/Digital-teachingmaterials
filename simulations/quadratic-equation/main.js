@@ -230,7 +230,8 @@ window.Steps.init('quadratic-equation', (v, { entered }) => {
     if (v.eq !== '' && v.eq !== null && v.eq !== undefined) state.eq = Number(v.eq);
     state.stage = Math.max(0, Math.min(3, Number(v.stage) || 0));
     state.anim = 1;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.lock && b.dataset.mode !== v.mode; });
   $('eqSel').disabled = !!v.lock;

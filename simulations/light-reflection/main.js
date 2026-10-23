@@ -239,9 +239,10 @@ window.Steps.init('light-reflection', (v, { entered }) => {
     state.show.angle = !!v.angles;
     state.show.reflect = state.show.image = state.show.path = true;
     state.show.ghost = state.show.range = false;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   $('tiltRange').disabled = !!v.tiltLock;
   lesson.answer = v.answer;
   $('predictTools').hidden = v.predict === 'off';

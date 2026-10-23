@@ -207,7 +207,8 @@ window.Steps.init('cubic-function', (v, { entered }) => {
     const i = Number(v.preset);
     if (v.preset !== null && v.preset !== '' && PRESETS[i]) setPreset(i);
     state.color = v.color !== false;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   lesson.lock = !!v.lock;
   lesson.answer = v.answer;

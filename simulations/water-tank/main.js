@@ -813,7 +813,7 @@ window.Steps.init('water-tank', (v, { entered }) => {
   refreshPourBtn();
 
   if (v.speed) setSpeed(Number(v.speed));
-  document.querySelectorAll('.speed button').forEach((b) => { b.disabled = !!v.speed; });
+  document.querySelectorAll('.speed button').forEach((b) => { b.disabled = !!v.speed && !!v.speedLock; });
 
   lesson.graph = v.graph;
   $('graphPanel').hidden = v.graph === 'hide';

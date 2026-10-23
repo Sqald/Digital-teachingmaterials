@@ -223,7 +223,7 @@ window.Steps.init('parallel-angles', (v, { entered }) => {
   }
   lesson.lockParallel = !!v.lockParallel;
   if (lesson.lockParallel) state.phi = 0;
-  document.querySelectorAll('#viewSeg button').forEach((b) => { b.disabled = !!v.view && b.dataset.view !== v.view; });
+  document.querySelectorAll('#viewSeg button').forEach((b) => { b.disabled = !!v.view && !!v.viewLock && b.dataset.view !== v.view; });
   lesson.answer = v.answer;
   update();
 });

@@ -163,6 +163,8 @@ table.values td.now { background: var(--accent-soft); font-weight: 700; }
   border-radius: 10px;
 }
 .stage.covered .stage-cover { display: flex; }
+/* 予想をかいている間はおおいをどける（図の答えの部分は、各教材の draw() でかかないようにしてある） */
+.stage.covered.predicting .stage-cover { display: none; }
 
 select.input, .panel select { font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: #fff; max-width: 100%; }
 

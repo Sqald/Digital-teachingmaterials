@@ -527,8 +527,15 @@
     const clear = $(opts.clear || 'clearPredictBtn');
     const tools = $(opts.tools || 'predictTools');
     const onChange = opts.onChange || (() => {});
+    // 図を隠しているおおい（.stage-cover）があっても、予想をかいている間とかいた予想があるときは、
+    // おおいをどけて目もりと予想が見えるようにする
+    const stage = sketch.plane.canvas.closest('.stage');
+    const sync = () => { if (stage) stage.classList.toggle('predicting', sketch.enabled || sketch.strokes.length > 0); };
+    const sketchChange = sketch.onChange;
+    sketch.onChange = () => { sketchChange(); sync(); };
     function set(on) {
       sketch.enabled = on;
+      sync();
       if (btn) btn.setAttribute('aria-pressed', String(on));
       sketch.plane.canvas.style.cursor = on ? 'crosshair' : '';
       onChange();

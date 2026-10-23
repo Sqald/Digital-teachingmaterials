@@ -238,9 +238,10 @@ window.Steps.init('circuit-ohm', (v, { entered }) => {
     if (Number.isFinite(num(v.R1))) state.R1 = Math.max(5, Math.min(40, num(v.R1)));
     if (Number.isFinite(num(v.R2))) state.R2 = Math.max(5, Math.min(40, num(v.R2)));
     if (v.flow) state.flow = v.flow;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   $('vRange').disabled = !!v.vLock;
   $('r1Range').disabled = !!v.rLock;
   $('r2Range').disabled = !!v.rLock;

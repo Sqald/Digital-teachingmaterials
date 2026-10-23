@@ -186,9 +186,10 @@ window.Steps.init('transformations', (v, { entered }) => {
     state.t = 1;
     state.image = true;
     state.guide = !!v.guides;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   locked = !!v.lock;
   $('angleRange').disabled = locked;
   lesson.answer = v.answer;

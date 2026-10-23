@@ -201,6 +201,9 @@ function update() {
     const ok = state.guess === right;
     gr.textContent = ok ? '予想どおり！' : '予想とちがった';
     gr.classList.add(ok ? 'ok' : 'ng');
+  } else if (state.guess) {
+    // まだ確かめられないときも、押したことがわかるようにする
+    gr.textContent = done ? 'この長さ・角では三角形ができない。値を変えて確かめよう' : '作図を最後まで進めて確かめよう';
   }
   if (!done) {
     $('result').innerHTML = '作図を最後まで進めると、結果がわかります。';

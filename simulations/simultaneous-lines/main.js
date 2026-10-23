@@ -141,7 +141,8 @@ window.Steps.init('simultaneous-lines', (v, { entered }) => {
   if (entered) {
     if (v.preset) loadPreset(v.preset);
     state.points = !!v.intPoints;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   $('presetSel').disabled = !!v.lock;
   document.querySelectorAll('.eq input').forEach((inp) => { inp.disabled = !!v.lock; });

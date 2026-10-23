@@ -295,7 +295,8 @@ window.Steps.init('incline-motion', (v, { entered }) => {
     if (Number.isFinite(a)) state.angle = a >= 90 ? 90 : Math.max(0, Math.min(30, Math.round(a)));
     if (v.freq) state.freq = Number(v.freq);
     if (v.chart) state.chart = v.chart;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     state.running = false;
     state.t = 0;
   }

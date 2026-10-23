@@ -297,9 +297,10 @@ window.Steps.init('boxplot', (v, { entered }) => {
     state.stage = v.process === 'step' ? 0 : 4;
     state.hist = v.hist !== 'hide';
     state.answer = false;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   $('dataSel').disabled = !!v.datasetLock;
   $('histChk').disabled = v.hist === 'hide';
   if (v.hist === 'hide') state.hist = false;

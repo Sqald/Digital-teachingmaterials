@@ -295,9 +295,10 @@ window.Steps.init('mass-conservation', (v, { entered }) => {
     if (v.metal && v.metal !== state.metal) { state.metal = v.metal; newPowder(); }
     if (v.chart) state.chart = v.chart;
     if (v.reset) { state.records = []; newPowder(); state.closed = { reacted: false, open: false, t: 0 }; }
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   document.querySelectorAll('#metalSeg button').forEach((b) => { b.disabled = !!v.metalLock && b.dataset.metal !== state.metal; });
   document.querySelectorAll('#chartSeg button').forEach((b) => { b.disabled = !!v.chartLock && b.dataset.chart !== state.chart; });
   lesson.graph = v.graph;

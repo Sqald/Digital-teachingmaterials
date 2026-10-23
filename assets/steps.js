@@ -179,6 +179,10 @@
     bar.append(name, prev, sel, next, syncWrap, status, close);
     document.body.append(bar);
     document.body.classList.add('has-step-bar');
+    // 画面がせまくてバーが2行になっても、ページの下の方のボタンがバーに隠れないようにする
+    const pad = () => { document.body.style.paddingBottom = `${bar.offsetHeight + 12}px`; };
+    if (window.ResizeObserver) new ResizeObserver(pad).observe(bar);
+    pad();
 
     async function push(view) {
       if (!cls || !sync.checked) return;

@@ -203,7 +203,8 @@ window.Steps.init('neutralization-ions', (v, { entered }) => {
   if (entered) {
     if (v.pair) state.pair = v.pair;
     if (v.reset) state.n = 0;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   $('pairSel').disabled = !!v.pairLock;
   state.ions = v.ions !== false;

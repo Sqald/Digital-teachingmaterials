@@ -201,7 +201,7 @@ window.Steps.init('polygon-angles', (v, { entered }) => {
     state.collect = 0;
   }
   $('nRange').disabled = !!v.nLock;
-  document.querySelectorAll('#viewSeg button').forEach((b) => { b.disabled = !!v.view && b.dataset.view !== v.view; });
+  document.querySelectorAll('#viewSeg button').forEach((b) => { b.disabled = !!v.view && !!v.viewLock && b.dataset.view !== v.view; });
   lesson.sum = v.sum;
   lesson.table = v.table;
   update();

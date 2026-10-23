@@ -217,9 +217,10 @@ window.Steps.init('light-refraction', (v, { entered }) => {
     if (Number.isFinite(a)) state.angle = Math.max(0, Math.min(89, Math.round(a)));
     state.show.angle = !!v.angles;
     state.show.refract = state.show.colors = true;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
-  document.querySelectorAll('#modeSeg button').forEach((x) => { x.disabled = !!v.mode && x.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((x) => { x.disabled = !!v.mode && !!v.modeLock && x.dataset.mode !== v.mode; });
   document.querySelectorAll('#dirSeg button, #mediumSeg button').forEach((x) => { x.disabled = !!v.lock; });
   angleLocked = !!v.angleLock;
   $('angleRange').disabled = angleLocked;

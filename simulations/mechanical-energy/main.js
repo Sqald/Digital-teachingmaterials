@@ -278,10 +278,11 @@ window.Steps.init('mechanical-energy', (v, { entered }) => {
     if (v.friction !== 'free') state.friction = v.friction === 'on';
     if (v.peg !== 'free') state.peg = v.peg === 'on';
     state.line = !!v.heightLine;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     resetMotion();
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   $('frictionChk').disabled = v.friction !== 'free';
   $('pegChk').disabled = v.peg !== 'free';
   positionLocked = !!v.positionLock;

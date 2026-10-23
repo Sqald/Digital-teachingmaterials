@@ -215,7 +215,8 @@ window.Steps.init('convex-lens', (v, { entered }) => {
     state.rays = [on, on, on];
     state.screen = !!v.screen;
     state.image = true;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   $('fRange').disabled = !!v.fLock;
   objectLocked = !!v.objLock;

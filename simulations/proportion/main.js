@@ -252,7 +252,7 @@ window.Steps.init('proportion', (v, { entered }) => {
     if (state.mode === 'inv' && state.tracerX === 0) state.tracerX = 1;
     state.revealed.clear();
   }
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   $('aRange').disabled = !!v.aLock;
   $('aSlider').classList.toggle('locked', !!v.aLock);
   lesson.table = v.table;

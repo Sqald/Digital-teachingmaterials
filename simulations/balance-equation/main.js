@@ -200,7 +200,7 @@ window.Steps.init('balance-equation', (v, { entered }) => {
     state.showX = !!v.showX;
   }
   $('eqSel').disabled = !!v.eqLock;
-  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && b.dataset.mode !== v.mode; });
+  document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   $('showXChk').disabled = !v.showXFree;
   lesson.answer = v.answer;
   update();

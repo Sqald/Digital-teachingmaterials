@@ -140,7 +140,8 @@ window.Steps.init('quadratic-function', (v, { entered }) => {
   if (entered) {
     if (v.mode) state.mode = v.mode;
     state.base = v.base !== false;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   lesson.lock = !!v.lock;
   document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.lock; });

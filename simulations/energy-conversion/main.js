@@ -257,7 +257,8 @@ window.Steps.init('energy-conversion', (v, { entered }) => {
     if (v.dev && DEVICES[v.dev]) state.dev = v.dev;
     if (v.reset) { state.t = 0; state.done = { 6: 0, 9: 0, 18: 0 }; }
     state.playing = false;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.lock && b.dataset.mode !== v.mode; });
   document.querySelectorAll('#powSeg button').forEach((b) => { b.disabled = !!v.lock && Number(b.dataset.p) !== state.P; });

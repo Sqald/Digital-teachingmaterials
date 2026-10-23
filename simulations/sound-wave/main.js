@@ -119,9 +119,12 @@ function drawScope(now) {
   ctx.restore();
   for (let x = 0; x <= 10; x++) scope.segment(x, -6, x, 6, { color: 'rgba(120,200,160,0.25)', width: 1 });
   for (let y = -6; y <= 6; y++) scope.segment(0, y, 10, y, { color: y === 0 ? 'rgba(120,200,160,0.55)' : 'rgba(120,200,160,0.25)', width: 1 });
-  if (state.keep && state.prev) wave(state.prev, 'rgba(200,200,200,0.6)', 2);
-  if (state.plucked) wave(state.plucked, '#5cf2a0', 3, now);
-  else scope.segment(0, 0, 10, 0, { color: '#5cf2a0', width: 2.5 });
+  // 波形を隠すときは、予想をかけるように目もりだけ見せる
+  if (lesson.scope !== 'hide') {
+    if (state.keep && state.prev) wave(state.prev, 'rgba(200,200,200,0.6)', 2);
+    if (state.plucked) wave(state.plucked, '#5cf2a0', 3, now);
+    else scope.segment(0, 0, 10, 0, { color: '#5cf2a0', width: 2.5 });
+  }
   sketch.draw();
 }
 
@@ -185,7 +188,8 @@ window.Steps.init('sound-wave', (v, { entered }) => {
     if (v.thick) state.thick = v.thick;
     if (v.clear) { state.plucked = null; state.prev = null; }
     state.keep = !!v.keep;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   const lock = v.lock;
   $('lenRange').disabled = lock === 'all' || lock === 'pitch';

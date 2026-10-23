@@ -154,7 +154,8 @@ update();
 window.Steps.init('force-composition', (v, { entered }) => {
   if (entered) {
     if (v.mode) state.mode = v.mode;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   document.querySelectorAll('#modeSeg button').forEach((b) => { b.disabled = !!v.mode && !!v.modeLock && b.dataset.mode !== v.mode; });
   lesson.lock = !!v.lock;

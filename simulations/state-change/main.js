@@ -317,7 +317,8 @@ requestAnimationFrame(loop);
 window.Steps.init('state-change', (v, { entered }) => {
   if (entered) {
     if (v.substance) state.sub = v.substance;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     if (v.reset || v.substance) reset();
   }
   document.querySelectorAll('#subSeg button').forEach((b) => { b.disabled = !!v.subLock && b.dataset.sub !== state.sub; });

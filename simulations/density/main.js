@@ -134,6 +134,8 @@ function update() {
     const ok = (state.guess === 'float') === floats();
     gr.textContent = ok ? '予想どおり！' : '予想とちがった';
     gr.classList.add(ok ? 'ok' : 'ng');
+  } else if (state.guess) {
+    gr.textContent = '液体に入れて確かめよう';
   }
   $('graphStage').classList.toggle('covered', lesson.graph === 'hide');
   $('tableBox').hidden = lesson.table === 'hide';

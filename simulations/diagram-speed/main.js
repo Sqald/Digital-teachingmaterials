@@ -194,7 +194,8 @@ window.Steps.init('diagram-speed', (v, { entered }) => {
     if (v.preset) loadPreset(v.preset);
     state.t = v.startAt === 'end' ? tMax() : 0;
     state.playing = false;
-    sketch.clear();
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
   }
   $('presetSel').disabled = !!v.lock;
   ['vaRange', 'vbRange', 'tbRange'].forEach((id) => { $(id).disabled = !!v.lock; });
