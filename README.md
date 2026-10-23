@@ -87,6 +87,9 @@ simulations/
   trig-synthesis/          三角関数の合成・加法定理（数Ⅱ）
   exp-log/                 指数関数・対数関数のグラフ（数Ⅱ）
   derivative-tangent/      微分係数と接線・導関数（数Ⅱ）
+  cubic-function/          3次関数の増減とグラフ（数Ⅱ）
+  definite-integral/       定積分と面積・区分求積（数Ⅱ・数Ⅲ）
+  solid-of-revolution/     回転体の体積（数Ⅲ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
