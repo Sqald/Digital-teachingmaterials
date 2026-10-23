@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波の重ね合わせ・反射と定在波 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>波の重ね合わせ・反射と定在波</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="場面" id="modeSeg">
+        <button type="button" data-m="pulse">2つのパルスの重ね合わせ</button>
+        <button type="button" data-m="reflect">端での反射</button>
+        <button type="button" data-m="standing">定在波</button>
+      </div>
+      <div class="stage" style="aspect-ratio: 16 / 8">
+        <canvas id="plane" aria-label="波の様子"></canvas>
+      </div>
+      <div class="slider">
+        <span class="name">t</span>
+        <input type="range" id="tRange" min="0" max="16" step="0.05" aria-label="時刻 t">
+        <span class="val" id="tVal"></span>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 動かす</button>
+        <button class="btn" type="button" id="stepBtn">⅛ 周期すすめる</button>
+        <button class="btn" type="button" id="resetBtn">↺ t ＝ 0 へ</button>
+        <label class="check"><input type="checkbox" id="compChk"> もとの2つの波（点線）</label>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="opts">
+        <div id="pulseOpts">
+          <div class="label">右から来るパルスの向き</div>
+          <div class="seg" role="group" aria-label="パルスの向き" id="signSeg">
+            <button type="button" data-s="1">山（上向き）</button>
+            <button type="button" data-s="-1">谷（下向き）</button>
+          </div>
+        </div>
+        <div id="reflectOpts">
+          <div class="label">右の端</div>
+          <div class="seg" role="group" aria-label="端の種類" id="endSeg">
+            <button type="button" data-e="fixed">固定端</button>
+            <button type="button" data-e="free">自由端</button>
+          </div>
+          <div class="label" style="margin-top:8px">送る波</div>
+          <div class="seg" role="group" aria-label="送る波" id="waveSeg">
+            <button type="button" data-w="pulse">パルス（1つの山）</button>
+            <button type="button" data-w="cont">連続した波</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="legend" id="legend"></div>
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

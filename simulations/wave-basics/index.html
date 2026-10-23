@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波の表し方（横波・縦波） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>波の表し方（横波・縦波）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="波の種類" id="kindSeg">
+        <button type="button" data-k="trans">横波</button>
+        <button type="button" data-k="long">縦波</button>
+      </div>
+      <div class="stage" style="aspect-ratio: 16 / 8">
+        <canvas id="plane" aria-label="媒質の動きと波形（y-x グラフ）"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 動かす</button>
+        <button class="btn" type="button" id="stepBtn">¼ 周期すすめる</button>
+        <button class="btn" type="button" id="resetBtn">↺ t ＝ 0 へ</button>
+        <label class="check" id="convWrap"><input type="checkbox" id="convChk"> 横波のように表す（y-x グラフ）</label>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">点をおすと、その点の y-t グラフ（下）を表示します。</p>
+      <div class="label">赤い点の変位 y と時刻 t（y-t グラフ）</div>
+      <div class="stage" id="ytStage" style="aspect-ratio: 16 / 5">
+        <canvas id="yt" aria-label="y-t グラフ"></canvas>
+        <div class="stage-cover">y-t グラフは隠してあります</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">A</span><input type="range" id="ARange" min="0.5" max="2" step="0.5" aria-label="振幅 A"><span class="val" id="AVal"></span></div>
+        <div class="slider"><span class="name">λ</span><input type="range" id="lamRange" min="2" max="8" step="1" aria-label="波長 λ"><span class="val" id="lamVal"></span></div>
+        <div class="slider"><span class="name">T</span><input type="range" id="TRange" min="1" max="4" step="0.5" aria-label="周期 T"><span class="val" id="TVal"></span></div>
+        <div class="seg" role="group" aria-label="進む向き" id="dirSeg">
+          <button type="button" data-d="1">右へ進む →</button>
+          <button type="button" data-d="-1">← 左へ進む</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -105,6 +105,9 @@ simulations/
   newton-second-law/       運動方程式（物理基礎）
   friction-incline/        摩擦力と斜面（物理基礎）
   heat-capacity/           熱量と比熱・熱平衡（物理基礎）
+  wave-basics/             波の表し方・横波と縦波（物理基礎）
+  standing-wave/           波の重ね合わせ・反射と定在波（物理基礎）
+  strings-pipes/           弦・気柱の振動とうなり（物理基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
