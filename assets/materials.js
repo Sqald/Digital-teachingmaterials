@@ -1516,5 +1516,90 @@
         },
       ],
     },
+    {
+      id: 'force-composition',
+      title: '力の合成と分解',
+      path: '/simulations/force-composition/',
+      tag: '中3 運動とエネルギー',
+      options: [
+        { key: 'mode', label: 'モード', type: 'select', default: '', choices: [['', 'そのまま'], ['compose', '2力の合成'], ['decompose', '力の分解'], ['incline', '斜面の上の物体']] },
+        { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
+        { key: 'lock', label: '力・角度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '合力・分力（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（作図させる）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '合力を作図しよう',
+          steps: [
+            { title: '合力を作図', message: '2つの力 F₁・F₂ の合力を、平行四辺形を使って作図しよう。',
+              values: { mode: 'compose', modeLock: true, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめよう', message: '合力を表示して確かめよう。2力の間の角を変えると、合力はどうなる？',
+              values: { mode: 'compose', answer: 'show' } },
+            { title: '力の分解', message: '力 F を、2つの向きに分けよう。',
+              values: { mode: 'decompose', answer: 'hide', predict: 'start' } },
+            { title: '斜面の上の物体', message: '斜面の角度を大きくすると、重力の分力はどう変わる？',
+              values: { mode: 'incline', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'work-principle',
+      title: '仕事の原理（滑車・てこ・斜面）',
+      path: '/simulations/work-principle/',
+      tag: '中3 仕事とエネルギー',
+      options: [
+        { key: 'tool', label: '道具', type: 'select', default: '', choices: [['', 'そのまま'], ['direct', 'そのまま持ち上げる'], ['fixed', '定滑車'], ['moving', '動滑車'], ['lever', 'てこ'], ['slope', '斜面']] },
+        { key: 'toolLock', label: '道具を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '力・距離・仕事（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'table', label: '道具ごとの表', type: 'select', default: 'show', choices: [['show', '見せる'], ['hideY', '数を隠す（押すと開く）'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: '道具を使うと仕事は得になる？',
+          steps: [
+            { title: 'そのまま持ち上げる', message: '20 N の物体を 0.5 m 持ち上げるときの仕事は？',
+              values: { tool: 'direct', toolLock: true, answer: 'show', table: 'hide' } },
+            { title: '動滑車を使うと', message: '動滑車を使うと、引く力と引く距離はどうなるかな？',
+              values: { tool: 'moving', toolLock: true, answer: 'hide', table: 'hide' } },
+            { title: 'くらべよう', message: 'てこや斜面でも調べて、表で仕事の大きさをくらべよう。',
+              values: { answer: 'show', table: 'hideY' } },
+            { title: 'まとめ', message: '道具を使っても仕事の大きさは変わらない。これを何という？',
+              values: { answer: 'show', table: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'energy-conversion',
+      title: '電力と発熱・エネルギーの変換',
+      path: '/simulations/energy-conversion/',
+      tag: '中2・中3 エネルギー',
+      options: [
+        { key: 'mode', label: 'モード', type: 'select', default: '', choices: [['', 'そのまま'], ['heat', '電熱線で水をあたためる'], ['conv', 'エネルギーの変換と効率']] },
+        { key: 'P', label: '電熱線', type: 'select', default: '', choices: [['', 'そのまま'], ['6', '6 W'], ['9', '9 W'], ['18', '18 W']] },
+        { key: 'dev', label: '器具（変換）', type: 'select', default: '',
+          choices: [['', 'そのまま'], ['bulb', '白熱電球'], ['led', 'LED 電球'], ['motor', 'モーター'], ['gen', '手回し発電機'], ['thermal', '火力発電所'], ['solar', '太陽電池'], ['stove', '電気ストーブ']] },
+        { key: 'lock', label: 'モード・電熱線を変えられないようにする', type: 'bool', default: false },
+        { key: 'reset', label: 'ステップのはじめに記録を消す', type: 'bool', default: false },
+        { key: 'answer', label: '熱量・温度・効率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '電力と発熱',
+          steps: [
+            { title: '6 W で調べよう', message: '6 W の電熱線で水をあたためると、時間と上昇温度はどんな関係になるかな？',
+              values: { mode: 'heat', P: '6', lock: true, reset: true, answer: 'hide' } },
+            { title: '電力を変えると', message: '9 W・18 W ではグラフはどうなる？　予想をかいてから確かめよう。',
+              values: { mode: 'heat', answer: 'hide', predict: 'start' } },
+            { title: 'エネルギーの変換', message: '白熱電球と LED 電球で、変換効率をくらべよう。',
+              values: { mode: 'conv', dev: 'bulb', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

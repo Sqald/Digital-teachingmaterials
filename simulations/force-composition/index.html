@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>力の合成と分解 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>力の合成と分解</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="モード" id="modeSeg">
+        <button type="button" data-mode="compose">2力の合成</button>
+        <button type="button" data-mode="decompose">力の分解</button>
+        <button type="button" data-mode="incline">斜面の上の物体</button>
+      </div>
+      <div class="stage">
+        <canvas id="plane" aria-label="力の矢印"></canvas>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="pgChk" checked> 平行四辺形の補助線</label>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note" id="note"></p>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="angleBox">
+        <div class="slider"><span class="name" style="font-style:normal;font-size:1rem">斜面の角度</span><input type="range" id="angRange" min="5" max="60" step="5" aria-label="斜面の角度"><span class="val" id="angVal"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/geom.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

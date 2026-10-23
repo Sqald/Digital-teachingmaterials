@@ -69,6 +69,9 @@ simulations/
   molecule-model/          原子・分子のモデルと化学反応式
   neutralization-ions/     中和とイオン
   daniell-cell/            ダニエル電池
+  force-composition/       力の合成と分解
+  work-principle/          仕事の原理（滑車・てこ・斜面）
+  energy-conversion/       電力と発熱・エネルギーの変換
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
