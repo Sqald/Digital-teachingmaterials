@@ -90,6 +90,9 @@ simulations/
   cubic-function/          3次関数の増減とグラフ（数Ⅱ）
   definite-integral/       定積分と面積・区分求積（数Ⅱ・数Ⅲ）
   solid-of-revolution/     回転体の体積（数Ⅲ）
+  sequences/               数列と漸化式（数B）
+  binomial-normal/         二項分布から正規分布へ（数B）
+  confidence-interval/     母平均の推定・信頼区間（数B）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二項分布と正規分布 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    #boardStage { aspect-ratio: 16 / 8; }
+    #histStage { aspect-ratio: 16 / 7; }
+    #board { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>二項分布から正規分布へ（ゴルトンボード）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" id="boardStage">
+        <canvas id="board" aria-label="ゴルトンボード"></canvas>
+      </div>
+      <div class="stage" id="histStage">
+        <canvas id="plane" aria-label="玉の数のヒストグラム"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" data-drop="1">1 個落とす</button>
+        <button class="btn" type="button" data-drop="50">50 個落とす</button>
+        <button class="btn" type="button" data-drop="1000">1000 個（すぐ結果）</button>
+        <button class="btn" type="button" id="resetBtn">玉を消す</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">n</span><input type="range" id="nRange" min="1" max="30" step="1" aria-label="くぎの段数 n"><span class="val" id="nVal"></span></div>
+        <div class="slider"><span class="name">p</span><input type="range" id="pRange" min="0.1" max="0.9" step="0.1" aria-label="右に行く確率 p"><span class="val" id="pVal"></span></div>
+        <p class="note">玉は n 段のくぎで、それぞれ確率 p で右、1 − p で左に進む。右に進んだ回数 X が、落ちる場所になる。</p>
+        <label class="check"><input type="checkbox" id="binomChk" checked> 二項分布 B(n, p) の確率（赤い線）</label>
+        <label class="check"><input type="checkbox" id="normalChk"> 正規分布 N(np, np(1−p)) の曲線</label>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
