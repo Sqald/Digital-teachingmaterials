@@ -1434,5 +1434,87 @@
         },
       ],
     },
+    {
+      id: 'molecule-model',
+      title: '原子・分子のモデルと化学反応式',
+      path: '/simulations/molecule-model/',
+      tag: '中2 化学変化と原子・分子',
+      options: [
+        { key: 'rx', label: '化学変化', type: 'select', default: '',
+          choices: [['', 'そのまま'], ['water', '水素の燃焼'], ['electrolysis', '水の電気分解'], ['carbon', '炭素の燃焼'], ['ironS', '鉄と硫黄'], ['silver', '酸化銀の熱分解'], ['mg', 'マグネシウムの燃焼'], ['cuOx', '銅の酸化'], ['reduction', '酸化銅の還元'], ['cucl2', '塩化銅の電気分解'], ['ammonia', 'アンモニアの合成']] },
+        { key: 'rxLock', label: '化学変化を選べないようにする', type: 'bool', default: false },
+        { key: 'coef', label: 'ステップのはじめの係数', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '全部 1（生徒が合わせる）'], ['answer', '正しい係数（答え）']] },
+        { key: 'answerBtn', label: '「答えを見る」ボタンを出す', type: 'bool', default: true },
+      ],
+      samples: [
+        {
+          title: 'モデルで化学反応式をつくろう',
+          steps: [
+            { title: '水ができる反応', message: '水素分子と酸素分子から水分子ができるよ。左右の原子の数を合わせよう。',
+              values: { rx: 'water', rxLock: true, coef: 'one', answerBtn: false } },
+            { title: '化学反応式に', message: 'モデルの数を係数にして、化学反応式を完成させよう。',
+              values: { rx: 'water', rxLock: true, coef: 'answer' } },
+            { title: 'ほかの反応でも', message: '酸化銀の熱分解や、酸化銅の還元の化学反応式もつくろう。',
+              values: { rx: 'silver', coef: 'one', answerBtn: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'neutralization-ions',
+      title: '中和とイオン',
+      path: '/simulations/neutralization-ions/',
+      tag: '中3 化学変化とイオン',
+      options: [
+        { key: 'pair', label: '酸とアルカリ', type: 'select', default: '', choices: [['', 'そのまま'], ['hcl', '塩酸＋水酸化ナトリウム'], ['h2so4', '硫酸＋水酸化バリウム']] },
+        { key: 'pairLock', label: '酸とアルカリを変えられないようにする', type: 'bool', default: false },
+        { key: 'reset', label: 'ステップのはじめに加えた量を 0 にする', type: 'bool', default: false },
+        { key: 'ions', label: 'イオンのモデルを見せる', type: 'bool', default: true },
+        { key: 'answer', label: 'イオンの数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'イオンの数のグラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '中和でイオンの数はどう変わる？',
+          steps: [
+            { title: '色の変化', message: '塩酸に水酸化ナトリウム水溶液を少しずつ加えると、BTB 液の色はどう変わるかな？',
+              values: { pair: 'hcl', pairLock: true, reset: true, ions: false, answer: 'hide', graph: 'hide' } },
+            { title: 'イオンで考えよう', message: 'イオンのモデルで見てみよう。H⁺ と OH⁻ はどうなった？',
+              values: { pair: 'hcl', pairLock: true, reset: true, answer: 'show', graph: 'hide' } },
+            { title: 'グラフを予想', message: '加えた量と、それぞれのイオンの数のグラフを予想しよう。',
+              values: { pair: 'hcl', pairLock: true, reset: true, answer: 'hide', graph: 'show', predict: 'start' } },
+            { title: '硫酸と水酸化バリウム', message: '硫酸と水酸化バリウムでは、何がちがう？　電流の流れやすさにも注目しよう。',
+              values: { pair: 'h2so4', reset: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'daniell-cell',
+      title: 'ダニエル電池',
+      path: '/simulations/daniell-cell/',
+      tag: '中3 化学変化と電池',
+      options: [
+        { key: 'reset', label: 'ステップのはじめに、はじめの状態にもどす', type: 'bool', default: false },
+        { key: 'autoplay', label: 'ステップのはじめから電流を流す', type: 'bool', default: false },
+        { key: 'electrons', label: '電子を見せる', type: 'bool', default: true },
+        { key: 'ions', label: 'イオンを見せる', type: 'bool', default: true },
+        { key: 'answer', label: '極・反応・向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '電池の中で何が起こっている？',
+          steps: [
+            { title: '電流は流れる？', message: '亜鉛板と銅板を豆電球につなぐと、どうなるかな？',
+              values: { reset: true, electrons: false, ions: false, answer: 'hide' } },
+            { title: '電子の向きを予想', message: '導線の中を、電子はどちら向きに動いているかな？',
+              values: { electrons: false, answer: 'hide' } },
+            { title: '粒子で確かめよう', message: '電子とイオンの動きを見て、それぞれの板で起こることを説明しよう。',
+              values: { autoplay: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

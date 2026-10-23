@@ -66,6 +66,9 @@ simulations/
   sound-wave/              音の大小と高低（モノコードとオシロスコープ）
   pressure-buoyancy/       圧力・水圧・浮力
   density/                 密度と浮き沈み
+  molecule-model/          原子・分子のモデルと化学反応式
+  neutralization-ions/     中和とイオン
+  daniell-cell/            ダニエル電池
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

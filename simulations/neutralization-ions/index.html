@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中和とイオン | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.95rem; }
+    #pairSel { width: 100%; }
+    .meter { height: 14px; border-radius: 7px; background: #e6e9ed; overflow: hidden; }
+    .meter > div { height: 100%; background: #e2703a; transition: width 0.3s; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>中和とイオン</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage">
+        <canvas id="beaker" aria-label="ビーカーの中のイオン"></canvas>
+      </div>
+      <div class="slider">
+        <span class="name" style="font-style:normal;font-size:1rem" id="addName">加えた量</span>
+        <input type="range" id="addRange" min="0" max="12" step="1" aria-label="加えた量">
+        <span class="val" id="addVal"></span>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="addBtn">＋ 少し加える</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+        <label class="check"><input type="checkbox" id="ionChk" checked> イオンのモデル</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <select id="pairSel" aria-label="酸とアルカリ">
+          <option value="hcl">塩酸 ＋ 水酸化ナトリウム水溶液</option>
+          <option value="h2so4">うすい硫酸 ＋ 水酸化バリウム水溶液</option>
+        </select>
+        <div class="readout" id="readout"></div>
+        <div class="label">電流の流れやすさ（イオンの多さ）</div>
+        <div class="meter"><div id="meter"></div></div>
+      </div>
+      <div class="panel">
+        <div class="label">イオンの数の変化</div>
+        <div class="stage" id="graphStage" style="aspect-ratio: 4 / 3">
+          <canvas id="graph" aria-label="イオンの数のグラフ"></canvas>
+          <div class="stage-cover">グラフは隠してあります</div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/stats.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

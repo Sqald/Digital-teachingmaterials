@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ダニエル電池 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ダニエル電池（亜鉛と銅）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage">
+        <canvas id="cell" aria-label="ダニエル電池のようす"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn"></button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+        <label class="check"><input type="checkbox" id="eChk" checked> 電子 e⁻</label>
+        <label class="check"><input type="checkbox" id="ionChk" checked> イオン</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">予想：導線の中を電子はどちら向きに動く？</div>
+        <div class="guess" id="guess">
+          <button class="btn" type="button" data-g="zn2cu">亜鉛板 → 銅板</button>
+          <button class="btn" type="button" data-g="cu2zn">銅板 → 亜鉛板</button>
+          <span class="result" id="guessResult"></span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <p class="note">亜鉛は銅よりイオンになりやすい。亜鉛原子が電子を2個失って亜鉛イオンになり、その電子が導線を通って銅板へ移る。銅板では、銅イオンが電子を受けとって銅になる。</p>
+        <p class="note">セロハン膜は、2つの水溶液がすぐに混ざらないようにしながら、イオンを少しずつ通す。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/stats.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
