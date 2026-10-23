@@ -13,6 +13,7 @@ assets/plot.js             座標平面・関数のグラフ・点のドラッ�
 assets/sim.css             新しい教材の共通レイアウト（スライダー・式・対応表・隠すおおいなど）
 assets/stats.js            データの活用・確率で共通の計算（平均・中央値・四分位数・度数分布）と例のデータ
 assets/optics.js           光の教材で共通の計算と描画（反射・屈折・プリズムの光線・角度の弧・鏡）
+assets/geom.js             図形の教材で共通の計算と描画（交点・外心などの点・角のしるし・頂点の名前・等しい辺のしるし）
 docs/ROADMAP.md            教材づくりの計画（約110個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
 teacher/                   先生用：授業パネル
@@ -50,6 +51,9 @@ simulations/
   simultaneous-lines/      連立方程式と2つの直線の交点
   moving-point/            動点と面積の変化
   diagram-speed/           速さとダイヤグラム
+  parallel-angles/         平行線と角（同位角・錯角）
+  congruence/              三角形の合同条件
+  equal-area/              等積変形
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
