@@ -102,6 +102,9 @@ simulations/
   vt-graph/                等加速度直線運動と v-t グラフ（物理基礎）
   projectile/              落体・放物運動（物理基礎・物理）
   relative-velocity/       速度の合成と相対速度（物理基礎）
+  newton-second-law/       運動方程式（物理基礎）
+  friction-incline/        摩擦力と斜面（物理基礎）
+  heat-capacity/           熱量と比熱・熱平衡（物理基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
