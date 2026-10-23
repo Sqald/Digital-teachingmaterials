@@ -144,6 +144,7 @@
       const { xs, ys } = this.steps();
       const labelEvery = opts.labelEvery || 1;
       // opts.ox：y 軸をかく x 座標（棒グラフで 0 の棒と重ならないように、左はしにするときなど）
+      // opts.xFormat / yFormat：目もりの数字の書き方（π を使う角度、10 のべき など）
       const ox = opts.ox ?? Math.min(Math.max(0, r.xmin), r.xmax);
       const oy = Math.min(Math.max(0, r.ymin), r.ymax);
       ctx.strokeStyle = COLORS.ink;
@@ -164,7 +165,7 @@
         ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(px, this.Y(oy) - 3); ctx.lineTo(px, this.Y(oy) + 3); ctx.stroke();
-        if (Math.round(x / xs) % labelEvery === 0) ctx.fillText(fmt(x), px, this.Y(oy) + 5);
+        if (Math.round(x / xs) % labelEvery === 0) ctx.fillText(opts.xFormat ? opts.xFormat(x) : fmt(x), px, this.Y(oy) + 5);
       }
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
@@ -174,7 +175,7 @@
         ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(this.X(ox) - 3, py); ctx.lineTo(this.X(ox) + 3, py); ctx.stroke();
-        if (Math.round(y / ys) % labelEvery === 0) ctx.fillText(fmt(y), this.X(ox) - 6, py);
+        if (Math.round(y / ys) % labelEvery === 0) ctx.fillText(opts.yFormat ? opts.yFormat(y) : fmt(y), this.X(ox) - 6, py);
       }
       ctx.fillStyle = COLORS.ink;
       ctx.font = `italic 600 15px ${FONT}`;
@@ -575,6 +576,22 @@
     return fmt(v);
   }
 
+  // 角（ラジアン）を π を使って書く。π/den の倍数でなければ小数
+  function piText(v, den = 12) {
+    const k = v / Math.PI;
+    if (Math.abs(k) < 1e-9) return '0';
+    for (let d = 1; d <= den; d++) {
+      const n = Math.round(k * d);
+      if (Math.abs(k * d - n) < 1e-6) {
+        const g = ((a, b) => { while (b) [a, b] = [b, a % b]; return a; })(Math.abs(n), d);
+        const nn = n / g, dd = d / g;
+        const top = `${nn < 0 ? '−' : ''}${Math.abs(nn) === 1 ? '' : Math.abs(nn)}π`;
+        return dd === 1 ? top : `${top}/${dd}`;
+      }
+    }
+    return fmt(v);
+  }
+
   function snap(v, step) {
     return Math.round(v / step) * step;
   }
@@ -591,5 +608,5 @@
     return request;
   }
 
-  window.Plot = { Plane, Sketch, draggable, predictTools, hideable, COLORS, FONT, niceStep, fmt, fracHTML, fracText, snap, redrawer };
+  window.Plot = { Plane, Sketch, draggable, predictTools, hideable, COLORS, FONT, niceStep, fmt, fracHTML, fracText, piText, snap, redrawer };
 })();
