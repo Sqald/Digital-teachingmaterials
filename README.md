@@ -60,6 +60,9 @@ simulations/
   similarity/              相似な図形の面積比・体積比
   inscribed-angle/         円周角の定理
   pythagoras/              三平方の定理
+  two-dice/                2つのさいころの確率
+  sampling/                標本調査
+  solids-nets/             立体の展開図・投影図・回転体
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
