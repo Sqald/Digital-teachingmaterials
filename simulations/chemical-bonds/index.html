@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>化学結合と分子の形・極性 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>化学結合と分子の形・極性</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="結合" id="modeSeg">
+        <button type="button" data-m="ionic">イオン結合</button>
+        <button type="button" data-m="covalent">共有結合と分子の形</button>
+        <button type="button" data-m="metal">金属結合</button>
+      </div>
+      <div class="stage" style="aspect-ratio: 16 / 10">
+        <canvas id="scene" aria-label="結合のモデル"></canvas>
+      </div>
+      <p class="stage-note" id="note"></p>
+      <div class="row" id="ionicCtl">
+        <div class="seg" role="group" aria-label="組み合わせ" id="pairSeg">
+          <button type="button" data-p="NaCl">Na と Cl</button>
+          <button type="button" data-p="MgO">Mg と O</button>
+        </div>
+        <button class="btn primary" type="button" id="moveBtn">電子を移す ▶</button>
+        <label class="check"><input type="checkbox" id="latticeChk"> 結晶（イオンのならび）</label>
+      </div>
+      <div class="row" id="covCtl">
+        <label class="check"><input type="checkbox" id="lpChk"> 非共有電子対</label>
+        <label class="check"><input type="checkbox" id="dipChk"> 結合の極性（δ＋・δ−）</label>
+        <label class="check"><input type="checkbox" id="spinChk"> 回す</label>
+      </div>
+      <div class="row" id="metalCtl">
+        <label class="check"><input type="checkbox" id="voltChk"> 電圧をかける</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="molBox">
+        <div class="label">分子</div>
+        <div class="row" id="molBtns"></div>
+        <div class="label">電子式・構造式</div>
+        <div class="seg" role="group" aria-label="表し方" id="lewisSeg">
+          <button type="button" data-l="dot">電子式</button>
+          <button type="button" data-l="line">構造式</button>
+        </div>
+        <div class="stage" style="aspect-ratio: 16 / 9">
+          <canvas id="lewis" aria-label="電子式"></canvas>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

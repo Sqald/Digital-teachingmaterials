@@ -108,6 +108,9 @@ simulations/
   wave-basics/             波の表し方・横波と縦波（物理基礎）
   standing-wave/           波の重ね合わせ・反射と定在波（物理基礎）
   strings-pipes/           弦・気柱の振動とうなり（物理基礎）
+  electron-shells/         原子の構造と電子配置・周期律（化学基礎）
+  chemical-bonds/          化学結合と分子の形・極性（化学基礎）
+  mole/                    物質量と粒子の数（化学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
