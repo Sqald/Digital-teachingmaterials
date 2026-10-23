@@ -54,6 +54,9 @@ simulations/
   parallel-angles/         平行線と角（同位角・錯角）
   congruence/              三角形の合同条件
   equal-area/              等積変形
+  area-expansion/          展開と因数分解（面積図）
+  square-root/             平方根の大きさ
+  quadratic-equation/      二次方程式（平方完成・解の公式・グラフ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

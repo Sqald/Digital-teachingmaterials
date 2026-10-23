@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>平方根の大きさ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .areas { display: flex; flex-wrap: wrap; gap: 6px; }
+    .zoom { width: 100%; height: 90px; display: block; }
+    table.values td { font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>平方根の大きさ（面積が 2 の正方形の1辺は？）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">正方形の面積</div>
+      <div class="areas" id="areas"></div>
+      <div class="stage">
+        <canvas id="plane" aria-label="方眼の正方形と数直線"></canvas>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="splitChk"> 面積の求め方（大きい正方形 − 三角形4つ）</label>
+        <button class="btn primary" type="button" id="moveBtn">1辺を数直線にうつす</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+      </div>
+      <div class="panel">
+        <div class="label">√<span id="nLabel"></span> を小数で表すと？（はさみうち）</div>
+        <canvas class="zoom" id="zoom" aria-label="拡大した数直線"></canvas>
+        <div class="table-wrap"><table class="values" id="table"></table></div>
+        <div class="row">
+          <button class="btn primary" type="button" id="digitBtn">次のけたを調べる</button>
+          <button class="btn" type="button" id="digitReset">はじめから</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
