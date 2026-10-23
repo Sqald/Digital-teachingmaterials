@@ -143,7 +143,8 @@
       const { ctx, r } = this;
       const { xs, ys } = this.steps();
       const labelEvery = opts.labelEvery || 1;
-      const ox = Math.min(Math.max(0, r.xmin), r.xmax);
+      // opts.ox：y 軸をかく x 座標（棒グラフで 0 の棒と重ならないように、左はしにするときなど）
+      const ox = opts.ox ?? Math.min(Math.max(0, r.xmin), r.xmax);
       const oy = Math.min(Math.max(0, r.ymin), r.ymax);
       ctx.strokeStyle = COLORS.ink;
       ctx.fillStyle = COLORS.ink;
@@ -158,7 +159,7 @@
       ctx.textBaseline = 'top';
       let k = 0;
       for (let x = Math.ceil(r.xmin / xs) * xs; x <= r.xmax - xs * 0.5; x += xs, k++) {
-        if (Math.abs(x) < 1e-9) continue;
+        if (Math.abs(x) < 1e-9 && Math.abs(ox) < 1e-9) continue; // 原点は「O」をかく
         const px = this.X(x);
         ctx.strokeStyle = COLORS.ink;
         ctx.lineWidth = 1;

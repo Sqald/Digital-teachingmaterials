@@ -78,6 +78,9 @@ simulations/
   trig-ratio/              三角比と単位円
   sine-cosine-law/         正弦定理・余弦定理
   correlation/             散布図と相関係数
+  hypothesis-test/         仮説検定の考え方
+  repeated-trials/         反復試行の確率
+  triangle-centers/        三角形の外心・内心・重心・垂心
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

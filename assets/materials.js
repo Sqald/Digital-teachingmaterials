@@ -1767,5 +1767,92 @@
         },
       ],
     },
+    {
+      id: 'hypothesis-test',
+      title: '仮説検定の考え方',
+      path: '/simulations/hypothesis-test/',
+      tag: '数Ⅰ データの分析',
+      options: [
+        { key: 'n', label: '投げる回数', type: 'select', default: '', choices: [['', 'そのまま'], ['10', '10 回'], ['20', '20 回'], ['30', '30 回'], ['50', '50 回']] },
+        { key: 'k', label: '実際に出た表の回数', type: 'number', default: null },
+        { key: 'lock', label: '回数を変えられないようにする', type: 'bool', default: false },
+        { key: 'reset', label: 'ステップのはじめに実験の記録を消す', type: 'bool', default: false },
+        { key: 'theory', label: '計算した確率をグラフに表示', type: 'bool', default: false },
+        { key: 'answer', label: '割合・判断（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'このコインは表が出やすい？',
+          steps: [
+            { title: 'どう考える？', message: '20 回投げて表が 15 回。表が出やすいといえるかな？　まずは自分の考えを書こう。',
+              values: { n: '20', k: 15, lock: true, reset: true, answer: 'hide' } },
+            { title: '実験してみよう', message: '「表と裏が同じ確率のコイン」で 20 回投げる実験を、1000 セットくり返してみよう。',
+              values: { n: '20', k: 15, lock: true, answer: 'hide' } },
+            { title: '判断しよう', message: '表が 15 回以上になる割合は？　5% とくらべて判断しよう。',
+              values: { n: '20', k: 15, answer: 'show' } },
+            { title: '条件を変えると', message: '表の回数を 13 回にすると？　投げる回数を増やすと？',
+              values: { k: 13, answer: 'show', theory: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'repeated-trials',
+      title: '反復試行の確率',
+      path: '/simulations/repeated-trials/',
+      tag: '数A 確率',
+      options: [
+        { key: 'trial', label: '試行', type: 'select', default: '',
+          choices: [['', 'そのまま'], ['die1', 'さいころで 1 の目'], ['coin', 'コインで表'], ['die3', 'さいころで 3 の倍数'], ['shoot', '確率 2/3 のシュート'], ['lottery', '確率 1/4 のくじ']] },
+        { key: 'n', label: 'くり返す回数 n', type: 'number', default: null, help: '1〜20' },
+        { key: 'r', label: '起こる回数 r', type: 'number', default: null },
+        { key: 'kind', label: '求めるもの', type: 'select', default: '', choices: [['', 'そのまま'], ['eq', 'ちょうど r 回'], ['ge', 'r 回以上']] },
+        { key: 'lock', label: '試行・回数を変えられないようにする', type: 'bool', default: false },
+        { key: 'sim', label: '実験（コンピュータでくり返す）を使う', type: 'bool', default: true },
+        { key: 'answer', label: '確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'さいころを 5 回投げると',
+          steps: [
+            { title: '確率を求めよう', message: 'さいころを 5 回投げて、1 の目がちょうど 2 回出る確率は？',
+              values: { trial: 'die1', n: 5, r: 2, kind: 'eq', lock: true, answer: 'hide' } },
+            { title: '実験で確かめよう', message: '実験をくり返して、相対度数とくらべよう。',
+              values: { trial: 'die1', n: 5, r: 2, kind: 'eq', lock: true, answer: 'show' } },
+            { title: '分布を見よう', message: 'n を大きくすると、確率のグラフの形はどう変わる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'triangle-centers',
+      title: '三角形の外心・内心・重心・垂心',
+      path: '/simulations/triangle-centers/',
+      tag: '数A 図形の性質',
+      options: [
+        { key: 'c', label: '調べる点', type: 'select', default: '', choices: [['', 'そのまま'], ['O', '外心'], ['I', '内心'], ['G', '重心'], ['H', '垂心']] },
+        { key: 'cLock', label: '調べる点を変えられないようにする', type: 'bool', default: false },
+        { key: 'lock', label: '三角形を動かせないようにする', type: 'bool', default: false },
+        { key: 'lines', label: '3本の線を表示', type: 'bool', default: true },
+        { key: 'euler', label: 'オイラー線を表示', type: 'bool', default: false },
+        { key: 'answer', label: '長さ・比（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '三角形の五心',
+          steps: [
+            { title: '外心', message: '3辺の垂直二等分線は1点で交わるかな？　交点から3つの頂点までの距離は？',
+              values: { c: 'O', answer: 'hide' } },
+            { title: '内心と重心', message: '角の二等分線・中線の交点にはどんな性質がある？',
+              values: { c: 'I', answer: 'show' } },
+            { title: '垂心', message: '鈍角三角形にすると、垂心はどこにくる？',
+              values: { c: 'H', answer: 'show' } },
+            { title: 'オイラー線', message: '外心・重心・垂心を並べると、何が見える？',
+              values: { c: 'G', euler: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

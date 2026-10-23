@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仮説検定の考え方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 4em; }
+    .side .slider .name { font-style: normal; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>仮説検定の考え方（このコインは表が出やすい？）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <p class="note" id="task"></p>
+      <div class="label">「表と裏が同じ確率で出るコイン」で <span id="nLabel"></span> 回投げる実験を、何度もくり返した結果 <span class="note" id="total"></span></div>
+      <div class="stage">
+        <canvas id="plane" aria-label="表の回数の分布"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" data-m="1">1セット</button>
+        <button class="btn primary" type="button" data-m="100">100セット</button>
+        <button class="btn primary" type="button" data-m="1000">1000セット</button>
+        <button class="btn" type="button" id="resetBtn">↺ 記録を消す</button>
+        <label class="check"><input type="checkbox" id="theoryChk"> 確率（計算した値）</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">投げる回数</span><input type="range" id="nRange" min="10" max="50" step="10" aria-label="投げる回数"><span class="val" id="nVal"></span></div>
+        <div class="slider"><span class="name">表の回数</span><input type="range" id="kRange" min="10" max="50" step="1" aria-label="実際に出た表の回数"><span class="val" id="kVal"></span></div>
+        <div class="seg" role="group" aria-label="有意水準" id="alphaSeg">
+          <button type="button" data-a="0.05">基準 5%</button>
+          <button type="button" data-a="0.01">基準 1%</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <div class="readout" id="conclusion"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <p class="note">① 「表と裏が同じ確率で出る」と仮定する（仮説）。</p>
+        <p class="note">② その仮定のもとで、実際の結果（表が □ 回以上）が起こる確率を調べる。</p>
+        <p class="note">③ 確率が基準（5% など）以下なら、めったに起こらないことが起きたと考え、仮説は正しくないと判断する。基準より大きければ、仮説が正しくないとはいえない。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
