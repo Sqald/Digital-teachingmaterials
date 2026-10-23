@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数列・関数の極限 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .formula { font-size: clamp(1.1rem, 2.2vw, 1.5rem); }
+    #choiceSel { width: 100%; }
+    table.values td { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>数列・関数の極限</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="種類" id="modeSeg">
+        <button type="button" data-m="seq">数列の極限</button>
+        <button type="button" data-m="series">無限級数</button>
+        <button type="button" data-m="func">関数の極限</button>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="plane" aria-label="極限のグラフ"></canvas>
+      </div>
+      <div class="slider" id="nRow">
+        <span class="name">n</span>
+        <input type="range" id="nRange" min="1" max="100" step="1" aria-label="項の数 n">
+        <span class="val" id="nVal"></span>
+      </div>
+      <div class="slider" id="hRow">
+        <span class="name">h</span>
+        <input type="range" id="hRange" min="0" max="100" step="1" aria-label="x と a の差 h（右へ動かすほど小さく）">
+        <span class="val" id="hVal"></span>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 近づける</button>
+        <div class="seg" role="group" aria-label="近づく向き" id="sideSeg">
+          <button type="button" data-s="1">右から（x ＞ a）</button>
+          <button type="button" data-s="-1">左から（x ＜ a）</button>
+        </div>
+        <label class="check" id="epsWrap"><input type="checkbox" id="epsChk"> 幅 ε の帯</label>
+        <label class="check" id="squeezeWrap"><input type="checkbox" id="squeezeChk"> はさむ式を表示</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <select id="choiceSel" aria-label="数列・関数"></select>
+        <div class="formula" id="formula"></div>
+        <div class="slider" id="rRow"><span class="name">r</span><input type="range" id="rRange" min="-1.5" max="1.5" step="0.1" aria-label="公比 r"><span class="val" id="rVal"></span></div>
+        <div class="slider" id="epsRow"><span class="name">ε</span><input type="range" id="epsRange" min="0.01" max="0.5" step="0.01" aria-label="ε"><span class="val" id="epsVal"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <div class="table-wrap"><table class="values" id="table"></table></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

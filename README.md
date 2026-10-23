@@ -96,6 +96,9 @@ simulations/
   vectors/                 ベクトルの演算と内分点（数C）
   conic-sections/          2次曲線（数C）
   complex-plane/           複素数平面（数C）
+  parametric-curves/       媒介変数表示・サイクロイドなど（数C）
+  limits/                  数列・関数の極限（数Ⅲ）
+  euclid-algorithm/        ユークリッドの互除法（数A）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>媒介変数表示（サイクロイドなど） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.formula { font-size: clamp(1.05rem, 2vw, 1.4rem); flex-direction: column; gap: 4px; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>媒介変数表示（サイクロイドなど）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="曲線" id="curveSeg">
+        <button type="button" data-c="ellipse">円・楕円</button>
+        <button type="button" data-c="cycloid">サイクロイド</button>
+        <button type="button" data-c="epi">外サイクロイド</button>
+        <button type="button" data-c="hypo">内サイクロイド</button>
+        <button type="button" data-c="lissajous">リサージュ曲線</button>
+      </div>
+      <div class="stage" style="aspect-ratio: 16 / 10">
+        <canvas id="plane" aria-label="媒介変数で表された曲線"></canvas>
+      </div>
+      <div class="slider">
+        <span class="name">θ</span>
+        <input type="range" id="tRange" min="0" max="1" step="0.001" aria-label="媒介変数 θ">
+        <span class="val" id="tVal"></span>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 動かす</button>
+        <button class="btn" type="button" id="resetBtn">↺ θ ＝ 0 へ</button>
+        <div class="seg" role="group" aria-label="軌跡の表示" id="pathSeg">
+          <button type="button" data-p="trace">通ったところ</button>
+          <button type="button" data-p="full">曲線全体</button>
+          <button type="button" data-p="hide">軌跡を隠す</button>
+        </div>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">媒介変数表示</div>
+        <div class="formula" id="formula"></div>
+        <div id="sliders"></div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

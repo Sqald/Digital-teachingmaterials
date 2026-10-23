@@ -369,7 +369,7 @@
       const { ctx } = this;
       ctx.save();
       ctx.beginPath();
-      ctx.arc(this.X(x), this.Y(y), opts.px ? r : r * this.sx, 0, Math.PI * 2);
+      ctx.arc(this.X(x), this.Y(y), Math.max(0, opts.px ? r : r * this.sx), 0, Math.PI * 2);
       if (opts.fill) { ctx.fillStyle = opts.fill; ctx.fill(); }
       if (opts.color) {
         ctx.strokeStyle = opts.color;

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ユークリッドの互除法 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .formula { font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
+    .eqs { font-variant-numeric: tabular-nums; font-size: 1.1rem; line-height: 1.9; font-family: "Times New Roman", serif; }
+    .eqs .now { background: var(--accent-soft); border-radius: 6px; padding: 0 4px; font-weight: 700; }
+    .eqs .last { color: #23885b; font-weight: 700; }
+    .num { width: 5em; font: inherit; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ユークリッドの互除法</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 10">
+        <canvas id="plane" aria-label="長方形から正方形を切り取る図"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="nextBtn">正方形を切り取る ▶</button>
+        <button class="btn" type="button" id="allBtn">最後まで</button>
+        <button class="btn" type="button" id="backBtn">↺ はじめから</button>
+        <label class="check"><input type="checkbox" id="tileChk"> 最後の正方形で しきつめる</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">長方形のたて・よこ</div>
+        <div class="row">
+          <label>よこ a <input class="num" type="number" id="aIn" min="1" max="999" step="1"></label>
+          <label>たて b <input class="num" type="number" id="bIn" min="1" max="999" step="1"></label>
+        </div>
+        <div class="row" id="presets">
+          <button class="btn" type="button" data-ab="1071,1029">1071 と 1029</button>
+          <button class="btn" type="button" data-ab="377,233">377 と 233</button>
+          <button class="btn" type="button" data-ab="91,35">91 と 35</button>
+          <button class="btn" type="button" data-ab="48,18">48 と 18</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label">わり算の式（a ＝ bq ＋ r）</div>
+        <div class="eqs" id="eqs"></div>
+        <div class="readout" id="readout"></div>
+        <p class="note">a ＝ bq ＋ r のとき、a と b の最大公約数は、b と r の最大公約数に等しい。だから、あまりが 0 になるまで「わる数をあまりでわる」をくり返す。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
