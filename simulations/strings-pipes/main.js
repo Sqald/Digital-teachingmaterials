@@ -169,7 +169,7 @@ function update() {
 // ---------- 操作 ----------
 let last = performance.now();
 function tick(now) {
-  phase += Math.min(0.05, (now - last) / 1000) * 2 * Math.PI * 0.8;
+  phase += Math.max(0, Math.min(0.05, (now - last) / 1000)) * 2 * Math.PI * 0.8;
   last = now;
   if (state.mode !== 'beat') redraw();
   requestAnimationFrame(tick);

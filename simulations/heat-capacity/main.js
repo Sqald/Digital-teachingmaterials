@@ -152,7 +152,7 @@ let last = 0;
 function loop(now) {
   if (!state.playing) return;
   const tmax = TMAX[state.mode];
-  state.t = Math.min(tmax, state.t + Math.min(0.05, (now - last) / 1000) * (tmax / 12));
+  state.t = Math.min(tmax, state.t + Math.max(0, Math.min(0.05, (now - last) / 1000)) * (tmax / 12));
   last = now;
   if (state.t >= tmax) state.playing = false;
   update();

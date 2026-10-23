@@ -190,7 +190,7 @@ function reset() {
 let last = 0;
 function loop(t0) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (t0 - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (t0 - last) / 1000));
   last = t0;
   state.t += dt;
   if (state.mode === 'pendulum') pendStep(dt);

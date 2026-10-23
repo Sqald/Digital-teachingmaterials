@@ -187,7 +187,7 @@ function update() {
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  state.t = Math.min(tEnd(), state.t + Math.min(0.05, (now - last) / 1000) * (state.mode === 'boat' ? 8 : 1));
+  state.t = Math.min(tEnd(), state.t + Math.max(0, Math.min(0.05, (now - last) / 1000)) * (state.mode === 'boat' ? 8 : 1));
   last = now;
   if (state.t >= tEnd()) state.playing = false;
   update();

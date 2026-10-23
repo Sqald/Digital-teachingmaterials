@@ -151,7 +151,7 @@ function update() {
 // ---------- 操作 ----------
 let last = performance.now();
 function tick(now) {
-  spin += Math.min(0.05, (now - last) / 1000) * 0.6;
+  spin += Math.max(0, Math.min(0.05, (now - last) / 1000)) * 0.6;
   last = now;
   drawAtom();
   requestAnimationFrame(tick);

@@ -285,7 +285,7 @@ function update() {
 // ---------- 操作 ----------
 let last = performance.now();
 function tick(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   if (state.mode === 'covalent' && state.spin && !dragging) { rotY += dt * 0.6; drawMolecule(); }
   if (state.mode === 'ionic' && state.moved > 0 && state.moved < 1) { state.moved = Math.min(1, state.moved + dt * 0.8); if (state.moved >= 1) update(); else drawIonic(); }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>気体分子の運動と圧力・温度 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>気体分子の運動と圧力・温度</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 9">
+        <canvas id="box" aria-label="容器の中の気体分子"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">❚❚ 止める</button>
+        <label class="check"><input type="checkbox" id="traceChk"> 1 つの分子を追う</label>
+        <div class="seg" role="group" aria-label="分子の質量" id="massSeg">
+          <button type="button" data-m="1">軽い分子</button>
+          <button type="button" data-m="4">重い分子（4 倍）</button>
+        </div>
+      </div>
+      <div class="label">分子の速さの分布</div>
+      <div class="stage" id="histStage" style="aspect-ratio: 16 / 6">
+        <canvas id="hist" aria-label="速さの分布"></canvas>
+        <div class="stage-cover">分布は隠してあります</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">温度 T〔K〕</div>
+        <div class="slider"><span class="name">T</span><input type="range" id="TRange" min="100" max="600" step="50" aria-label="温度"><span class="val" id="TVal"></span></div>
+        <div class="label">体積 V（ピストンの位置）</div>
+        <div class="slider"><span class="name">V</span><input type="range" id="VRange" min="0.4" max="1" step="0.1" aria-label="体積"><span class="val" id="VVal"></span></div>
+        <div class="label">分子の数 N</div>
+        <div class="slider"><span class="name">N</span><input type="range" id="NRange" min="20" max="160" step="20" aria-label="分子の数"><span class="val" id="NVal"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note">圧力は、分子が壁にぶつかってあたえる力積を 2 秒間ためて求めた値（目安の単位）。体積は V ＝ 1 を基準にした値。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

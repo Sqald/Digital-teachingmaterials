@@ -144,7 +144,7 @@ function update() {
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  state.t = Math.min(TMAX, state.t + Math.min(0.05, (now - last) / 1000));
+  state.t = Math.min(TMAX, state.t + Math.max(0, Math.min(0.05, (now - last) / 1000)));
   last = now;
   const p = pos(state.t);
   if (state.t >= TMAX || Math.abs(p.x1) > 7.5 || Math.abs(p.x2) > 7.5) state.playing = false;

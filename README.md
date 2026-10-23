@@ -114,6 +114,9 @@ simulations/
   momentum-collision/      運動量の保存と衝突（物理）
   circular-motion/         等速円運動と向心力（物理）
   simple-harmonic/         単振動・ばね振り子と単振り子（物理）
+  gravitation-kepler/      万有引力とケプラーの法則（物理）
+  gas-molecules/           気体分子の運動と圧力・温度（物理）
+  heat-engine/             気体の状態変化と熱機関・p-V 図（物理基礎・物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

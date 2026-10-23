@@ -190,7 +190,7 @@ function update() {
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   if (state.mode === 'func') state.h = Math.min(100, state.h + dt * 20);
   else state.n = Math.min(100, state.n + Math.max(1, Math.round(dt * 20)));

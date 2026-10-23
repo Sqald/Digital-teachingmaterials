@@ -134,7 +134,7 @@ function update() {
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  state.t = Math.min(traj.end.t, state.t + Math.min(0.05, (now - last) / 1000));
+  state.t = Math.min(traj.end.t, state.t + Math.max(0, Math.min(0.05, (now - last) / 1000)));
   last = now;
   if (state.t >= traj.end.t) state.playing = false;
   update();
