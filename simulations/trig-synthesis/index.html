@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三角関数の合成 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 2 / 1; }
+    .stage.square { aspect-ratio: 4 / 3; }
+    @media (max-width: 640px) { .stage { aspect-ratio: 4 / 3; } }
+    .formula { font-size: clamp(1.1rem, 2.2vw, 1.5rem); }
+    .pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pick select { font-size: 1rem; padding: 4px 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>三角関数の合成・加法定理</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="モード" id="modeSeg">
+        <button type="button" data-mode="synth">合成 a sinθ ＋ b cosθ</button>
+        <button type="button" data-mode="add">加法定理</button>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="plane" aria-label="回転する矢印とグラフ"></canvas>
+      </div>
+      <div id="synthCtl">
+        <div class="slider"><span class="name">θ</span><input type="range" id="thRange" min="0" max="24" step="1" aria-label="θ"><span class="val" id="thVal"></span></div>
+        <div class="row">
+          <button class="btn primary" type="button" id="playBtn">▶ 回す</button>
+          <label class="check"><input type="checkbox" id="partsChk" checked> a sinθ・b cosθ のグラフ</label>
+          <label class="check"><input type="checkbox" id="sumChk" checked> 和のグラフ</label>
+        </div>
+      </div>
+      <div id="addCtl">
+        <div class="slider"><span class="name">α</span><input type="range" id="alRange" min="0" max="24" step="1" aria-label="α"><span class="val" id="alVal"></span></div>
+        <div class="slider"><span class="name">β</span><input type="range" id="beRange" min="0" max="24" step="1" aria-label="β"><span class="val" id="beVal"></span></div>
+        <div class="seg" role="group" aria-label="調べる式" id="whichSeg">
+          <button type="button" data-w="sin">sin(α ＋ β)</button>
+          <button type="button" data-w="cos">cos(α ＋ β)</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="synthSide">
+        <div class="pick">
+          <label><i>a</i> ＝ <select id="aSel"></select></label>
+          <label><i>b</i> ＝ <select id="bSel"></select></label>
+        </div>
+        <div class="formula" id="formula"></div>
+        <div class="readout" id="readout"></div>
+        <p class="note">θ ＝ 0 のとき、2本の矢印は点 (a, b) までの道すじになる。原点からその点までの長さが r、x 軸とのなす角が α。全体が θ だけ回っても、和の矢印の長さは r のまま。</p>
+      </div>
+      <div class="panel" id="addSide">
+        <div class="formula" id="addFormula"></div>
+        <div class="readout" id="addOut"></div>
+        <p class="note">OA を α だけ回した向きに、まず cos β 進み（点 Q）、そこから直角に sin β 進むと点 P（角 α ＋ β）に着く。高さ（横の位置）を2つに分けて足すと加法定理になる。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

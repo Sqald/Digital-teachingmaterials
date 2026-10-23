@@ -84,6 +84,9 @@ simulations/
   circle-line/             円と直線の位置関係（数Ⅱ）
   linear-programming/      不等式の表す領域と最大・最小（数Ⅱ）
   trig-graph/              三角関数のグラフ（数Ⅱ）
+  trig-synthesis/          三角関数の合成・加法定理（数Ⅱ）
+  exp-log/                 指数関数・対数関数のグラフ（数Ⅱ）
+  derivative-tangent/      微分係数と接線・導関数（数Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
