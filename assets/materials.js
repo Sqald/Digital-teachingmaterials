@@ -5433,5 +5433,80 @@
         },
       ],
     },
+    {
+      id: 'blood-circulation',
+      title: '血液の循環と心臓',
+      path: '/simulations/blood-circulation/',
+      tag: '中2 動物のつくりとはたらき',
+      options: [
+        { key: 'labels', label: '名前', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+        { key: 'colors', label: '血液の色分け', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '見せない']] },
+        { key: 'hi', label: '強調', type: 'select', default: '', choices: [['', 'そのまま'], ['all', '全体'], ['lung', '肺循環'], ['body', '体循環']] },
+        { key: 'clear', label: 'ステップのはじめにクイズの答えを消す', type: 'bool', default: false },
+        { key: 'answer', label: '計算の答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '血液はどう流れる？',
+          steps: [
+            { title: '肺循環', message: '右心室から出た血液は、どこを通って心臓にもどる？',
+              values: { labels: 'on', colors: 'off', hi: 'lung', clear: true } },
+            { title: '動脈血と静脈血', message: '4本の血管に流れるのは動脈血？静脈血？',
+              values: { labels: 'on', colors: 'off', hi: 'all' } },
+            { title: '計算', message: '心拍数 70 回、1回 70 mL のとき、1分間に送り出す血液は？',
+              values: { colors: 'on', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'breathing-lungs',
+      title: '肺のしくみ（ろっ骨と横隔膜）',
+      path: '/simulations/breathing-lungs/',
+      tag: '中2 動物のつくりとはたらき',
+      options: [
+        { key: 'mode', label: '図', type: 'select', default: '', choices: [['', 'そのまま'], ['model', 'ペットボトルの模型'], ['body', '体の中']] },
+        { key: 'auto', label: '自動で呼吸', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+        { key: 'answer', label: '体積・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: '肺はどうやってふくらむ？',
+          steps: [
+            { title: '模型', message: 'ゴム膜を下に引くと、ゴム風船はどうなる？',
+              values: { mode: 'model', auto: 'off', answer: 'hide' } },
+            { title: '体の中', message: '体の中では、何が動いて肺をふくらませている？',
+              values: { mode: 'body', answer: 'show' } },
+            { title: '呼吸のリズム', message: '自動で呼吸させて、肺の体積の変化をグラフで見よう。',
+              values: { mode: 'body', auto: 'on', graph: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'reaction-time',
+      title: '刺激と反応（反応時間）',
+      path: '/simulations/reaction-time/',
+      tag: '中2 刺激と反応',
+      options: [
+        { key: 'clear', label: 'ステップのはじめに記録を消す', type: 'bool', default: false },
+        { key: 'lock', label: '人数と時間を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '計算の答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '反応にかかる時間',
+          steps: [
+            { title: 'はかる', message: 'ものさしが落ちたらすぐつかもう。5回はかって平均を出そう。',
+              values: { clear: true, answer: 'show' } },
+            { title: '計算', message: 'ものさしが 15 cm 落ちたとき、反応時間は何秒？',
+              values: { answer: 'hide' } },
+            { title: '手をつなぐ', message: '20 人で手をつないで 5 秒かかった。1人あたりは何秒？',
+              values: { answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

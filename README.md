@@ -207,6 +207,9 @@ simulations/
   photosynthesis/           光合成と呼吸（中2）
   transpiration/            蒸散（中2）
   digestion/                消化と吸収（中2）
+  blood-circulation/        血液の循環と心臓（中2）
+  breathing-lungs/          肺のしくみ（中2）
+  reaction-time/            刺激と反応（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
