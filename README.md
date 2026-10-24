@@ -142,6 +142,9 @@ simulations/
   stats-calculator/         データの統計計算機（計算ツール）
   molar-mass-calc/          式量・物質量の計算機（計算ツール）
   equation-solver/          方程式・連立方程式の計算機（計算ツール）
+  circuit-calculator/       回路の計算機（計算ツール）
+  physics-constants/        物理の公式電卓（計算ツール）
+  number-calculator/        整数の計算機（計算ツール）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

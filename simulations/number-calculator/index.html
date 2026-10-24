@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>整数の計算機 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .nin { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+    .nin input { font: inherit; font-size: 1.5rem; font-weight: 700; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; text-align: right; font-variant-numeric: tabular-nums; }
+    .nin input:disabled { background: var(--bg); }
+    .nin .k { font-weight: 700; font-size: 1.2rem; font-family: "Times New Roman", serif; font-style: italic; }
+    .big { font-size: clamp(1.3rem, 2.6vw, 1.9rem); font-weight: 700; font-family: "Times New Roman", serif; overflow-wrap: anywhere; }
+    .divs { display: flex; flex-wrap: wrap; gap: 4px; font-variant-numeric: tabular-nums; }
+    .divs span { background: var(--bg); border-radius: 6px; padding: 2px 6px; }
+    .divs span.c { background: #fdeee6; font-weight: 700; }
+    #bases th { font-style: normal; font-family: inherit; font-size: 0.85rem; }
+    #bases td { text-align: left; font-family: ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+    .err { color: #b4471a; font-size: 0.85rem; }
+    .euclid { font-variant-numeric: tabular-nums; line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>整数の計算機（素因数分解・最大公約数・n 進法）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="nin">
+        <span class="k">a</span><input type="text" id="aIn" inputmode="numeric" aria-label="整数 a" autocomplete="off">
+        <span class="k">b</span><input type="text" id="bIn" inputmode="numeric" aria-label="整数 b（なくてもよい）" autocomplete="off" placeholder="（なくてもよい）">
+      </div>
+      <div class="err" id="err"></div>
+      <div class="label">素因数分解</div>
+      <div class="big" id="fac"></div>
+      <div class="label" id="vennLabel">素因数の図（共通な素因数がまん中）</div>
+      <div class="stage" style="aspect-ratio: 16 / 8" id="vennStage">
+        <canvas id="venn" aria-label="素因数のベン図"></canvas>
+      </div>
+      <div class="readout" id="gl"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">約数</div>
+        <div id="divInfo"></div>
+        <div class="divs" id="divs"></div>
+      </div>
+      <div class="panel" id="euPanel">
+        <div class="label">ユークリッドの互除法</div>
+        <div class="euclid" id="eu"></div>
+      </div>
+      <div class="panel">
+        <div class="label">n 進法（a）</div>
+        <div class="slider"><span class="name">n</span><input type="range" id="nRange" min="2" max="16" step="1" data-int aria-label="何進法か"><span class="val" id="nVal"></span></div>
+        <div class="table-wrap"><table class="values" id="bases"></table></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

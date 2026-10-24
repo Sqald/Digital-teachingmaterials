@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物理の公式電卓 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .formula { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 0.95rem; }
+    .chips button.on { background: var(--warm); color: #fff; border-color: var(--warm); font-weight: 700; }
+    .chips button:disabled:not(.on) { opacity: 0.45; cursor: default; }
+    .res { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 700; text-align: center; padding: 6px; background: #fdeee6; border-radius: 10px; }
+    .sub { font-size: 1.05rem; line-height: 1.9; font-family: "Times New Roman", "Hiragino Mincho ProN", serif; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>物理の公式電卓</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <select id="fSel" aria-label="公式"></select>
+      <div class="formula" id="formula"></div>
+      <div class="label">求める量（押して選ぶ）</div>
+      <div class="chips" id="chips"></div>
+      <div class="res" id="res"></div>
+      <div class="sub readout" id="sub"></div>
+      <div class="label" id="gLabel"></div>
+      <div class="stage" style="aspect-ratio: 16 / 9">
+        <canvas id="plane" aria-label="求める量のグラフ"></canvas>
+      </div>
+      <div class="row"><span class="label">横軸にする量</span><div class="seg" role="group" aria-label="横軸" id="axSeg"></div></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">わかっている量（数値を押すと入力できる）</div>
+        <div id="vars"></div>
+      </div>
+      <div class="panel">
+        <p class="note" id="note"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
