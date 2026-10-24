@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>気体の密度と風船 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+    #gasSel { width: 100%; }
+    .bars { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>気体の密度と風船の上がり下がり</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="room" aria-label="部屋の中の風船"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="goBtn">✋ 手をはなす</button>
+        <button class="btn" type="button" id="resetBtn">↺ もどす</button>
+      </div>
+      <div class="label">1 L あたりの質量（20℃）</div>
+      <div class="stage bars"><canvas id="bars" aria-label="気体の密度のグラフ"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">風船に入れる気体</div>
+        <select id="gasSel" aria-label="気体"></select>
+        <div class="slider"><span class="name">風船の体積</span><input type="range" id="vR" min="1" max="20" step="1" aria-label="風船の体積"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">ゴムの質量</span><input type="range" id="mR" min="0" max="10" step="0.5" aria-label="風船のゴムの質量"><span class="val" id="mV"></span></div>
+        <div class="slider" id="tRow"><span class="name">中の空気の温度</span><input type="range" id="tR" min="20" max="120" step="5" aria-label="あたためた空気の温度"><span class="val" id="tV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：手をはなすと？</div>
+        <div class="guess" id="guess">
+          <button class="btn" type="button" data-g="up">上がる</button>
+          <button class="btn" type="button" data-g="stay">うく</button>
+          <button class="btn" type="button" data-g="down">下がる</button>
+          <span class="result" id="guessRes"></span>
+        </div>
+        <div class="readout" id="calc"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

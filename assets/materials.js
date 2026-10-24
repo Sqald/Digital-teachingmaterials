@@ -4829,5 +4829,78 @@
         },
       ],
     },
+    {
+      id: 'gas-density',
+      title: '気体の密度と風船の上がり下がり',
+      path: '/simulations/gas-density/',
+      tag: '中1 身のまわりの物質',
+      options: [
+        { key: 'gas', label: '風船に入れる気体', type: 'select', default: '', choices: [['', 'そのまま'], ['H2', '水素'], ['He', 'ヘリウム'], ['air', '空気'], ['hot', 'あたためた空気'], ['O2', '酸素'], ['CO2', '二酸化炭素']] },
+        { key: 'lock', label: '気体と風船を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '密度・力の矢印（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '風船は上がる？下がる？',
+          steps: [
+            { title: 'ヘリウム', message: 'ヘリウムを入れた風船。手をはなすと？',
+              values: { gas: 'He', lock: true, answer: 'hide' } },
+            { title: '二酸化炭素', message: '二酸化炭素を入れた風船は？　1 L の質量を空気とくらべよう。',
+              values: { gas: 'CO2', lock: true, answer: 'hide' } },
+            { title: '熱気球', message: '空気をあたためると、なぜうくの？　温度を変えて調べよう。',
+              values: { gas: 'hot', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'heat-transfer-jhs',
+      title: '熱の伝わり方（伝導・対流・放射）',
+      path: '/simulations/heat-transfer-jhs/',
+      tag: '中3 エネルギー',
+      options: [
+        { key: 'mode', label: '伝わり方', type: 'select', default: '', choices: [['', 'そのまま'], ['cond', '伝導'], ['conv', '対流'], ['rad', '放射']] },
+        { key: 'pos', label: '対流：加熱する場所', type: 'select', default: '', choices: [['', 'そのまま'], ['bottom', '下のはし'], ['top', '水面の近く']] },
+        { key: 'lock', label: '条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・温度・まとめ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '熱はどう伝わる？',
+          steps: [
+            { title: '伝導', message: '銅と鉄の棒の一方のはしを加熱。ろうが早くとけるのはどっち？',
+              values: { mode: 'cond', lock: true, answer: 'hide' } },
+            { title: '対流', message: '水を下から加熱すると、水はどう動く？　上から加熱すると？',
+              values: { mode: 'conv', pos: 'bottom', answer: 'hide' } },
+            { title: '放射', message: '黒・白・銀のかんに光をあてると、どれが早くあたたまる？',
+              values: { mode: 'rad', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'force-balance',
+      title: '2力のつり合い',
+      path: '/simulations/force-balance/',
+      tag: '中1 力の働き',
+      options: [
+        { key: 'setup', label: 'はじめの力', type: 'select', default: '', choices: [['', 'そのまま'], ['balance', 'つり合っている'], ['unequal', '大きさがちがう'], ['offline', '同じ直線上にない'], ['angle', '向きが反対でない']] },
+        { key: 'lock', label: '力を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '条件の○×・結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '2力がつり合う条件',
+          steps: [
+            { title: 'つり合い', message: '厚紙が動かないとき、2つの力はどんな関係？',
+              values: { setup: 'balance', answer: 'show' } },
+            { title: '同じ直線上にないと？', message: '大きさが同じで向きが反対でも、右の糸の位置をずらすと？　予想してから手をはなそう。',
+              values: { setup: 'offline', lock: true, answer: 'hide' } },
+            { title: '条件をまとめる', message: '力を変えて、2力がつり合う3つの条件をまとめよう。',
+              values: { setup: 'unequal', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

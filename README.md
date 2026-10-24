@@ -182,6 +182,9 @@ simulations/
   speed-graph-reading/      速さ・時間・道のりのグラフ（中1〜中2）
   representative-values/    代表値と散らばり（中1）
   box-compare/              箱ひげ図で集団をくらべる（中2）
+  gas-density/              気体の密度と風船（中1）
+  heat-transfer-jhs/        熱の伝わり方（中3）
+  force-balance/            2力のつり合い（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

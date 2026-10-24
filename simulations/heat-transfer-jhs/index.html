@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>熱の伝わり方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+    .side select { width: 100%; }
+    .graph { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>熱の伝わり方（伝導・対流・放射）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="伝わり方" id="modeSeg">
+        <button type="button" data-m="cond">伝導（金属の棒）</button>
+        <button type="button" data-m="conv">対流（水）</button>
+        <button type="button" data-m="rad">放射（光をあてる）</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="実験のようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 加熱する</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+        <span class="note" id="clock"></span>
+      </div>
+      <div class="stage graph" id="graphStage"><canvas id="plane" aria-label="温度の変化のグラフ"></canvas><div class="stage-cover">グラフは隠してあります</div></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="condCtl">
+        <div class="label">棒の材料（2本をくらべる）</div>
+        <select id="matA" aria-label="上の棒の材料"></select>
+        <select id="matB" aria-label="下の棒の材料"></select>
+      </div>
+      <div class="panel" id="convCtl">
+        <div class="label">加熱する場所</div>
+        <div class="seg" role="group" aria-label="加熱する場所" id="posSeg">
+          <button type="button" data-p="bottom">下のはし</button>
+          <button type="button" data-p="top">水面の近く</button>
+        </div>
+      </div>
+      <div class="panel" id="radCtl">
+        <div class="slider"><span class="name">電球との距離</span><input type="range" id="dR" min="10" max="50" step="5" aria-label="電球との距離"><span class="val" id="dV"></span></div>
+        <label class="check"><input type="checkbox" id="lampChk" checked> 電球をつける</label>
+      </div>
+      <div class="panel">
+        <div class="label">予想：いちばん早く温度が上がるのは？</div>
+        <div class="guess" id="guess"></div>
+        <div class="readout" id="info"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
