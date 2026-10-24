@@ -5657,5 +5657,81 @@
         },
       ],
     },
+    {
+      id: 'earthquake-waves',
+      title: '地震の伝わり方（P 波・S 波）',
+      path: '/simulations/earthquake-waves/',
+      tag: '中1 火山と地震',
+      options: [
+        { key: 'run', label: 'はじめの状態', type: 'select', default: '', choices: [['', '地震の前'], ['done', '地震が伝わり終わったあと']] },
+        { key: 'lock', label: '震央・波の速さ・深さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '距離・初期微動継続時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: '2つのゆれ',
+          steps: [
+            { title: '記録を見る', message: '地震を起こして、4地点の地震計の記録をくらべよう。',
+              values: { lock: true, graph: 'hide', answer: 'hide' } },
+            { title: 'グラフ', message: '震源からの距離と、P 波・S 波の到着時刻のグラフをかこう。',
+              values: { run: 'done', graph: 'show', answer: 'hide' } },
+            { title: '距離を求める', message: '初期微動継続時間が 10 秒の地点は、震源から何 km？',
+              values: { run: 'done', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'seismic-scale',
+      title: '震度とマグニチュード',
+      path: '/simulations/seismic-scale/',
+      tag: '中1 火山と地震',
+      options: [
+        { key: 'm', label: 'マグニチュード', type: 'number', default: null },
+        { key: 'm2', label: 'くらべるマグニチュード', type: 'number', default: null },
+        { key: 'lock', label: 'マグニチュードを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'エネルギーの倍率・震度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '震度とマグニチュードのちがい',
+          steps: [
+            { title: '震度', message: '震央から遠くなると、震度はどうなる？',
+              values: { m: 7, answer: 'show' } },
+            { title: 'エネルギー', message: 'M7 の地震は M6 の地震の何倍のエネルギー？　M8 と M6 では？',
+              values: { m: 7, m2: 6, answer: 'hide' } },
+            { title: 'くらべる', message: 'マグニチュードが大きいと、同じ距離での震度はどう変わる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'strata',
+      title: '地層の重なりと柱状図',
+      path: '/simulations/strata/',
+      tag: '中1 地層',
+      options: [
+        { key: 'dir', label: '低くなっていく向き', type: 'select', default: '', choices: [['', 'そのまま'], ['N', '北'], ['S', '南'], ['E', '東'], ['W', '西']] },
+        { key: 'slope', label: '100 m あたりの下がり方（m）', type: 'number', default: null },
+        { key: 'fault', label: '断層のずれ（m）', type: 'number', default: null },
+        { key: 'lock', label: '地層の傾きを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '標高・断面図・傾き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '地層はどちらに傾いている？',
+          steps: [
+            { title: '柱状図を読む', message: '4地点の柱状図から、火山灰の層の上面の標高を求めよう。',
+              values: { dir: 'E', slope: 3, fault: 0, lock: true, answer: 'hide' } },
+            { title: '向きを決める', message: '火山灰の層は、どの向きに低くなっている？',
+              values: { dir: 'S', slope: 4, lock: true, answer: 'hide' } },
+            { title: '断層', message: '断層があると、柱状図はどう変わる？',
+              values: { fault: 6, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

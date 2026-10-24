@@ -216,6 +216,9 @@ simulations/
   decomposers/              分解者と物質の循環（中3）
   volcano/                  火山の形とマグマのねばりけ（中1）
   igneous-rocks/            火成岩のつくり（中1）
+  earthquake-waves/         地震の伝わり方（中1）
+  seismic-scale/            震度とマグニチュード（中1）
+  strata/                   地層の重なりと柱状図（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
