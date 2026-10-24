@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>展開図で考える最短の道のり | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #routes th { font-style: normal; font-family: inherit; font-size: 0.85rem; }
+    #routes tr.best td { background: #fdeee6; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>展開図で考える最短の道のり</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="立体" id="shapeSeg">
+        <button type="button" data-s="box">直方体（A から G へ）</button>
+        <button type="button" data-s="cyl">円柱（ひもを巻く）</button>
+        <button type="button" data-s="cone">円錐（1 周する）</button>
+      </div>
+      <div class="two">
+        <div class="stage"><canvas id="view" aria-label="見取図（ドラッグで回せる）"></canvas></div>
+        <div class="stage"><canvas id="net" aria-label="展開図"></canvas></div>
+      </div>
+      <div class="slider" id="pRow"><span class="name">P</span><input type="range" id="pR" min="0" max="1" step="0.05" data-major="0.25" aria-label="とちゅうで通る点 P の位置"><span class="val" id="pV"></span></div>
+      <div class="stage" style="aspect-ratio: 16 / 6" id="gStage"><canvas id="graph" aria-label="道のりの長さのグラフ"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="params"></div>
+      <div class="panel">
+        <div class="readout" id="len"></div>
+        <div class="table-wrap"><table class="values" id="routes"></table></div>
+      </div>
+      <div class="panel"><p class="note" id="note"></p></div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/solid3d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

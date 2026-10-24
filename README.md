@@ -155,6 +155,9 @@ simulations/
   solid-volume/             柱・錐・球の体積と表面積（中1）
   cone-net/                 円錐の展開図（中1）
   cube-cross-section/       立方体の切断面（中1）
+  shortest-path/            展開図で考える最短の道のり（中1・中3）
+  polyhedra/                正多面体とオイラーの多面体定理（中1）
+  space-lines/              空間の直線と平面の位置関係（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
