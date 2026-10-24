@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金属のイオンへのなりやすさ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    table.grid { border-collapse: collapse; width: 100%; text-align: center; }
+    table.grid th, table.grid td { border: 1px solid var(--line); padding: 6px; font-size: 0.9rem; }
+    table.grid td { cursor: pointer; height: 54px; }
+    table.grid td.sel { outline: 3px solid var(--accent); outline-offset: -3px; }
+    table.grid td.same { background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 6px, #fff 6px, #fff 12px); cursor: default; }
+    .mk { font-size: 1.3rem; font-weight: 700; }
+    .ok { color: #23885b; } .ng { color: #b4471a; }
+    .rank { display: flex; gap: 6px; align-items: center; font-weight: 700; flex-wrap: wrap; }
+    .rank span { padding: 4px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>金属のイオンへのなりやすさ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">マイクロプレート：金属片を水溶液に入れると、金属が出てくる？（ます目を押す）</div>
+      <div class="table-wrap"><table class="grid" id="grid"></table></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="predChk" checked> 予想モード（ます目を押して ○・× をつける）</label>
+        <button class="btn primary" type="button" id="checkBtn">結果を見る</button>
+        <button class="btn" type="button" id="clearBtn">↺</button>
+      </div>
+      <div class="stage" style="aspect-ratio:16/8"><canvas id="scene" aria-label="選んだます目のようす"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <label class="check"><input type="checkbox" id="agChk"> 銀と硝酸銀水溶液も使う</label>
+        <div class="readout" id="detail"></div>
+      </div>
+      <div class="panel">
+        <div class="label">イオンへのなりやすさの順</div>
+        <div class="rank" id="rank"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

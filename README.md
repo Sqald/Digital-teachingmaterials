@@ -197,6 +197,9 @@ simulations/
   inertia/                  慣性の法則と作用・反作用（中3）
   energy-resources/         発電の方法とエネルギーの効率（中3）
   battery-chemistry/        身のまわりの電池（中3）
+  metal-ions/               金属のイオンへのなりやすさ（中3）
+  stomata/                  葉のつくりと気孔（中2）
+  eye-ear/                  目と耳のつくり（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

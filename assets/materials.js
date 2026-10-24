@@ -5203,5 +5203,81 @@
         },
       ],
     },
+    {
+      id: 'metal-ions',
+      title: '金属のイオンへのなりやすさ',
+      path: '/simulations/metal-ions/',
+      tag: '中3 化学変化と電池',
+      options: [
+        { key: 'ag', label: '銀・硝酸銀', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+        { key: 'clear', label: 'ステップのはじめに予想を消す', type: 'bool', default: false },
+        { key: 'lock', label: '金属の種類を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果・順番（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（「結果を見る」で開く）']] },
+      ],
+      samples: [
+        {
+          title: 'イオンになりやすいのはどれ？',
+          steps: [
+            { title: '予想', message: 'どの組み合わせで金属が出てくる？　ます目に ○・× をつけて予想しよう。',
+              values: { ag: 'off', clear: true, answer: 'hide' } },
+            { title: '結果から順番', message: '結果から、イオンへのなりやすさの順番を決めよう。',
+              values: { answer: 'hide' } },
+            { title: '銀も', message: '銀と硝酸銀水溶液も加えると、順番はどうなる？',
+              values: { ag: 'on', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'stomata',
+      title: '葉のつくりと気孔のはたらき',
+      path: '/simulations/stomata/',
+      tag: '中2 植物のつくりとはたらき',
+      options: [
+        { key: 'cond', label: '条件', type: 'select', default: '', choices: [['', 'そのまま'], ['day', '晴れた昼'], ['night', '夜'], ['dry', '土がかわいている'], ['humid', '湿度が高い']] },
+        { key: 'view', label: '見る所', type: 'select', default: '', choices: [['', 'そのまま'], ['section', '葉の断面'], ['surface', '葉の裏の表皮']] },
+        { key: 'labels', label: '名前', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+        { key: 'lock', label: '条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '気孔の開き・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '気孔はいつ開く？',
+          steps: [
+            { title: 'つくり', message: '葉の断面の各部分の名前を言おう。',
+              values: { view: 'section', labels: 'off', cond: 'day' } },
+            { title: '昼と夜', message: '昼と夜で気孔の開き方はどうちがう？',
+              values: { view: 'surface', labels: 'on', cond: 'night', answer: 'hide' } },
+            { title: '水が足りないと', message: '土がかわいていると、気孔はどうなる？　なぜ？',
+              values: { cond: 'dry', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'eye-ear',
+      title: '目と耳のつくり（刺激が伝わる道すじ）',
+      path: '/simulations/eye-ear/',
+      tag: '中2 刺激と反応',
+      options: [
+        { key: 'mode', label: '感覚器官', type: 'select', default: '', choices: [['', 'そのまま'], ['eye', '目'], ['ear', '耳']] },
+        { key: 'labels', label: '名前', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+        { key: 'lock', label: '感覚器官を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '伝わる順（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（並べると開く）']] },
+      ],
+      samples: [
+        {
+          title: '光と音が伝わる道すじ',
+          steps: [
+            { title: '目', message: '光が目に入ってから脳に伝わるまでの順に、ボタンを押そう。',
+              values: { mode: 'eye', labels: 'off', answer: 'hide' } },
+            { title: 'レンズとひとみ', message: '近くを見るとレンズの厚さは？　明るい所でひとみの大きさは？',
+              values: { mode: 'eye', labels: 'on', answer: 'show' } },
+            { title: '耳', message: '音が耳に入ってから脳に伝わる順は？',
+              values: { mode: 'ear', labels: 'off', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
