@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>立体の体積と表面積 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .calc { font-size: 1.1rem; line-height: 1.9; font-family: "Times New Roman", "Hiragino Mincho ProN", serif; }
+    .calc .k { font-family: sans-serif; font-size: 0.8rem; color: var(--ink-soft); font-weight: 700; display: block; line-height: 1.2; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>柱・錐・球の体積と表面積</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="立体" id="shapeSeg">
+        <button type="button" data-s="box">直方体</button>
+        <button type="button" data-s="tri">三角柱</button>
+        <button type="button" data-s="cyl">円柱</button>
+        <button type="button" data-s="pyr">正四角錐</button>
+        <button type="button" data-s="cone">円錐</button>
+        <button type="button" data-s="sphere">球</button>
+      </div>
+      <div class="stage">
+        <canvas id="view" aria-label="立体の図（ドラッグで回せる）"></canvas>
+      </div>
+      <p class="note">図をドラッグすると回せます。点線は見えない辺。</p>
+      <div class="row" id="waterRow">
+        <button class="btn" type="button" id="pourBtn">錐の容器で水を1回入れる</button>
+        <button class="btn" type="button" id="emptyBtn">水をすてる</button>
+        <span id="pourInfo" class="note"></span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="params"></div>
+      <div class="panel">
+        <div class="calc" id="calc"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/solid3d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

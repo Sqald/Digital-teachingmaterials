@@ -15,6 +15,7 @@ assets/stats.js            データの活用・確率で共通の計算（平�
 assets/optics.js           光の教材で共通の計算と描画（反射・屈折・プリズムの光線・角度の弧・鏡）
 assets/expr.js             式を読みとって計算する（関数グラフ電卓など。eval は使わない）
 assets/chem.js             化学で共通の原子量の表・化学式の読みとり・式量
+assets/solid3d.js          立体をかく（ドラッグで回す・見えない辺は点線）
 assets/geom.js             図形の教材で共通の計算と描画（交点・外心などの点・角のしるし・頂点の名前・等しい辺のしるし）
 docs/ROADMAP.md            教材づくりの計画（フェーズ1：約110個、フェーズ2：約400個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
@@ -151,6 +152,9 @@ simulations/
   expression-value/         式の値（中1）
   equation-word/            一次方程式の利用（中1）
   sector-arc/               おうぎ形の弧の長さと面積（中1）
+  solid-volume/             柱・錐・球の体積と表面積（中1）
+  cone-net/                 円錐の展開図（中1）
+  cube-cross-section/       立方体の切断面（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

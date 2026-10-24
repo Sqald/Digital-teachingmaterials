@@ -4039,5 +4039,84 @@
         },
       ],
     },
+    {
+      id: 'solid-volume',
+      title: '柱・錐・球の体積と表面積',
+      path: '/simulations/solid-volume/',
+      tag: '中1 空間図形',
+      options: [
+        { key: 'shape', label: '立体', type: 'select', default: '', choices: [['', 'そのまま'], ['box', '直方体'], ['tri', '三角柱'], ['cyl', '円柱'], ['pyr', '正四角錐'], ['cone', '円錐'], ['sphere', '球']] },
+        { key: 'shapeLock', label: '立体を変えられないようにする', type: 'bool', default: false },
+        { key: 'r', label: '半径 r', type: 'number', default: null },
+        { key: 'a', label: '辺 a', type: 'number', default: null },
+        { key: 'b', label: '辺 b', type: 'number', default: null },
+        { key: 'h', label: '高さ h', type: 'number', default: null },
+        { key: 'valLock', label: '寸法を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '体積・表面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '錐の体積は柱の何分の1？',
+          steps: [
+            { title: '円柱', message: '底面の半径 3 cm、高さ 5 cm の円柱の体積と表面積は？',
+              values: { shape: 'cyl', r: 3, h: 5, answer: 'hide' } },
+            { title: '円錐に水', message: '同じ底面・高さの円錐の容器で水を入れると、何回で円柱がいっぱいになる？',
+              values: { shape: 'cone', r: 3, h: 5, shapeLock: true, answer: 'hide' } },
+            { title: '球', message: '半径 3 cm の球の体積と表面積を求めよう。',
+              values: { shape: 'sphere', r: 3, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cone-net',
+      title: '円錐の展開図',
+      path: '/simulations/cone-net/',
+      tag: '中1 空間図形',
+      options: [
+        { key: 'r', label: '底面の半径 r', type: 'number', default: null },
+        { key: 'l', label: '母線の長さ ℓ', type: 'number', default: null },
+        { key: 'valLock', label: '長さを変えられないようにする', type: 'bool', default: false },
+        { key: 'start', label: 'はじめの形', type: 'select', default: '', choices: [['', 'そのまま'], ['net', '展開図'], ['cone', '組み立てた円錐']] },
+        { key: 'answer', label: '中心角・側面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'おうぎ形の中心角を求める',
+          steps: [
+            { title: '組み立てる', message: '展開図を組み立てよう。おうぎ形の弧は、円錐のどこになる？',
+              values: { r: 3, l: 8, start: 'net', valLock: true, answer: 'hide' } },
+            { title: '中心角', message: '母線 8 cm、底面の半径 3 cm のとき、おうぎ形の中心角は？',
+              values: { r: 3, l: 8, start: 'net', answer: 'hide' } },
+            { title: '関係を調べる', message: 'r と ℓ を変えて、中心角 ＝ 360° × r/ℓ になっているか確かめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cube-cross-section',
+      title: '立方体の切断面',
+      path: '/simulations/cube-cross-section/',
+      tag: '中1 空間図形',
+      options: [
+        { key: 'ex', label: '切り方の例', type: 'select', default: '', choices: [['', 'そのまま'], ['0', '正三角形'], ['1', '三角形（辺の途中）'], ['2', '長方形'], ['3', '正方形'], ['4', 'ひし形'], ['5', '等脚台形'], ['6', '五角形'], ['7', '正六角形']] },
+        { key: 'lock', label: '点を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '切り口（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想させる）']] },
+      ],
+      samples: [
+        {
+          title: '切り口はどんな形？',
+          steps: [
+            { title: '予想', message: '3 つの点を通る平面で切ると、切り口はどんな形？　見取図にかきこもう。',
+              values: { ex: '1', lock: true, answer: 'hide' } },
+            { title: '確かめる', message: '切り口を見て確かめよう。切り口の辺は、立方体のどの面にある？',
+              values: { ex: '1', answer: 'show' } },
+            { title: '六角形', message: '点を動かして、五角形・六角形をつくろう。正六角形になるのは？',
+              values: { ex: '6', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
