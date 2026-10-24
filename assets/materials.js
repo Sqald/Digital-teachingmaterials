@@ -3867,5 +3867,92 @@
         },
       ],
     },
+    {
+      id: 'vector-calculator',
+      title: 'ベクトル・行列の計算機',
+      path: '/simulations/vector-calculator/',
+      tag: '計算ツール ベクトル',
+      options: [
+        { key: 'mode', label: '計算の種類', type: 'select', default: '', choices: [['', 'そのまま'], ['2d', '平面ベクトル'], ['3d', '空間ベクトル'], ['mat', '行列と一次変換']] },
+        { key: 'modeLock', label: '種類を変えられないようにする', type: 'bool', default: false },
+        { key: 'a1', label: 'a の第1成分（行列のときは x）', type: 'number', default: null },
+        { key: 'a2', label: 'a の第2成分', type: 'number', default: null },
+        { key: 'a3', label: 'a の第3成分', type: 'number', default: null },
+        { key: 'b1', label: 'b の第1成分', type: 'number', default: null },
+        { key: 'b2', label: 'b の第2成分', type: 'number', default: null },
+        { key: 'b3', label: 'b の第3成分', type: 'number', default: null },
+        { key: 'mat', label: '行列の例', type: 'select', default: '', choices: [['', 'そのまま'], ['0', '2倍に拡大'], ['1', 'x 軸に関して対称移動'], ['2', 'y＝x に関して対称移動'], ['3', '90° 回転'], ['4', '45° 回転'], ['5', 'せん断'], ['6', 'x 軸への正射影'], ['7', '逆行列がない']] },
+        { key: 'valLock', label: '成分を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '計算の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '内積となす角',
+          steps: [
+            { title: '成分で計算', message: 'a＝(3, 1)、b＝(1, 3) の内積と、なす角を求めよう。',
+              values: { mode: '2d', a1: 3, a2: 1, b1: 1, b2: 3, modeLock: true, answer: 'hide' } },
+            { title: '垂直になるとき', message: 'b の矢印の先を動かして、内積が 0 になる所を探そう。そのとき角は？',
+              values: { mode: '2d', answer: 'show' } },
+            { title: '空間ベクトル', message: 'a＝(3, 1, 2)、b＝(1, 3, −1) の内積と、2つがつくる平行四辺形の面積は？',
+              values: { mode: '3d', a1: 3, a2: 1, a3: 2, b1: 1, b2: 3, b3: -1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'prime-factorization',
+      title: '素因数分解と約数',
+      path: '/simulations/prime-factorization/',
+      tag: '中1 数と式',
+      options: [
+        { key: 'n', label: '素因数分解する数', type: 'number', default: null },
+        { key: 'nLock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'method', label: '分け方', type: 'select', default: '', choices: [['', 'そのまま'], ['tree', '因数の木'], ['ladder', 'わり算（はしご）']] },
+        { key: 'auto', label: 'はじめから全部分けておく', type: 'bool', default: false },
+        { key: 'answer', label: '約数・平方数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '素因数分解はひと通り',
+          steps: [
+            { title: '因数の木', message: '360 を因数の木で素数になるまで分けよう。',
+              values: { n: 360, method: 'tree', nLock: true, answer: 'hide' } },
+            { title: 'ちがう分け方', message: 'となりの人とちがう素数から分けてみよう。最後の素数の組は同じ？',
+              values: { n: 360, method: 'tree', nLock: true, answer: 'hide' } },
+            { title: '約数の個数', message: '約数の表を見て、約数の個数が指数からわかる理由を考えよう。',
+              values: { n: 360, auto: true, answer: 'show' } },
+            { title: '平方数', message: '180 にいくつをかけると、ある数の2乗になる？',
+              values: { n: 180, method: 'ladder', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sieve-primes',
+      title: 'エラトステネスのふるいと素数',
+      path: '/simulations/sieve-primes/',
+      tag: '中1 数と式',
+      options: [
+        { key: 'N', label: 'どこまで調べるか（20〜400）', type: 'number', default: null },
+        { key: 'nLock', label: 'N を変えられないようにする', type: 'bool', default: false },
+        { key: 'cols', label: '1行に並べる数', type: 'number', default: null },
+        { key: 'mode', label: 'モード', type: 'select', default: '', choices: [['', 'そのまま'], ['sieve', 'ふるう'], ['guess', '素数を予想して押す（予想を消して始める）']] },
+        { key: 'auto', label: 'はじめから最後までふるっておく', type: 'bool', default: false },
+        { key: 'answer', label: '素数の個数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（ふるい終わるまで）']] },
+      ],
+      samples: [
+        {
+          title: '素数をふるい出す',
+          steps: [
+            { title: '予想', message: '1〜100 の中で、素数だと思う数を押そう。いくつある？',
+              values: { N: 100, cols: 10, mode: 'guess', nLock: true, answer: 'hide' } },
+            { title: 'ふるう', message: '2、3、5、7 の倍数を順に消そう。どこまで消せば終わる？',
+              values: { N: 100, cols: 10, answer: 'hide' } },
+            { title: '並び方', message: '1行を 6 個にすると、素数はどの列に並ぶ？',
+              values: { N: 200, cols: 6, auto: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>素因数分解と約数 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .big { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 700; text-align: center; font-family: "Times New Roman", serif; min-height: 1.5em; }
+    .primes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .primes button { min-width: 3em; }
+    .msg { min-height: 1.3em; font-weight: 700; color: #b4471a; }
+    .msg.ok { color: #23885b; }
+    #divTable th, #divTable td { min-width: 2.6em; }
+    #divTable td.on { background: var(--accent-soft); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>素因数分解と約数</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="分け方" id="methodSeg">
+        <button type="button" data-m="tree">因数の木</button>
+        <button type="button" data-m="ladder">わり算（はしご）</button>
+      </div>
+      <div class="stage" style="aspect-ratio: 16 / 10">
+        <canvas id="plane" aria-label="素因数分解の図"></canvas>
+      </div>
+      <div class="label" id="pickLabel">まだ分けられる数（赤い丸）を押してから、わる素数を選ぶ</div>
+      <div class="primes" id="primes"></div>
+      <div class="msg" id="msg"></div>
+      <div class="big" id="result"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">数</span><input type="range" id="nRange" min="2" max="1000" step="1" data-int data-snap="12,24,36,48,60,72,84,90,96,100,120,144,180,210,240,360,420,480,500,540,600,720,840,900,960" aria-label="素因数分解する数"><span class="val" id="nVal"></span></div>
+        <div class="row">
+          <button class="btn" type="button" id="randBtn">🎲 数を変える</button>
+          <button class="btn" type="button" id="autoBtn">全部分ける</button>
+          <button class="btn" type="button" id="resetBtn">↺ やり直す</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label">約数の表（素因数の組み合わせ）</div>
+        <div class="table-wrap"><table class="values" id="divTable"></table></div>
+        <div class="readout" id="divInfo"></div>
+      </div>
+      <div class="panel">
+        <div class="label">平方数にするには</div>
+        <div class="readout" id="square"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

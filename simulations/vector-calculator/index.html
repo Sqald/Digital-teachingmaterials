@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ベクトル・行列の計算機 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    #res th { font-style: normal; font-family: inherit; font-size: 0.85rem; text-align: left; padding-left: 8px; }
+    #res td { text-align: left; padding-left: 8px; font-family: "Times New Roman", serif; font-size: 1.05rem; }
+    .grp { font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ベクトル・行列の計算機</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="計算の種類" id="modeSeg">
+        <button type="button" data-m="2d">平面ベクトル</button>
+        <button type="button" data-m="3d">空間ベクトル</button>
+        <button type="button" data-m="mat">行列と一次変換</button>
+      </div>
+      <div class="stage">
+        <canvas id="plane" aria-label="ベクトルの図"></canvas>
+      </div>
+      <p class="note" id="hint"></p>
+      <div class="row" id="showRow">
+        <label class="check"><input type="checkbox" id="sumChk" checked> a ＋ b</label>
+        <label class="check"><input type="checkbox" id="difChk"> a − b</label>
+        <label class="check"><input type="checkbox" id="kChk"> ka</label>
+        <label class="check"><input type="checkbox" id="projChk"> 正射影</label>
+        <label class="check" id="crossRow"><input type="checkbox" id="crossChk" checked> 外積 a × b</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="vecPanel">
+        <div class="grp" style="color:#1f7ad1">ベクトル a</div>
+        <div class="slider"><span class="name">a₁</span><input type="range" id="ax" min="-10" max="10" step="1" aria-label="a の x 成分"><span class="val" id="axV"></span></div>
+        <div class="slider"><span class="name">a₂</span><input type="range" id="ay" min="-10" max="10" step="1" aria-label="a の y 成分"><span class="val" id="ayV"></span></div>
+        <div class="slider" id="azRow"><span class="name">a₃</span><input type="range" id="az" min="-10" max="10" step="1" aria-label="a の z 成分"><span class="val" id="azV"></span></div>
+        <div class="grp" style="color:#d0402b">ベクトル b</div>
+        <div class="slider"><span class="name">b₁</span><input type="range" id="bx" min="-10" max="10" step="1" aria-label="b の x 成分"><span class="val" id="bxV"></span></div>
+        <div class="slider"><span class="name">b₂</span><input type="range" id="by" min="-10" max="10" step="1" aria-label="b の y 成分"><span class="val" id="byV"></span></div>
+        <div class="slider" id="bzRow"><span class="name">b₃</span><input type="range" id="bz" min="-10" max="10" step="1" aria-label="b の z 成分"><span class="val" id="bzV"></span></div>
+        <div class="slider" id="kRow"><span class="name">k</span><input type="range" id="k" min="-3" max="3" step="0.5" aria-label="実数 k"><span class="val" id="kV"></span></div>
+      </div>
+      <div class="panel" id="matPanel">
+        <div class="grp">行列 A ＝ (p q ／ r s)</div>
+        <div class="slider"><span class="name">p</span><input type="range" id="mp" min="-3" max="3" step="0.5" aria-label="行列の p"><span class="val" id="mpV"></span></div>
+        <div class="slider"><span class="name">q</span><input type="range" id="mq" min="-3" max="3" step="0.5" aria-label="行列の q"><span class="val" id="mqV"></span></div>
+        <div class="slider"><span class="name">r</span><input type="range" id="mr" min="-3" max="3" step="0.5" aria-label="行列の r"><span class="val" id="mrV"></span></div>
+        <div class="slider"><span class="name">s</span><input type="range" id="ms" min="-3" max="3" step="0.5" aria-label="行列の s"><span class="val" id="msV"></span></div>
+        <select id="matSel" aria-label="行列の例"><option value="">― 例 ―</option></select>
+      </div>
+      <div class="panel">
+        <div class="table-wrap"><table class="values" id="res"></table></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

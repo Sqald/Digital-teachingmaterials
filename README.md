@@ -145,6 +145,9 @@ simulations/
   circuit-calculator/       回路の計算機（計算ツール）
   physics-constants/        物理の公式電卓（計算ツール）
   number-calculator/        整数の計算機（計算ツール）
+  vector-calculator/        ベクトル・行列の計算機（計算ツール）
+  prime-factorization/      素因数分解と約数（中1）
+  sieve-primes/             エラトステネスのふるいと素数（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
