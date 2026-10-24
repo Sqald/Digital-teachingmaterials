@@ -3522,5 +3522,64 @@
         },
       ],
     },
+    {
+      id: 'half-life',
+      title: '放射性崩壊と半減期',
+      path: '/simulations/half-life/',
+      tag: '物理 原子核',
+      options: [
+        { key: 'nuc', label: '放射性同位体', type: 'select', default: '', choices: [['', 'そのまま'], ['c14', '炭素 14'], ['i131', 'ヨウ素 131'], ['rn222', 'ラドン 222'], ['co60', 'コバルト 60']] },
+        { key: 'nucLock', label: '同位体を変えられないようにする', type: 'bool', default: false },
+        { key: 'N', label: 'はじめの原子核の数', type: 'select', default: '', choices: [['', 'そのまま'], ['100', '100 個'], ['400', '400 個'], ['1600', '1600 個']] },
+        { key: 'NLock', label: '原子核の数を変えられないようにする', type: 'bool', default: false },
+        { key: 'pct', label: '年代測定：炭素 14 の割合〔％〕', type: 'number', default: null },
+        { key: 'reset', label: 'ステップのはじめに前の結果を消す', type: 'bool', default: false },
+        { key: 'answer', label: '式の値・年代（答え）と 1/2 の線', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: '残っている数のグラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '半減期と年代測定',
+          steps: [
+            { title: '崩壊を予想', message: '原子核はいつ崩壊する？　残っている数はどのように減っていく？　グラフを予想しよう。',
+              values: { nuc: 'c14', N: '400', reset: true, predict: 'start', answer: 'hide' } },
+            { title: '半減期', message: '半減期ごとに、残っている数はどうなっている？　もう一度やると同じになる？',
+              values: { nuc: 'c14', N: '400', answer: 'show' } },
+            { title: '数を変える', message: '原子核の数が少ないとき・多いときで、グラフのなめらかさはどうちがう？',
+              values: { N: '100', reset: true, answer: 'show' } },
+            { title: '年代測定', message: '炭素 14 の割合が 25％ になった木片は、何年前のもの？',
+              values: { nuc: 'c14', N: '1600', pct: 25, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'isomers',
+      title: '有機化合物の構造と異性体',
+      path: '/simulations/isomers/',
+      tag: '化学 有機化合物',
+      options: [
+        { key: 'f', label: '分子式', type: 'select', default: '', choices: [['', 'そのまま'], ['C4H10', 'C₄H₁₀'], ['C5H12', 'C₅H₁₂'], ['C6H14', 'C₆H₁₄'], ['C2H6O', 'C₂H₆O'], ['C3H8O', 'C₃H₈O'], ['C4H10O', 'C₄H₁₀O'], ['C4H8', 'C₄H₈'], ['C3H6Cl2', 'C₃H₆Cl₂']] },
+        { key: 'fLock', label: '分子式を変えられないようにする', type: 'bool', default: false },
+        { key: 'reset', label: 'ステップのはじめに見つけた異性体を消す', type: 'bool', default: false },
+        { key: 'answer', label: '異性体の数・まだ見つけていない名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '構造異性体を数える',
+          steps: [
+            { title: 'ブタン', message: 'C₄H₁₀ の分子を組み立てよう。ちがう構造はいくつある？',
+              values: { f: 'C4H10', fLock: true, reset: true, answer: 'hide' } },
+            { title: 'ペンタン', message: 'C₅H₁₂ ではいくつ？　曲げてかいた鎖は、同じ分子かな？',
+              values: { f: 'C5H12', fLock: true, reset: true, answer: 'hide' } },
+            { title: 'アルコールとエーテル', message: 'C₂H₆O・C₃H₈O を組み立てよう。O をどこに入れられる？',
+              values: { f: 'C3H8O', reset: true, answer: 'hide' } },
+            { title: '答え合わせ', message: 'C₄H₁₀O は全部でいくつ？　見つけていないものは？',
+              values: { f: 'C4H10O', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

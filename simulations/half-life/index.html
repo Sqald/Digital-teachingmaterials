@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>放射性崩壊と半減期 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>放射性崩壊と半減期</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 8">
+        <canvas id="nuclei" aria-label="原子核の集まり"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 時間を進める</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめにもどす</button>
+        <button class="btn" type="button" id="againBtn">もう一度（前の結果をのこす）</button>
+      </div>
+      <div class="label">残っている原子核の数（うすい線は前の結果）</div>
+      <div class="stage" id="graphStage" style="aspect-ratio: 16 / 7">
+        <canvas id="graph" aria-label="残っている原子核の数と時間のグラフ"></canvas>
+        <div class="stage-cover">グラフは隠してあります</div>
+      </div>
+      <span id="predictTools" class="row">
+        <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+        <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+      </span>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">放射性同位体</div>
+        <select id="nucSel" aria-label="放射性同位体">
+          <option value="c14">炭素 14（β 崩壊）</option>
+          <option value="i131">ヨウ素 131（β 崩壊）</option>
+          <option value="rn222">ラドン 222（α 崩壊）</option>
+          <option value="co60">コバルト 60（β 崩壊）</option>
+        </select>
+        <div class="label">はじめの原子核の数</div>
+        <div class="seg" role="group" aria-label="原子核の数" id="NSeg">
+          <button type="button" data-n="100">100 個</button>
+          <button type="button" data-n="400">400 個</button>
+          <button type="button" data-n="1600">1600 個</button>
+        </div>
+        <div class="label">時間の進み方</div>
+        <div class="seg" role="group" aria-label="時間の進み方" id="speedSeg">
+          <button type="button" data-s="6">ゆっくり</button>
+          <button type="button" data-s="3">ふつう</button>
+          <button type="button" data-s="1">はやい</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note">1 つ 1 つの原子核がいつ崩壊するかは決まっていない（どの瞬間も同じ確率）。たくさん集まると、半減期ごとに半分になる。</p>
+      </div>
+      <div class="panel">
+        <div class="label">年代測定（炭素 14）</div>
+        <div class="slider"><span class="name">%</span><input type="range" id="pctRange" min="1" max="99" step="1" aria-label="炭素 14 の残っている割合"><span class="val" id="pctVal"></span></div>
+        <div class="readout" id="dating"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -132,6 +132,8 @@ simulations/
   reaction-rate/           反応速度・濃度・温度・触媒（化学）
   equilibrium/             化学平衡とルシャトリエの原理（化学）
   electrolysis/            電気分解とファラデーの法則（化学）
+  half-life/               放射性崩壊と半減期（物理）
+  isomers/                 有機化合物の構造と異性体（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
