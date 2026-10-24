@@ -167,6 +167,9 @@ simulations/
   probability-tree/         樹形図で求める確率（中2）
   midpoint-theorem/         中点連結定理（中3）
   parallel-ratio/           平行線と線分の比（中3）
+  angle-bisector/           角の二等分線と線分の比（中3）
+  circle-tangent/           円の外の点からひいた接線（中3）
+  concyclic/                4点が同じ円周上にある条件（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -4444,5 +4444,79 @@
         },
       ],
     },
+    {
+      id: 'angle-bisector',
+      title: '角の二等分線と線分の比',
+      path: '/simulations/angle-bisector/',
+      tag: '中3 図形と相似',
+      options: [
+        { key: 'aux', label: '補助線', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'ひく'], ['off', 'ひかない']] },
+        { key: 'ext', label: '外角の二等分線', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'ひく'], ['off', 'ひかない']] },
+        { key: 'lock', label: '三角形の形を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'BD・DC と比（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '角の二等分線が分ける比',
+          steps: [
+            { title: '予想', message: 'AB＝5、AC＝7.5 のとき、∠A の二等分線は BC をどんな比に分ける？',
+              values: { aux: 'off', ext: 'off', answer: 'hide' } },
+            { title: '確かめる', message: '形を変えても、BD：DC ＝ AB：AC になっている？',
+              values: { answer: 'show' } },
+            { title: '理由', message: 'C を通り AD に平行な直線をひいて、理由を説明しよう。',
+              values: { aux: 'on', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'circle-tangent',
+      title: '円の外の点からひいた接線',
+      path: '/simulations/circle-tangent/',
+      tag: '中3 円',
+      options: [
+        { key: 'r', label: '半径', type: 'number', default: null },
+        { key: 'construct', label: '作図', type: 'select', default: 'all', choices: [['all', 'はじめから全部かく'], ['step', '1手順ずつ（はじめは何もかかない）']] },
+        { key: 'lock', label: '点 P と半径を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '接線の長さ・本数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '接線の作図と長さ',
+          steps: [
+            { title: '作図', message: '円の外の点 P から接線をひくには？　1手順ずつ進めよう。',
+              values: { construct: 'step', lock: true, answer: 'hide' } },
+            { title: '接線の長さ', message: '2本の接線の長さ PA と PB をくらべよう。なぜ等しい？',
+              values: { construct: 'all', answer: 'hide' } },
+            { title: '計算', message: 'OP と半径から、接線の長さを三平方の定理で求めよう。',
+              values: { construct: 'all', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'concyclic',
+      title: '4点が同じ円周上にある条件',
+      path: '/simulations/concyclic/',
+      tag: '中3 円',
+      options: [
+        { key: 'mode', label: '条件', type: 'select', default: '', choices: [['', 'そのまま'], ['angle', '円周角が等しい'], ['quad', '四角形の対角の和（高校）']] },
+        { key: 'lock', label: '点 A・B・C と条件を変えられないようにする（D は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '円と判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '円周角の定理の逆',
+          steps: [
+            { title: '予想', message: '∠ACB ＝ ∠ADB になるように D を動かそう。そのとき D はどこにある？',
+              values: { mode: 'angle', lock: true, answer: 'hide' } },
+            { title: '確かめる', message: 'D が円の内側・外側のとき、∠ADB はどうなる？',
+              values: { mode: 'angle', answer: 'show' } },
+            { title: '四角形', message: '円に内接する四角形の対角の和を調べよう。',
+              values: { mode: 'quad', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
