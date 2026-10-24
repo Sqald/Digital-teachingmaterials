@@ -161,6 +161,9 @@ simulations/
   cumulative-frequency/     相対度数と累積度数（中1）
   linear-apps/              一次関数の利用（中2）
   linear-equation-graph/    二元一次方程式のグラフ（中2）
+  isosceles-proof/          二等辺三角形の性質と証明（中2）
+  parallelogram/            平行四辺形の性質と条件（中2）
+  quadrilaterals/           特別な四角形の関係（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

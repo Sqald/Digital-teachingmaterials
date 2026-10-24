@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>特別な四角形の関係 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6.4em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.95rem; }
+    .venn { aspect-ratio: 16 / 10; }
+    table.values td.cur, table.values th.cur { background: var(--accent-soft); font-weight: 700; }
+    table.values th { font-style: normal; font-family: inherit; font-size: 0.85rem; }
+    table.values td { font-size: 0.9rem; }
+    .goal { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>特別な四角形の関係（対角線で調べる）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="対角線で決まる四角形"></canvas></div>
+      <div class="formula" id="name" style="font-family:inherit"></div>
+      <div class="stage venn"><canvas id="venn" aria-label="四角形の関係の図"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">対角線 AC・BD の決め方</div>
+        <div class="slider"><span class="name">AC の長さ</span><input type="range" id="pR" min="2" max="10" step="0.5" aria-label="対角線 AC の長さ"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">BD の長さ</span><input type="range" id="qR" min="2" max="10" step="0.5" aria-label="対角線 BD の長さ"><span class="val" id="qV"></span></div>
+        <div class="slider"><span class="name">交わる角</span><input type="range" id="thR" min="20" max="160" step="5" data-snap="90" aria-label="対角線の交わる角"><span class="val" id="thV"></span></div>
+        <div class="slider"><span class="name">AO：AC</span><input type="range" id="sR" min="0.1" max="0.9" step="0.05" data-snap="0.5" aria-label="AC を分ける位置"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">BO：BD</span><input type="range" id="tR" min="0.1" max="0.9" step="0.05" data-snap="0.5" aria-label="BD を分ける位置"><span class="val" id="tV"></span></div>
+        <p class="note">BD の長さは AC と同じ長さで、BO：BD は AO：AC と同じ値（または 1 から引いた値）でもピタッと止まります。</p>
+      </div>
+      <div class="panel">
+        <div class="label">つくってみよう</div>
+        <div class="row" id="goalRow"></div>
+        <div class="readout goal" id="goalRes"></div>
+      </div>
+      <div class="panel">
+        <div class="label">対角線の性質</div>
+        <div class="table-wrap"><table class="values" id="tbl"></table></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/geom.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

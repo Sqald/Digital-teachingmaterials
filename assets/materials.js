@@ -4289,5 +4289,81 @@
         },
       ],
     },
+    {
+      id: 'isosceles-proof',
+      title: '二等辺三角形の性質と証明',
+      path: '/simulations/isosceles-proof/',
+      tag: '中2 図形の合同',
+      options: [
+        { key: 'mode', label: '動かし方', type: 'select', default: '', choices: [['', 'そのまま'], ['iso', 'AB＝AC のまま'], ['free', '自由に動かす（逆を調べる）']] },
+        { key: 'apex', label: '頂角 ∠A', type: 'number', default: null, unit: '°' },
+        { key: 'lock', label: '形と動かし方を変えられないようにする', type: 'bool', default: false },
+        { key: 'proof', label: '証明', type: 'select', default: 'step', choices: [['step', '1行ずつ開く（はじめは隠す）'], ['all', 'はじめから全部見せる'], ['none', '証明を見せない']] },
+        { key: 'answer', label: '底角の大きさ・BD・CD（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '底角が等しいことを証明しよう',
+          steps: [
+            { title: '調べよう', message: 'AB＝AC の三角形の形を変えて、∠B と ∠C の大きさをくらべよう。',
+              values: { mode: 'iso', proof: 'none', answer: 'hide' } },
+            { title: '証明', message: '頂角の二等分線 AD をひいて、2つの三角形が合同になることを使って証明しよう。',
+              values: { mode: 'iso', lock: true, proof: 'step' } },
+            { title: '逆は？', message: '∠B＝∠C の三角形は、二等辺三角形といえる？',
+              values: { mode: 'free', proof: 'none', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'parallelogram',
+      title: '平行四辺形の性質と条件',
+      path: '/simulations/parallelogram/',
+      tag: '中2 図形の合同',
+      options: [
+        { key: 'shape', label: 'はじめの形', type: 'select', default: '', choices: [['', 'そのまま'], ['para', '平行四辺形'], ['rect', '長方形'], ['trap', '台形'], ['isotrap', '等脚台形'], ['kite', 'たこ形'], ['free', 'ふつうの四角形']] },
+        { key: 'mode', label: '動かし方', type: 'select', default: '', choices: [['', 'そのまま'], ['para', '平行四辺形のまま'], ['free', '4つの頂点を自由に']] },
+        { key: 'lock', label: '形と動かし方を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '長さ・角・条件の○×（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く・予想させる）']] },
+      ],
+      samples: [
+        {
+          title: '平行四辺形の性質と条件',
+          steps: [
+            { title: '性質', message: '平行四辺形の頂点を動かして、いつも成り立つことを見つけよう。',
+              values: { shape: 'para', mode: 'para' } },
+            { title: 'これは平行四辺形？', message: '1組の対辺が平行で、もう1組の対辺が等しい四角形は平行四辺形？　予想しよう。',
+              values: { shape: 'isotrap', lock: true, answer: 'hide' } },
+            { title: '条件を確かめる', message: '頂点を動かして、5つの条件のどれか1つが成り立つと平行四辺形になることを確かめよう。',
+              values: { shape: 'free', mode: 'free', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'quadrilaterals',
+      title: '特別な四角形の関係（対角線で調べる）',
+      path: '/simulations/quadrilaterals/',
+      tag: '中2 図形の合同',
+      options: [
+        { key: 'shape', label: 'はじめの形', type: 'select', default: '', choices: [['', 'そのまま'], ['quad', 'ふつうの四角形'], ['trap', '台形'], ['para', '平行四辺形'], ['rect', '長方形'], ['rhom', 'ひし形'], ['sq', '正方形']] },
+        { key: 'goal', label: 'つくる形（課題）', type: 'select', default: '', choices: [['', 'なし'], ['sq', '正方形'], ['rect', '長方形'], ['rhom', 'ひし形'], ['para', '平行四辺形'], ['trap', '台形']] },
+        { key: 'lock', label: '対角線を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '形の名前・関係の図・表（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '対角線から四角形を分類しよう',
+          steps: [
+            { title: 'ひし形をつくろう', message: '対角線をどうすればひし形になる？',
+              values: { shape: 'para', goal: 'rhom', answer: 'hide' } },
+            { title: '長方形・正方形', message: '長方形、正方形になる対角線の条件は？',
+              values: { goal: 'sq', answer: 'hide' } },
+            { title: '関係の図', message: '正方形は長方形でもあり、ひし形でもある。図で関係をまとめよう。',
+              values: { shape: 'sq', goal: '', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
