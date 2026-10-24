@@ -170,6 +170,9 @@ simulations/
   angle-bisector/           角の二等分線と線分の比（中3）
   circle-tangent/           円の外の点からひいた接線（中3）
   concyclic/                4点が同じ円周上にある条件（中3）
+  pythagoras-apps/          三平方の定理の利用（中3）
+  parabola-line/            放物線と直線（中3）
+  step-functions/           いろいろな関数・料金のグラフ（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

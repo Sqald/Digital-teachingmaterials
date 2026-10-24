@@ -4518,5 +4518,82 @@
         },
       ],
     },
+    {
+      id: 'pythagoras-apps',
+      title: '三平方の定理の利用（空間・座標・円）',
+      path: '/simulations/pythagoras-apps/',
+      tag: '中3 三平方の定理',
+      options: [
+        { key: 'scene', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['box', '直方体の対角線'], ['cone', '円錐の高さ'], ['pyr', '正四角錐の高さ'], ['coord', '2点間の距離'], ['chord', '円の弦']] },
+        { key: 'lock', label: '場面と寸法を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '計算と答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（1行ずつ押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '空間の中の直角三角形',
+          steps: [
+            { title: '直方体の対角線', message: '縦3、横4、高さ12 の直方体の対角線 AG の長さは？　どの直角三角形を使う？',
+              values: { scene: 'box', lock: true, answer: 'hide' } },
+            { title: '円錐の高さ', message: '母線と底面の半径から、円錐の高さと体積を求めよう。',
+              values: { scene: 'cone', answer: 'hide' } },
+            { title: '2点間の距離', message: '座標平面上の2点の距離は？　直角三角形をつくって求めよう。',
+              values: { scene: 'coord', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'parabola-line',
+      title: '放物線と直線（交点と三角形の面積）',
+      path: '/simulations/parabola-line/',
+      tag: '中3 関数 y＝ax²',
+      options: [
+        { key: 'a', label: '比例定数 a', type: 'number', default: null },
+        { key: 'p', label: 'A の x 座標', type: 'number', default: null },
+        { key: 'q', label: 'B の x 座標', type: 'number', default: null },
+        { key: 'extra', label: '発展', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'なし'], ['half', '面積を2等分する直線'], ['eq', '等積変形（△PAB）']] },
+        { key: 'lock', label: 'a と A・B を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '直線の式・面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '△OAB の面積',
+          steps: [
+            { title: '直線の式', message: 'y＝½x² 上の点 A（x＝−2）、B（x＝4）を通る直線の式は？',
+              values: { a: 0.5, p: -2, q: 4, extra: 'none', lock: true, answer: 'hide' } },
+            { title: '面積', message: 'y 軸で2つに分けて、△OAB の面積を求めよう。',
+              values: { a: 0.5, p: -2, q: 4, answer: 'hide' } },
+            { title: '面積を2等分', message: '原点を通り、△OAB の面積を2等分する直線の式は？',
+              values: { extra: 'half', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'step-functions',
+      title: 'いろいろな関数（料金のグラフ）',
+      path: '/simulations/step-functions/',
+      tag: '中3 関数',
+      options: [
+        { key: 'scene', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['parking', '駐車場'], ['taxi', 'タクシー'], ['post', '郵便'], ['floor', '切り捨て（ガウス記号）']] },
+        { key: 'lock', label: '場面と料金の決まりを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '料金・表（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '駐車料金のグラフ',
+          steps: [
+            { title: '表をつくる', message: '60 分まで 300 円、その後 30 分ごとに 100 円。60 分、61 分、90 分、91 分の料金は？',
+              values: { scene: 'parking', lock: true, graph: 'hide', predict: 'off', answer: 'hide' } },
+            { title: 'グラフを予想', message: 'グラフをかいてみよう。端の点はふくむ？ふくまない？',
+              values: { scene: 'parking', lock: true, graph: 'hide', predict: 'start', answer: 'show' } },
+            { title: '確かめる', message: 'グラフを見て確かめよう。料金の決まりを変えるとどうなる？',
+              values: { scene: 'parking', graph: 'show', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
