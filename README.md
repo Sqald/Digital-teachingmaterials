@@ -176,6 +176,9 @@ simulations/
   rational-irrational/      有理数と無理数（中3）
   number-patterns/          文字式で説明する（中2）
   reflection-path/          対称移動と最短経路（中1）
+  similar-conditions/       三角形の相似条件（中3）
+  expanding-formulas/       乗法公式と面積図（中3）
+  quadratic-word/           二次方程式の利用（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

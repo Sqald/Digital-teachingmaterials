@@ -4673,5 +4673,84 @@
         },
       ],
     },
+    {
+      id: 'similar-conditions',
+      title: '三角形の相似条件',
+      path: '/simulations/similar-conditions/',
+      tag: '中3 図形と相似',
+      options: [
+        { key: 'k', label: '相似比 k', type: 'number', default: null },
+        { key: 'dev', label: '形のくずし方', type: 'select', default: '', choices: [['', 'そのまま'], ['angle:0', 'くずさない'], ['angle:20', '∠E を 20° 変える'], ['side:20', 'EF を 20% 長くする']] },
+        { key: 'lock', label: '△ABC の形・相似比・くずし方を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '△DEF の値・条件の○×（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '三角形が相似になる条件',
+          steps: [
+            { title: '相似な三角形', message: '△DEF は △ABC を 1.5 倍にした三角形。辺の比と角を調べよう。',
+              values: { k: 1.5, dev: 'angle:0', answer: 'show' } },
+            { title: 'これは相似？', message: '2組の辺の比は等しいけれど、間の角がちがうと？',
+              values: { k: 1.5, dev: 'angle:20', lock: true, answer: 'hide' } },
+            { title: '条件をまとめる', message: 'どの条件が1つ成り立てば相似といえる？　くずし方を変えて調べよう。',
+              values: { dev: 'side:20', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'expanding-formulas',
+      title: '乗法公式（面積図と式）',
+      path: '/simulations/expanding-formulas/',
+      tag: '中3 式の展開',
+      options: [
+        { key: 'formula', label: '公式', type: 'select', default: '', choices: [['', 'そのまま'], ['ab', '(x＋a)(x＋b)'], ['sq', '(x＋a)²'], ['sqm', '(x−a)²'], ['pm', '(x＋a)(x−a)']] },
+        { key: 'x', label: 'x', type: 'number', default: null },
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'lock', label: '公式と数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '展開した式・面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '面積図で乗法公式',
+          steps: [
+            { title: '(x＋a)(x＋b)', message: '長方形を4つに分けて、(x＋3)(x＋2) を展開しよう。',
+              values: { formula: 'ab', x: 6, a: 3, b: 2, answer: 'hide' } },
+            { title: '(x−a)²', message: '正方形から帯を2本とると？　重なった所に注意。',
+              values: { formula: 'sqm', x: 8, a: 2, answer: 'hide' } },
+            { title: '計算のくふう', message: '102×98 を乗法公式で暗算しよう。',
+              values: { formula: 'pm', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'quadratic-word',
+      title: '二次方程式の利用（道はばと面積）',
+      path: '/simulations/quadratic-word/',
+      tag: '中3 二次方程式',
+      options: [
+        { key: 'mode', label: '道のつくり方', type: 'select', default: '', choices: [['', 'そのまま'], ['cross', 'たてと横に1本ずつ'], ['frame', 'まわりを1周']] },
+        { key: 'w', label: '土地の横（m）', type: 'number', default: null },
+        { key: 'h', label: '土地のたて（m）', type: 'number', default: null },
+        { key: 's', label: '残りの面積（m²）', type: 'number', default: null },
+        { key: 'lock', label: '土地と面積を変えられないようにする（道はばは動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '解き方・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '道はばを求めよう',
+          steps: [
+            { title: 'さがす', message: '道はば x を動かして、残りが 180 m² になる所をさがそう。',
+              values: { mode: 'cross', w: 20, h: 12, s: 180, lock: true, answer: 'hide' } },
+            { title: '方程式', message: '方程式をつくって解こう。解は2つ出るけれど、どちらも答え？',
+              values: { mode: 'cross', w: 20, h: 12, s: 180, answer: 'show' } },
+            { title: 'まわりに道', message: 'まわりに道をつくって残りを 128 m² にするには？',
+              values: { mode: 'frame', w: 20, h: 12, s: 128, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
