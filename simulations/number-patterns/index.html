@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字式で説明する | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 3em; }
+    .side .slider .name { font-style: normal; font-size: 1rem; }
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; user-select: none; }
+    .cal div { aspect-ratio: 1.3; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; font-size: clamp(0.9rem, 2.2vw, 1.4rem); font-weight: 700; cursor: pointer; background: #fff; flex-direction: column; line-height: 1.1; }
+    .cal div.h { background: var(--bg); color: var(--ink-soft); font-size: 0.85rem; cursor: default; border: 0; aspect-ratio: auto; padding: 4px; }
+    .cal div.in { background: #fdeee6; border-color: #e2703a; border-width: 2px; }
+    .cal div.c { background: #e2703a; color: #fff; }
+    .cal div small { font-size: 0.65em; font-weight: 400; font-family: "Times New Roman", serif; font-style: italic; }
+    .cal div.empty { visibility: hidden; }
+    .calc { line-height: 1.9; }
+    .digits { display: flex; gap: 10px; justify-content: center; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; font-family: "Times New Roman", serif; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>文字式で説明する（カレンダー・2けたの数・連続する整数）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="題材" id="modeSeg">
+        <button type="button" data-m="cal">カレンダー</button>
+        <button type="button" data-m="swap">2けたの数の入れかえ</button>
+        <button type="button" data-m="consec">連続する整数</button>
+      </div>
+      <div id="calPane">
+        <div class="row" id="shapeRow"></div>
+        <div class="cal" id="cal"></div>
+        <p class="note">日付を押すと、そこを中心に枠が動きます。</p>
+      </div>
+      <div id="numPane">
+        <div class="digits" id="digits"></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="numCtl">
+        <div class="slider" id="row1"><span class="name" id="n1"></span><input type="range" id="aR" min="1" max="9" step="1" data-int aria-label="値1"><span class="val" id="aV"></span></div>
+        <div class="slider" id="row2"><span class="name" id="n2"></span><input type="range" id="bR" min="0" max="9" step="1" data-int aria-label="値2"><span class="val" id="bV"></span></div>
+        <div class="seg" role="group" aria-label="計算" id="opSeg"></div>
+      </div>
+      <div class="panel">
+        <div class="label">いくつか試すと…</div>
+        <div class="readout" id="obs"></div>
+        <div class="label">文字式で説明すると</div>
+        <div class="readout calc" id="proof"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

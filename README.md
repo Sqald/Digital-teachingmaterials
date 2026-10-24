@@ -173,6 +173,9 @@ simulations/
   pythagoras-apps/          三平方の定理の利用（中3）
   parabola-line/            放物線と直線（中3）
   step-functions/           いろいろな関数・料金のグラフ（中3）
+  rational-irrational/      有理数と無理数（中3）
+  number-patterns/          文字式で説明する（中2）
+  reflection-path/          対称移動と最短経路（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

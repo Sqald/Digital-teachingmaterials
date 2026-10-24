@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有理数と無理数 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 1rem; }
+    .dec { font-family: "Times New Roman", serif; font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; word-break: break-all; text-align: center; padding: 8px; }
+    .dec .rep { color: #d0402b; }
+    .dec .dot { position: relative; }
+    .dec .dot::before { content: '•'; position: absolute; left: 50%; top: -0.55em; transform: translateX(-50%); font-size: 0.6em; color: #d0402b; }
+    .rem { display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.85rem; }
+    .rem span { border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-variant-numeric: tabular-nums; }
+    .rem span.again { background: #fdeee6; border-color: #e2703a; font-weight: 700; }
+    .calc { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>有理数と無理数（分数と小数・√ を数直線に）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="内容" id="modeSeg">
+        <button type="button" data-m="frac">分数を小数に</button>
+        <button type="button" data-m="sqrt">√n を数直線に</button>
+      </div>
+      <div id="fracPane">
+        <div class="formula" id="fracEq"></div>
+        <div class="dec" id="dec"></div>
+        <div class="label">わり算の余り（同じ余りが出ると、そこからくり返す）</div>
+        <div class="rem" id="rem"></div>
+      </div>
+      <div id="sqrtPane">
+        <div class="stage"><canvas id="plane" aria-label="√n を数直線にとる"></canvas></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="fracCtl">
+        <div class="slider"><span class="name">分子</span><input type="range" id="nR" min="1" max="100" step="1" data-int aria-label="分子"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">分母</span><input type="range" id="dR" min="1" max="100" step="1" data-int aria-label="分母"><span class="val" id="dV"></span></div>
+        <div class="readout" id="kind"></div>
+      </div>
+      <div class="panel" id="backCtl">
+        <div class="label">循環小数を分数にもどす</div>
+        <div class="readout calc" id="back"></div>
+      </div>
+      <div class="panel" id="sqrtCtl">
+        <div class="slider"><span class="name">n</span><input type="range" id="sR" min="1" max="20" step="1" data-int aria-label="n"><span class="val" id="sV"></span></div>
+        <div class="readout calc" id="approx"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

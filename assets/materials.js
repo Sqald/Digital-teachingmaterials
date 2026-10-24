@@ -4595,5 +4595,83 @@
         },
       ],
     },
+    {
+      id: 'rational-irrational',
+      title: '有理数と無理数（分数と小数・√ を数直線に）',
+      path: '/simulations/rational-irrational/',
+      tag: '中3 平方根',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['frac', '分数を小数に'], ['sqrt', '√n を数直線に']] },
+        { key: 'num', label: '分子', type: 'number', default: null },
+        { key: 'den', label: '分母', type: 'number', default: null },
+        { key: 'root', label: '√n の n', type: 'number', default: null },
+        { key: 'lock', label: '数と内容を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '小数・分類・計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '分数は小数でどう表せる？',
+          steps: [
+            { title: 'わり算', message: '3/7 を小数にしよう。わり算の余りに注目。',
+              values: { mode: 'frac', num: 3, den: 7, answer: 'hide' } },
+            { title: '有限小数になる分数', message: '分母をいろいろ変えて、わりきれる分数の分母の特徴をさがそう。',
+              values: { mode: 'frac', answer: 'show' } },
+            { title: '√2 は？', message: '√2 を数直線にとろう。小数で表すとどうなる？',
+              values: { mode: 'sqrt', root: 2, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'number-patterns',
+      title: '文字式で説明する（カレンダー・2けたの数）',
+      path: '/simulations/number-patterns/',
+      tag: '中2 文字式の利用',
+      options: [
+        { key: 'mode', label: '題材', type: 'select', default: '', choices: [['', 'そのまま'], ['cal', 'カレンダー'], ['swap', '2けたの数の入れかえ'], ['consec', '連続する整数']] },
+        { key: 'shape', label: 'カレンダーの枠', type: 'select', default: '', choices: [['', 'そのまま'], ['sq', '3×3'], ['cross', '十字'], ['col', 'たて3つ'], ['row', '横3つ'], ['diag', '2×2（ななめの和）']] },
+        { key: 'lock', label: '題材と枠を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '何倍か・文字式の説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'カレンダーのひみつ',
+          steps: [
+            { title: '試す', message: '3×3 の枠の9つの数の和は、中央の数の何倍？　いろいろな場所で試そう。',
+              values: { mode: 'cal', shape: 'sq', answer: 'hide' } },
+            { title: '説明する', message: '中央の数を n として、いつも成り立つことを説明しよう。',
+              values: { mode: 'cal', shape: 'sq', answer: 'show' } },
+            { title: '2けたの数', message: '2けたの数と、位を入れかえた数の和は何の倍数？',
+              values: { mode: 'swap', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'reflection-path',
+      title: '対称移動と最短経路',
+      path: '/simulations/reflection-path/',
+      tag: '中1 平面図形',
+      options: [
+        { key: 'ref', label: '対称な点 A′', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'かく'], ['off', 'かかない']] },
+        { key: 'best', label: 'いちばん短くなる P', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'かく'], ['off', 'かかない']] },
+        { key: 'clear', label: 'ステップのはじめに予想を消す', type: 'bool', default: false },
+        { key: 'lock', label: 'A・B を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・最短の位置（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: 'いちばん短い道',
+          steps: [
+            { title: '予想', message: 'A から川 ℓ で水をくんで B に行く。どこでくむといちばん短い？　P を動かして予想しよう。',
+              values: { ref: 'off', best: 'off', clear: true, lock: true, answer: 'hide' } },
+            { title: '対称な点', message: 'ℓ について A と対称な点 A′ をとると、AP＋PB はどう見える？',
+              values: { ref: 'on', best: 'off', answer: 'hide' } },
+            { title: '確かめる', message: 'グラフで確かめよう。最短のとき、ℓ と AP・PB がつくる角はどうなっている？',
+              values: { ref: 'on', best: 'on', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
