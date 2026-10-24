@@ -180,7 +180,7 @@ function summaryOf(mat, s) {
   const parts = [];
   for (const o of mat.options || []) {
     const v = s.values ? s.values[o.key] : undefined;
-    if (v === undefined || v === o.default || (o.type === 'number' && v === null)) continue;
+    if (v === undefined || v === o.default || ((o.type === 'number' || o.type === 'text') && (v === null || v === ''))) continue;
     if (o.type === 'bool') parts.push(v ? o.label : `${o.label}：しない`);
     else if (o.type === 'select') {
       const c = (o.choices || []).find(([k]) => String(k) === String(v));
@@ -275,6 +275,15 @@ function optionField(o, s) {
     sel.value = String(cur ?? '');
     sel.addEventListener('change', () => set(sel.value));
     wrap.append(sel);
+  } else if (o.type === 'text') {
+    // 式などの文字（空欄なら「そのまま」）
+    wrap.append(el('span', '', o.label));
+    const input = el('input');
+    input.type = 'text';
+    input.value = cur ?? '';
+    input.placeholder = o.placeholder || 'そのまま';
+    input.addEventListener('change', () => set(input.value.trim()));
+    wrap.append(input);
   } else {
     wrap.append(el('span', '', o.label));
     const box = el('span', 'unit');

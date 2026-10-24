@@ -2,7 +2,8 @@
 // 新しい教材を作ったら、ここにも1行追加する。
 //
 // options：「授業の流れ」でステップごとに変えられる設定（assets/steps.js が読む）。
-//   { key, label, type: 'select' | 'bool' | 'number', default, choices: [[値, 表示], ...], unit, help }
+//   { key, label, type: 'select' | 'bool' | 'number' | 'text', default, choices: [[値, 表示], ...], unit, help }
+//   text は式などの文字（空欄ならそのまま。default は ''）
 //   教材のページでは Steps.init('<id>', (values, info) => { ... }) で受け取って反映する。
 // samples：流れの作り方の例（先生用「授業の流れ」ページで読み込める）。
 (function () {
@@ -3577,6 +3578,108 @@
               values: { f: 'C3H8O', reset: true, answer: 'hide' } },
             { title: '答え合わせ', message: 'C₄H₁₀O は全部でいくつ？　見つけていないものは？',
               values: { f: 'C4H10O', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'graph-plotter',
+      title: '関数グラフ電卓',
+      path: '/simulations/graph-plotter/',
+      tag: '計算ツール 関数',
+      options: [
+        { key: 'f1', label: '式①（例：a(x-p)^2+q）', type: 'text', default: '' },
+        { key: 'f2', label: '式②', type: 'text', default: '' },
+        { key: 'f3', label: '式③', type: 'text', default: '' },
+        { key: 'exprLock', label: '式を変えられないようにする', type: 'bool', default: false },
+        { key: 'a', label: '文字 a の値', type: 'number', default: null },
+        { key: 'b', label: '文字 b の値', type: 'number', default: null },
+        { key: 'c', label: '文字 c の値', type: 'number', default: null },
+        { key: 'p', label: '文字 p の値', type: 'number', default: null },
+        { key: 'q', label: '文字 q の値', type: 'number', default: null },
+        { key: 'paramLock', label: '文字の値を変えられないようにする', type: 'bool', default: false },
+        { key: 'view', label: '表示する範囲', type: 'select', default: '', choices: [['', 'そのまま'], ['std', '−10〜10'], ['small', '−5〜5'], ['trig', '−2π〜2π（三角関数）'], ['first', '0〜20（第1象限）'], ['big', '−50〜50']] },
+        { key: 'answer', label: '読みとった値・交点や頂点の座標（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'table', label: '値の表', type: 'select', default: 'show', choices: TABLE_CHOICES },
+        { key: 'graph', label: 'グラフの線', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想させる）']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '二次関数の頂点を調べる',
+          steps: [
+            { title: 'グラフを予想', message: 'y＝(x−2)²−1 のグラフはどんな形？　頂点はどこ？　予想をかこう。',
+              values: { f1: '(x-2)^2-1', exprLock: true, graph: 'hide', predict: 'start', answer: 'hide', view: 'small' } },
+            { title: '確かめる', message: 'グラフを見て、頂点・x 切片を読みとろう。',
+              values: { f1: '(x-2)^2-1', exprLock: true, answer: 'show' } },
+            { title: '文字で一般化', message: 'a・p・q を動かして、頂点の位置と開き方がどう変わるか調べよう。',
+              values: { f1: 'a(x-p)^2+q', a: 1, p: 2, q: -1, view: 'std' } },
+            { title: '交点', message: 'y＝x＋1 との交点はいくつ？　q を変えると交点の数はどう変わる？',
+              values: { f1: 'a(x-p)^2+q', f2: 'x+1', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'triangle-solver',
+      title: '三角形の計算機（辺と角）',
+      path: '/simulations/triangle-solver/',
+      tag: '計算ツール 図形と計量',
+      options: [
+        { key: 'mode', label: 'わかっているもの', type: 'select', default: '', choices: [['', 'そのまま'], ['sss', '3辺'], ['sas', '2辺とその間の角'], ['asa', '1辺とその両端の角'], ['aas', '1辺と2つの角'], ['ssa', '2辺と、その間でない角']] },
+        { key: 'modeLock', label: 'わかっているものの種類を変えられないようにする', type: 'bool', default: false },
+        { key: 'a', label: '辺 a', type: 'number', default: null },
+        { key: 'b', label: '辺 b', type: 'number', default: null },
+        { key: 'c', label: '辺 c', type: 'number', default: null },
+        { key: 'A', label: '角 A〔°〕', type: 'number', default: null },
+        { key: 'B', label: '角 B〔°〕', type: 'number', default: null },
+        { key: 'C', label: '角 C〔°〕', type: 'number', default: null },
+        { key: 'valLock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'circles', label: '外接円・内接円', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'はじめから表示']] },
+        { key: 'answer', label: '求めた値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'calc', label: '途中の計算', type: 'select', default: 'show', choices: [['show', '見せる（答えを隠すときは押すと開く）'], ['hide', '表示しない']] },
+      ],
+      samples: [
+        {
+          title: '余弦定理・正弦定理で解く',
+          steps: [
+            { title: '3辺から角', message: '3辺が 7・5・8 の三角形の角 A を、余弦定理で求めよう。',
+              values: { mode: 'sss', a: 7, b: 5, c: 8, modeLock: true, valLock: true, answer: 'hide' } },
+            { title: '2辺と間の角', message: 'b＝5、c＝8、A＝60° のとき、辺 a はいくつ？',
+              values: { mode: 'sas', b: 5, c: 8, A: 60, modeLock: true, answer: 'hide' } },
+            { title: '三角形は2つ？', message: 'a＝4、b＝6、A＝30° のとき、三角形はいくつできる？　a を動かして調べよう。',
+              values: { mode: 'ssa', a: 4, b: 6, A: 30, modeLock: true, answer: 'hide' } },
+            { title: '自由に計算', message: 'いろいろな条件で、面積・外接円・内接円の半径を求めてみよう。',
+              values: { circles: 'on', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'unit-converter',
+      title: '単位の換算と有効数字',
+      path: '/simulations/unit-converter/',
+      tag: '計算ツール 単位',
+      options: [
+        { key: 'cat', label: '量の種類', type: 'select', default: '', choices: [['', 'そのまま'], ['len', '長さ'], ['area', '面積'], ['vol', '体積・かさ'], ['mass', '重さ（質量）'], ['time', '時間'], ['speed', '速さ'], ['dens', '密度'], ['force', '力'], ['pres', '圧力'], ['energy', 'エネルギー・熱量'], ['temp', '温度']] },
+        { key: 'catLock', label: '量の種類を変えられないようにする', type: 'bool', default: false },
+        { key: 'val', label: '値', type: 'number', default: null },
+        { key: 'from', label: 'もとの単位', type: 'select', default: '', choices: [['', 'そのまま'], ['km', 'km'], ['m', 'm'], ['cm', 'cm'], ['mm', 'mm'], ['m2', 'm²'], ['cm2', 'cm²'], ['ha', 'ha'], ['a', 'a'], ['L', 'L'], ['dL', 'dL'], ['mL', 'mL'], ['cm3', 'cm³'], ['m3', 'm³'], ['kg', 'kg'], ['g', 'g'], ['mg', 'mg'], ['t', 't'], ['h', '時間'], ['min', '分'], ['s', '秒'], ['kmh', 'km/h'], ['ms', 'm/s'], ['mmin', 'm/分'], ['gcm3', 'g/cm³'], ['kgm3', 'kg/m³'], ['N', 'N'], ['kgw', 'kgw'], ['Pa', 'Pa'], ['hPa', 'hPa'], ['atm', 'atm'], ['J', 'J'], ['cal', 'cal'], ['kWh', 'kWh'], ['C', '℃'], ['K', 'K']] },
+        { key: 'to', label: '換算する単位', type: 'select', default: '', choices: [['', 'そのまま'], ['km', 'km'], ['m', 'm'], ['cm', 'cm'], ['mm', 'mm'], ['m2', 'm²'], ['cm2', 'cm²'], ['ha', 'ha'], ['a', 'a'], ['L', 'L'], ['dL', 'dL'], ['mL', 'mL'], ['cm3', 'cm³'], ['m3', 'm³'], ['kg', 'kg'], ['g', 'g'], ['mg', 'mg'], ['t', 't'], ['h', '時間'], ['min', '分'], ['s', '秒'], ['kmh', 'km/h'], ['ms', 'm/s'], ['mmin', 'm/分'], ['gcm3', 'g/cm³'], ['kgm3', 'kg/m³'], ['N', 'N'], ['kgw', 'kgw'], ['Pa', 'Pa'], ['hPa', 'hPa'], ['atm', 'atm'], ['J', 'J'], ['cal', 'cal'], ['kWh', 'kWh'], ['C', '℃'], ['K', 'K']] },
+        { key: 'unitLock', label: '単位を変えられないようにする', type: 'bool', default: false },
+        { key: 'sig', label: '有効数字のけた数（入れると丸める）', type: 'number', default: null },
+        { key: 'answer', label: '換算した値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '速さの単位を換算する',
+          steps: [
+            { title: '時速を秒速に', message: '時速 72 km は秒速何 m？　1 時間は何秒かを考えよう。',
+              values: { cat: 'speed', val: 72, from: 'kmh', to: 'ms', unitLock: true, catLock: true, answer: 'hide' } },
+            { title: '面積の単位', message: '1 ha は何 m²？　1 辺 100 m の正方形を思いうかべよう。',
+              values: { cat: 'area', val: 1, from: 'ha', to: 'm2', answer: 'hide' } },
+            { title: '有効数字', message: '1 気圧は何 hPa？　有効数字 3 けたで表そう。',
+              values: { cat: 'pres', val: 1, from: 'atm', to: 'hPa', sig: 3, answer: 'hide' } },
           ],
         },
       ],
