@@ -129,6 +129,9 @@ simulations/
   gas-laws/                気体の法則・ボイル・シャルル（化学）
   vapor-pressure/          蒸気圧と状態図（化学）
   crystal-lattice/         結晶格子・単位格子と充填率（化学）
+  reaction-rate/           反応速度・濃度・温度・触媒（化学）
+  equilibrium/             化学平衡とルシャトリエの原理（化学）
+  electrolysis/            電気分解とファラデーの法則（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

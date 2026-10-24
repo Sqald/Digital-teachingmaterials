@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反応速度（濃度・温度・触媒） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage canvas { position: absolute; inset: 0; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>反応速度（濃度・温度・触媒）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 8">
+        <canvas id="box" aria-label="反応する粒子"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="startBtn">▶ 反応を始める</button>
+        <button class="btn" type="button" id="clearBtn">前の結果を消す</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <div class="label">反応物 A の数の変化（うすい線は前の結果）</div>
+      <div class="stage" id="graphStage" style="aspect-ratio: 16 / 7">
+        <canvas id="graph" aria-label="反応物の数と時間のグラフ"></canvas>
+        <div class="stage-cover">グラフは隠してあります</div>
+      </div>
+      <div class="two">
+        <div>
+          <div class="label">分子のエネルギーの分布（イメージ）</div>
+          <div class="stage" id="distStage" style="aspect-ratio: 4 / 3">
+            <canvas id="dist" aria-label="エネルギーの分布"></canvas>
+            <div class="stage-cover">隠してあります</div>
+          </div>
+        </div>
+        <div>
+          <div class="label">反応の進み方とエネルギー</div>
+          <div class="stage" style="aspect-ratio: 4 / 3">
+            <canvas id="prof" aria-label="反応のエネルギー図"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">濃度（A・B それぞれの粒子の数）</div>
+        <div class="slider"><span class="name">N</span><input type="range" id="NRange" min="10" max="60" step="10" aria-label="濃度"><span class="val" id="NVal"></span></div>
+        <div class="label">温度 T〔K〕</div>
+        <div class="slider"><span class="name">T</span><input type="range" id="TRange" min="250" max="550" step="50" aria-label="温度"><span class="val" id="TVal"></span></div>
+        <label class="check"><input type="checkbox" id="catChk"> 触媒を入れる</label>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note">A と B がぶつかったとき、ぶつかる勢い（エネルギー）が活性化エネルギー以上なら C ができる（A ＋ B → C）。粒子の数は濃度を表すモデル。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電気分解とファラデーの法則 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電気分解とファラデーの法則</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 9">
+        <canvas id="cell" aria-label="電気分解の装置"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 電流を流す</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめにもどす</button>
+        <button class="btn" type="button" id="recBtn">● 記録する</button>
+        <button class="btn" type="button" id="clearBtn">記録を消す</button>
+      </div>
+      <div class="label">流した電気量 Q と、生じた物質の物質量（陰極：青、陽極：赤）</div>
+      <div class="stage" id="graphStage" style="aspect-ratio: 16 / 7">
+        <canvas id="graph" aria-label="電気量と物質量のグラフ"></canvas>
+        <div class="stage-cover">グラフは隠してあります</div>
+      </div>
+      <span id="predictTools" class="row">
+        <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+        <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+      </span>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">電解液と電極</div>
+        <select id="sysSel" aria-label="電解液と電極">
+          <option value="cuso4c">硫酸銅(Ⅱ)水溶液・炭素電極</option>
+          <option value="cuso4cu">硫酸銅(Ⅱ)水溶液・銅電極（銅の精錬）</option>
+          <option value="nacl">塩化ナトリウム水溶液・炭素電極</option>
+          <option value="h2so4">希硫酸・白金電極（水の電気分解）</option>
+          <option value="agno3">硝酸銀水溶液・白金電極</option>
+        </select>
+        <div class="label">電流 I〔A〕</div>
+        <div class="slider"><span class="name">I</span><input type="range" id="IRange" min="0.2" max="2" step="0.1" aria-label="電流"><span class="val" id="IVal"></span></div>
+        <div class="label">時間の進み方</div>
+        <div class="seg" role="group" aria-label="時間の進み方" id="speedSeg">
+          <button type="button" data-s="60">1 秒 ＝ 1 分</button>
+          <button type="button" data-s="300">1 秒 ＝ 5 分</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note">ファラデー定数 F ＝ 9.65×10⁴ C/mol（電子 1 mol の電気量）。気体の体積は標準状態（0 ℃、1.013×10⁵ Pa）で 22.4 L/mol として計算。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
