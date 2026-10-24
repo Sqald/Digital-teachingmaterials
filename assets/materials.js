@@ -5358,5 +5358,80 @@
         },
       ],
     },
+    {
+      id: 'photosynthesis',
+      title: '光合成と呼吸（BTB 液と光の強さ）',
+      path: '/simulations/photosynthesis/',
+      tag: '中2 植物のつくりとはたらき',
+      options: [
+        { key: 'light', label: '光の強さ（0〜100）', type: 'number', default: null },
+        { key: 'lock', label: '光の強さと温度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: 'BTB 液の色の変化',
+          steps: [
+            { title: '予想', message: 'オオカナダモを入れた BTB 液に光を当てると、色はどうなる？',
+              values: { light: 80, lock: true, graph: 'hide', answer: 'hide' } },
+            { title: '暗くすると', message: '光を弱くしていくと、色の変わり方はどうなる？',
+              values: { light: 20, graph: 'hide', answer: 'hide' } },
+            { title: 'つり合い', message: 'グラフで、光合成と呼吸がつり合う光の強さを見つけよう。',
+              values: { graph: 'show', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'transpiration',
+      title: '蒸散（葉の表と裏）',
+      path: '/simulations/transpiration/',
+      tag: '中2 植物のつくりとはたらき',
+      options: [
+        { key: 'hours', label: '経過時間（時間）', type: 'number', default: null },
+        { key: 'lock', label: '蒸散量の設定を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '計算の答え・表と裏の値', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '葉の裏からの蒸散量を求めよう',
+          steps: [
+            { title: '実験', message: 'A〜D の水の減り方をくらべよう。いちばん減ったのはどれ？',
+              values: { hours: 4, lock: true, answer: 'hide' } },
+            { title: '計算', message: '葉の裏から出た水の量は何 mL？　どの2つの差で求められる？',
+              values: { hours: 4, answer: 'hide' } },
+            { title: '確かめる', message: '気孔は葉の表と裏のどちらに多いといえる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'digestion',
+      title: '消化と吸収（だ液のはたらき）',
+      path: '/simulations/digestion/',
+      tag: '中2 動物のつくりとはたらき',
+      options: [
+        { key: 'temp', label: '温度（℃）', type: 'number', default: null },
+        { key: 'lock', label: '温度と時間を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '試験管の色・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: 'だ液はデンプンをどう変える？',
+          steps: [
+            { title: '予想', message: '40℃ の湯であたためたあと、A と B にヨウ素液を入れるとどうなる？',
+              values: { temp: 40, lock: true, graph: 'hide', predict: 'off', answer: 'hide' } },
+            { title: 'ベネジクト液', message: 'ベネジクト液の結果から、デンプンは何に変わったといえる？',
+              values: { temp: 40, graph: 'hide', answer: 'show' } },
+            { title: '温度を変える', message: '温度を変えると結果はどうなる？　はたらきのグラフを予想しよう。',
+              values: { graph: 'hide', predict: 'start', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

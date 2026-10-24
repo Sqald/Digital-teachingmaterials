@@ -204,6 +204,9 @@ simulations/
   microscope/               顕微鏡の倍率と見え方（中1）
   plant-classify/           植物の分類（中1）
   animal-classify/          動物の分類（中1）
+  photosynthesis/           光合成と呼吸（中2）
+  transpiration/            蒸散（中2）
+  digestion/                消化と吸収（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
