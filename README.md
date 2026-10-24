@@ -126,6 +126,9 @@ simulations/
   capacitor-rc/            コンデンサーの充電・放電（物理）
   induction-lenz/          電磁誘導とレンツの法則・交流（物理）
   photoelectric/           光電効果（物理）
+  gas-laws/                気体の法則・ボイル・シャルル（化学）
+  vapor-pressure/          蒸気圧と状態図（化学）
+  crystal-lattice/         結晶格子・単位格子と充填率（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

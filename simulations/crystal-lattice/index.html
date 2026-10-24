@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>結晶格子（単位格子・充填率） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>.stage canvas { position: absolute; inset: 0; touch-action: none; cursor: grab; }</style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>結晶格子（単位格子・充填率）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="結晶格子" id="latSeg">
+        <button type="button" data-k="sc">単純立方格子</button>
+        <button type="button" data-k="bcc">体心立方格子</button>
+        <button type="button" data-k="fcc">面心立方格子</button>
+        <button type="button" data-k="hcp">六方最密構造</button>
+        <button type="button" data-k="nacl">塩化ナトリウム型</button>
+      </div>
+      <div class="stage" style="aspect-ratio: 4 / 3">
+        <canvas id="cell" aria-label="単位格子（ドラッグで回せる）"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="button" id="spinBtn">↻ 回す</button>
+        <div class="seg" role="group" aria-label="原子の大きさ" id="sizeSeg">
+          <button type="button" data-s="small">原子を小さく</button>
+          <button type="button" data-s="real">実際の大きさ</button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="fracChk"> 単位格子にふくまれる割合で色分け</label>
+        <label class="check"><input type="checkbox" id="coordChk"> となりの原子（配位数）を見る</label>
+      </div>
+      <p class="stage-note">図をドラッグすると回せます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="readout"></div>
+        <p class="note" id="hint"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
