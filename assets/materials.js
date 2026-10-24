@@ -4977,5 +4977,81 @@
         },
       ],
     },
+    {
+      id: 'static-electricity',
+      title: '静電気と放電・陰極線',
+      path: '/simulations/static-electricity/',
+      tag: '中2 電流の正体',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['rub', 'こすって静電気'], ['tube', '陰極線']] },
+        { key: 'tube', label: '陰極線：はじめの条件', type: 'select', default: '', choices: [['', 'そのまま'], ['none', '何もしない'], ['plate', '電極板に電圧'], ['magnet', '磁石を近づける']] },
+        { key: 'lock', label: '内容と物の組み合わせを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '電気の移り方・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '電気の正体',
+          steps: [
+            { title: 'こすると', message: 'ストローをティッシュでこすって、2本を近づけるとどうなる？',
+              values: { mode: 'rub', answer: 'hide' } },
+            { title: '陰極線', message: 'クルックス管の陰極線は、電極板に電圧をかけるとどちらに曲がる？',
+              values: { mode: 'tube', tube: 'plate', lock: true, answer: 'hide' } },
+            { title: '磁石', message: '磁石を近づけるとどうなる？　陰極線の正体は何だろう。',
+              values: { mode: 'tube', tube: 'magnet', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'decomposition',
+      title: '分解（熱分解・電気分解）',
+      path: '/simulations/decomposition/',
+      tag: '中2 化学変化',
+      options: [
+        { key: 'mode', label: '実験', type: 'select', default: '', choices: [['', 'そのまま'], ['nahco3', '炭酸水素ナトリウム'], ['ag2o', '酸化銀'], ['water', '水の電気分解']] },
+        { key: 'lock', label: '実験と量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'できた物・確かめ方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '1つの物質が分かれる',
+          steps: [
+            { title: '炭酸水素ナトリウム', message: '加熱すると何ができる？　確かめ方も考えよう。',
+              values: { mode: 'nahco3', lock: true, answer: 'hide' } },
+            { title: '酸化銀', message: '黒い酸化銀を加熱すると、何ができる？',
+              values: { mode: 'ag2o', answer: 'hide' } },
+            { title: '水の電気分解', message: '−極と＋極に集まる気体の体積の比は？',
+              values: { mode: 'water', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'reduction',
+      title: '酸化銅の還元（炭素の量を変える）',
+      path: '/simulations/reduction/',
+      tag: '中2 化学変化と質量',
+      options: [
+        { key: 'm', label: '酸化銅（g）', type: 'number', default: null },
+        { key: 'c', label: '炭素（g）', type: 'number', default: null },
+        { key: 'lock', label: '質量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '質量・過不足（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '炭素の量と残る固体',
+          steps: [
+            { title: '予想', message: '酸化銅 2.00 g に混ぜる炭素を増やすと、加熱後の固体の質量はどう変わる？　グラフを予想しよう。',
+              values: { m: 2, c: 0.05, graph: 'hide', predict: 'start', answer: 'hide' } },
+            { title: '確かめる', message: '炭素を増やしていこう。いちばん軽くなるのは炭素が何 g のとき？',
+              values: { m: 2, graph: 'show', answer: 'hide' } },
+            { title: '過不足', message: '炭素 0.30 g のとき、何が何 g 余る？',
+              values: { m: 2, c: 0.3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

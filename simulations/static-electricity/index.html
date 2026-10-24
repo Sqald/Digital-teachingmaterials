@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>静電気と陰極線 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+    .side select { width: 100%; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>静電気と放電・陰極線</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="内容" id="modeSeg">
+        <button type="button" data-m="rub">こすって静電気</button>
+        <button type="button" data-m="tube">陰極線（クルックス管）</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="実験のようす"></canvas></div>
+      <div class="row" id="rubBtns">
+        <button class="btn primary" type="button" id="rubBtn">こする</button>
+        <button class="btn" type="button" id="nearBtn">2本のストローを近づける</button>
+        <button class="btn" type="button" id="resetBtn">↺</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="rubCtl">
+        <div class="label">こすり合わせる物</div>
+        <select id="aSel" aria-label="物1"></select>
+        <select id="bSel" aria-label="物2"></select>
+        <p class="note">ストローを2本とも同じ布でこすってつるし、近づけます。</p>
+      </div>
+      <div class="panel" id="tubeCtl">
+        <div class="slider"><span class="name">電極板の電圧</span><input type="range" id="vR" min="-10" max="10" step="1" data-snap="0" aria-label="上下の電極板の電圧"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">磁石の強さ</span><input type="range" id="mR" min="-10" max="10" step="1" data-snap="0" aria-label="磁石の強さと向き"><span class="val" id="mV"></span></div>
+        <p class="note">電圧が正のとき上の電極板が ＋。磁石は正のとき N 極が手前。</p>
+      </div>
+      <div class="panel">
+        <div class="label">予想</div>
+        <div class="guess" id="guess"></div>
+        <div class="readout" id="info"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

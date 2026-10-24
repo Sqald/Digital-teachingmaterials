@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分解 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+    .calc { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>分解（熱分解・電気分解）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="実験" id="modeSeg">
+        <button type="button" data-m="nahco3">炭酸水素ナトリウムの熱分解</button>
+        <button type="button" data-m="ag2o">酸化銀の熱分解</button>
+        <button type="button" data-m="water">水の電気分解</button>
+      </div>
+      <div class="formula" id="eq" style="font-size:1.25rem"></div>
+      <div class="stage"><canvas id="scene" aria-label="実験のようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 始める</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div id="sliders"></div>
+      </div>
+      <div class="panel">
+        <div class="label">できた物</div>
+        <div class="readout calc" id="prod"></div>
+      </div>
+      <div class="panel">
+        <div class="label">確かめ方</div>
+        <div class="readout" id="tests" style="font-size:0.92rem"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

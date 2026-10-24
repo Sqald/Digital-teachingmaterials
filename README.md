@@ -188,6 +188,9 @@ simulations/
   sound-speed/              音の速さ（中1）
   gas-properties/           気体の発生と性質・集め方（中1）
   distillation/             蒸留（中1）
+  static-electricity/       静電気と陰極線（中2）
+  decomposition/            分解（中2）
+  reduction/                酸化銅の還元（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
