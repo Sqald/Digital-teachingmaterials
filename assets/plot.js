@@ -620,7 +620,7 @@
   /*
    * スライダーを「無段階＋大事な値でピタッと止まる＋数値を入力できる」ようにする（全教材で自動）
    *   - HTML や main.js が決めた step は「止まる目もり」として使い、実際の step はその 1/10 にする
-   *   - ドラッグ中だけ、目もり（多すぎるときは 1・2・5 の区切り）と data-snap="30,45,60" の値の近くでピタッと止まる
+   *   - ドラッグ中だけ、目もり（多すぎるときは 1・2・5 の区切り。data-major で指定もできる）と data-snap="30,45,60" の値の近くでピタッと止まる
    *     （Alt キーを押しながらドラッグすると止まらない。矢印キーは細かく 1/10 ずつ動く）
    *   - 右の数値（.val）を押すと、数値を直接入力できる（計算に使える）
    *   - 個数・回数など整数だけの量は data-int（step が 1 より大きいときは 1 ずつ動く）、
@@ -654,6 +654,7 @@
 
     // 止まる値
     const majorOf = () => {
+      if (el.dataset.major) return Number(el.dataset.major);
       const min = Number(el.min || 0), max = Number(el.max || 100), b = Number(base) || 1, range = max - min;
       if (!(range > 0) || range / b <= 24) return b;
       return Math.max(b, Math.round(niceStep(range, 15) / b) * b);

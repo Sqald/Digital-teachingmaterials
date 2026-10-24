@@ -148,6 +148,9 @@ simulations/
   vector-calculator/        ベクトル・行列の計算機（計算ツール）
   prime-factorization/      素因数分解と約数（中1）
   sieve-primes/             エラトステネスのふるいと素数（中1）
+  expression-value/         式の値（中1）
+  equation-word/            一次方程式の利用（中1）
+  sector-arc/               おうぎ形の弧の長さと面積（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

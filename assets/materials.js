@@ -3954,5 +3954,90 @@
         },
       ],
     },
+    {
+      id: 'expression-value',
+      title: '式の値（文字に数を代入する）',
+      path: '/simulations/expression-value/',
+      tag: '中1 文字の式',
+      options: [
+        { key: 'expr', label: '式（例：3x+2、-x^2、2a-3b）', type: 'text', default: '' },
+        { key: 'exprLock', label: '式を変えられないようにする', type: 'bool', default: false },
+        { key: 'x', label: 'x の値', type: 'number', default: null },
+        { key: 'a', label: 'a の値', type: 'number', default: null },
+        { key: 'b', label: 'b の値', type: 'number', default: null },
+        { key: 'valLock', label: '文字の値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '式の値・表・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '負の数を代入する',
+          steps: [
+            { title: '代入する', message: 'x＝−2 のとき、3x＋2 の値は？　× を元にもどして代入しよう。',
+              values: { expr: '3x+2', x: -2, exprLock: true, answer: 'hide' } },
+            { title: '−x² と (−x)²', message: 'x＝−3 のとき、−x² と (−x)² の値はそれぞれいくつ？',
+              values: { expr: '-x^2', x: -3, answer: 'hide' } },
+            { title: '文字が2つ', message: 'a＝3、b＝−1 のとき、2a−3b の値は？',
+              values: { expr: '2a-3b', a: 3, b: -1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'equation-word',
+      title: '一次方程式の利用',
+      path: '/simulations/equation-word/',
+      tag: '中1 方程式',
+      options: [
+        { key: 'prob', label: '問題の種類', type: 'select', default: '', choices: [['', 'そのまま'], ['pencil', '過不足（鉛筆を配る）'], ['chase', '速さ（追いつく）'], ['discount', '割合（何割引き）'], ['fruit', '代金（りんごとみかん）'], ['age', '年齢（何年後に何倍）']] },
+        { key: 'probLock', label: '問題の種類を変えられないようにする', type: 'bool', default: false },
+        { key: 'p1', label: '問題の数 1 つ目（スライダーの上から順）', type: 'number', default: null },
+        { key: 'p2', label: '問題の数 2 つ目', type: 'number', default: null },
+        { key: 'p3', label: '問題の数 3 つ目', type: 'number', default: null },
+        { key: 'p4', label: '問題の数 4 つ目', type: 'number', default: null },
+        { key: 'valLock', label: '問題の数を変えられないようにする', type: 'bool', default: false },
+        { key: 'eq', label: '方程式', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'answer', label: '解と確かめ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '方程式をつくって解く',
+          steps: [
+            { title: '過不足', message: '図と表を見て、鉛筆の本数を2通りの式で表そう。方程式は？',
+              values: { prob: 'pencil', p1: 3, p2: 8, p3: 5, p4: 4, probLock: true, valLock: true, eq: 'hide', answer: 'hide' } },
+            { title: '追いつく', message: '兄が出発して x 分後に追いつくとして、道のりの式をつくろう。',
+              values: { prob: 'chase', p1: 60, p2: 10, p3: 180, eq: 'hide', answer: 'hide' } },
+            { title: '解を確かめる', message: '年齢の問題で、父と子の年齢を変えてみよう。解が負になるのはどんなとき？',
+              values: { prob: 'age', p1: 40, p2: 16, p3: 3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sector-arc',
+      title: 'おうぎ形の弧の長さと面積',
+      path: '/simulations/sector-arc/',
+      tag: '中1 平面図形',
+      options: [
+        { key: 'r', label: '半径', type: 'number', default: null },
+        { key: 'rLock', label: '半径を変えられないようにする', type: 'bool', default: false },
+        { key: 'a', label: '中心角〔°〕', type: 'number', default: null },
+        { key: 'aLock', label: '中心角を変えられないようにする', type: 'bool', default: false },
+        { key: 'pi', label: '円周率', type: 'select', default: '', choices: [['', 'そのまま'], ['pi', 'π を使う'], ['314', '3.14 を使う']] },
+        { key: 'answer', label: '弧の長さ・面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'おうぎ形は円の何分のいくつ',
+          steps: [
+            { title: '円の何分の1', message: '中心角 60° のおうぎ形は、円の何分のいくつ？',
+              values: { r: 6, a: 60, rLock: true, aLock: true, pi: 'pi', answer: 'hide' } },
+            { title: '弧と面積', message: '半径 6 cm、中心角 60° のおうぎ形の弧の長さと面積を求めよう。',
+              values: { r: 6, a: 60, answer: 'hide' } },
+            { title: '中心角を変える', message: '中心角を 2 倍、3 倍にすると、弧の長さと面積はどうなる？',
+              values: { r: 6, a: 120, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
