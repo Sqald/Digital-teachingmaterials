@@ -4207,5 +4207,87 @@
         },
       ],
     },
+    {
+      id: 'cumulative-frequency',
+      title: '相対度数と累積度数',
+      path: '/simulations/cumulative-frequency/',
+      tag: '中1 データの活用',
+      options: [
+        { key: 'data', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['handball', 'ハンドボール投げ（2クラス）'], ['run', '50m 走'], ['commute', '通学時間'], ['test', '小テスト']] },
+        { key: 'width', label: '階級の幅', type: 'number', default: null },
+        { key: 'lock', label: 'データと階級の幅を変えられないようにする', type: 'bool', default: false },
+        { key: 'graph', label: 'グラフ', type: 'select', default: '', choices: [['', 'そのまま'], ['hist', 'ヒストグラムと度数折れ線'], ['rel', '相対度数の折れ線'], ['cum', '累積相対度数の折れ線']] },
+        { key: 'cols', label: '表の相対度数・累積度数', type: 'select', default: 'all', choices: [['all', '答えの設定にしたがう'], ['freq', 'いつも隠す（押すと開く）']] },
+        { key: 'answer', label: '相対度数・読みとった割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '人数のちがう集団をくらべる',
+          steps: [
+            { title: '度数でくらべると？', message: '1組（32人）と2組（31人）。度数の多い・少ないでくらべてよい？',
+              values: { data: 'handball', graph: 'hist', lock: true } },
+            { title: '相対度数', message: '相対度数を計算して、折れ線でくらべよう。',
+              values: { data: 'handball', graph: 'rel', cols: 'freq', answer: 'hide' } },
+            { title: '累積相対度数', message: '20 m 未満の人の割合は、それぞれ約何％？',
+              values: { data: 'handball', graph: 'cum', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'linear-apps',
+      title: '一次関数の利用（料金プランをくらべる）',
+      path: '/simulations/linear-apps/',
+      tag: '中2 一次関数',
+      options: [
+        { key: 'ctx', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['phone', '携帯電話の料金'], ['rent', 'レンタサイクル'], ['elec', '電気料金'], ['candle', 'ろうそくの長さ']] },
+        { key: 'useC', label: 'プラン C も使う', type: 'bool', default: false },
+        { key: 'lock', label: '場面・料金を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '料金・交点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: 'どちらのプランが得？',
+          steps: [
+            { title: '表から', message: '通話時間が 30 分・60 分・90 分のとき、どちらが安い？　グラフを予想しよう。',
+              values: { ctx: 'phone', lock: true, graph: 'hide', predict: 'start', answer: 'hide' } },
+            { title: 'グラフの交点', message: '2 つのグラフの交点は何を表している？　式を連立して求めよう。',
+              values: { ctx: 'phone', graph: 'show', answer: 'hide' } },
+            { title: '料金を変える', message: 'B の基本料金を変えると、境目の時間はどう変わる？　C も入れてみよう。',
+              values: { ctx: 'phone', useC: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'linear-equation-graph',
+      title: '二元一次方程式 ax＋by＝c のグラフ',
+      path: '/simulations/linear-equation-graph/',
+      tag: '中2 一次関数',
+      options: [
+        { key: 'a', label: '係数 a', type: 'number', default: null },
+        { key: 'b', label: '係数 b', type: 'number', default: null },
+        { key: 'c', label: '右辺 c', type: 'number', default: null },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'y について解いた式・切片（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '方程式の解とグラフ',
+          steps: [
+            { title: '解をさがす', message: '2x＋3y＝12 を成り立たせる (x, y) の組を、点 P を動かしてさがそう。',
+              values: { a: 2, b: 3, c: 12, lock: true, graph: 'hide', answer: 'hide' } },
+            { title: 'グラフ', message: '解の点はどんなふうに並んでいる？　y について解いて確かめよう。',
+              values: { a: 2, b: 3, c: 12, graph: 'show', answer: 'show' } },
+            { title: 'b＝0 のとき', message: 'b を 0 にすると、グラフはどうなる？　a を 0 にすると？',
+              values: { a: 2, b: 0, c: 6, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

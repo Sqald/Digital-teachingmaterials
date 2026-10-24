@@ -158,6 +158,9 @@ simulations/
   shortest-path/            展開図で考える最短の道のり（中1・中3）
   polyhedra/                正多面体とオイラーの多面体定理（中1）
   space-lines/              空間の直線と平面の位置関係（中1）
+  cumulative-frequency/     相対度数と累積度数（中1）
+  linear-apps/              一次関数の利用（中2）
+  linear-equation-graph/    二元一次方程式のグラフ（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
