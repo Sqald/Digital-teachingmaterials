@@ -616,5 +616,153 @@
     return request;
   }
 
-  window.Plot = { Plane, Sketch, draggable, predictTools, hideable, COLORS, FONT, niceStep, fmt, fracHTML, fracText, piText, snap, redrawer };
+
+  /*
+   * スライダーを「無段階＋大事な値でピタッと止まる＋数値を入力できる」ようにする（全教材で自動）
+   *   - HTML や main.js が決めた step は「止まる目もり」として使い、実際の step はその 1/10 にする
+   *   - ドラッグ中だけ、目もり（多すぎるときは 1・2・5 の区切り）と data-snap="30,45,60" の値の近くでピタッと止まる
+   *     （Alt キーを押しながらドラッグすると止まらない。矢印キーは細かく 1/10 ずつ動く）
+   *   - 右の数値（.val）を押すと、数値を直接入力できる（計算に使える）
+   *   - 個数・回数など整数だけの量は data-int（step が 1 より大きいときは 1 ずつ動く）、
+   *     決まった値だけを選ぶものは data-discrete（今までどおり）をつける
+   */
+  const rangeDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  function decimals(x) {
+    const s = String(x);
+    if (/e-/i.test(s)) return Number(s.split(/e-/i)[1]);
+    return (s.split('.')[1] || '').length;
+  }
+  function enhanceRange(el) {
+    if (el.dataset.enhanced) return;
+    el.dataset.enhanced = '1';
+    const discrete = 'discrete' in el.dataset, isInt = 'int' in el.dataset;
+    let base = el.getAttribute('step');
+    const fineOf = (b) => {
+      const n = Number(b);
+      if (!Number.isFinite(n) || n <= 0) return b;
+      if (discrete) return b;
+      if (isInt) return n > 1 ? '1' : b;
+      return String(Number((n / 10).toFixed(decimals(n) + 1)));
+    };
+    const applyStep = () => { if (base !== null && base !== 'any') el.setAttribute('step', fineOf(base)); };
+    applyStep();
+    Object.defineProperty(el, 'step', {
+      configurable: true,
+      get: () => base ?? '',
+      set: (v) => { base = String(v); applyStep(); refreshTicks(); },
+    });
+
+    // 止まる値
+    const majorOf = () => {
+      const min = Number(el.min || 0), max = Number(el.max || 100), b = Number(base) || 1, range = max - min;
+      if (!(range > 0) || range / b <= 24) return b;
+      return Math.max(b, Math.round(niceStep(range, 15) / b) * b);
+    };
+    const snaps = () => {
+      const min = Number(el.min || 0), max = Number(el.max || 100), range = max - min;
+      if (!(range > 0)) return [];
+      const major = majorOf();
+      const out = [];
+      const start = Math.ceil((min - 1e-9) / major) * major;
+      for (let v = start; v <= max + 1e-9 && out.length < 200; v += major) out.push(Number(v.toFixed(10)));
+      out.push(min, max);
+      for (const t of (el.dataset.snap || '').split(',')) {
+        const v = Number(t);
+        if (t.trim() !== '' && Number.isFinite(v) && v >= min && v <= max) out.push(v);
+      }
+      return out;
+    };
+    // 目もりの印（datalist）
+    let list = null;
+    function refreshTicks() {
+      if (discrete) return;
+      if (!list) {
+        list = document.createElement('datalist');
+        list.id = `${el.id || 'r' + Math.random().toString(36).slice(2)}-ticks`;
+        el.after(list);
+        el.setAttribute('list', list.id);
+      }
+      const vals = [...new Set(snaps())].sort((a, b) => a - b);
+      list.innerHTML = vals.length <= 40 ? vals.map((v) => `<option value="${v}"></option>`).join('') : '';
+    }
+    refreshTicks();
+    for (const a of ['min', 'max']) {
+      const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, a);
+      Object.defineProperty(el, a, { configurable: true, get: () => d.get.call(el), set: (v) => { d.set.call(el, v); refreshTicks(); } });
+    }
+
+    // ドラッグ中だけピタッと止める
+    let dragging = false, free = false;
+    el.addEventListener('pointerdown', (e) => { dragging = true; free = e.altKey; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointercancel', () => { dragging = false; });
+    el.addEventListener('input', () => {
+      if (!dragging || free || discrete) return;
+      const v = Number(rangeDesc.get.call(el));
+      const min = Number(el.min || 0), max = Number(el.max || 100);
+      const w = el.getBoundingClientRect().width || 200;
+      // 6px 以内、かつ目もりの間かくの 15% 以内なら止める（間の値も選べるように）
+      const pts = snaps();
+      const tol = Math.min(((max - min) * 6) / w, majorOf() * 0.15);
+      let best = null, bestD = tol;
+      for (const s of pts) { const d = Math.abs(s - v); if (d <= bestD) { best = s; bestD = d; } }
+      if (best !== null && best !== v) rangeDesc.set.call(el, String(best));
+    });
+
+    // 数値を直接入力する
+    const val = el.closest('.slider')?.querySelector('.val');
+    if (val) {
+      val.classList.add('val-edit');
+      val.title = '押すと数値を入力できます';
+      val.addEventListener('click', () => {
+        const host = el.closest('.slider');
+        if (el.disabled || host.querySelector('.val-input')) return;
+        const box = document.createElement('input');
+        box.type = 'number';
+        box.className = 'val-input';
+        box.value = rangeDesc.get.call(el);
+        box.step = 'any';
+        box.min = el.min; box.max = el.max;
+        box.setAttribute('aria-label', `${el.getAttribute('aria-label') || ''}の値`);
+        // main.js が .val を書きかえても消えないように、.val の上に重ねる
+        host.append(box);
+        box.focus();
+        box.select();
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          const x = Number(box.value);
+          box.remove();
+          if (ok && box.value.trim() !== '' && Number.isFinite(x)) {
+            const min = Number(el.min || 0), max = Number(el.max || 100);
+            const c = Math.min(max, Math.max(min, x));
+            rangeDesc.set.call(el, String(c));
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+            if (c !== x) { val.classList.add('val-clamped'); val.title = `入力できるのは ${min} 〜 ${max} です`; setTimeout(() => { val.classList.remove('val-clamped'); val.title = '押すと数値を入力できます'; }, 1600); }
+          }
+        };
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+          if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+        });
+        box.addEventListener('blur', () => finish(true));
+      });
+    }
+  }
+  function enhanceAll(root = document) {
+    root.querySelectorAll('input[type="range"]').forEach(enhanceRange);
+  }
+  enhanceAll();
+  // あとから作られたスライダーにも
+  new MutationObserver((ms) => {
+    for (const m of ms) for (const n of m.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      if (n.matches?.('input[type="range"]')) enhanceRange(n);
+      else if (n.querySelector) enhanceAll(n);
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+
+  window.Plot = { Plane, Sketch, draggable, predictTools, hideable, COLORS, FONT, niceStep, fmt, fracHTML, fracText, piText, snap, redrawer, enhanceRange };
 })();

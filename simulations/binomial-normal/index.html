@@ -36,7 +36,7 @@
 
     <aside class="side">
       <div class="panel">
-        <div class="slider"><span class="name">n</span><input type="range" id="nRange" min="1" max="30" step="1" aria-label="くぎの段数 n"><span class="val" id="nVal"></span></div>
+        <div class="slider"><span class="name">n</span><input type="range" id="nRange" data-int min="1" max="30" step="1" aria-label="くぎの段数 n"><span class="val" id="nVal"></span></div>
         <div class="slider"><span class="name">p</span><input type="range" id="pRange" min="0.1" max="0.9" step="0.1" aria-label="右に行く確率 p"><span class="val" id="pVal"></span></div>
         <p class="note">玉は n 段のくぎで、それぞれ確率 p で右、1 − p で左に進む。右に進んだ回数 X が、落ちる場所になる。</p>
         <label class="check"><input type="checkbox" id="binomChk" checked> 二項分布 B(n, p) の確率（赤い線）</label>

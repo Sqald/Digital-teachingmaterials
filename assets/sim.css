@@ -93,6 +93,13 @@
 .slider input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
 .slider .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.1rem; }
 .slider.locked { opacity: 0.55; }
+/* 数値を押して入力する（plot.js の enhanceRange） */
+.slider .val-edit { cursor: text; border-bottom: 1px dotted #b9c4cf; border-radius: 4px; }
+.slider .val-edit:hover { background: var(--accent-soft, #e8f1fb); }
+.slider .val-clamped { color: #b4471a; }
+.slider { position: relative; }
+.slider .val-input { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 6em; z-index: 2; font: inherit; font-weight: 700; text-align: right; padding: 2px 4px; border: 1px solid var(--accent); border-radius: 6px; box-sizing: border-box; }
+.slider:has(input:disabled) .val-edit { cursor: default; border-bottom-color: transparent; }
 
 /* ボタン */
 .btn {

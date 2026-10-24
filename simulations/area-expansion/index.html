@@ -34,8 +34,8 @@
     <aside class="side">
       <div class="panel" id="expandBox">
         <div class="label">(x ＋ a)(x ＋ b) の a と b</div>
-        <div class="slider"><span class="name">a</span><input type="range" id="aRange" min="1" max="6" step="1" aria-label="a"><span class="val" id="aVal"></span></div>
-        <div class="slider"><span class="name">b</span><input type="range" id="bRange" min="1" max="6" step="1" aria-label="b"><span class="val" id="bVal"></span></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aRange" data-int min="1" max="6" step="1" aria-label="a"><span class="val" id="aVal"></span></div>
+        <div class="slider"><span class="name">b</span><input type="range" id="bRange" data-int min="1" max="6" step="1" aria-label="b"><span class="val" id="bVal"></span></div>
       </div>
       <div class="panel" id="factorBox">
         <div class="label">因数分解する式</div>
@@ -44,7 +44,7 @@
         <div class="pairs" id="pairs"></div>
       </div>
       <div class="panel">
-        <div class="slider"><span class="name">x</span><input type="range" id="xRange" min="3" max="8" step="1" aria-label="xの値"><span class="val" id="xVal"></span></div>
+        <div class="slider"><span class="name">x</span><input type="range" id="xRange" data-int min="3" max="8" step="1" aria-label="xの値"><span class="val" id="xVal"></span></div>
         <div class="readout" id="check"></div>
         <p class="note">x の長さを変えても、面積の分け方（式）は変わりません。</p>
       </div>

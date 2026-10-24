@@ -37,8 +37,8 @@
     <aside class="side">
       <div class="panel">
         <select id="trialSel" aria-label="試行"></select>
-        <div class="slider"><span class="name">回数 n</span><input type="range" id="nRange" min="1" max="20" step="1" aria-label="くり返す回数"><span class="val" id="nVal"></span></div>
-        <div class="slider"><span class="name">起こる r</span><input type="range" id="rRange" min="0" max="20" step="1" aria-label="起こる回数"><span class="val" id="rVal"></span></div>
+        <div class="slider"><span class="name">回数 n</span><input type="range" id="nRange" data-int min="1" max="20" step="1" aria-label="くり返す回数"><span class="val" id="nVal"></span></div>
+        <div class="slider"><span class="name">起こる r</span><input type="range" id="rRange" data-int min="0" max="20" step="1" aria-label="起こる回数"><span class="val" id="rVal"></span></div>
         <div class="seg" role="group" aria-label="求めるもの" id="kindSeg">
           <button type="button" data-kind="eq">ちょうど r 回</button>
           <button type="button" data-kind="ge">r 回以上</button>
