@@ -219,6 +219,8 @@ update();
 // ---------- 授業の流れ ----------
 window.Steps.init('linear', (v, { entered }) => {
   if (entered) {
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     if (v.mode) state.mode = v.mode;
     const a = v.a === null || v.a === '' ? NaN : Number(v.a);
     const b = v.b === null || v.b === '' ? NaN : Number(v.b);

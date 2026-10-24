@@ -124,7 +124,7 @@ function update() {
 let queue = 0, last = 0, anim = null;
 function land(path) { const k = path.reduce((a, c) => a + c, 0); state.counts[k]++; state.total++; }
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   const speed = queue > 10 || balls.length > 10 ? 14 : 6; // 1秒に何段進むか
   if (queue > 0 && (balls.length === 0 || balls[balls.length - 1].t > 0.6)) { balls.push({ path: randPath(), t: 0 }); queue--; }

@@ -131,7 +131,7 @@ $('resetBtn').addEventListener('click', () => { state.x = 0; state.playing = fal
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   state.x = Math.min(pre().xmax, state.x + dt * 1.2);
   if (state.x >= pre().xmax) state.playing = false;

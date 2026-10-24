@@ -175,7 +175,7 @@ $('resetBtn').addEventListener('click', () => { load(state.eq); update(); });
 // かたむきはなめらかに
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   const diff = weight(state.L) - weight(state.R);
   const target = Math.max(-0.25, Math.min(0.25, -diff * 0.05));

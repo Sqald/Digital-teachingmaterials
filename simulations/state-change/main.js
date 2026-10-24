@@ -249,7 +249,7 @@ const redrawGraph = redrawer(drawGraph);
 
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   if (state.dir !== 0) {
     const power = totalE() / RUN_SECONDS;

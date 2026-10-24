@@ -133,7 +133,7 @@ $('mmChk').addEventListener('change', (e) => { state.mm = e.target.checked; upda
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   const hi = Number($('tRange').max);
   state.t = Math.min(hi, state.t + dt * 0.8);

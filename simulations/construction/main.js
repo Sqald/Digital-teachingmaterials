@@ -64,7 +64,7 @@ function arcs(c, r, targets, p = 1, span = 0.38) {
   for (const t of targets) {
     const a = ang(c, t);
     ctx.beginPath();
-    ctx.arc(plane.X(c.x), plane.Y(c.y), r * plane.sx, -(a - span), -(a - span + 2 * span * p), true);
+    ctx.arc(plane.X(c.x), plane.Y(c.y), Math.max(0, r * plane.sx), -(a - span), -(a - span + 2 * span * p), true);
     ctx.stroke();
   }
   ctx.restore();

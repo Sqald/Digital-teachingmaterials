@@ -803,6 +803,8 @@ selectShape(SHAPES[0].id);
 // 授業の流れのステップが変わったとき（先生の操作）に呼ばれる
 window.Steps.init('water-tank', (v, { entered }) => {
   if (entered) {
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') ui.predict = null;
     if (v.shape && v.shape !== tank.shape.id) selectShape(v.shape);
     else if (v.reset) resetAll(true);
   }
@@ -829,7 +831,7 @@ window.Steps.init('water-tank', (v, { entered }) => {
 
 let prev = performance.now();
 function frame(now) {
-  const dt = Math.min(0.05, (now - prev) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - prev) / 1000));
   prev = now;
   step(dt);
   drawStage();

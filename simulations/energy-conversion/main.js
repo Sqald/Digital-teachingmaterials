@@ -231,7 +231,7 @@ $('resetBtn').addEventListener('click', () => { state.t = 0; state.done = { 6: 0
 let last = 0, acc = 0;
 function loop(now) {
   if (!state.playing) return;
-  acc += Math.min(0.05, (now - last) / 1000) * 30; // 1 秒で 30 秒進む
+  acc += Math.max(0, Math.min(0.05, (now - last) / 1000)) * 30; // 1 秒で 30 秒進む
   last = now;
   if (acc >= 5) { state.t = Math.min(300, state.t + 5 * Math.floor(acc / 5)); acc %= 5; }
   if (state.t >= 300) { state.playing = false; state.done[state.P] = 300; }

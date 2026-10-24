@@ -167,7 +167,7 @@ $('heightChk').addEventListener('change', (e) => { state.height = e.target.check
 let last = 0, dirT = 1;
 function loop(now) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   state.t += dirT * dt * 0.35;
   if (state.mode === 'tri') {

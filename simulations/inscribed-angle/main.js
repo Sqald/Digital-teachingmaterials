@@ -142,7 +142,7 @@ $('diaBtn').addEventListener('click', () => { state.thB = norm(state.thA + 180);
 let last = 0, dir = 1;
 function loop(now) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   // P がいる側の弧の中だけを行き来する
   const a = state.thA, b = state.thB;

@@ -151,7 +151,7 @@ let last = performance.now();
 let time = 0;
 let prevFlux = flux(state.xm);
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   time += dt;
   if (state.target !== null) {

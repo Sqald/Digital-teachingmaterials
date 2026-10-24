@@ -83,8 +83,9 @@
 
       // 実際に表示する範囲（equal のときは短い方を広げる）
       const v = this.view;
-      const pw = this.w - this.pad.l - this.pad.r;
-      const ph = this.h - this.pad.t - this.pad.b;
+      // 表示されていない（幅 0 の）ときも縮尺がマイナスにならないように、最低 1px にする
+      const pw = Math.max(1, this.w - this.pad.l - this.pad.r);
+      const ph = Math.max(1, this.h - this.pad.t - this.pad.b);
       let { xmin, xmax, ymin, ymax } = v;
       if (this.equal) {
         const sx = pw / (xmax - xmin);

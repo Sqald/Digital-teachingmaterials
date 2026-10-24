@@ -704,7 +704,7 @@ window.Steps.init('water-volume', (v, { entered }) => {
 
 let prev = performance.now();
 function frame(now) {
-  const dt = Math.min(0.05, (now - prev) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - prev) / 1000));
   prev = now;
   step(dt);
   for (const t of tanks) drawTank(t);

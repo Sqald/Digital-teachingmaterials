@@ -220,7 +220,7 @@ $('r2Range').addEventListener('input', (e) => { state.R2 = Number(e.target.value
 
 let last = performance.now();
 function loop(now) {
-  t += Math.min(0.05, (now - last) / 1000);
+  t += Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   if (state.flow !== 'none') draw();
   requestAnimationFrame(loop);

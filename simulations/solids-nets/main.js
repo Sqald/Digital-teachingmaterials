@@ -345,7 +345,7 @@ document.querySelectorAll('#viewSeg button').forEach((b) => b.addEventListener('
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   const speed = state.mode === 'net' ? 0.4 : 0.22;
   state.t = Math.max(0, Math.min(1, state.t + state.dir * dt * speed));

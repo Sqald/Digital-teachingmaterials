@@ -58,7 +58,12 @@ const plane = new Plane($('plane'), {
   xmin: 0, xmax: 20, ymin: 0, ymax: 1, equal: false, yStep: 0.1,
   xLabel: '回数', yLabel: '相対度数', pad: { l: 46, r: 16, t: 14, b: 28 },
 });
-const sketch = new Sketch(plane, { onChange: () => redraw() });
+const sketch = new Sketch(plane, { onChange: () => { syncPredicting(); redraw(); } });
+// グラフを隠すおおいがあっても、予想をかいている間とかいた予想があるときは、おおいをどけて予想が見えるようにする
+function syncPredicting() {
+  const st = $('plane').closest('.stage');
+  if (st) st.classList.toggle('predicting', sketch.enabled || sketch.strokes.length > 0);
+}
 
 const obj = () => OBJECTS[state.obj];
 const isHit = (v) => (obj().hit ? obj().hit(v) : v === 1);
@@ -223,6 +228,7 @@ $('theoryChk').addEventListener('change', (e) => { state.theory = e.target.check
 
 function setPredictMode(on) {
   sketch.enabled = on;
+  syncPredicting();
   $('predictBtn').setAttribute('aria-pressed', String(on));
   $('plane').style.cursor = on ? 'crosshair' : '';
 }
@@ -238,6 +244,8 @@ window.Steps.init('probability-trials', (v, { entered }) => {
   const max = v.maxTrials === null || v.maxTrials === '' ? NaN : Number(v.maxTrials);
   lesson.max = Number.isFinite(max) && max > 0 ? Math.round(max) : Infinity;
   if (entered) {
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     setAuto(false);
     if (v.object && v.object !== state.obj) { state.obj = v.object; reset(); }
     if (v.reset) reset();

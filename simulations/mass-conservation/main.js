@@ -277,7 +277,7 @@ $('closedResetBtn').addEventListener('click', () => { state.closed = { reacted: 
 
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   state.flame = Math.max(0, state.flame - dt * 0.8);
   state.closed.t += dt;

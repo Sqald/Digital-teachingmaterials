@@ -150,7 +150,12 @@ const plane = new Plane($('plane'), {
   xmin: 0, xmax: 1.8, ymin: 0, ymax: 15, equal: false, xStep: 0.2, yStep: 1,
   xLabel: '力の大きさ〔N〕', yLabel: 'ばねののび〔cm〕', pad: { l: 40, r: 16, t: 24, b: 28 },
 });
-const sketch = new Sketch(plane, { onChange: () => redraw() });
+const sketch = new Sketch(plane, { onChange: () => { syncPredicting(); redraw(); } });
+// グラフを隠すおおいがあっても、予想をかいている間とかいた予想があるときは、おおいをどけて予想が見えるようにする
+function syncPredicting() {
+  const st = $('plane').closest('.stage');
+  if (st) st.classList.toggle('predicting', sketch.enabled || sketch.strokes.length > 0);
+}
 
 function groups() {
   const g = {};
@@ -240,6 +245,7 @@ document.querySelectorAll('#placeSeg button').forEach((b) => b.addEventListener(
 
 function setPredictMode(on) {
   sketch.enabled = on;
+  syncPredicting();
   $('predictBtn').setAttribute('aria-pressed', String(on));
   $('plane').style.cursor = on ? 'crosshair' : '';
 }
@@ -254,6 +260,8 @@ window.Steps.init('spring-force', (v, { entered }) => {
   const max = v.maxWeights === null || v.maxWeights === '' ? NaN : Number(v.maxWeights);
   lesson.maxW = Number.isFinite(max) ? Math.max(1, Math.min(8, Math.round(max))) : 8;
   if (entered) {
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     if (v.spring) state.spring = v.spring;
     if (v.place) state.place = v.place;
     if (v.reset) { state.records = []; state.n = 0; sketch.clear(); }

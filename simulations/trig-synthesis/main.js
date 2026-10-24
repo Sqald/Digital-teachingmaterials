@@ -205,7 +205,7 @@ $('playBtn').addEventListener('click', () => {
   $('playBtn').textContent = '■ 止める';
   let last = performance.now();
   const tick = (now) => {
-    state.th = Math.min(2 * Math.PI, state.th + ((now - last) / 1000) * (Math.PI / 3));
+    state.th = Math.min(2 * Math.PI, state.th + Math.max(0, (now - last) / 1000) * (Math.PI / 3));
     last = now;
     update();
     if (state.th >= 2 * Math.PI) { stop(); return; }

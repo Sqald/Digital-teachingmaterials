@@ -229,6 +229,8 @@ update();
 // ---------- 授業の流れ ----------
 window.Steps.init('histogram', (v, { entered }) => {
   if (entered) {
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     if (v.dataset && v.dataset !== state.data) { state.data = v.dataset; sketch.clear(); }
     const w = v.width === null || v.width === '' ? NaN : Number(v.width);
     if (Number.isFinite(w) && ds().widths.includes(w)) state.width = w;

@@ -173,7 +173,12 @@ function drawTape() {
 // ---------- グラフ ----------
 
 const plane = new Plane($('plane'), { equal: false, pad: { l: 44, r: 14, t: 24, b: 28 } });
-const sketch = new Sketch(plane, { onChange: () => redraw() });
+const sketch = new Sketch(plane, { onChange: () => { syncPredicting(); redraw(); } });
+// グラフを隠すおおいがあっても、予想をかいている間とかいた予想があるときは、おおいをどけて予想が見えるようにする
+function syncPredicting() {
+  const st = $('plane').closest('.stage');
+  if (st) st.classList.toggle('predicting', sketch.enabled || sketch.strokes.length > 0);
+}
 
 function chartView() {
   // 横軸は、いまの角度で斜面の下に着くまでの時間に合わせる
@@ -248,7 +253,7 @@ function update() {
 let last = 0;
 function loop(now) {
   if (!state.running) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   state.t = Math.min(tEnd(), state.t + dt * state.speed);
   updateDots();
@@ -279,6 +284,7 @@ document.querySelectorAll('#chartSeg button').forEach((b) => b.addEventListener(
 
 function setPredictMode(on) {
   sketch.enabled = on;
+  syncPredicting();
   $('predictBtn').setAttribute('aria-pressed', String(on));
   $('plane').style.cursor = on ? 'crosshair' : '';
 }

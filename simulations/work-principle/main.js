@@ -165,7 +165,7 @@ $('tRange').addEventListener('input', (e) => { state.t = Number(e.target.value);
 let last = 0;
 function loop(now) {
   if (!state.playing) return;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   state.p = Math.min(1, state.p + dt * 0.4);
   if (state.p >= 1) state.playing = false;

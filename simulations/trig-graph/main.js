@@ -165,7 +165,7 @@ function play() {
   $('playBtn').textContent = '■ 止める';
   let last = performance.now();
   const tick = (now) => {
-    state.th = Math.min(thMax(), state.th + ((now - last) / 1000) * (Math.PI / 2));
+    state.th = Math.min(thMax(), state.th + Math.max(0, (now - last) / 1000) * (Math.PI / 2));
     last = now;
     update();
     if (state.th >= thMax()) { stop(); return; }

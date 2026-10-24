@@ -245,6 +245,8 @@ update();
 // ---------- 授業の流れ ----------
 window.Steps.init('proportion', (v, { entered }) => {
   if (entered) {
+    // 予想は、新しくかき始めるとき・使わないときだけ消す（確かめるステップでは残してくらべる）
+    if (v.predict !== 'on') sketch.clear();
     const a = v.a === null || v.a === '' ? NaN : Number(v.a);
     if (v.mode) state.mode = v.mode;
     if (Number.isFinite(a) && a !== 0) state.a = a;

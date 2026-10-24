@@ -108,7 +108,7 @@ function draw() {
       } else {
         const { ctx } = plane;
         ctx.save();
-        const g = ctx.createRadialGradient(plane.X(state.sx), plane.Y(hs / 2), 2, plane.X(state.sx), plane.Y(hs / 2), (Math.abs(hs) / 2 + blur) * plane.sy);
+        const g = ctx.createRadialGradient(plane.X(state.sx), plane.Y(hs / 2), 2, plane.X(state.sx), plane.Y(hs / 2), Math.max(3, (Math.abs(hs) / 2 + blur) * plane.sy));
         g.addColorStop(0, 'rgba(226,112,58,0.45)');
         g.addColorStop(1, 'rgba(226,112,58,0)');
         ctx.fillStyle = g;

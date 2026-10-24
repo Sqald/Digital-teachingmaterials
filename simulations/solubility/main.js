@@ -165,7 +165,7 @@ $('heatBtn').addEventListener('click', () => { state.dir = state.dir > 0 ? 0 : 1
 
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   if (state.dir !== 0) {
     state.temp = Math.max(minTemp, Math.min(80, state.temp + state.dir * 8 * dt));

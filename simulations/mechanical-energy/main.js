@@ -138,7 +138,7 @@ function stepCoaster(dt) {
 let last = 0;
 function loop(now) {
   if (!state.running) return;
-  const dt = Math.min(0.05, (now - last) / 1000) * state.speed;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)) * state.speed;
   last = now;
   const n = 40;
   const before = potential() + kinetic();

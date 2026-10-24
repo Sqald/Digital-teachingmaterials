@@ -184,7 +184,7 @@ const redraw = redrawer(draw);
 
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
   last = now;
   if (state.mode === 'wire') {
     const target = lesson.answer === 'show' ? forceDir() * state.I * 0.35 : 0;
