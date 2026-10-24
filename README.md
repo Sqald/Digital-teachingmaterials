@@ -14,6 +14,7 @@ assets/sim.css             新しい教材の共通レイアウト（スライ�
 assets/stats.js            データの活用・確率で共通の計算（平均・中央値・四分位数・度数分布）と例のデータ
 assets/optics.js           光の教材で共通の計算と描画（反射・屈折・プリズムの光線・角度の弧・鏡）
 assets/expr.js             式を読みとって計算する（関数グラフ電卓など。eval は使わない）
+assets/chem.js             化学で共通の原子量の表・化学式の読みとり・式量
 assets/geom.js             図形の教材で共通の計算と描画（交点・外心などの点・角のしるし・頂点の名前・等しい辺のしるし）
 docs/ROADMAP.md            教材づくりの計画（フェーズ1：約110個、フェーズ2：約400個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
@@ -138,6 +139,9 @@ simulations/
   graph-plotter/            関数グラフ電卓（計算ツール）
   triangle-solver/          三角形の計算機（計算ツール）
   unit-converter/           単位の換算と有効数字（計算ツール）
+  stats-calculator/         データの統計計算機（計算ツール）
+  molar-mass-calc/          式量・物質量の計算機（計算ツール）
+  equation-solver/          方程式・連立方程式の計算機（計算ツール）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
