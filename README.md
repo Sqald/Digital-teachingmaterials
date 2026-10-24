@@ -185,6 +185,9 @@ simulations/
   gas-density/              気体の密度と風船（中1）
   heat-transfer-jhs/        熱の伝わり方（中3）
   force-balance/            2力のつり合い（中1）
+  sound-speed/              音の速さ（中1）
+  gas-properties/           気体の発生と性質・集め方（中1）
+  distillation/             蒸留（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

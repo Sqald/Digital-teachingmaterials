@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蒸留（水とエタノール） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+    table.values th { font-style: normal; font-family: inherit; font-size: 0.85rem; }
+    table.values td { font-size: 0.9rem; }
+    .graph { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>蒸留（水とエタノールの混合物を分ける）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="scene" aria-label="蒸留の装置"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 加熱する</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+        <span class="note" id="clock"></span>
+      </div>
+      <div class="stage graph" id="graphStage">
+        <canvas id="plane" aria-label="温度の変化のグラフ"></canvas>
+        <div class="stage-cover">グラフは隠してあります</div>
+      </div>
+      <div class="row">
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">エタノールの割合</span><input type="range" id="eR" min="0" max="100" step="5" data-snap="10,20,50" aria-label="はじめのエタノールの体積の割合"><span class="val" id="eV"></span></div>
+        <div class="slider"><span class="name">加熱の強さ</span><input type="range" id="hR" min="0.5" max="2" step="0.1" data-snap="1" aria-label="加熱の強さ"><span class="val" id="hV"></span></div>
+        <p class="note">混合物 30 mL を加熱し、出てきた液体を 3 mL ずつ試験管にとります。</p>
+      </div>
+      <div class="panel">
+        <div class="label">試験管にたまった液体</div>
+        <div class="table-wrap"><table class="values" id="tbl"></table></div>
+        <p class="note">においをかぐ・火をつけると、エタノールが多いかがわかります。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -4902,5 +4902,80 @@
         },
       ],
     },
+    {
+      id: 'sound-speed',
+      title: '音の速さ（雷・こだま）',
+      path: '/simulations/sound-speed/',
+      tag: '中1 光と音',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['thunder', '雷'], ['echo', 'こだま'], ['fire', '花火']] },
+        { key: 'd', label: '距離（m）', type: 'number', default: null },
+        { key: 'lock', label: '場面・距離・気温を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '距離・時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '雷はどこに落ちた？',
+          steps: [
+            { title: '時間をはかる', message: '光ってから音が聞こえるまでの時間をはかろう。',
+              values: { mode: 'thunder', d: 1700, lock: true, answer: 'hide' } },
+            { title: '距離を求める', message: '音の速さを 340 m/s として、雷までの距離を求めよう。',
+              values: { mode: 'thunder', answer: 'show' } },
+            { title: 'こだま', message: 'がけに向かってさけんだら 3 秒後にこだまが聞こえた。がけまでは何 m？',
+              values: { mode: 'echo', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'gas-properties',
+      title: '気体の発生と性質・集め方',
+      path: '/simulations/gas-properties/',
+      tag: '中1 身のまわりの物質',
+      options: [
+        { key: 'gas', label: '気体', type: 'select', default: '', choices: [['', 'そのまま'], ['O2', '酸素'], ['CO2', '二酸化炭素'], ['H2', '水素'], ['NH3', 'アンモニア']] },
+        { key: 'lock', label: '気体を変えられないようにする（集め方は選べる）', type: 'bool', default: false },
+        { key: 'answer', label: '性質・適した集め方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '気体の集め方を選ぼう',
+          steps: [
+            { title: '酸素', message: '酸素はどの方法で集める？　選んで発生させよう。',
+              values: { gas: 'O2', lock: true, answer: 'hide' } },
+            { title: 'アンモニア', message: 'アンモニアを水上置換法で集めるとどうなる？',
+              values: { gas: 'NH3', lock: true, answer: 'hide' } },
+            { title: 'まとめ', message: '水へのとけやすさと重さから、集め方の選び方をまとめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'distillation',
+      title: '蒸留（水とエタノール）',
+      path: '/simulations/distillation/',
+      tag: '中1 状態変化',
+      options: [
+        { key: 'ethanol', label: 'はじめのエタノールの割合（%）', type: 'number', default: null },
+        { key: 'lock', label: '割合と加熱の強さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '温度・試験管の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '混合物を分ける',
+          steps: [
+            { title: '予想', message: '水とエタノールの混合物を加熱すると、温度はどう変わる？　グラフを予想しよう。',
+              values: { ethanol: 20, lock: true, graph: 'hide', predict: 'start', answer: 'hide' } },
+            { title: '加熱する', message: '加熱して、出てきた液体を試験管に分けてとろう。どの試験管にエタノールが多い？',
+              values: { ethanol: 20, graph: 'show', answer: 'hide' } },
+            { title: '確かめる', message: '試験管の液体のにおいと燃え方を調べよう。純粋な物質のグラフとどうちがう？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
