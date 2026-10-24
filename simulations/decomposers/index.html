@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分解者と物質の循環 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>分解者と物質の循環</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="内容" id="modeSeg">
+        <button type="button" data-m="exp">土の中の微生物のはたらき（実験）</button>
+        <button type="button" data-m="cycle">炭素・酸素の循環</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="実験・循環の図"></canvas></div>
+      <div class="row" id="expBtns"><button class="btn primary" type="button" id="iodBtn">💧 ヨウ素液をかける</button><button class="btn" type="button" id="resetBtn">↺ はじめから</button></div>
+      <div class="row" id="cycBtns"><div class="seg" role="group" aria-label="流れ" id="flowSeg"><button type="button" data-f="c">炭素の流れ（CO₂・有機物）</button><button type="button" data-f="o">酸素の流れ</button></div></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="expCtl">
+        <div class="slider"><span class="name">置いた日数</span><input type="range" id="dR" min="0" max="5" step="0.5" data-snap="3" aria-label="置いた日数"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">温度</span><input type="range" id="tR" min="0" max="50" step="1" data-snap="25" aria-label="温度"><span class="val" id="tV"></span></div>
+        <p class="note">A：土の上ずみ液、B：土の上ずみ液を十分に煮沸したもの。それぞれをデンプン入りの寒天にたらして、ふたをしておく。</p>
+      </div>
+      <div class="panel">
+        <div class="label">予想：ヨウ素液をかけると、色が変わらないのは？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="A">A のまわり</button><button class="btn" type="button" data-g="B">B のまわり</button><button class="btn" type="button" data-g="none">どちらも青紫色</button><span class="result" id="guessRes"></span></div>
+        <div class="readout" id="info" style="font-size:0.92rem"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

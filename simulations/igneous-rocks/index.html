@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>火成岩のつくり | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+    table.values th { font-style: normal; font-family: inherit; font-size: 0.85rem; }
+    table.values td.cur { background: var(--accent-soft); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>火成岩のつくり（冷え方と結晶）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="冷え方" id="modeSeg">
+        <button type="button" data-m="deep">地下深くで ゆっくり冷える</button>
+        <button type="button" data-m="surface">地表近くで 急に冷える</button>
+      </div>
+      <div class="stage" style="aspect-ratio:16/10"><canvas id="scene" aria-label="ルーペで見た岩石"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ マグマを冷やす</button><span class="note" id="msg"></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">白っぽさ</span><input type="range" id="wR" min="0" max="1" step="0.02" data-snap="0,0.5,1" aria-label="マグマの白っぽさ"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">冷える速さ</span><input type="range" id="cR" min="0" max="1" step="0.02" aria-label="冷える速さ"><span class="val" id="cV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：この岩石のつくりは？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="eq">等粒状組織</button><button class="btn" type="button" data-g="por">斑状組織</button><span class="result" id="guessRes"></span></div>
+        <div class="readout" id="info" style="font-size:0.92rem"></div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap"><table class="values" id="tbl"></table></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

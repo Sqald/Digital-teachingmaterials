@@ -213,6 +213,9 @@ simulations/
   cell-division/            細胞分裂と成長（中3）
   mendel/                   メンデルの遺伝の法則（中3）
   food-web/                 食物連鎖と生物の数のつり合い（中3）
+  decomposers/              分解者と物質の循環（中3）
+  volcano/                  火山の形とマグマのねばりけ（中1）
+  igneous-rocks/            火成岩のつくり（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

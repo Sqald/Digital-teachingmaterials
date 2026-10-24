@@ -5582,5 +5582,80 @@
         },
       ],
     },
+    {
+      id: 'decomposers',
+      title: '分解者と物質の循環',
+      path: '/simulations/decomposers/',
+      tag: '中3 自然界のつり合い',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['exp', '微生物の実験'], ['cycle', '炭素・酸素の循環']] },
+        { key: 'iodine', label: 'ヨウ素液', type: 'select', default: '', choices: [['', 'かけていない状態から'], ['on', 'かけた状態から']] },
+        { key: 'lock', label: '日数と温度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '説明・矢印の名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '土の中の微生物のはたらき',
+          steps: [
+            { title: '予想', message: '3日後にヨウ素液をかけると、A・B のどちらで色が変わらない部分ができる？',
+              values: { mode: 'exp', lock: true, answer: 'hide' } },
+            { title: '条件を変える', message: '温度を低くすると結果はどうなる？',
+              values: { mode: 'exp', iodine: 'on', answer: 'show' } },
+            { title: '炭素の循環', message: '炭素は生物と大気の間をどのようにめぐっている？',
+              values: { mode: 'cycle', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'volcano',
+      title: '火山の形とマグマのねばりけ',
+      path: '/simulations/volcano/',
+      tag: '中1 火山と地震',
+      options: [
+        { key: 'visc', label: 'ねばりけ（0〜1）', type: 'number', default: null },
+        { key: 'lock', label: 'ねばりけを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '火山のとくちょう（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ねばりけと火山の形',
+          steps: [
+            { title: 'ねばりけが弱い', message: 'さらさらしたマグマの火山は、どんな形？　噴火のようすは？',
+              values: { visc: 0.1, lock: true, answer: 'hide' } },
+            { title: 'ねばりけが強い', message: 'ねばりけの強いマグマでは？',
+              values: { visc: 0.95, lock: true, answer: 'hide' } },
+            { title: 'まとめ', message: 'ねばりけを変えて、形・噴火・溶岩の色の関係をまとめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'igneous-rocks',
+      title: '火成岩のつくり（冷え方と結晶）',
+      path: '/simulations/igneous-rocks/',
+      tag: '中1 火山と地震',
+      options: [
+        { key: 'mode', label: '冷え方', type: 'select', default: '', choices: [['', 'そのまま'], ['deep', '地下深くでゆっくり'], ['surface', '地表近くで急に']] },
+        { key: 'white', label: '白っぽさ（0〜1）', type: 'number', default: null },
+        { key: 'start', label: 'はじめの状態', type: 'select', default: '', choices: [['', 'マグマ（冷やす前）'], ['cooled', '冷えたあと']] },
+        { key: 'lock', label: '冷え方と白っぽさを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'つくり・岩石名（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '冷え方とつくり',
+          steps: [
+            { title: 'ゆっくり冷える', message: '地下深くでゆっくり冷えると、結晶はどうなる？',
+              values: { mode: 'deep', answer: 'hide' } },
+            { title: '急に冷える', message: '地表近くで急に冷えると？　2つのつくりをくらべよう。',
+              values: { mode: 'surface', answer: 'hide' } },
+            { title: '岩石の名前', message: '白っぽさも変えて、6種類の火成岩を表にまとめよう。',
+              values: { start: 'cooled', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
