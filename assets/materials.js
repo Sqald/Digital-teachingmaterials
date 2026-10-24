@@ -5129,5 +5129,79 @@
         },
       ],
     },
+    {
+      id: 'inertia',
+      title: '慣性の法則と作用・反作用',
+      path: '/simulations/inertia/',
+      tag: '中3 運動の規則性',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['slide', 'すべる物体'], ['train', '電車のつり革'], ['skate', 'おし合う2人']] },
+        { key: 'mu', label: '摩擦の大きさ（0〜0.5）', type: 'number', default: null },
+        { key: 'lock', label: '場面と条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '動き続ける？止まる？',
+          steps: [
+            { title: '摩擦を小さく', message: '摩擦をどんどん小さくすると、物体の動きはどうなる？　摩擦が 0 なら？',
+              values: { mode: 'slide', mu: 0.2, answer: 'hide' } },
+            { title: 'つり革', message: '電車が発車するとき、つり革はどちらにかたむく？',
+              values: { mode: 'train', answer: 'hide' } },
+            { title: '作用・反作用', message: 'A が B をおすと、A はどうなる？　質量がちがうと？',
+              values: { mode: 'skate', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'energy-resources',
+      title: '発電の方法とエネルギーの効率',
+      path: '/simulations/energy-resources/',
+      tag: '中3 エネルギー資源',
+      options: [
+        { key: 'src', label: '発電の方法', type: 'select', default: '', choices: [['', 'そのまま'], ['coal', '火力（石炭）'], ['lng', '火力（天然ガス）'], ['hydro', '水力'], ['nuc', '原子力'], ['solar', '太陽光'], ['wind', '風力'], ['geo', '地熱']] },
+        { key: 'lock', label: '発電の方法と電源構成を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '効率・CO₂（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '電気はどうやってつくる？',
+          steps: [
+            { title: 'エネルギーの変換', message: '火力発電では、エネルギーが何から何に変わる？　どれくらいが電気になる？',
+              values: { src: 'coal', answer: 'hide' } },
+            { title: 'くらべる', message: 'ほかの発電方法と、効率と CO₂ をくらべよう。',
+              values: { answer: 'show' } },
+            { title: '組み合わせ', message: '電源の組み合わせを変えて、1 kWh あたりの CO₂ を減らすには？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'battery-chemistry',
+      title: '身のまわりの電池（金属の組み合わせ・燃料電池）',
+      path: '/simulations/battery-chemistry/',
+      tag: '中3 化学変化と電池',
+      options: [
+        { key: 'mode', label: '電池', type: 'select', default: '', choices: [['', 'そのまま'], ['metal', '2種類の金属と水溶液'], ['fuel', '燃料電池']] },
+        { key: 'pair', label: '金属と水溶液', type: 'select', default: '', choices: [['', 'そのまま'], ['Zn-Cu-salt', '亜鉛と銅・食塩水'], ['Mg-Cu-lemon', 'マグネシウムと銅・レモン'], ['Cu-Cu-salt', '銅と銅・食塩水'], ['Zn-Cu-sugar', '亜鉛と銅・砂糖水']] },
+        { key: 'lock', label: '組み合わせを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '電圧・極・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '電池になる条件',
+          steps: [
+            { title: '亜鉛と銅', message: '亜鉛と銅を食塩水に入れると、モーターは回る？　−極はどっち？',
+              values: { mode: 'metal', pair: 'Zn-Cu-salt', lock: true, answer: 'hide' } },
+            { title: '条件', message: '同じ金属どうし・砂糖水ではどうなる？',
+              values: { mode: 'metal', pair: 'Zn-Cu-sugar', answer: 'hide' } },
+            { title: '燃料電池', message: '燃料電池では、水素と酸素から何ができる？',
+              values: { mode: 'fuel', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

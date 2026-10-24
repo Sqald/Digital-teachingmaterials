@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>発電の方法とエネルギーの効率 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; }
+    .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: 0.95rem; }
+    .chain span { padding: 6px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+    .chain i { font-style: normal; color: var(--ink-soft); }
+    table.values th { font-style: normal; font-family: inherit; font-size: 0.85rem; }
+    table.values td { font-size: 0.88rem; }
+    table.values tr.cur td, table.values tr.cur th { background: var(--accent-soft); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>発電の方法とエネルギーの効率</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="発電" id="srcSeg"></div>
+      <div class="chain" id="chain"></div>
+      <div class="stage" style="aspect-ratio:16/8"><canvas id="flow" aria-label="エネルギーの流れ"></canvas></div>
+      <div class="table-wrap"><table class="values" id="tbl"></table></div>
+      <p class="note">効率と CO₂ の値はめやす（CO₂ は建設から廃棄までをふくむ、1 kWh あたりの量。電力中央研究所の試算などによる）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">電気をつくる量</div>
+        <div class="slider"><span class="name">電気</span><input type="range" id="eR" min="1" max="100" step="1" aria-label="つくる電気の量"><span class="val" id="eV"></span></div>
+        <div class="readout" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">発電の組み合わせ（電源構成）</div>
+        <div id="mix"></div>
+        <div class="readout" id="mixOut"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

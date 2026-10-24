@@ -194,6 +194,9 @@ simulations/
   reaction-heat/            発熱反応と吸熱反応（中2）
   ions-electrolytes/        電解質と電離（中3）
   acid-alkali-ph/           酸・アルカリと pH（中3）
+  inertia/                  慣性の法則と作用・反作用（中3）
+  energy-resources/         発電の方法とエネルギーの効率（中3）
+  battery-chemistry/        身のまわりの電池（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

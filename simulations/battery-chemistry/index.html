@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>身のまわりの電池 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; }
+    .side select { width: 100%; }
+    .calc { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>身のまわりの電池（金属の組み合わせ・燃料電池）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="電池" id="modeSeg">
+        <button type="button" data-m="metal">2種類の金属と水溶液</button>
+        <button type="button" data-m="fuel">燃料電池</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="電池のようす"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="metalCtl">
+        <div class="label">左の金属・右の金属・水溶液</div>
+        <select id="aSel" aria-label="左の金属"></select>
+        <select id="bSel" aria-label="右の金属"></select>
+        <select id="eSel" aria-label="水溶液"></select>
+        <div class="slider"><span class="name">つなぐ数（直列）</span><input type="range" id="nR" min="1" max="4" step="1" data-int aria-label="直列につなぐ数"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel" id="fuelCtl">
+        <div class="slider"><span class="name">水素を送る量</span><input type="range" id="hR" min="0" max="2" step="0.1" aria-label="水素を送る量"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="fuelCalc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想</div>
+        <div class="guess" id="guess"></div>
+        <div class="readout" id="info"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
