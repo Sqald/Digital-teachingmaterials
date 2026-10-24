@@ -179,6 +179,9 @@ simulations/
   similar-conditions/       三角形の相似条件（中3）
   expanding-formulas/       乗法公式と面積図（中3）
   quadratic-word/           二次方程式の利用（中3）
+  speed-graph-reading/      速さ・時間・道のりのグラフ（中1〜中2）
+  representative-values/    代表値と散らばり（中1）
+  box-compare/              箱ひげ図で集団をくらべる（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

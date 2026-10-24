@@ -4752,5 +4752,82 @@
         },
       ],
     },
+    {
+      id: 'speed-graph-reading',
+      title: '速さ・時間・道のりのグラフを読む',
+      path: '/simulations/speed-graph-reading/',
+      tag: '中1〜中2 関数',
+      options: [
+        { key: 'story', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['trip', '歩く→休む→走る'], ['back', '忘れ物をとりにもどる'], ['catch', 'あとから自転車で追いかける']] },
+        { key: 'lock', label: '動き方を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '速さ・道のり・追いつく時刻（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: 'グラフから動きを読む',
+          steps: [
+            { title: 'グラフを予想', message: '分速 60 m で 15 分歩き、5 分休んで、分速 150 m で 10 分走る。グラフをかこう。',
+              values: { story: 'trip', lock: true, graph: 'hide', predict: 'start', answer: 'hide' } },
+            { title: '傾きは何？', message: 'グラフの傾きは何を表している？　水平な所は？',
+              values: { story: 'trip', graph: 'show', answer: 'show' } },
+            { title: '追いつく', message: '10 分後に家を出た兄が分速 180 m で追いかける。どこで追いつく？',
+              values: { story: 'catch', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'representative-values',
+      title: '代表値と散らばり（2つの集団をくらべる）',
+      path: '/simulations/representative-values/',
+      tag: '中1 データの活用',
+      options: [
+        { key: 'data', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['test', '小テスト'], ['jump', '立ち幅とび'], ['sleep', 'すいみん時間'], ['outlier', '外れ値がある']] },
+        { key: 'marks', label: '代表値のしるし', type: 'select', default: '', choices: [['', 'そのまま'], ['all', 'すべて見せる'], ['none', 'すべて消す']] },
+        { key: 'lock', label: 'データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '代表値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '外れ値と代表値',
+          steps: [
+            { title: 'くらべる', message: 'A 組と B 組、どちらの方が成績がよいといえる？　代表値を求めよう。',
+              values: { data: 'test', marks: 'none', answer: 'hide' } },
+            { title: '外れ値', message: 'おこづかいのデータ。平均値と中央値、どちらが「ふつう」を表している？',
+              values: { data: 'outlier', marks: 'all', answer: 'show' } },
+            { title: '動かす', message: '外れた点を1つ動かすと、どの代表値が変わる？',
+              values: { data: 'outlier', marks: 'all', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'box-compare',
+      title: '箱ひげ図で集団をくらべる',
+      path: '/simulations/box-compare/',
+      tag: '中2 データの活用',
+      options: [
+        { key: 'data', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['jump', '走りはばとび（3クラス）'], ['temp', '8月の最高気温（4年分）'], ['game', 'ゲームの得点（4チーム）']] },
+        { key: 'reset', label: 'ステップのはじめに分布をもとにもどす', type: 'bool', default: false },
+        { key: 'dots', label: 'データの点', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '見せない']] },
+        { key: 'lock', label: 'データと分布を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '表・割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どのクラスの記録がよい？',
+          steps: [
+            { title: '読みとる', message: '3クラスの走りはばとびの記録。どのクラスの記録がよいといえる？　箱ひげ図から理由を説明しよう。',
+              values: { data: 'jump', reset: true, lock: true, answer: 'hide' } },
+            { title: '基準の線', message: '350 cm 以上とんだ人が半分以上いるのはどのクラス？',
+              values: { data: 'jump', answer: 'show' } },
+            { title: '気温の変化', message: '8月の最高気温の分布は、年によってどう変わってきている？',
+              values: { data: 'temp', reset: true, dots: 'on', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

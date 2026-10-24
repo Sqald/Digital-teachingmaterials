@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>箱ひげ図で集団をくらべる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.95rem; }
+    #dsSel { width: 100%; }
+    table.values th { font-style: normal; font-family: inherit; font-size: 0.85rem; }
+    table.values td { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>箱ひげ図で集団をくらべる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" style="aspect-ratio: 16 / 10"><canvas id="plane" aria-label="箱ひげ図"></canvas></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="dotChk"> データの点も見せる</label>
+        <label class="check"><input type="checkbox" id="meanChk"> 平均値（＋）</label>
+        <label class="check"><input type="checkbox" id="refChk" checked> 基準の線</label>
+      </div>
+      <div class="slider" id="refRow"><span class="name" style="font-style:normal;font-size:0.95rem">基準</span><input type="range" id="refR" min="0" max="100" step="1" aria-label="基準の値"><span class="val" id="refV"></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <select id="dsSel" aria-label="データ">
+          <option value="jump">走りはばとび（3クラス、cm）</option>
+          <option value="temp">ある町の8月の最高気温（4年分、℃）</option>
+          <option value="game">ゲームの得点（4チーム）</option>
+        </select>
+        <div class="label">集団を1つ選んで、分布を変える</div>
+        <div class="seg" role="group" aria-label="集団" id="grpSeg"></div>
+        <div class="slider"><span class="name">中心</span><input type="range" id="cR" min="-20" max="20" step="1" data-snap="0" aria-label="中心をずらす"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">散らばり</span><input type="range" id="sR" min="0.3" max="2" step="0.1" data-snap="1" aria-label="散らばりの大きさ"><span class="val" id="sV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="table-wrap"><table class="values" id="tbl"></table></div>
+      </div>
+      <div class="panel">
+        <div class="label">基準の値以上の割合（だいたい）</div>
+        <div class="readout" id="share"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/stats.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
