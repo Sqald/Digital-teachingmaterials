@@ -16,6 +16,7 @@ assets/optics.js           光の教材で共通の計算と描画（反射・�
 assets/expr.js             式を読みとって計算する（関数グラフ電卓など。eval は使わない）
 assets/chem.js             化学で共通の原子量の表・化学式の読みとり・式量
 assets/solid3d.js          立体をかく（ドラッグで回す・見えない辺は点線）
+assets/classify.js         検索表で分類する（はい／いいえの図とページ全体）
 assets/geom.js             図形の教材で共通の計算と描画（交点・外心などの点・角のしるし・頂点の名前・等しい辺のしるし）
 docs/ROADMAP.md            教材づくりの計画（フェーズ1：約110個、フェーズ2：約400個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
@@ -200,6 +201,9 @@ simulations/
   metal-ions/               金属のイオンへのなりやすさ（中3）
   stomata/                  葉のつくりと気孔（中2）
   eye-ear/                  目と耳のつくり（中2）
+  microscope/               顕微鏡の倍率と見え方（中1）
+  plant-classify/           植物の分類（中1）
+  animal-classify/          動物の分類（中1）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

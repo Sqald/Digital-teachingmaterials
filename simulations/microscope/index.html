@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顕微鏡の倍率と見え方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; }
+    #spSel { width: 100%; }
+    .two { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; align-items: start; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>顕微鏡の倍率と見え方</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div class="stage" style="aspect-ratio:1"><canvas id="view" aria-label="顕微鏡で見える像"></canvas></div>
+        <div>
+          <div class="label">肉眼で見たプレパラート（上から）</div>
+          <div class="stage" style="aspect-ratio:1.3"><canvas id="slide" aria-label="プレパラート"></canvas></div>
+          <p class="note">赤い四角が、顕微鏡で見えている範囲（実際の大きさ）。</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <select id="spSel" aria-label="観察する物">
+          <option value="letter">文字「あ」を印刷した紙</option>
+          <option value="onion">タマネギの表皮の細胞</option>
+          <option value="pond">池の水の小さな生物</option>
+        </select>
+        <div class="label">接眼レンズ</div>
+        <div class="seg" role="group" aria-label="接眼レンズ" id="epSeg"><button type="button" data-v="10">10 倍</button><button type="button" data-v="15">15 倍</button></div>
+        <div class="label">対物レンズ</div>
+        <div class="seg" role="group" aria-label="対物レンズ" id="obSeg"><button type="button" data-v="4">4 倍</button><button type="button" data-v="10">10 倍</button><button type="button" data-v="40">40 倍</button></div>
+      </div>
+      <div class="panel">
+        <div class="slider"><span class="name">プレパラート 左右</span><input type="range" id="xR" min="-3" max="3" step="0.05" data-snap="0" aria-label="プレパラートを左右に動かす"><span class="val" id="xV"></span></div>
+        <div class="slider"><span class="name">プレパラート 前後</span><input type="range" id="yR" min="-3" max="3" step="0.05" data-snap="0" aria-label="プレパラートを前後に動かす"><span class="val" id="yV"></span></div>
+        <div class="slider"><span class="name">ピント（調節ねじ）</span><input type="range" id="fR" min="-1" max="1" step="0.02" data-snap="0" aria-label="ピント"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">しぼり・反射鏡</span><input type="range" id="lR" min="0.2" max="2" step="0.1" data-snap="1" aria-label="明るさの調節"><span class="val" id="lV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout" id="info"></div>
+        <div class="label">予想：視野の左上に見える物を中央にするには、プレパラートをどちらに動かす？</div>
+        <div class="guess" id="guess">
+          <button class="btn" type="button" data-g="ul">左上</button>
+          <button class="btn" type="button" data-g="ur">右上</button>
+          <button class="btn" type="button" data-g="dl">左下</button>
+          <button class="btn" type="button" data-g="dr">右下</button>
+          <span class="result" id="guessRes"></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

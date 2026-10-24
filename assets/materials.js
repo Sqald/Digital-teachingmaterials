@@ -5279,5 +5279,84 @@
         },
       ],
     },
+    {
+      id: 'microscope',
+      title: '顕微鏡の倍率と見え方',
+      path: '/simulations/microscope/',
+      tag: '中1 生物の観察',
+      options: [
+        { key: 'sp', label: '観察する物', type: 'select', default: '', choices: [['', 'そのまま'], ['letter', '文字「あ」'], ['onion', 'タマネギの表皮'], ['pond', '池の水の生物']] },
+        { key: 'ob', label: '対物レンズ', type: 'select', default: '', choices: [['', 'そのまま'], ['4', '4 倍'], ['10', '10 倍'], ['40', '40 倍']] },
+        { key: 'offset', label: 'プレパラートの位置', type: 'select', default: '', choices: [['', 'そのまま'], ['center', 'まん中'], ['ul', '見たい物が視野の左上']] },
+        { key: 'blur', label: 'ピント', type: 'select', default: '', choices: [['', 'そのまま'], ['off', '合わせておく'], ['on', 'ずらしておく']] },
+        { key: 'lock', label: 'レンズと観察する物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '倍率・視野の大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '顕微鏡の使い方',
+          steps: [
+            { title: '見え方', message: '「あ」の文字を顕微鏡で見ると、どう見える？',
+              values: { sp: 'letter', ob: '4', offset: 'center', blur: 'off' } },
+            { title: '動かし方', message: '左上に見える物を中央に動かすには、プレパラートをどちらへ動かす？',
+              values: { sp: 'letter', ob: '4', offset: 'ul', lock: true } },
+            { title: '倍率を上げる', message: '対物レンズを 40 倍にすると、視野の広さと明るさはどうなる？',
+              values: { sp: 'onion', ob: '40', offset: 'center', blur: 'on', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'plant-classify',
+      title: '植物の分類（検索表）',
+      path: '/simulations/plant-classify/',
+      tag: '中1 生物の分類',
+      options: [
+        { key: 'item', label: 'はじめの植物', type: 'text', default: '' },
+        { key: 'reset', label: 'ステップのはじめに結果を消す', type: 'bool', default: false },
+        { key: 'feat', label: '特徴の表', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で調べる）']] },
+        { key: 'lock', label: '植物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'なかまの名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（たどりつくと開く）']] },
+      ],
+      samples: [
+        {
+          title: '植物をなかまに分けよう',
+          steps: [
+            { title: '検索表を使う', message: 'アブラナはどのなかま？　質問に答えてたどろう。',
+              values: { item: 'アブラナ', reset: true, answer: 'hide' } },
+            { title: 'いろいろな植物', message: 'ほかの植物も分けてみよう。',
+              values: { answer: 'hide' } },
+            { title: 'まとめ', message: 'なかまごとの特徴をまとめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'animal-classify',
+      title: '動物の分類（セキツイ動物と無セキツイ動物）',
+      path: '/simulations/animal-classify/',
+      tag: '中1 生物の分類',
+      options: [
+        { key: 'item', label: 'はじめの動物', type: 'text', default: '' },
+        { key: 'reset', label: 'ステップのはじめに結果を消す', type: 'bool', default: false },
+        { key: 'feat', label: '特徴の表', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で調べる）']] },
+        { key: 'lock', label: '動物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'なかまの名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（たどりつくと開く）']] },
+      ],
+      samples: [
+        {
+          title: '動物をなかまに分けよう',
+          steps: [
+            { title: 'セキツイ動物', message: 'カエルはどのなかま？　呼吸のしかたに注目しよう。',
+              values: { item: 'カエル', reset: true, answer: 'hide' } },
+            { title: 'まぎらわしい動物', message: 'クジラ・ペンギン・コウモリはどのなかま？',
+              values: { item: 'クジラ', answer: 'hide' } },
+            { title: '背骨がない動物', message: 'エビやイカはどう分ける？',
+              values: { item: 'エビ', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
