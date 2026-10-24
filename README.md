@@ -164,6 +164,9 @@ simulations/
   isosceles-proof/          二等辺三角形の性質と証明（中2）
   parallelogram/            平行四辺形の性質と条件（中2）
   quadrilaterals/           特別な四角形の関係（中2）
+  probability-tree/         樹形図で求める確率（中2）
+  midpoint-theorem/         中点連結定理（中3）
+  parallel-ratio/           平行線と線分の比（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>樹形図で求める確率 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 3em; }
+    .side .slider .name { font-style: normal; font-size: 0.95rem; }
+    .tree-stage { position: relative; width: 100%; aspect-ratio: auto; }
+    .tree-stage canvas { display: block; width: 100%; }
+    .tree-stage.covered { min-height: 240px; }
+    #evSel, #scSel { width: 100%; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>樹形図で求める確率（戻す・戻さない）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="formula" id="title" style="font-family:inherit;font-size:1.2rem"></div>
+      <div class="stage tree-stage" id="treeStage">
+        <canvas id="tree" aria-label="樹形図"></canvas>
+        <div class="stage-cover">樹形図は隠してあります（ノートにかいてみよう）</div>
+      </div>
+      <p class="note">あてはまる場合を <span style="color:#23885b;font-weight:700">緑</span> で示します。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">場面</div>
+        <select id="scSel" aria-label="場面">
+          <option value="coin">硬貨を何枚か投げる</option>
+          <option value="card">数字のカードを2枚ひいて2けたの数をつくる</option>
+          <option value="lot">くじを A・B の順にひく</option>
+        </select>
+        <div class="slider" id="nRow"><span class="name" id="nName"></span><input type="range" id="nR" min="1" max="4" step="1" data-int aria-label="数"><span class="val" id="nV"></span></div>
+        <div class="slider" id="aRow"><span class="name">当たりの数</span><input type="range" id="aR" min="1" max="5" step="1" data-int aria-label="当たりの数"><span class="val" id="aV"></span></div>
+        <div class="seg" role="group" aria-label="戻すかどうか" id="repSeg">
+          <button type="button" data-r="0">1回目を戻さない</button>
+          <button type="button" data-r="1">戻してからひく</button>
+        </div>
+        <label class="check" id="setRow"><input type="checkbox" id="setChk"> 2枚を同時にひく（順番は考えない）</label>
+      </div>
+      <div class="panel">
+        <div class="label">求める確率</div>
+        <select id="evSel" aria-label="できごと"></select>
+        <div class="slider" id="kRow"><span class="name">表の枚数</span><input type="range" id="kR" min="0" max="4" step="1" data-int aria-label="表の枚数"><span class="val" id="kV"></span></div>
+        <div class="readout" id="res"></div>
+      </div>
+      <div class="panel">
+        <div class="label">実験でたしかめる</div>
+        <div class="row">
+          <button class="btn" type="button" id="t1">1回</button>
+          <button class="btn" type="button" id="t100">100回</button>
+          <button class="btn" type="button" id="t1000">1000回</button>
+          <button class="btn" type="button" id="tReset">↺</button>
+        </div>
+        <div class="readout" id="exp"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

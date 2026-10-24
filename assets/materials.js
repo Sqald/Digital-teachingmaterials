@@ -4365,5 +4365,84 @@
         },
       ],
     },
+    {
+      id: 'probability-tree',
+      title: '樹形図で求める確率（戻す・戻さない）',
+      path: '/simulations/probability-tree/',
+      tag: '中2 確率',
+      options: [
+        { key: 'scene', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['coin', '硬貨を投げる'], ['card', 'カードで2けたの数'], ['lot', 'くじを A・B の順にひく']] },
+        { key: 'n', label: '硬貨の枚数・カードの枚数・くじの本数', type: 'number', default: null },
+        { key: 'replace', label: '1回目を', type: 'select', default: '', choices: [['', 'そのまま'], ['no', '戻さない'], ['yes', '戻す']] },
+        { key: 'event', label: '求める確率', type: 'select', default: '', choices: [['', 'そのまま'], ['k', '硬貨：表がちょうど k 枚'], ['atleast', '少なくとも1つ（硬貨・くじ）'], ['even', 'カード：偶数'], ['m3', 'カード：3の倍数'], ['A', 'くじ：A が当たる'], ['B', 'くじ：B が当たる'], ['both', 'くじ：2人とも当たる']] },
+        { key: 'lock', label: '場面と条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'tree', label: '樹形図', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分でかく）']] },
+        { key: 'answer', label: 'あてはまる場合・確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'くじは先にひく方が有利？',
+          steps: [
+            { title: '予想', message: '5本中2本が当たりのくじを A、B の順にひく。先にひく A と後の B、どちらが当たりやすい？',
+              values: { scene: 'lot', n: 5, replace: 'no', event: 'A', lock: true, tree: 'hide', answer: 'hide' } },
+            { title: '樹形図', message: '樹形図をかいて、A が当たる確率と B が当たる確率を求めよう。',
+              values: { scene: 'lot', n: 5, replace: 'no', event: 'B', tree: 'show', answer: 'hide' } },
+            { title: '戻すと？', message: 'A がひいたくじを戻すと、樹形図と確率はどう変わる？',
+              values: { scene: 'lot', replace: 'yes', event: 'both', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'midpoint-theorem',
+      title: '中点連結定理',
+      path: '/simulations/midpoint-theorem/',
+      tag: '中3 図形と相似',
+      options: [
+        { key: 'mode', label: '図形', type: 'select', default: '', choices: [['', 'そのまま'], ['tri', '三角形'], ['quad', '四角形の各辺の中点']] },
+        { key: 'sim', label: '相似な三角形をぬる', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'ぬる'], ['off', 'ぬらない']] },
+        { key: 'lock', label: '形と図形を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'MN の長さ・角・結論（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '中点を結ぶと',
+          steps: [
+            { title: '調べよう', message: '2辺の中点 M・N を結んだ線分 MN と、辺 BC にはどんな関係がある？',
+              values: { mode: 'tri', answer: 'hide' } },
+            { title: '理由', message: '△AMN と △ABC はどんな関係？　相似を使って説明しよう。',
+              values: { mode: 'tri', sim: 'on', answer: 'show' } },
+            { title: '四角形', message: '四角形の4辺の中点を結ぶと、どんな四角形になる？',
+              values: { mode: 'quad', sim: 'off', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'parallel-ratio',
+      title: '平行線と線分の比',
+      path: '/simulations/parallel-ratio/',
+      tag: '中3 図形と相似',
+      options: [
+        { key: 'mode', label: '図', type: 'select', default: '', choices: [['', 'そのまま'], ['tri', '三角形と比'], ['lines', '3本の平行線と比']] },
+        { key: 'k', label: 'AD ÷ AB（D の位置）', type: 'number', default: null },
+        { key: 'parallel', label: 'ステップのはじめに平行にもどす', type: 'select', default: '', choices: [['', 'しない'], ['on', 'もどす']] },
+        { key: 'lock', label: '図と点の位置を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '長さ・比（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '三角形と比の定理',
+          steps: [
+            { title: '比を調べる', message: 'DE ∥ BC のとき、AD：AB と AE：AC をくらべよう。',
+              values: { mode: 'tri', k: 0.6, parallel: 'on', answer: 'hide' } },
+            { title: '延長上でも', message: 'D を辺 AB の延長上に動かしても成り立つ？　DE を傾けるとどうなる？',
+              values: { mode: 'tri', k: 1.5, answer: 'show' } },
+            { title: '平行線と比', message: '3本の平行線に2本の直線が交わるとき、どんな比が等しくなる？',
+              values: { mode: 'lines', parallel: 'on', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
