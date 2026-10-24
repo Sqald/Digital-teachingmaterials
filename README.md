@@ -219,6 +219,9 @@ simulations/
   earthquake-waves/         地震の伝わり方（中1）
   seismic-scale/            震度とマグニチュード（中1）
   strata/                   地層の重なりと柱状図（中1）
+  fossils/                  示相化石と示準化石・地質年代（中1）
+  plate-tectonics/          プレートの動きと地震・火山（中1）
+  humidity/                 湿度と露点（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

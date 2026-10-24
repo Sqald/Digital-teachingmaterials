@@ -5733,5 +5733,79 @@
         },
       ],
     },
+    {
+      id: 'fossils',
+      title: '示相化石と示準化石・地質年代',
+      path: '/simulations/fossils/',
+      tag: '中1 地層',
+      options: [
+        { key: 'fossil', label: 'はじめの化石', type: 'text', default: '' },
+        { key: 'answer', label: '化石の種類・地層の読みとり（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '化石からわかること',
+          steps: [
+            { title: 'サンゴ', message: 'サンゴの化石が見つかった地層は、どんな環境でできた？',
+              values: { fossil: 'サンゴ', answer: 'hide' } },
+            { title: 'アンモナイト', message: 'アンモナイトの化石からは何がわかる？',
+              values: { fossil: 'アンモナイト', answer: 'hide' } },
+            { title: '地層を読む', message: '地層の化石から、時代と環境を読みとろう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'plate-tectonics',
+      title: 'プレートの動きと地震・火山',
+      path: '/simulations/plate-tectonics/',
+      tag: '中1 火山と地震',
+      options: [
+        { key: 'quakes', label: 'はじめの震源', type: 'select', default: '', choices: [['', 'ためておく'], ['none', '消しておく']] },
+        { key: 'labels', label: '名前', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+        { key: 'lock', label: '速さと角度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '日本付近の地震',
+          steps: [
+            { title: '震源の分布', message: '時間を進めて、震源の深さの分布を見よう。どんな特徴がある？',
+              values: { quakes: 'none', answer: 'hide' } },
+            { title: '大きな地震', message: 'ひずみがたまると何が起こる？',
+              values: { answer: 'show' } },
+            { title: '火山の位置', message: '火山はどこにできる？　角度を変えるとどうなる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'humidity',
+      title: '湿度と露点',
+      path: '/simulations/humidity/',
+      tag: '中2 気象',
+      options: [
+        { key: 'temp', label: '気温（℃）', type: 'number', default: null },
+        { key: 'vapor', label: '水蒸気量（g/m³）', type: 'number', default: null },
+        { key: 'lock', label: '気温と水蒸気量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '湿度・露点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: '湿度と露点を求めよう',
+          steps: [
+            { title: '湿度', message: '気温 25℃、水蒸気量 13 g/m³ の空気の湿度は？',
+              values: { temp: 25, vapor: 13, lock: true, answer: 'hide' } },
+            { title: '露点', message: 'この空気を冷やすと、何℃で水てきができ始める？',
+              values: { temp: 25, vapor: 13, answer: 'hide' } },
+            { title: '水てきの量', message: '5℃ まで冷やすと、1 m³ あたり何 g の水てきができる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

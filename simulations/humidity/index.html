@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>湿度と露点 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; }
+    .calc { line-height: 1.9; }
+    table.values th { font-style: normal; font-family: inherit; font-size: 0.8rem; }
+    table.values td { font-size: 0.8rem; min-width: 2em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>湿度と露点（飽和水蒸気量）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" id="graphStage"><canvas id="plane" aria-label="気温と飽和水蒸気量のグラフ"></canvas><div class="stage-cover">グラフは隠してあります</div></div>
+      <p class="note">点をドラッグすると、気温と空気 1 m³ 中の水蒸気量を変えられます。</p>
+      <div class="row"><button class="btn primary" type="button" id="coolBtn">❄ 空気を冷やす</button><button class="btn" type="button" id="resetBtn">↺ もどす</button></div>
+      <div class="table-wrap"><table class="values" id="tbl"></table></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">気温</span><input type="range" id="tR" min="-10" max="40" step="1" aria-label="気温"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">水蒸気量</span><input type="range" id="vR" min="0" max="40" step="0.5" aria-label="空気 1 立方メートル中の水蒸気量"><span class="val" id="vV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：この空気を冷やすと、何℃で水てきができ始める？</div>
+        <div class="readout" id="dew"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
