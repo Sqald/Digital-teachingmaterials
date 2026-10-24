@@ -5508,5 +5508,79 @@
         },
       ],
     },
+    {
+      id: 'cell-division',
+      title: '細胞分裂と生物の成長',
+      path: '/simulations/cell-division/',
+      tag: '中3 生物の成長と殖え方',
+      options: [
+        { key: 'mode', label: '見る物', type: 'select', default: '', choices: [['', 'そのまま'], ['cell', '1つの細胞'], ['root', '根の先端']] },
+        { key: 'labels', label: '説明', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+        { key: 'answer', label: '分裂の順（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（並べると開く）']] },
+      ],
+      samples: [
+        {
+          title: '細胞はどうやって分かれる？',
+          steps: [
+            { title: '順番', message: '6つの図を、細胞分裂の順に並べよう。',
+              values: { mode: 'cell', labels: 'off', answer: 'hide' } },
+            { title: '確かめる', message: '時間を進めて、染色体の動きを確かめよう。',
+              values: { mode: 'cell', labels: 'on', answer: 'show' } },
+            { title: '根の先端', message: '根の先端付近の細胞の大きさをくらべよう。根はどこでのびる？',
+              values: { mode: 'root', labels: 'off' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mendel',
+      title: 'メンデルの遺伝の法則',
+      path: '/simulations/mendel/',
+      tag: '中3 遺伝の規則性',
+      options: [
+        { key: 'cross', label: 'かけ合わせ', type: 'select', default: '', choices: [['', 'そのまま'], ['AAxaa', 'AA × aa（純系どうし）'], ['AaxAa', 'Aa × Aa（子どうし）'], ['Aaxaa', 'Aa × aa']] },
+        { key: 'lock', label: '親の遺伝子を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '表・理論の比（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '丸としわの種子',
+          steps: [
+            { title: '子の代', message: '丸の純系（AA）としわの純系（aa）をかけ合わせると、子の種子は？',
+              values: { cross: 'AAxaa', lock: true, answer: 'hide' } },
+            { title: '孫の代', message: '子（Aa）どうしをかけ合わせると、丸としわはどんな比でできる？',
+              values: { cross: 'AaxAa', lock: true, answer: 'hide' } },
+            { title: 'たくさんつくる', message: '種子の数を増やすと、比はどうなる？',
+              values: { cross: 'AaxAa', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'food-web',
+      title: '食物連鎖と生物の数のつり合い',
+      path: '/simulations/food-web/',
+      tag: '中3 自然界のつり合い',
+      options: [
+        { key: 'event', label: 'ステップのはじめのできごと', type: 'select', default: '', choices: [['', 'なし（つり合った状態）'], ['herb', '草食動物が急に増える'], ['carn', '肉食動物が急に減る'], ['plant', '植物が減る']] },
+        { key: 'lock', label: 'できごとのボタンを使えないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '数のつり合い',
+          steps: [
+            { title: '予想', message: '草食動物が急に増えたら、植物・肉食動物の数はどう変わる？　グラフを予想しよう。',
+              values: { event: 'herb', lock: true, graph: 'hide', predict: 'start', answer: 'hide' } },
+            { title: '確かめる', message: '時間を進めて確かめよう。最後はどうなる？',
+              values: { event: 'herb', graph: 'show', answer: 'show' } },
+            { title: 'ほかのできごと', message: '肉食動物が減ったら？　植物が減ったら？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -210,6 +210,9 @@ simulations/
   blood-circulation/        血液の循環と心臓（中2）
   breathing-lungs/          肺のしくみ（中2）
   reaction-time/            刺激と反応（中2）
+  cell-division/            細胞分裂と成長（中3）
+  mendel/                   メンデルの遺伝の法則（中3）
+  food-web/                 食物連鎖と生物の数のつり合い（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
