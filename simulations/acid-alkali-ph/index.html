@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>酸・アルカリと pH | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .side .slider { grid-template-columns: 3em minmax(0, 1fr) 4em; }
+    #solSel { width: 100%; }
+    .tubes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; text-align: center; font-size: 0.8rem; }
+    .tube { height: 140px; border: 2px solid #1f2933; border-top: 0; border-radius: 0 0 22px 22px; position: relative; overflow: hidden; background: #fff; margin: 0 auto; width: 46px; }
+    .tube i { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; }
+    .paper { width: 26px; height: 96px; margin: 0 auto; border: 1px solid #9aa5b1; border-radius: 3px; position: relative; overflow: hidden; }
+    .paper i { position: absolute; left: 0; right: 0; bottom: 0; height: 45%; }
+    .phbar { height: 26px; border-radius: 8px; background: linear-gradient(90deg, #d0302b, #f08a2b, #f2d23a, #b8d84a, #4caf50, #2aa198, #1f7ad1, #3949ab, #6a3ab0); position: relative; }
+    .phbar b { position: absolute; top: -6px; width: 4px; height: 38px; background: #1f2933; border-radius: 2px; transform: translateX(-2px); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>酸・アルカリと pH・指示薬の色</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">指示薬を入れると…</div>
+      <div class="tubes" id="tubes"></div>
+      <div class="phbar" id="phbar"><b id="phMark"></b></div>
+      <div class="row" style="justify-content:space-between;font-size:0.85rem;color:var(--ink-soft)"><span>0　強い酸性</span><span>7　中性</span><span>強いアルカリ性　14</span></div>
+      <div class="stage" style="aspect-ratio:16/6"><canvas id="ions" aria-label="水素イオンと水酸化物イオンの量"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">調べる水溶液</div>
+        <select id="solSel" aria-label="水溶液"></select>
+        <div class="slider"><span class="name">pH</span><input type="range" id="phR" min="0" max="14" step="0.5" data-snap="7" aria-label="pH"><span class="val" id="phV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：この水溶液は？</div>
+        <div class="guess" id="guess">
+          <button class="btn" type="button" data-g="acid">酸性</button>
+          <button class="btn" type="button" data-g="neutral">中性</button>
+          <button class="btn" type="button" data-g="alk">アルカリ性</button>
+          <span class="result" id="guessRes"></span>
+        </div>
+        <div class="readout" id="info"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

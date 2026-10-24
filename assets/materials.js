@@ -5053,5 +5053,81 @@
         },
       ],
     },
+    {
+      id: 'reaction-heat',
+      title: '発熱反応と吸熱反応',
+      path: '/simulations/reaction-heat/',
+      tag: '中2 化学変化と熱',
+      options: [
+        { key: 'rx', label: '反応', type: 'select', default: '', choices: [['', 'そのまま'], ['iron', '鉄粉の酸化（かいろ）'], ['neut', '中和'], ['cao', '酸化カルシウム＋水'], ['nh4', '塩化アンモニウム＋水酸化バリウム'], ['soda', '炭酸水素ナトリウム＋クエン酸']] },
+        { key: 'lock', label: '反応と量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '温度・発熱か吸熱か（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: 'グラフの予想のかきこみ', type: 'select', default: 'on', choices: PREDICT_CHOICES },
+      ],
+      samples: [
+        {
+          title: '熱を出す反応・うばう反応',
+          steps: [
+            { title: 'かいろ', message: '鉄粉と活性炭に食塩水を加えて混ぜると、温度はどうなる？',
+              values: { rx: 'iron', lock: true, graph: 'hide', predict: 'start', answer: 'hide' } },
+            { title: '温度が下がる反応', message: '塩化アンモニウムと水酸化バリウムを混ぜると？',
+              values: { rx: 'nh4', lock: true, graph: 'show', answer: 'hide' } },
+            { title: '身のまわり', message: '発熱反応・吸熱反応を利用している物をさがそう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ions-electrolytes',
+      title: '電解質と電離（イオンのモデル）',
+      path: '/simulations/ions-electrolytes/',
+      tag: '中3 化学変化とイオン',
+      options: [
+        { key: 'mode', label: '実験', type: 'select', default: '', choices: [['', 'そのまま'], ['conduct', '電流が流れる水溶液'], ['cucl2', '塩化銅の電気分解']] },
+        { key: 'sol', label: '水溶液', type: 'select', default: '', choices: [['', 'そのまま'], ['nacl', '食塩水'], ['hcl', '塩酸'], ['naoh', '水酸化ナトリウム'], ['sugar', '砂糖水'], ['eth', 'エタノール'], ['pure', '精製水']] },
+        { key: 'ions', label: 'イオンのモデル', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+        { key: 'lock', label: '実験と水溶液を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '電流が流れる水溶液',
+          steps: [
+            { title: '調べる', message: '食塩水と砂糖水、電流が流れるのはどっち？',
+              values: { mode: 'conduct', sol: 'sugar', ions: 'off', answer: 'hide' } },
+            { title: 'イオン', message: 'イオンのモデルで、電流が流れる理由を考えよう。',
+              values: { mode: 'conduct', sol: 'nacl', ions: 'on', answer: 'show' } },
+            { title: '塩化銅', message: '塩化銅水溶液に電流を流すと、それぞれの極に何ができる？',
+              values: { mode: 'cucl2', ions: 'on', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'acid-alkali-ph',
+      title: '酸・アルカリと pH・指示薬の色',
+      path: '/simulations/acid-alkali-ph/',
+      tag: '中3 酸・アルカリとイオン',
+      options: [
+        { key: 'sol', label: '水溶液', type: 'select', default: '', choices: [['', 'そのまま'], ['free', 'pH を自分で決める'], ['hcl', 'うすい塩酸'], ['lemon', 'レモン果汁'], ['vinegar', '食酢'], ['salt', '食塩水'], ['baking', '重曹水'], ['soap', 'せっけん水'], ['nh3', 'アンモニア水'], ['naoh', '水酸化ナトリウム']] },
+        { key: 'lock', label: '水溶液と pH を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'pH・性質（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると開く）']] },
+      ],
+      samples: [
+        {
+          title: '指示薬の色から性質を調べる',
+          steps: [
+            { title: 'せっけん水', message: '指示薬の色から、せっけん水は酸性・中性・アルカリ性のどれ？',
+              values: { sol: 'soap', lock: true, answer: 'hide' } },
+            { title: '食酢', message: '食酢では？　マグネシウムリボンを入れるとどうなる？',
+              values: { sol: 'vinegar', lock: true, answer: 'hide' } },
+            { title: 'pH を変える', message: 'pH を 0 から 14 まで動かして、指示薬の色の変化をまとめよう。',
+              values: { sol: 'free', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

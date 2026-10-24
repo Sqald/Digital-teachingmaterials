@@ -191,6 +191,9 @@ simulations/
   static-electricity/       静電気と陰極線（中2）
   decomposition/            分解（中2）
   reduction/                酸化銅の還元（中2）
+  reaction-heat/            発熱反応と吸熱反応（中2）
+  ions-electrolytes/        電解質と電離（中3）
+  acid-alkali-ph/           酸・アルカリと pH（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
