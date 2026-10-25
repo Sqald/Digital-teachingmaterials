@@ -305,6 +305,9 @@ simulations/
   michelson-morley/         マイケルソン・モーリーの実験（なぜそうなる？）
   time-dilation/            動く乗り物の中の時間・光時計（なぜそうなる？）
   muon-relativity/          ミューオンが地上に届くわけ（なぜそうなる？）
+  roots-of-unity/           1 の n 乗根と正多角形（数C）
+  abs-integral/             絶対値を含む関数の定積分（数Ⅲ）
+  vector-dot/               ベクトルの内積（数C）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

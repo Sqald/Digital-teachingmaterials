@@ -7863,5 +7863,73 @@
         },
       ],
     },
+    {
+      id: 'roots-of-unity',
+      title: '1 の n 乗根と正多角形',
+      path: '/simulations/roots-of-unity/',
+      tag: '数C 複素数平面',
+      options: [
+        { key: 'n', label: 'n', type: 'number', default: null },
+        { key: 'lock', label: 'n を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '解の位置・値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'zⁿ ＝ 1 の解',
+          steps: [
+            { title: '予想', message: 'z⁶ ＝ 1 の解は複素数平面のどこにある？',
+              values: { n: 6, lock: true, answer: 'hide' } },
+            { title: '回転', message: 'ω をかけるたびに、どれだけ回る？　n を変えてみよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'abs-integral',
+      title: '絶対値を含む関数の定積分',
+      path: '/simulations/abs-integral/',
+      tag: '数Ⅲ 積分',
+      options: [
+        { key: 'fn', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['0', '|x − 1|'], ['1', '|x² − 1|'], ['2', '|x(x − 2)|'], ['3', '|x − t|']] },
+        { key: 'a', label: '下端 a', type: 'number', default: null },
+        { key: 'b', label: '上端 b', type: 'number', default: null },
+        { key: 'lock', label: '関数と区間を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '積分の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '区間を分けて積分',
+          steps: [
+            { title: '分ける', message: '∫₋₂² |x² − 1| dx を求めよう。どこで区間を分ける？',
+              values: { fn: '1', a: -2, b: 2, lock: true, answer: 'hide' } },
+            { title: 't の関数', message: '∫₀² |x − t| dx を t の関数と考えると、t がどこで最小？',
+              values: { fn: '3', a: 0, b: 2, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'vector-dot',
+      title: 'ベクトルの内積',
+      path: '/simulations/vector-dot/',
+      tag: '数C ベクトル',
+      options: [
+        { key: 'reset', label: 'はじめのベクトルにもどす', type: 'bool', default: false },
+        { key: 'lock', label: 'a を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '内積の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '内積の意味',
+          steps: [
+            { title: '計算', message: 'a ＝ (4, 1)、b ＝ (2, 3) の内積を、成分と角度の 2 つの方法で求めよう。',
+              values: { reset: true, answer: 'hide' } },
+            { title: '0 になるとき', message: 'b を動かして、内積が 0・負になるときを探そう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
