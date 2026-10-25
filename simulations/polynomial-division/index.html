@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>整式の割り算と剰余の定理 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 2.6em minmax(0, 1fr) 3.6em; }
+    .calc { line-height: 1.85; }
+    table.syn { border-collapse: collapse; margin: 6px auto; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+    table.syn td { padding: 4px 10px; text-align: right; }
+    table.syn tr:nth-child(2) td { border-bottom: 2px solid #1f2933; }
+    table.syn td.r { color: #d0402b; font-weight: 700; border-left: 2px solid #1f2933; }
+    table.syn td.c { color: #8a4fd1; font-weight: 700; border-right: 2px solid #1f2933; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>整式の割り算と剰余の定理</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="P(x) のグラフ"></canvas></div>
+      <div class="label">組立除法（P(x) を x − a でわる）</div>
+      <div class="readout" id="syn"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">P(x) ＝ c₃x³ ＋ c₂x² ＋ c₁x ＋ c₀</div>
+        <div class="slider"><span class="name">c₃</span><input type="range" id="c3R" min="-3" max="3" step="1" data-int aria-label="x³ の係数"><span class="val" id="c3V"></span></div>
+        <div class="slider"><span class="name">c₂</span><input type="range" id="c2R" min="-6" max="6" step="1" data-int aria-label="x² の係数"><span class="val" id="c2V"></span></div>
+        <div class="slider"><span class="name">c₁</span><input type="range" id="c1R" min="-10" max="10" step="1" data-int aria-label="x の係数"><span class="val" id="c1V"></span></div>
+        <div class="slider"><span class="name">c₀</span><input type="range" id="c0R" min="-10" max="10" step="1" data-int aria-label="定数項"><span class="val" id="c0V"></span></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="-4" max="4" step="0.5" aria-label="わる式 x − a の a"><span class="val" id="aV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">剰余の定理</div>
+        <ul class="note">
+          <li>P(x) ＝ (x − a)Q(x) ＋ R とすると、x ＝ a を代入して R ＝ P(a)。</li>
+          <li>グラフでは、x ＝ a のときの高さ P(a) が余り。P(a) ＝ 0 なら x − a で割り切れる（因数定理）。</li>
+          <li>組立除法：係数を左から下ろし、a をかけて次の係数にたすことをくり返す。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>複素数と二次方程式の解 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .two canvas { width: 100%; aspect-ratio: 1 / 1; display: block; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>複素数と二次方程式の解</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">y ＝ ax² ＋ bx ＋ c のグラフ</div><canvas id="g1" aria-label="放物線"></canvas></div>
+        <div><div class="label">解を複素数平面にかく（横：実部、たて：虚部）</div><canvas id="g2" aria-label="解の位置"></canvas></div>
+      </div>
+      <div class="row"><label class="check"><input type="checkbox" id="trailChk" checked> c を動かしたときの解の通り道</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="-3" max="3" step="0.5" aria-label="a"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">b</span><input type="range" id="bR" min="-6" max="6" step="0.5" aria-label="b"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">c</span><input type="range" id="cR" min="-6" max="10" step="0.25" aria-label="c"><span class="val" id="cV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>i² ＝ −1。判別式 D ＝ b² − 4ac ＜ 0 のとき、解は x ＝ (−b ± √(−D) i) ÷ 2a の 2 つの虚数（たがいに共役）。</li>
+          <li>放物線が x 軸と交わらないとき、解は実数でなくなり、複素数平面では実軸からはなれて上下に分かれる。</li>
+          <li>解と係数の関係：α ＋ β ＝ −b/a、αβ ＝ c/a は虚数解でも成り立つ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -7135,5 +7135,77 @@
         },
       ],
     },
+    {
+      id: 'binomial-theorem',
+      title: '二項定理と係数',
+      path: '/simulations/binomial-theorem/',
+      tag: '数Ⅱ 式と証明',
+      options: [
+        { key: 'n', label: 'n', type: 'number', default: null },
+        { key: 'lock', label: 'n を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '係数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '係数は選び方の数',
+          steps: [
+            { title: '選び方', message: '(a ＋ b)⁵ を展開したときの a³b² の係数は？　かっこから b を選ぶ選び方を数えよう。',
+              values: { n: 5, lock: true, answer: 'hide' } },
+            { title: 'パスカルの三角形', message: '係数をならべるとパスカルの三角形になることを確かめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'polynomial-division',
+      title: '整式の割り算と剰余の定理',
+      path: '/simulations/polynomial-division/',
+      tag: '数Ⅱ 式と証明',
+      options: [
+        { key: 'c3', label: 'x³ の係数', type: 'number', default: null },
+        { key: 'c2', label: 'x² の係数', type: 'number', default: null },
+        { key: 'c1', label: 'x の係数', type: 'number', default: null },
+        { key: 'c0', label: '定数項', type: 'number', default: null },
+        { key: 'a', label: 'わる式 x − a の a', type: 'number', default: null },
+        { key: 'lock', label: 'P(x) を変えられないようにする（a は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '商・余り（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '余りは P(a)',
+          steps: [
+            { title: '組立除法', message: 'P(x) ＝ x³ − 2x² − 5x ＋ 6 を x − 2 でわった商と余りは？',
+              values: { c3: 1, c2: -2, c1: -5, c0: 6, a: 2, lock: true, answer: 'hide' } },
+            { title: 'グラフで', message: 'a を動かすと、余りはグラフのどこに現れる？　割り切れるのはどんなとき？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'complex-roots',
+      title: '複素数と二次方程式の解',
+      path: '/simulations/complex-roots/',
+      tag: '数Ⅱ 複素数',
+      options: [
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'c', label: 'c', type: 'number', default: null },
+        { key: 'lock', label: 'a・b を変えられないようにする（c は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '解が実数でなくなると',
+          steps: [
+            { title: '虚数解', message: 'x² − 2x ＋ 5 ＝ 0 の解は？　放物線は x 軸と交わる？',
+              values: { a: 1, b: -2, c: 5, lock: true, answer: 'hide' } },
+            { title: 'c を動かす', message: 'c を小さくしていくと、解は複素数平面のどこを動く？',
+              values: { a: 1, b: -2, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

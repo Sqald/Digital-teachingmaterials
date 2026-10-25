@@ -274,6 +274,9 @@ simulations/
   tangent-count/            3次関数の接線の本数（数Ⅱ）
   fibonacci/                フィボナッチ数列と黄金比（数B）
   three-term-recurrence/    隣接3項間の漸化式（数B）
+  binomial-theorem/         二項定理と係数（数Ⅱ）
+  polynomial-division/      整式の割り算と剰余の定理（数Ⅱ）
+  complex-roots/            複素数と二次方程式の解（数Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
