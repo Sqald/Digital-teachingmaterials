@@ -226,6 +226,9 @@ simulations/
   wave-refraction/          波面で見る屈折（なぜそうなる？）
   total-reflection/         全反射と光ファイバー（なぜそうなる？）
   sound-refraction/         気温と音の伝わり方（なぜそうなる？）
+  modulation/               電波の変調 AM・FM・デジタル（なぜそうなる？）
+  bandwidth/                高い周波数ほど多くの情報を送れるわけ（なぜそうなる？）
+  antenna-radiation/        電波が出るしくみ・アンテナ（なぜそうなる？）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

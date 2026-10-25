@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電波の変調 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .wave { position: relative; width: 100%; height: 92px; }
+    .wave.tall { height: 140px; }
+    .wave.stage { aspect-ratio: auto; }
+    .wave canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .wlabel { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .side .slider { grid-template-columns: 6.2em minmax(0, 1fr) 5.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.88rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    #spec { width: 100%; height: 160px; display: block; }
+    #cons { width: 200px; height: 200px; display: block; margin: 0 auto; }
+    .bits { font-family: ui-monospace, Menlo, monospace; font-size: 1.05rem; letter-spacing: 0.12em; word-break: break-all; }
+    .bits .err { color: #d0402b; font-weight: 700; text-decoration: underline; }
+    .why li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電波の変調（音や 0・1 を電波にのせる）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="変調の方式" id="modeSeg">
+        <button type="button" data-m="am">AM</button><button type="button" data-m="fm">FM</button>
+        <button type="button" data-m="ask">ASK</button><button type="button" data-m="fsk">FSK</button>
+        <button type="button" data-m="psk">PSK</button><button type="button" data-m="qam">16QAM</button>
+      </div>
+      <div class="wlabel"><span>① 送りたい信号</span><span id="msgNote"></span></div>
+      <div class="wave"><canvas id="msgC" aria-label="送りたい信号"></canvas></div>
+      <div class="wlabel"><span>② 搬送波（ただの電波。これだけでは何も伝わらない）</span></div>
+      <div class="wave"><canvas id="carC" aria-label="搬送波"></canvas></div>
+      <div class="wlabel"><span>③ 変調した電波（ここに雑音がまざって届く）</span><span id="modNote"></span></div>
+      <div class="wave tall stage"><canvas id="modC" aria-label="変調した電波"></canvas></div>
+      <div class="row">
+        <button class="btn" type="button" id="revealBtn" hidden>③を見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ ③の波形を予想する</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <div class="wlabel"><span>④ 受信して取り出した信号</span><span id="demNote"></span></div>
+      <div class="wave"><canvas id="demC" aria-label="取り出した信号"></canvas></div>
+      <div id="bitRow" class="readout"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">搬送波 fc</span><input type="range" id="fcR" min="5" max="60" step="1" aria-label="搬送波の周波数（kHz）"><span class="val" id="fcV"></span></div>
+        <div class="slider" id="fmRow"><span class="name">信号の高さ</span><input type="range" id="fmR" min="0.5" max="4" step="0.1" data-snap="1" aria-label="信号の周波数（kHz）"><span class="val" id="fmV"></span></div>
+        <div class="slider" id="rateRow"><span class="name">記号の速さ</span><input type="range" id="rateR" min="1" max="10" step="0.5" aria-label="1秒に送る記号の数（千個）"><span class="val" id="rateV"></span></div>
+        <div class="slider" id="depthRow"><span class="name" id="depthName">変調の深さ</span><input type="range" id="depthR" aria-label="変調の深さ"><span class="val" id="depthV"></span></div>
+        <div class="slider"><span class="name">雑音</span><input type="range" id="noiseR" min="0" max="1.5" step="0.05" aria-label="雑音の強さ"><span class="val" id="noiseV"></span></div>
+        <div class="row" id="bitsCtl"><button class="btn" type="button" id="randBtn">🎲 0・1 を変える</button></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel" id="consPanel">
+        <div class="label">受け取った記号の点（I・Q の図）</div>
+        <canvas id="cons" aria-label="受け取った記号の位置"></canvas>
+      </div>
+      <div class="panel">
+        <div class="label">スペクトル（どの周波数を使っているか）</div>
+        <canvas id="spec" aria-label="スペクトル"></canvas>
+        <p class="note" id="specNote"></p>
+      </div>
+      <div class="panel" id="listenPanel">
+        <div class="label">聞きくらべる（雑音のスライダーと同じ強さの雑音をまぜて、受信した音）</div>
+        <div class="row"><button class="btn" type="button" id="playOrig">♪ もとの音</button><button class="btn primary" type="button" id="playAM">♪ AM で受信</button><button class="btn primary" type="button" id="playFM">♪ FM で受信</button></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="why note" id="why"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

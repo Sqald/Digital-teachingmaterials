@@ -5899,5 +5899,88 @@
         },
       ],
     },
+    {
+      id: 'modulation',
+      title: '電波の変調（AM・FM・デジタル）',
+      path: '/simulations/modulation/',
+      tag: '中3〜情報Ⅰ 通信',
+      options: [
+        { key: 'mode', label: '変調の方式', type: 'select', default: '', choices: [['', 'そのまま'], ['am', 'AM'], ['fm', 'FM'], ['ask', 'ASK'], ['fsk', 'FSK'], ['psk', 'PSK'], ['qam', '16QAM']] },
+        { key: 'modeLock', label: '方式を変えられないようにする', type: 'bool', default: false },
+        { key: 'noise', label: '雑音の強さ（0〜1.5）', type: 'number', default: null },
+        { key: 'lock', label: '周波数・速さ・深さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '変調した電波とスペクトル（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '音や 0・1 を電波にのせる',
+          steps: [
+            { title: 'AM を予想', message: '①の音の信号で、②の電波の「ゆれの大きさ」を変えると、③はどんな形になる？',
+              values: { mode: 'am', modeLock: true, noise: 0, answer: 'hide', predict: 'start' } },
+            { title: 'AM と FM', message: 'AM と FM をくらべよう。雑音を強くすると、どちらの音がきれいに聞こえる？',
+              values: { mode: 'am', noise: 0.6, answer: 'show' } },
+            { title: 'デジタル', message: '0・1 を送る ASK・FSK・PSK。雑音を強くしたとき、まちがいが少ないのはどれ？',
+              values: { mode: 'ask', noise: 0.8, answer: 'show' } },
+            { title: '16QAM', message: '1 回に 4 ビット送る 16QAM。速くなるかわりに何が起こる？',
+              values: { mode: 'qam', noise: 0.3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'bandwidth',
+      title: '高い周波数ほど多くの情報を送れるわけ',
+      path: '/simulations/bandwidth/',
+      tag: '中3〜情報Ⅰ 通信',
+      options: [
+        { key: 'tab', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['cycles', '① 1 ビットに何回ゆれる？'], ['bands', '② 電波の割り当て'], ['shannon', '③ 幅と速さ（シャノンの式）']] },
+        { key: 'tabLock', label: '見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'cycles', label: '1 ビットのゆれの回数', type: 'number', default: null },
+        { key: 'lock', label: '周波数・回数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'なぜ高い周波数ほど速く送れる？',
+          steps: [
+            { title: '予想', message: '1 ビットを送るのに 4 回ゆれるとする。10 倍高い周波数の電波は、何倍速く送れるかな？',
+              values: { tab: 'cycles', tabLock: true, cycles: 4, answer: 'hide' } },
+            { title: 'ゆれを減らす', message: '1 ビットのゆれを減らすと速くなる。どこまで減らせる？　スペクトルの帯にも注目しよう。',
+              values: { tab: 'cycles', answer: 'show' } },
+            { title: '実際の電波', message: 'AM ラジオと 5G ミリ波、1 チャンネルの幅はどれくらいちがう？',
+              values: { tab: 'bands', answer: 'show' } },
+            { title: 'シャノンの式', message: '幅 B と S/N を変えて、速さの上限を計算しよう。',
+              values: { tab: 'shannon', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'antenna-radiation',
+      title: '電波が出るしくみ（アンテナ）',
+      path: '/simulations/antenna-radiation/',
+      tag: '中3〜物理 電磁波',
+      options: [
+        { key: 'freq', label: '周波数（MHz、30〜300）', type: 'number', default: null },
+        { key: 'lock', label: '周波数を変えられないようにする', type: 'bool', default: false },
+        { key: 'rings', label: '1 波長ごとの円を表示する', type: 'bool', default: false },
+        { key: 'answer', label: '遠くのようす・波長（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '電波はどうやってアンテナから出ていく？',
+          steps: [
+            { title: '予想', message: 'アンテナの電荷が上下にふれると、遠くの電気力線はどうなるかな？　予想してかこう。',
+              values: { freq: 100, lock: true, answer: 'hide', predict: 'start' } },
+            { title: 'ちぎれる輪', message: 'ゆっくり動かして、電気力線がちぎれる瞬間を見つけよう。',
+              values: { freq: 100, lock: true, answer: 'show' } },
+            { title: '周波数と波長', message: '周波数を 2 倍にすると、輪の間かく（波長）はどうなる？',
+              values: { rings: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

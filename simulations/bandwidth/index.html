@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周波数と情報の量 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .wave { position: relative; width: 100%; height: 120px; }
+    .wave canvas, #bands, #shan { display: block; width: 100%; height: 100%; }
+    #bandsWrap { height: 380px; }
+    #shanWrap { height: 300px; }
+    .wlabel { font-size: 0.9rem; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .side .slider { grid-template-columns: 6.4em minmax(0, 1fr) 6.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.88rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .why li { margin: 4px 0; }
+    .big { font-size: 1.25rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>高い周波数ほど多くの情報を送れるわけ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="見るもの" id="tabSeg">
+        <button type="button" data-t="cycles">① 1 ビットに何回ゆれる？</button>
+        <button type="button" data-t="bands">② 電波の割り当て</button>
+        <button type="button" data-t="shannon">③ 幅と速さ（シャノンの式）</button>
+      </div>
+      <div id="cyclesView">
+        <div class="wlabel"><span style="color:#1f7ad1">低い周波数の電波</span><span id="lowNote"></span></div>
+        <div class="wave"><canvas id="lowC" aria-label="低い周波数の電波で送る"></canvas></div>
+        <div class="wlabel"><span style="color:#d0402b">高い周波数の電波</span><span id="highNote"></span></div>
+        <div class="wave"><canvas id="highC" aria-label="高い周波数の電波で送る"></canvas></div>
+        <div class="wlabel"><span>使う周波数の帯（スペクトル）</span></div>
+        <div class="wave" style="height:110px"><canvas id="specC" aria-label="使う周波数の帯"></canvas></div>
+        <div class="row"><button class="btn primary" type="button" id="playBtn">❚❚ 止める</button></div>
+        <p class="note">0・1 は、波の山と谷を入れかえて（位相を変えて）送っています（PSK）。受信側が 0 か 1 かを見分けるには、1 ビットの間に何回かゆれる必要があります。</p>
+      </div>
+      <div id="bandsView">
+        <div id="bandsWrap"><canvas id="bands" aria-label="電波の割り当てと1チャンネルの幅"></canvas></div>
+        <p class="note">横は周波数（目もりは 10 倍ずつ）。棒の長さは 1 チャンネル（1 局・1 回線）が使う幅。値は日本の割り当てをもとにしためやすです。</p>
+      </div>
+      <div id="shannonView">
+        <div id="shanWrap"><canvas id="shan" aria-label="周波数の幅と通信速度のグラフ"></canvas></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="cyclesCtl">
+        <div class="slider"><span class="name">低い電波</span><input type="range" id="fLR" min="1" max="50" step="1" data-snap="10" aria-label="低い電波の周波数（kHz）"><span class="val" id="fLV"></span></div>
+        <div class="slider"><span class="name">高い電波</span><input type="range" id="fHR" min="10" max="200" step="10" data-snap="100" aria-label="高い電波の周波数（kHz）"><span class="val" id="fHV"></span></div>
+        <div class="slider"><span class="name">1 ビットのゆれ</span><input type="range" id="nR" min="0.5" max="20" step="0.5" data-snap="1,2,4,10" aria-label="1ビットを送る間のゆれの回数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calcC"></div>
+      </div>
+      <div class="panel" id="bandsCtl">
+        <div class="slider"><span class="name">周波数</span><input type="range" id="fcR" min="3" max="10.6" step="0.1" aria-label="周波数（10 の何乗 Hz）"><span class="val" id="fcV"></span></div>
+        <div class="slider"><span class="name">使う割合</span><input type="range" id="pctR" min="0.5" max="20" step="0.5" data-snap="1,5,10" aria-label="周波数の何％の幅を使うか"><span class="val" id="pctV"></span></div>
+        <div class="readout calc" id="calcB"></div>
+      </div>
+      <div class="panel" id="shanCtl">
+        <div class="slider"><span class="name">幅 B</span><input type="range" id="bR" min="3" max="9" step="0.1" aria-label="周波数の幅（10 の何乗 Hz）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">S/N</span><input type="range" id="snrR" min="-10" max="40" step="1" data-snap="0,10,20,30" aria-label="信号と雑音の強さの比（dB）"><span class="val" id="snrV"></span></div>
+        <div class="readout calc" id="calcS"></div>
+      </div>
+      <div class="panel">
+        <div class="label">まとめ</div>
+        <ul class="why note">
+          <li>情報は、電波の振幅・周波数・位相を変えることで送る。変化を見分けるには、1 回の変化の間に何回かゆれる必要がある → 1 秒に送れる変化の数は、周波数に比例する。</li>
+          <li>変化を速くするほど、電波は広い周波数の幅を使う（幅 ≈ 1 秒の変化の数 × 2）。幅の下のはしは 0 Hz より下にできないので、低い周波数では広い幅をとれない。</li>
+          <li>同じ「周波数の 10％」でも、1 MHz なら 0.1 MHz、10 GHz なら 1 GHz。高い周波数ほど広い幅を使えて、速く送れる（速さ ＝ B log₂(1 ＋ S/N)）。</li>
+          <li>そのかわり、高い周波数の電波はまっすぐ進み、建物のうしろに回りこみにくく、雨や壁で弱まりやすい。だから 5G のミリ波は基地局をたくさん置く。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

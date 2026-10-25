@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電波が出るしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; background: #fff; border-radius: 10px; overflow: hidden; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 5.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .why li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電波が出るしくみ（アンテナから離れていく電場）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="アンテナのまわりの電気力線"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">❚❚ 止める</button>
+        <button class="btn" type="button" id="stepBtn">▶| 1/16 周期進める</button>
+        <div class="seg" role="group" aria-label="速さ" id="speedSeg"><button type="button" data-s="0.25">ゆっくり</button><button type="button" data-s="1">ふつう</button></div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="lineChk" checked> 電気力線</label>
+        <label class="check"><input type="checkbox" id="colorChk" checked> 電場の向き（色）</label>
+        <label class="check"><input type="checkbox" id="ringChk"> 1 波長ごとの円</label>
+        <button class="btn" type="button" id="revealBtn" hidden>遠くのようすを見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">まん中のたての線がアンテナ。上下の電荷（＋・−）がふれると、電気力線がのびて、ちぎれた輪になって外へ進みます。赤と青は電場の向き（上向き・下向き）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">周波数</span><input type="range" id="fR" min="30" max="300" step="10" data-snap="80,100" aria-label="周波数（MHz）"><span class="val" id="fV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">なぜ電波は離れていくの？</div>
+        <ul class="why note">
+          <li>電荷がまわりに作る電場は、電荷が動いたことが光の速さ（30 万 km/s）でしか伝わらない。</li>
+          <li>アンテナの電荷が行ったり来たりすると、近くの電気力線はついてくるが、遠くの電気力線は前の向きのまま残る。</li>
+          <li>電荷の向きが入れかわるとき、のびた電気力線がちぎれて、閉じた輪になる。輪は電荷がなくても、変わる電場と磁場が次々に生み出し合って、光の速さで進む。これが電波（電磁波）。</li>
+          <li>輪の間かくが波長 λ ＝ c ÷ f。周波数が高いほど、輪は小さく細かくなる。アンテナの真上・真下には電波がほとんど出ない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
