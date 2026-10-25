@@ -6771,5 +6771,74 @@
         },
       ],
     },
+    {
+      id: 'expected-value',
+      title: '期待値',
+      path: '/simulations/expected-value/',
+      tag: '数A 確率',
+      options: [
+        { key: 'game', label: 'ゲーム', type: 'select', default: '', choices: [['', 'そのまま'], ['dice', 'さいころゲーム'], ['lottery', '宝くじ'], ['coins', 'コイン 2 枚']] },
+        { key: 'lock', label: 'ゲームと賞金を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '期待値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '期待値と大数の法則',
+          steps: [
+            { title: 'さいころゲーム', message: '出た目 × 100 円もらえるゲーム。1 回あたり平均いくらもらえる？　たくさん試して確かめよう。',
+              values: { game: 'dice', lock: true, answer: 'hide' } },
+            { title: '宝くじ', message: '1 枚 300 円の宝くじ。もらえる金額の期待値は？',
+              values: { game: 'lottery', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'monty-hall',
+      title: 'モンティ・ホール問題',
+      path: '/simulations/monty-hall/',
+      tag: '数A 確率',
+      options: [
+        { key: 'doors', label: 'ドアの数（3〜10）', type: 'number', default: null },
+        { key: 'reset', label: '記録を消してから始める', type: 'bool', default: true },
+        { key: 'lock', label: 'ドアの数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '変える？変えない？',
+          steps: [
+            { title: '予想', message: '司会者がはずれのドアを開けたあと、ドアを変えた方が当たりやすい？　変えない方が？　まず自分で何回かやってみよう。',
+              values: { doors: 3, reset: true, lock: true, answer: 'hide' } },
+            { title: 'たくさん試す', message: '1000 回ずつ試すと、当たった割合はどうなった？',
+              values: { doors: 3, reset: false, answer: 'hide' } },
+            { title: 'ドアを増やす', message: 'ドアを 10 枚にすると？　なぜ変えた方がよいのか説明しよう。',
+              values: { doors: 10, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'birthday-problem',
+      title: '誕生日が同じ人がいる確率',
+      path: '/simulations/birthday-problem/',
+      tag: '数A 確率',
+      options: [
+        { key: 'n', label: '人数', type: 'number', default: null },
+        { key: 'lock', label: '人数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '何人いれば 50％ をこえる？',
+          steps: [
+            { title: '予想', message: '何人集まれば、誕生日が同じ 2 人がいる確率が 50％ をこえるかな？',
+              values: { n: 30, answer: 'hide' } },
+            { title: '計算', message: '「全員ちがう」確率を使って計算しよう。23 人では？',
+              values: { n: 23, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

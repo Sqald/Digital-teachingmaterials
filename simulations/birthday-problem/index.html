@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>誕生日が同じ人がいる確率 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    #cal { width: 100%; aspect-ratio: 30 / 13; display: block; }
+    .side .slider { grid-template-columns: 3.4em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>誕生日が同じ人がいる確率</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">人数と、誕生日が同じ 2 人がいる確率</div>
+      <div class="stage"><canvas id="plane" aria-label="人数と確率のグラフ"></canvas></div>
+      <div class="label">ためしに 1 クラス分の誕生日を決めると（同じ日の人は赤）</div>
+      <canvas id="cal" aria-label="誕生日のカレンダー"></canvas>
+      <div class="row">
+        <button class="btn primary" type="button" id="oneBtn">🎲 1 クラス分きめる</button>
+        <button class="btn" type="button" id="manyBtn">1000 クラス分ためす</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">人数</span><input type="range" id="nR" min="2" max="80" step="1" data-int data-snap="23,30,40" aria-label="人数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方（余事象）</div>
+        <ul class="note">
+          <li>「同じ誕生日の 2 人がいる」の反対は「全員ちがう」。</li>
+          <li>全員ちがう確率 ＝ 365/365 × 364/365 × 363/365 × …（n 人分）。</li>
+          <li>求める確率 ＝ 1 − 全員ちがう確率。2 人の組の数 nC2 がすぐ多くなるので、23 人で 50％ をこえる（うるう年は考えない）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

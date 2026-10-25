@@ -66,7 +66,7 @@ function draw() {
   }
 }
 function drawCount(hidden) {
-  cpl.begin(); cpl.grid(); cpl.axes({ ox: 1, oy: 0 });
+  cpl.begin(); cpl.grid(); cpl.axes({ ox: 1, oy: 0, xFormat: () => '', yFormat: () => '' });
   const { ctx } = cpl;
   ctx.save(); ctx.font = `10px ${Plot.FONT}`; ctx.fillStyle = '#5b6672'; ctx.textAlign = 'center';
   for (let a = 1; a <= 10; a++) ctx.fillText(`a＝${a}`, cpl.X(a), cpl.h - 6);

@@ -259,6 +259,9 @@ simulations/
   permutations/             順列と円順列・じゅず順列（数A）
   combinations/             組合せとパスカルの三角形（数A）
   conditional-probability/  条件付き確率・検査の例（数A）
+  expected-value/           期待値（数A）
+  monty-hall/               モンティ・ホール問題（数A）
+  birthday-problem/         誕生日が同じ人がいる確率（数A）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
