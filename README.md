@@ -308,6 +308,9 @@ simulations/
   roots-of-unity/           1 の n 乗根と正多角形（数C）
   abs-integral/             絶対値を含む関数の定積分（数Ⅲ）
   vector-dot/               ベクトルの内積（数C）
+  vector-equation/          ベクトル方程式（数C）
+  space-vectors/            空間ベクトルと座標（数C）
+  plane-sphere/             空間の平面と球の方程式（数C）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

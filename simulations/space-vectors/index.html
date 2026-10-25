@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空間ベクトルと座標 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 3.4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>空間ベクトルと座標</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="座標空間"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="boxChk" checked> 座標の箱（点線）</label></div>
+      <p class="stage-note">図をドラッグすると回せます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label" style="color:#1f7ad1">点 A</div>
+        <div class="slider"><span class="name">x</span><input type="range" id="axR" min="-4" max="4" step="1" data-int aria-label="A の x"><span class="val" id="axV"></span></div>
+        <div class="slider"><span class="name">y</span><input type="range" id="ayR" min="-4" max="4" step="1" data-int aria-label="A の y"><span class="val" id="ayV"></span></div>
+        <div class="slider"><span class="name">z</span><input type="range" id="azR" min="-4" max="4" step="1" data-int aria-label="A の z"><span class="val" id="azV"></span></div>
+        <div class="label" style="color:#d0402b">点 B</div>
+        <div class="slider"><span class="name">x</span><input type="range" id="bxR" min="-4" max="4" step="1" data-int aria-label="B の x"><span class="val" id="bxV"></span></div>
+        <div class="slider"><span class="name">y</span><input type="range" id="byR" min="-4" max="4" step="1" data-int aria-label="B の y"><span class="val" id="byV"></span></div>
+        <div class="slider"><span class="name">z</span><input type="range" id="bzR" min="-4" max="4" step="1" data-int aria-label="B の z"><span class="val" id="bzV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">公式</div>
+        <ul class="note">
+          <li>AB ＝ (b₁ − a₁, b₂ − a₂, b₃ − a₃)、|AB| ＝ √((b₁ − a₁)² ＋ (b₂ − a₂)² ＋ (b₃ − a₃)²)（三平方の定理を 2 回）。</li>
+          <li>内積 a・b ＝ a₁b₁ ＋ a₂b₂ ＋ a₃b₃ ＝ |a||b| cos θ。</li>
+          <li>中点 ((a₁ ＋ b₁)/2, …)。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/solid3d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

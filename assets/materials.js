@@ -7931,5 +7931,77 @@
         },
       ],
     },
+    {
+      id: 'vector-equation',
+      title: 'ベクトル方程式（直線・円）',
+      path: '/simulations/vector-equation/',
+      tag: '数C ベクトル',
+      options: [
+        { key: 'mode', label: '図形', type: 'select', default: '', choices: [['', 'そのまま'], ['dir', '点と方向ベクトル'], ['two', '2 点を通る直線'], ['circ', '円']] },
+        { key: 'lock', label: '点を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '図形と座標（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 't を動かすと点はどこを動く？',
+          steps: [
+            { title: '直線', message: 'p ＝ a ＋ td で t を動かすと、点 P はどんな図形をえがく？',
+              values: { mode: 'dir', lock: true, answer: 'hide' } },
+            { title: '2 点', message: 'p ＝ (1 − t)a ＋ tb で t ＝ 0、1/2、1 のとき P はどこ？',
+              values: { mode: 'two', answer: 'show' } },
+            { title: '円', message: '|p − c| ＝ r をみたす点 P は？',
+              values: { mode: 'circ', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'space-vectors',
+      title: '空間ベクトルと座標',
+      path: '/simulations/space-vectors/',
+      tag: '数C ベクトル',
+      options: [
+        { key: 'reset', label: 'はじめの点にもどす', type: 'bool', default: false },
+        { key: 'lock', label: '点 A を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '距離・内積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '空間の 2 点',
+          steps: [
+            { title: '距離', message: 'A(3, 1, 2)、B(−1, 3, 1) の距離は？　図を回して確かめよう。',
+              values: { reset: true, answer: 'hide' } },
+            { title: 'なす角', message: 'OA と OB のなす角を内積で求めよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'plane-sphere',
+      title: '空間の平面と球の方程式',
+      path: '/simulations/plane-sphere/',
+      tag: '数C 空間の図形',
+      options: [
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'c', label: 'c', type: 'number', default: null },
+        { key: 'd', label: 'd', type: 'number', default: null },
+        { key: 'r', label: '球の半径 r', type: 'number', default: null },
+        { key: 'lock', label: '法線と半径を変えられないようにする（d は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '交わり（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '球と平面の交わり',
+          steps: [
+            { title: '円になる', message: '球 x² ＋ y² ＋ z² ＝ 9 と平面 z ＝ 1.5 の交わりは？　半径を求めよう。',
+              values: { a: 0, b: 0, c: 1, d: 1.5, r: 3, lock: true, answer: 'hide' } },
+            { title: '傾いた平面', message: '平面 x ＋ y ＋ z ＝ d では？　d を動かして、接するときを探そう。',
+              values: { a: 1, b: 1, c: 1, d: 2, r: 3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
