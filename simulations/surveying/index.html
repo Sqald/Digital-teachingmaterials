@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三角比の利用（測量） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; background: #f4f8fc; border-radius: 10px; overflow: hidden; }
+    .side .slider { grid-template-columns: 7.2em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>三角比の利用（高さ・距離の測量）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="問題" id="modeSeg">
+        <button type="button" data-m="elev">仰角で木の高さ</button><button type="button" data-m="dep">俯角で船までの距離</button><button type="button" data-m="two">2 地点から山の高さ</button><button type="button" data-m="space">空間の測量（塔）</button>
+      </div>
+      <div class="stage"><canvas id="plane" aria-label="測量の図"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div id="sliders"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">ことば</div>
+        <ul class="note">
+          <li>仰角：水平の向きから見上げた角。俯角：水平の向きから見下ろした角。</li>
+          <li>直角三角形で、tan θ ＝ 高さ ÷ 水平の距離 → 高さ ＝ 距離 × tan θ。</li>
+          <li>直接はかれない所は、正弦定理で三角形の辺を求めてから、tan を使う。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

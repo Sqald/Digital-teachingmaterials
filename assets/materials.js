@@ -6543,5 +6543,87 @@
         },
       ],
     },
+    {
+      id: 'root-location',
+      title: '二次方程式の解の配置',
+      path: '/simulations/root-location/',
+      tag: '数Ⅰ 二次関数',
+      options: [
+        { key: 'mode', label: '式', type: 'select', default: '', choices: [['', 'そのまま'], ['param', 'x² − 2ax ＋ a ＋ 2 ＝ 0'], ['free', 'x² ＋ bx ＋ c ＝ 0']] },
+        { key: 'cond', label: '条件', type: 'select', default: '', choices: [['', 'そのまま'], ['gt', 'ともに k より大きい'], ['lt', 'ともに k より小さい'], ['sep', 'k が 2 つの解の間'], ['in', 'ともに p と q の間']] },
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'k', label: 'k', type: 'number', default: null },
+        { key: 'lock', label: '条件と k を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '解・a の範囲（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '解の配置の条件',
+          steps: [
+            { title: '条件を考える', message: 'x² − 2ax ＋ a ＋ 2 ＝ 0 の 2 つの解がともに 1 より大きい。放物線がどうなればよい？',
+              values: { mode: 'param', cond: 'gt', k: 1, a: 0, lock: true, answer: 'hide' } },
+            { title: '3 つの条件', message: 'D・軸・f(1) の 3 つの条件を確かめながら a を動かそう。',
+              values: { mode: 'param', cond: 'gt', k: 1, answer: 'hide' } },
+            { title: 'ほかの条件', message: '「1 が 2 つの解の間」なら、条件はいくつ必要？',
+              values: { mode: 'param', cond: 'sep', k: 1, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'triangle-area-trig',
+      title: '三角形の面積と三角比',
+      path: '/simulations/triangle-area-trig/',
+      tag: '数Ⅰ 図形と計量',
+      options: [
+        { key: 'mode', label: 'わかっている量', type: 'select', default: '', choices: [['', 'そのまま'], ['sas', '2 辺とその間の角'], ['sss', '3 辺']] },
+        { key: 'a', label: '辺 a', type: 'number', default: null },
+        { key: 'b', label: '辺 b', type: 'number', default: null },
+        { key: 'c', label: '辺 c', type: 'number', default: null },
+        { key: 'A', label: '角 A（度）', type: 'number', default: null },
+        { key: 'incircle', label: '内接円を表示する', type: 'bool', default: false },
+        { key: 'circum', label: '外接円を表示する', type: 'bool', default: false },
+        { key: 'lock', label: '辺と角を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '面積・半径（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '三角形の面積',
+          steps: [
+            { title: '2 辺と間の角', message: 'b ＝ 5、c ＝ 7、A ＝ 60° の三角形の面積は？　高さを b sin A で表そう。',
+              values: { mode: 'sas', b: 5, c: 7, A: 60, lock: true, answer: 'hide' } },
+            { title: '3 辺', message: '3 辺が 5・6・7 の三角形の面積を、ヘロンの公式と cos A の 2 つの方法で求めよう。',
+              values: { mode: 'sss', a: 6, b: 5, c: 7, lock: true, answer: 'hide' } },
+            { title: '内接円', message: '内接円の半径 r を、面積から求めよう。',
+              values: { incircle: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'surveying',
+      title: '三角比の利用（測量）',
+      path: '/simulations/surveying/',
+      tag: '数Ⅰ 図形と計量',
+      options: [
+        { key: 'mode', label: '問題', type: 'select', default: '', choices: [['', 'そのまま'], ['elev', '仰角で木の高さ'], ['dep', '俯角で船までの距離'], ['two', '2 地点から山の高さ'], ['space', '空間の測量（塔）']] },
+        { key: 'angle', label: '仰角・俯角 θ（度）', type: 'number', default: null },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '高さ・距離（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'はかれない高さを求める',
+          steps: [
+            { title: '木の高さ', message: '木から 12 m はなれた所で、木の先を見上げた角が 35°。目の高さ 1.5 m のとき、木の高さは？',
+              values: { mode: 'elev', angle: 35, lock: true, answer: 'hide' } },
+            { title: '2 地点から', message: '山のふもとに近づけないとき、2 地点で仰角をはかって高さを求めよう。',
+              values: { mode: 'two', answer: 'hide' } },
+            { title: '空間の測量', message: '塔の根もとに行けないとき、地面の 2 点と仰角から塔の高さを求めよう。',
+              values: { mode: 'space', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
