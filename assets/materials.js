@@ -7357,5 +7357,78 @@
         },
       ],
     },
+    {
+      id: 'general-angle',
+      title: '一般角と三角関数の値',
+      path: '/simulations/general-angle/',
+      tag: '数Ⅱ 三角関数',
+      options: [
+        { key: 'deg', label: '角（度、−720〜720）', type: 'number', default: null },
+        { key: 'lock', label: '角を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'sin・cos・tan の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '一般角の三角関数',
+          steps: [
+            { title: '210°', message: 'sin 210°、cos 210°、tan 210° の値は？　動径はどの象限？',
+              values: { deg: 210, lock: true, answer: 'hide' } },
+            { title: '負の角・何周も', message: '−120° や 480° は、どの角と同じ動径？　値を求めよう。',
+              values: { deg: 480, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'double-angle',
+      title: '2倍角・半角の公式',
+      path: '/simulations/double-angle/',
+      tag: '数Ⅱ 三角関数',
+      options: [
+        { key: 'mode', label: '公式', type: 'select', default: '', choices: [['', 'そのまま'], ['sin', 'sin 2θ'], ['cos', 'cos 2θ'], ['half', '半角']] },
+        { key: 'deg', label: 'θ（度）', type: 'number', default: null },
+        { key: 'lock', label: 'θ を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '右辺のグラフと値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '2倍角の公式を確かめる',
+          steps: [
+            { title: 'sin 2θ', message: 'sin 2θ と 2 sin θ cos θ のグラフは重なる？　予想してから右辺を見よう。',
+              values: { mode: 'sin', answer: 'hide' } },
+            { title: 'cos 2θ', message: 'cos 2θ の 3 つの形を確かめよう。',
+              values: { mode: 'cos', answer: 'show' } },
+            { title: '半角', message: '半角の公式は、cos 2θ の公式からどう導ける？',
+              values: { mode: 'half', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'trig-equations',
+      title: '三角方程式・不等式',
+      path: '/simulations/trig-equations/',
+      tag: '数Ⅱ 三角関数',
+      options: [
+        { key: 'fn', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['sin', 'sin θ'], ['cos', 'cos θ'], ['tan', 'tan θ']] },
+        { key: 'rel', label: '式の形', type: 'select', default: '', choices: [['', 'そのまま'], ['eq', '＝ k'], ['gt', '＞ k'], ['lt', '＜ k']] },
+        { key: 'k', label: 'k', type: 'number', default: null },
+        { key: 'lock', label: 'k と範囲を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '単位円で解く',
+          steps: [
+            { title: '方程式', message: '0° ≦ θ ＜ 360° で sin θ ＝ 1/2 を解こう。単位円と直線 y ＝ 1/2 の交点は？',
+              values: { fn: 'sin', rel: 'eq', k: 0.5, lock: true, answer: 'hide' } },
+            { title: '不等式', message: 'sin θ ＞ 1/2 をみたす θ の範囲は？',
+              values: { fn: 'sin', rel: 'gt', k: 0.5, answer: 'hide' } },
+            { title: 'cos・tan', message: 'cos θ ＜ −1/2、tan θ ＝ √3 は？',
+              values: { fn: 'cos', rel: 'lt', k: -0.5, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

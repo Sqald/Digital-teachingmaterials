@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2倍角・半角の公式 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #circ { width: 100%; aspect-ratio: 1 / 1; display: block; }
+    #graph { width: 100%; aspect-ratio: 16 / 10; display: block; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4.6em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>2倍角・半角の公式</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="公式" id="modeSeg"><button type="button" data-m="sin">sin 2θ</button><button type="button" data-m="cos">cos 2θ</button><button type="button" data-m="half">半角</button></div>
+      <div class="two">
+        <div><div class="label">単位円</div><canvas id="circ" aria-label="単位円"></canvas></div>
+        <div><div class="label">グラフ（2 つの式が重なるか）</div><canvas id="graph" aria-label="グラフ"></canvas></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">θ</span><input type="range" id="tR" min="0" max="360" step="1" data-snap="30,45,60,90,120,180" aria-label="θ（度）"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">公式</div>
+        <ul class="note">
+          <li>sin 2θ ＝ 2 sin θ cos θ</li>
+          <li>cos 2θ ＝ cos²θ − sin²θ ＝ 1 − 2sin²θ ＝ 2cos²θ − 1</li>
+          <li>半角：sin²(θ/2) ＝ (1 − cos θ)/2、cos²(θ/2) ＝ (1 ＋ cos θ)/2</li>
+          <li>加法定理 sin(α ＋ β)、cos(α ＋ β) で α ＝ β ＝ θ とおくと導ける。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

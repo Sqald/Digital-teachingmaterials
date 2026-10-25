@@ -283,6 +283,9 @@ simulations/
   circle-equation/          円の方程式（数Ⅱ）
   locus/                    軌跡・アポロニウスの円（数Ⅱ）
   radian/                   弧度法（数Ⅱ）
+  general-angle/            一般角と三角関数の値（数Ⅱ）
+  double-angle/             2倍角・半角の公式（数Ⅱ）
+  trig-equations/           三角方程式・不等式（数Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

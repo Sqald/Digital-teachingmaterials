@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三角方程式・不等式 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #circ { width: 100%; aspect-ratio: 1 / 1; display: block; }
+    #graph { width: 100%; aspect-ratio: 16 / 10; display: block; }
+    .side .slider { grid-template-columns: 3.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>三角方程式・不等式</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <div class="seg" role="group" aria-label="関数" id="fnSeg"><button type="button" data-f="sin">sin θ</button><button type="button" data-f="cos">cos θ</button><button type="button" data-f="tan">tan θ</button></div>
+        <div class="seg" role="group" aria-label="式の形" id="relSeg"><button type="button" data-r="eq">＝ k</button><button type="button" data-r="gt">＞ k</button><button type="button" data-r="lt">＜ k</button></div>
+      </div>
+      <div class="two">
+        <div><div class="label">単位円</div><canvas id="circ" aria-label="単位円"></canvas></div>
+        <div><div class="label">グラフ</div><canvas id="graph" aria-label="グラフ"></canvas></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">k</span><input type="range" id="kR" min="-2" max="2" step="0.05" data-snap="0,0.5,-0.5,1,-1,0.866,-0.866,0.707,-0.707,1.732,-1.732" aria-label="k"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">範囲（周）</span><input type="range" id="nR" min="1" max="2" step="1" data-int aria-label="0 から何周分か"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>sin θ ＝ k：単位円と直線 y ＝ k の交点の角。cos θ ＝ k：直線 x ＝ k。tan θ ＝ k：原点と (1, k) を通る直線。</li>
+          <li>不等式は、交点で区切られた弧のうち、条件をみたす側。グラフでは y ＝ k より上（下）の範囲。</li>
+          <li>θ の範囲を広げると、解の個数が増える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
