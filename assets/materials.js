@@ -7058,5 +7058,82 @@
         },
       ],
     },
+    {
+      id: 'tangent-count',
+      title: '3次関数の接線の本数',
+      path: '/simulations/tangent-count/',
+      tag: '数Ⅱ 微分',
+      options: [
+        { key: 'p', label: '点 P の x 座標', type: 'number', default: null },
+        { key: 'q', label: '点 P の y 座標', type: 'number', default: null },
+        { key: 'map', label: '本数で平面をぬり分ける', type: 'bool', default: false },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '接線と本数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '接線は何本引ける？',
+          steps: [
+            { title: '予想', message: '点 P(2, −1) から y ＝ x³ − 3x に接線は何本引ける？',
+              values: { p: 2, q: -1, lock: true, answer: 'hide' } },
+            { title: '動かす', message: 'P を動かして、本数が変わる境目を探そう。',
+              values: { answer: 'show' } },
+            { title: 'ぬり分け', message: '平面を本数でぬり分けると、境目はどんな線？',
+              values: { map: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fibonacci',
+      title: 'フィボナッチ数列と黄金比',
+      path: '/simulations/fibonacci/',
+      tag: '数B 数列',
+      options: [
+        { key: 'n', label: '項の数', type: 'number', default: null },
+        { key: 'a1', label: 'a₁', type: 'number', default: null },
+        { key: 'a2', label: 'a₂', type: 'number', default: null },
+        { key: 'lock', label: 'はじめの項を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '黄金比（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'となりあう項の比',
+          steps: [
+            { title: 'フィボナッチ数列', message: '1, 1, 2, 3, 5, … となりあう項の比はどんな数に近づく？',
+              values: { n: 12, a1: 1, a2: 1, answer: 'hide' } },
+            { title: 'はじめを変える', message: 'はじめの 2 つの数を変えても、比は同じ数に近づく？',
+              values: { a1: 2, a2: 7, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'three-term-recurrence',
+      title: '隣接3項間の漸化式',
+      path: '/simulations/three-term-recurrence/',
+      tag: '数B 数列',
+      options: [
+        { key: 'p', label: 'p', type: 'number', default: null },
+        { key: 'q', label: 'q', type: 'number', default: null },
+        { key: 'a1', label: 'a₁', type: 'number', default: null },
+        { key: 'a2', label: 'a₂', type: 'number', default: null },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '一般項（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '特性方程式で一般項を求める',
+          steps: [
+            { title: '解が 2 つ', message: 'aₙ₊₂ ＝ aₙ₊₁ ＋ 2aₙ、a₁ ＝ a₂ ＝ 1 の一般項は？　特性方程式を解こう。',
+              values: { p: 1, q: 2, a1: 1, a2: 1, lock: true, answer: 'hide' } },
+            { title: '重解', message: 'aₙ₊₂ ＝ 4aₙ₊₁ − 4aₙ のときは？',
+              values: { p: 4, q: -4, a1: 1, a2: 3, answer: 'hide' } },
+            { title: 'ふるまい', message: 'p・q を変えて、発散・収束・振動するときを調べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
