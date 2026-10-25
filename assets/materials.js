@@ -6840,5 +6840,71 @@
         },
       ],
     },
+    {
+      id: 'ceva-menelaus',
+      title: 'チェバの定理・メネラウスの定理',
+      path: '/simulations/ceva-menelaus/',
+      tag: '数A 図形の性質',
+      options: [
+        { key: 'mode', label: '定理', type: 'select', default: '', choices: [['', 'そのまま'], ['ceva', 'チェバの定理'], ['mene', 'メネラウスの定理']] },
+        { key: 'lock', label: '三角形を動かせないようにする（P・ℓ は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '比の積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '比の積はいつも 1？',
+          steps: [
+            { title: 'チェバ', message: '点 P を動かして、3 つの比の積を調べよう。予想してから開こう。',
+              values: { mode: 'ceva', answer: 'hide' } },
+            { title: 'メネラウス', message: '直線 ℓ が三角形の辺を切るときは？',
+              values: { mode: 'mene', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'power-of-point',
+      title: '方べきの定理',
+      path: '/simulations/power-of-point/',
+      tag: '数A 図形の性質',
+      options: [
+        { key: 'where', label: '点 P の位置', type: 'select', default: '', choices: [['', 'そのまま'], ['in', '円の内側'], ['out', '円の外側']] },
+        { key: 'lock', label: '点 P と半径を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '積の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'PA・PB はいつも同じ？',
+          steps: [
+            { title: '内側', message: 'P が円の内側のとき、直線の向きを変えても PA・PB は変わらない？',
+              values: { where: 'in', answer: 'hide' } },
+            { title: '外側と接線', message: 'P が外側のときは？　接線の長さ PT とくらべよう。',
+              values: { where: 'out', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tangent-chord',
+      title: '接弦定理',
+      path: '/simulations/tangent-chord/',
+      tag: '数A 図形の性質',
+      options: [
+        { key: 'reset', label: 'はじめの位置にもどす', type: 'bool', default: false },
+        { key: 'lock', label: 'A・B を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '接線と弦の角（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '接線と弦のつくる角',
+          steps: [
+            { title: '予想', message: '接線 AT と弦 AB のつくる角は、どの角と等しいかな？',
+              values: { reset: true, answer: 'hide' } },
+            { title: '近づける', message: 'C を A に近づけていくと、∠ACB はどうなる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

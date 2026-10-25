@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接弦定理 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .calc { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>接弦定理（接線と弦のつくる角）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="円と接線と弦"></canvas></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="slideChk"> C を A に近づけていく（円周角 → 接線と弦の角）</label>
+      </div>
+      <p class="stage-note">A・B・C は円周上をドラッグできます。直線 TT′ は A での接線です。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel"><div class="readout calc" id="calc"></div></div>
+      <div class="panel">
+        <div class="label">定理</div>
+        <ul class="note">
+          <li>円の接線と、接点を通る弦のつくる角は、その角の内部にある弧に対する円周角に等しい：∠BAT ＝ ∠ACB。</li>
+          <li>C を円周にそって A に近づけると、直線 CA は接線に近づき、円周角 ∠ACB は接線と弦の角になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/geom.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -262,6 +262,9 @@ simulations/
   expected-value/           期待値（数A）
   monty-hall/               モンティ・ホール問題（数A）
   birthday-problem/         誕生日が同じ人がいる確率（数A）
+  ceva-menelaus/            チェバの定理・メネラウスの定理（数A）
+  power-of-point/           方べきの定理（数A）
+  tangent-chord/            接弦定理（数A）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

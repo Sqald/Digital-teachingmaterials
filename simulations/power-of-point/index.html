@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方べきの定理 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 2.6em minmax(0, 1fr) 4.4em; }
+    .calc { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>方べきの定理</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="円と点 P を通る 2 本の直線"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="tanChk" checked> 接線（P が円の外のとき）</label></div>
+      <p class="stage-note">点 P をドラッグして、円の内側・外側に動かしてみよう。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">r</span><input type="range" id="rR" min="1" max="5" step="0.1" aria-label="円の半径"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">θ₁</span><input type="range" id="t1R" min="0" max="180" step="1" aria-label="1 本目の直線の向き"><span class="val" id="t1V"></span></div>
+        <div class="slider"><span class="name">θ₂</span><input type="range" id="t2R" min="0" max="180" step="1" aria-label="2 本目の直線の向き"><span class="val" id="t2V"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">定理</div>
+        <ul class="note">
+          <li>点 P を通る 2 本の直線が円と A・B、C・D で交わるとき　PA・PB ＝ PC・PD（P が円の内側でも外側でも）。</li>
+          <li>P が外側で、PT が接線のとき　PA・PB ＝ PT²。</li>
+          <li>この値は直線によらず |OP² − r²|（方べき）になる。△PAC ∽ △PDB から証明できる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/geom.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
