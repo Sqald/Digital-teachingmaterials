@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マイケルソン・モーリーの実験 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; background: #0d1626; border-radius: 10px; overflow: hidden; }
+    #fringe { width: 100%; height: 90px; display: block; border-radius: 8px; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 5.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>マイケルソン・モーリーの実験（光の速さは変わらない？）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="考え方" id="modeSeg"><button type="button" data-m="ether">予想：エーテルの風がある</button><button type="button" data-m="real">実際の結果：光の速さはいつも c</button></div>
+      <div class="stage"><canvas id="plane" aria-label="干渉計"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="rotBtn">⟳ 装置をゆっくり回す</button>
+        <button class="btn" type="button" id="pulseBtn">● 光を送る</button>
+      </div>
+      <div class="label">望遠鏡で見た干渉じま（光の行き帰りの時間の差でずれる）</div>
+      <canvas id="fringe" aria-label="干渉じま"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">装置の向き</span><input type="range" id="thR" min="0" max="360" step="1" data-snap="0,45,90,180,270" aria-label="装置の向き（度）"><span class="val" id="thV"></span></div>
+        <div class="slider"><span class="name">地球の速さ</span><input type="range" id="vR" min="0" max="300" step="1" data-snap="30" aria-label="エーテルに対する地球の速さ（km/s）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">うでの長さ</span><input type="range" id="lR" min="1" max="30" step="0.5" data-snap="11" aria-label="光の道のり（m）"><span class="val" id="lV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">何を調べた実験？</div>
+        <ul class="note">
+          <li>昔は、光は「エーテル」という見えないものの波だと考えられていた。地球は太陽のまわりを約 30 km/s で動くので、地球の上ではエーテルの風がふくはず。</li>
+          <li>風に平行なうでと直角なうでで、光の行き帰りの時間が少しちがうはず → 装置を回すと干渉じまがずれるはず（予想 約 0.4 本）。</li>
+          <li>1887 年、マイケルソンとモーリーが調べると、しまはほとんどずれなかった（0.01 本以下）。どの向きでも光の速さは同じ → アインシュタインの「光速度不変の原理」（1905 年、特殊相対性理論）へ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

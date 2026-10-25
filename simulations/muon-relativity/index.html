@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ミューオンが地上に届くわけ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; background: linear-gradient(#0b1426, #1d3a66 70%, #3d6b3a 70%); border-radius: 10px; overflow: hidden; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ミューオンが地上に届くわけ（時間の遅れと長さの縮み）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="考え方" id="modeSeg"><button type="button" data-m="classic">相対性理論なしで考えると</button><button type="button" data-m="ground">地上から見る（時間の遅れ）</button><button type="button" data-m="muon">ミューオンから見る（長さの縮み）</button></div>
+      <div class="stage"><canvas id="plane" aria-label="大気の中を落ちるミューオン"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ ミューオンを 1000 個降らせる</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">速さ v/c</span><input type="range" id="bR" min="0.9" max="0.9999" step="0.0005" data-snap="0.99,0.995,0.999" aria-label="ミューオンの速さ"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">できる高さ</span><input type="range" id="hR" min="1" max="20" step="0.5" data-snap="10,15" aria-label="ミューオンができる高さ（km）"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">なぜ届くの？</div>
+        <ul class="note">
+          <li>宇宙線が上空 10〜15 km の空気にぶつかってできるミューオンは、止まっているとき平均 2.2 マイクロ秒でこわれる。光の速さでも 660 m しか進めないはず。</li>
+          <li>でも地上でたくさん見つかる。地上から見ると、速く動くミューオンの時間は γ 倍ゆっくり進む → こわれるまでの時間が長くなる。</li>
+          <li>ミューオンから見ると、自分の時間はふつうだが、近づいてくる大気の厚さが 1/γ に縮んで見える。どちらの見方でも、届く数は同じになる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

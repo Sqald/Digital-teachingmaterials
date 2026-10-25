@@ -302,6 +302,9 @@ simulations/
   clt/                      標本平均の分布・中心極限定理（数B）
   proportion-estimate/      母比率の推定（数B）
   ellipse-string/           楕円・双曲線・放物線の定義（数C）
+  michelson-morley/         マイケルソン・モーリーの実験（なぜそうなる？）
+  time-dilation/            動く乗り物の中の時間・光時計（なぜそうなる？）
+  muon-relativity/          ミューオンが地上に届くわけ（なぜそうなる？）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

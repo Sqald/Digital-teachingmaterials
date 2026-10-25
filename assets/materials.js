@@ -7793,5 +7793,75 @@
         },
       ],
     },
+    {
+      id: 'michelson-morley',
+      title: 'マイケルソン・モーリーの実験',
+      path: '/simulations/michelson-morley/',
+      tag: '物理 発展（相対性理論）',
+      options: [
+        { key: 'mode', label: '考え方', type: 'select', default: '', choices: [['', 'そのまま'], ['ether', '予想：エーテルの風がある'], ['real', '実際の結果']] },
+        { key: 'lock', label: '考え方と値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'しまのずれ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '光の速さは向きで変わる？',
+          steps: [
+            { title: '予想', message: 'エーテルの風があるなら、装置を 90° 回すと干渉じまはどれくらいずれるはず？',
+              values: { mode: 'ether', lock: true, answer: 'hide' } },
+            { title: '結果', message: '実際の実験では、しまはずれなかった。このことから何がわかる？',
+              values: { mode: 'real', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'time-dilation',
+      title: '動く乗り物の中の時間（光時計）',
+      path: '/simulations/time-dilation/',
+      tag: '物理 発展（相対性理論）',
+      options: [
+        { key: 'beta', label: '速さ v/c（0〜0.995）', type: 'number', default: null },
+        { key: 'lock', label: '速さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '時計の進み方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '動く時計はゆっくり進む？',
+          steps: [
+            { title: '予想', message: '光速の 80％ で飛ぶロケットの中の光時計。地上から見ると、時計の進み方はどうなる？',
+              values: { beta: 0.8, lock: true, answer: 'hide' } },
+            { title: '光の道すじ', message: '地上から見ると、光の道すじはななめで長い。光の速さが同じなら、1 往復の時間は？',
+              values: { beta: 0.8, answer: 'show' } },
+            { title: 'もっと速く', message: '光の速さに近づけると、時計の進み方はどうなる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'muon-relativity',
+      title: 'ミューオンが地上に届くわけ',
+      path: '/simulations/muon-relativity/',
+      tag: '物理 発展（相対性理論）',
+      options: [
+        { key: 'mode', label: '考え方', type: 'select', default: '', choices: [['', 'そのまま'], ['classic', '相対性理論なし'], ['ground', '地上から見る'], ['muon', 'ミューオンから見る']] },
+        { key: 'lock', label: '考え方と値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '届く割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'こわれやすいミューオンが地上に届くのはなぜ？',
+          steps: [
+            { title: 'なしで考えると', message: '寿命 2.2 マイクロ秒、光の速さに近い速さでも 660 m しか進めない。地上に届く割合は？',
+              values: { mode: 'classic', answer: 'hide' } },
+            { title: '時間の遅れ', message: '地上から見ると、ミューオンの時間はどう進む？',
+              values: { mode: 'ground', answer: 'hide' } },
+            { title: '長さの縮み', message: 'ミューオンから見ると？　2 つの見方の答えはそろう？',
+              values: { mode: 'muon', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
