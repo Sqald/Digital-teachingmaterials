@@ -7505,5 +7505,75 @@
         },
       ],
     },
+    {
+      id: 'area-between',
+      title: '2つの曲線で囲まれた面積',
+      path: '/simulations/area-between/',
+      tag: '数Ⅱ 積分',
+      options: [
+        { key: 'mode', label: '曲線', type: 'select', default: '', choices: [['', 'そのまま'], ['pl', '放物線と直線'], ['pp', '放物線どうし']] },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '交点・面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '1/6 公式',
+          steps: [
+            { title: '放物線と直線', message: 'y ＝ x² と y ＝ x ＋ 2 で囲まれた部分の面積は？',
+              values: { mode: 'pl', lock: true, answer: 'hide' } },
+            { title: '放物線どうし', message: '2 つの放物線で囲まれた面積も、1/6 公式で求められる？',
+              values: { mode: 'pp', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'integral-function',
+      title: '定積分で表された関数',
+      path: '/simulations/integral-function/',
+      tag: '数Ⅱ 積分',
+      options: [
+        { key: 'fn', label: 'f(t)', type: 'select', default: '', choices: [['', 'そのまま'], ['0', '2t'], ['1', 't² − 2t'], ['2', '(t − 1)(t − 3)'], ['3', '1']] },
+        { key: 'a', label: '下端 a', type: 'number', default: null },
+        { key: 'lock', label: 'f と a を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'F(x)（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '面積がたまっていく関数',
+          steps: [
+            { title: '予想', message: 'x を動かすと、たまった面積 F(x) はどんなグラフになる？',
+              values: { fn: '1', a: 0, lock: true, answer: 'hide' } },
+            { title: 'F′(x) ＝ f(x)', message: 'F(x) の接線の傾きと f(x) をくらべよう。F(x) が極値をとるのはどこ？',
+              values: { fn: '2', a: 0, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'arithmetic-series',
+      title: '等差数列とその和',
+      path: '/simulations/arithmetic-series/',
+      tag: '数B 数列',
+      options: [
+        { key: 'a1', label: '初項', type: 'number', default: null },
+        { key: 'd', label: '公差', type: 'number', default: null },
+        { key: 'n', label: '項の数', type: 'number', default: null },
+        { key: 'joined', label: 'くっつけた形から始める', type: 'bool', default: false },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '和（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '和の公式を図で',
+          steps: [
+            { title: '予想', message: '2, 5, 8, 11, 14, 17 の和を、図を使って工夫して求めよう。',
+              values: { a1: 2, d: 3, n: 6, lock: true, answer: 'hide' } },
+            { title: 'くっつける', message: '同じ階段を逆さにしてくっつけると、どんな形になる？',
+              values: { a1: 2, d: 3, n: 6, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

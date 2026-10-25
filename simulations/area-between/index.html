@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2つの曲線で囲まれた面積 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>2つの曲線で囲まれた面積（1/6 公式）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="曲線" id="modeSeg"><button type="button" data-m="pl">放物線と直線</button><button type="button" data-m="pp">放物線どうし</button></div>
+      <div class="stage"><canvas id="plane" aria-label="囲まれた部分"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label" id="f1"></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="-3" max="3" step="0.25" data-snap="1,-1" aria-label="放物線の x² の係数"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">p</span><input type="range" id="pR" min="-5" max="5" step="0.25" aria-label="2 つめの式の x² の係数（放物線どうし）または傾き"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">q</span><input type="range" id="qR" min="-6" max="6" step="0.25" aria-label="2 つめの式の x の係数または切片"><span class="val" id="qV"></span></div>
+        <div class="slider" id="rRow"><span class="name">r</span><input type="range" id="rR" min="-6" max="6" step="0.25" aria-label="2 つめの式の定数項"><span class="val" id="rV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>囲まれた面積 ＝ ∫<sub>α</sub><sup>β</sup>（上の式 − 下の式）dx（α・β は交点の x 座標）。</li>
+          <li>差 ＝ k(x − α)(x − β) の形になるので　∫<sub>α</sub><sup>β</sup> (x − α)(x − β) dx ＝ −(β − α)³ ÷ 6（1/6 公式）。</li>
+          <li>面積 ＝ |k| (β − α)³ ÷ 6。k は 2 つの式の x² の係数の差。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

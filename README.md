@@ -289,6 +289,9 @@ simulations/
   exponent-laws/            指数の拡張と指数法則（数Ⅱ）
   common-log/               常用対数と桁数（数Ⅱ）
   optimization/             微分の応用・箱の容積の最大（数Ⅱ）
+  area-between/             2つの曲線で囲まれた面積（数Ⅱ）
+  integral-function/        定積分で表された関数（数Ⅱ）
+  arithmetic-series/        等差数列とその和（数B）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
