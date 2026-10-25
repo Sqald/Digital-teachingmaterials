@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太陽の1日の動き | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; background: #f4f8fc; border-radius: 10px; overflow: hidden; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 5.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>太陽の1日の動き（透明半球）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="季節" id="seasonSeg">
+        <button type="button" data-d="0">春分・秋分</button><button type="button" data-d="23.4">夏至</button><button type="button" data-d="-23.4">冬至</button>
+      </div>
+      <div class="stage"><canvas id="plane" aria-label="透明半球と太陽の道すじ"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 1 日を動かす</button>
+        <label class="check"><input type="checkbox" id="allChk"> 3 つの季節の道すじを重ねる</label>
+        <label class="check"><input type="checkbox" id="dotChk" checked> 1 時間ごとの印</label>
+        <button class="btn" type="button" id="revealBtn" hidden>道すじを見せる</button>
+      </div>
+      <p class="stage-note">図をドラッグすると、見る向きを変えられます。半球のまん中が観測者（ペンの先のかげが中心に来るように印をつける）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">緯度</span><input type="range" id="latR" min="-90" max="90" step="1" data-snap="35,0,90" aria-label="観測する場所の緯度（北緯がプラス）"><span class="val" id="latV"></span></div>
+        <div class="slider"><span class="name">赤緯（季節）</span><input type="range" id="decR" min="-23.4" max="23.4" step="0.1" data-snap="0,23.4,-23.4" aria-label="太陽の赤緯"><span class="val" id="decV"></span></div>
+        <div class="slider"><span class="name">時刻</span><input type="range" id="hR" min="0" max="24" step="0.25" data-snap="12" aria-label="時刻（太陽時）"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="note">
+          <li>太陽が東から西へ動くように見えるのは、地球が西から東へ自転しているから。1 時間に 15° ずつ動き、印の間かくは等しい。</li>
+          <li>南中高度 ＝ 90° − 緯度 ＋ 赤緯（春分・秋分 0°、夏至 ＋23.4°、冬至 −23.4°）。</li>
+          <li>夏は真東より北から出て北に沈み、道すじが長いので昼が長い。冬は南寄りから出て、昼が短い。</li>
+          <li>地軸が公転面に垂直な方向から 23.4° かたむいているので、季節で赤緯が変わる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

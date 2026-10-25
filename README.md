@@ -235,6 +235,9 @@ simulations/
   cloud-formation/          雲のでき方・フェーン現象（中2）
   pressure-wind/            気圧と風・高気圧と低気圧（中2）
   fronts/                   前線と天気の変化（中2）
+  sea-land-breeze/          海陸風と季節風（中2）
+  sun-diurnal/              太陽の1日の動き・透明半球（中3）
+  star-motion/              星の日周運動と年周運動（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

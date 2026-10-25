@@ -6142,5 +6142,86 @@
         },
       ],
     },
+    {
+      id: 'sea-land-breeze',
+      title: '海陸風と季節風',
+      path: '/simulations/sea-land-breeze/',
+      tag: '中2 気象',
+      options: [
+        { key: 'mode', label: '期間', type: 'select', default: '', choices: [['', 'そのまま'], ['day', '1 日（海陸風）'], ['year', '1 年（季節風）']] },
+        { key: 'time', label: 'はじめの時刻（1 日：0〜24 時、1 年：1〜12 月）', type: 'number', default: null },
+        { key: 'lock', label: '期間とあたたまりやすさを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '風の向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '海風・陸風と季節風',
+          steps: [
+            { title: '昼の風', message: '晴れた日の昼。陸と海、どちらがあたたかい？　風はどちらからふく？　予想して矢印をかこう。',
+              values: { mode: 'day', time: 14, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '1 日の変化', message: '時間を進めて、夜の風と、朝・夕の「なぎ」を確かめよう。',
+              values: { mode: 'day', time: 14, answer: 'show' } },
+            { title: '季節風', message: '1 年でも同じことが起こる。冬の日本にふく季節風の向きは？',
+              values: { mode: 'year', time: 1, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sun-diurnal',
+      title: '太陽の1日の動き（透明半球）',
+      path: '/simulations/sun-diurnal/',
+      tag: '中3 天体',
+      options: [
+        { key: 'lat', label: '緯度（北緯がプラス）', type: 'number', default: null },
+        { key: 'dec', label: '太陽の赤緯（夏至 23.4、冬至 −23.4）', type: 'number', default: null },
+        { key: 'all', label: '3 つの季節の道すじを重ねる', type: 'bool', default: false },
+        { key: 'lock', label: '緯度と季節を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '道すじ・南中高度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '季節と太陽の動き',
+          steps: [
+            { title: '春分', message: '北緯 35° の春分の日。太陽はどこから出て、南中高度は何度？',
+              values: { lat: 35, dec: 0, lock: true, answer: 'hide' } },
+            { title: '夏至と冬至', message: '3 つの季節の道すじを重ねよう。日の出の方位・南中高度・昼の長さのちがいは？',
+              values: { lat: 35, all: true, answer: 'show' } },
+            { title: '場所を変える', message: '赤道や北極では、太陽はどう動く？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'star-motion',
+      title: '星の日周運動と年周運動',
+      path: '/simulations/star-motion/',
+      tag: '中3 天体',
+      options: [
+        { key: 'dir', label: '見る方位', type: 'select', default: '', choices: [['', 'そのまま'], ['N', '北の空'], ['E', '東の空'], ['S', '南の空'], ['W', '西の空']] },
+        { key: 'day', label: '日付（1 月 1 日からの日数）', type: 'number', default: null },
+        { key: 'time', label: '時刻（時。0〜6 時は 24〜30 として）', type: 'number', default: null },
+        { key: 'base', label: 'はじめの位置をうすく残す', type: 'bool', default: true },
+        { key: 'trail', label: '星の通り道を表示する', type: 'bool', default: false },
+        { key: 'lock', label: '日付・時刻・緯度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '星の位置（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '星の動き',
+          steps: [
+            { title: '北の空', message: '10 月 15 日 20 時の北の空。2 時間後、北斗七星はどこに見える？',
+              values: { dir: 'N', day: 288, time: 20, base: true, answer: 'show' } },
+            { title: '南の空', message: '南の空のオリオン座は、時間がたつとどちらへ動く？',
+              values: { dir: 'S', day: 15, time: 20, base: true, answer: 'show' } },
+            { title: '年周運動', message: '毎日同じ時刻に見ると、星座の位置はどう変わる？　1 か月で何度？',
+              values: { dir: 'S', day: 15, time: 20, base: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
