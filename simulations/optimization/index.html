@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>微分の応用（最大・最小） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #paper, #box { width: 100%; aspect-ratio: 1 / 1; display: block; }
+    #graph { width: 100%; aspect-ratio: 16 / 8; display: block; }
+    .side .slider { grid-template-columns: 4.2em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>微分の応用：紙で作る箱の容積の最大</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">紙の四すみから正方形を切りとる</div><canvas id="paper" aria-label="紙と切りとる正方形"></canvas></div>
+        <div><div class="label">折ってできる箱</div><canvas id="box" aria-label="箱"></canvas></div>
+      </div>
+      <div class="label">切りとる大きさ x と容積 V</div>
+      <canvas id="graph" aria-label="x と V のグラフ"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">横 W</span><input type="range" id="wR" min="6" max="30" step="1" aria-label="紙の横"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">たて H</span><input type="range" id="hR" min="6" max="30" step="1" aria-label="紙のたて"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">切る x</span><input type="range" id="xR" min="0" max="5" step="0.05" aria-label="切りとる正方形の 1 辺"><span class="val" id="xV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>V(x) ＝ x(W − 2x)(H − 2x)（0 ＜ x ＜ 短い辺 ÷ 2）。</li>
+          <li>V′(x) ＝ 0 となる x で増減が変わる。増減表から最大値を求める。</li>
+          <li>正方形の紙（1 辺 a）なら x ＝ a/6 で最大、V ＝ 2a³/27。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

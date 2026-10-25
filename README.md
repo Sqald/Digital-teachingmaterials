@@ -286,6 +286,9 @@ simulations/
   general-angle/            一般角と三角関数の値（数Ⅱ）
   double-angle/             2倍角・半角の公式（数Ⅱ）
   trig-equations/           三角方程式・不等式（数Ⅱ）
+  exponent-laws/            指数の拡張と指数法則（数Ⅱ）
+  common-log/               常用対数と桁数（数Ⅱ）
+  optimization/             微分の応用・箱の容積の最大（数Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

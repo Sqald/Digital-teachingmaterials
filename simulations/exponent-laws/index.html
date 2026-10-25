@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>指数の拡張と指数法則 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 11; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4.4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>指数の拡張と指数法則</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="指数の範囲" id="stageSeg"><button type="button" data-s="1">整数</button><button type="button" data-s="2">分数（有理数）</button><button type="button" data-s="3">実数</button></div>
+      <div class="stage"><canvas id="plane" aria-label="y ＝ aˣ の点"></canvas></div>
+      <p class="stage-note">指数を整数 → 分数 → 実数と広げると、点がうまって 1 本の曲線になります。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="0.5" max="4" step="0.5" data-snap="2,3" aria-label="底 a"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">x</span><input type="range" id="xR" min="-3" max="3" step="0.05" data-snap="0,0.5,-0.5,0.333,0.667,-1,1,1.5,2,-2" aria-label="指数 x"><span class="val" id="xV"></span></div>
+        <div class="readout calc" id="calc"></div>
+        <div class="label">指数法則を確かめる</div>
+        <div class="slider"><span class="name">m</span><input type="range" id="mR" min="-3" max="3" step="0.25" aria-label="m"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">n</span><input type="range" id="nR" min="-3" max="3" step="0.25" aria-label="n"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="law"></div>
+      </div>
+      <div class="panel">
+        <div class="label">指数の拡張</div>
+        <ul class="note">
+          <li>a⁰ ＝ 1、a⁻ⁿ ＝ 1/aⁿ（指数法則 aᵐaⁿ ＝ aᵐ⁺ⁿ が成り立つように決める）。</li>
+          <li>a^(m/n) ＝ ⁿ√(aᵐ)（n 回かけると aᵐ になる正の数）。</li>
+          <li>無理数の指数は、近い分数の指数の値で決める（グラフの点を細かくうめていくと曲線になる）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -7430,5 +7430,80 @@
         },
       ],
     },
+    {
+      id: 'exponent-laws',
+      title: '指数の拡張と指数法則',
+      path: '/simulations/exponent-laws/',
+      tag: '数Ⅱ 指数・対数',
+      options: [
+        { key: 'stage', label: '指数の範囲', type: 'select', default: '', choices: [['', 'そのまま'], ['1', '整数'], ['2', '分数'], ['3', '実数']] },
+        { key: 'x', label: '指数 x', type: 'number', default: null },
+        { key: 'lock', label: '底を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '指数を広げる',
+          steps: [
+            { title: '0 と負の指数', message: '2⁰、2⁻¹、2⁻² はどんな値にすればよい？　指数法則が成り立つように考えよう。',
+              values: { stage: '1', x: -1, answer: 'hide' } },
+            { title: '分数の指数', message: '2^(1/2) は？　点はどこに入る？',
+              values: { stage: '2', x: 0.5, answer: 'hide' } },
+            { title: '実数', message: '点をうめていくと、どんなグラフになる？',
+              values: { stage: '3', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'common-log',
+      title: '常用対数と桁数',
+      path: '/simulations/common-log/',
+      tag: '数Ⅱ 指数・対数',
+      options: [
+        { key: 'a', label: '底 a', type: 'number', default: null },
+        { key: 'n', label: 'n', type: 'number', default: null },
+        { key: 'lock', label: 'a を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '桁数・最高位（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '2¹⁰⁰ は何桁？',
+          steps: [
+            { title: '桁数', message: 'log₁₀ 2 ＝ 0.3010 として、2¹⁰⁰ は何桁の数？',
+              values: { a: 2, n: 100, lock: true, answer: 'hide' } },
+            { title: '最高位', message: '最高位の数字は？　対数目もりのどこに小数部分がくる？',
+              values: { a: 2, n: 100, answer: 'hide' } },
+            { title: 'ほかの数', message: '3⁵⁰ では？',
+              values: { a: 3, n: 50, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'optimization',
+      title: '微分の応用（箱の容積の最大）',
+      path: '/simulations/optimization/',
+      tag: '数Ⅱ 微分',
+      options: [
+        { key: 'W', label: '紙の横', type: 'number', default: null },
+        { key: 'H', label: '紙のたて', type: 'number', default: null },
+        { key: 'lock', label: '紙の大きさを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '最大になる x と容積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'いちばん大きな箱',
+          steps: [
+            { title: '予想', message: '1 辺 18 cm の正方形の紙。四すみから何 cm 切りとると、容積がいちばん大きい箱になる？',
+              values: { W: 18, H: 18, lock: true, answer: 'hide' } },
+            { title: '微分で', message: 'V′(x) ＝ 0 を解いて、増減表から最大値を求めよう。',
+              values: { W: 18, H: 18, answer: 'show' } },
+            { title: '長方形の紙', message: '長方形の紙（24 × 15）なら？',
+              values: { W: 24, H: 15, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

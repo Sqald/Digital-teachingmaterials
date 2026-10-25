@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>常用対数と桁数 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    #scale { width: 100%; height: 130px; display: block; }
+    .stage { aspect-ratio: 16 / 8; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+    .num { font-family: ui-monospace, Menlo, monospace; word-break: break-all; font-size: 0.86rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>常用対数と桁数</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">対数目もり（1〜10 を log₁₀ の長さでならべる）：aⁿ の「log の小数部分」の位置で最高位の数字がわかる</div>
+      <canvas id="scale" aria-label="対数目もり"></canvas>
+      <div class="label">n と aⁿ の桁数（log₁₀ aⁿ ＝ n log₁₀ a）</div>
+      <div class="stage"><canvas id="plane" aria-label="n と桁数"></canvas></div>
+      <div class="readout num" id="num"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="2" max="9" step="1" data-int aria-label="底 a"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">n</span><input type="range" id="nR" min="1" max="200" step="1" data-int data-snap="10,30,50,100" aria-label="n"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>N が k 桁 ⇔ 10ᵏ⁻¹ ≦ N ＜ 10ᵏ ⇔ k − 1 ≦ log₁₀ N ＜ k。桁数 ＝（log₁₀ N の整数部分）＋ 1。</li>
+          <li>log₁₀ N の小数部分を f とすると N ＝ 10^(整数部分) × 10^f。10^f の整数部分が最高位の数字。</li>
+          <li>log₁₀ 2 ≈ 0.3010、log₁₀ 3 ≈ 0.4771 を使う。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
