@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太陽の自転と黒点 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 540px; background: #fff; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 5.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>太陽の自転と黒点（記録用紙で観察）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="太陽の像と黒点"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 日にちを進める</button>
+        <button class="btn" type="button" id="recBtn">✎ 今日の位置を記録する</button>
+        <button class="btn" type="button" id="clearBtn">記録を消す</button>
+        <button class="btn" type="button" id="revealBtn" hidden>黒点を見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">天体望遠鏡で太陽の像を記録用紙にうつした図（上が北、地球から見て東が左）。黒点は記録用紙の円の中を、左から右へ動きます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">日数</span><input type="range" id="dR" min="0" max="27" step="0.5" aria-label="観察を始めてからの日数"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">自転周期</span><input type="range" id="pR" min="15" max="40" step="0.5" data-snap="25" aria-label="赤道での自転周期（日）"><span class="val" id="pV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="note">
+          <li>黒点が同じ向きに少しずつ動く → 太陽は自転している（赤道で約 25 日、高い緯度ほどおそい）。</li>
+          <li>中央では円い黒点が、ふちに近づくと細長く見え、動きもおそく見える → 太陽は球形。</li>
+          <li>黒点はまわりより温度が低い（約 4000℃、まわりは約 6000℃）ので暗く見える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

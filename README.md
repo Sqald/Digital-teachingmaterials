@@ -241,6 +241,9 @@ simulations/
   seasons/                  季節の変化と地軸の傾き（中3）
   moon-phases/              月の満ち欠けと日食・月食（中3）
   venus-phases/             金星の見え方（中3）
+  solar-system/             太陽系の惑星（中3）
+  sunspots/                 太陽の自転と黒点（中3）
+  regression-line/          散布図と回帰直線（数Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

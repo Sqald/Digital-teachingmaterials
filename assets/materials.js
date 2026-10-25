@@ -6302,5 +6302,81 @@
         },
       ],
     },
+    {
+      id: 'solar-system',
+      title: '太陽系の惑星',
+      path: '/simulations/solar-system/',
+      tag: '中3 天体',
+      options: [
+        { key: 'tab', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['orbit', '公転（上から）'], ['size', '大きさくらべ'], ['kepler', '距離と公転周期']] },
+        { key: 'sun', label: '縮尺の計算機：太陽の直径（cm）', type: 'number', default: null },
+        { key: 'lock', label: '縮尺を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '表の数値・縮尺の計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '太陽系の大きさを実感しよう',
+          steps: [
+            { title: '大きさ', message: '太陽と惑星の大きさをくらべよう。地球型と木星型のちがいは？',
+              values: { tab: 'size', answer: 'show' } },
+            { title: '縮尺', message: '太陽を直径 30 cm のボールにすると、地球の大きさと距離は？　予想してから開こう。',
+              values: { tab: 'orbit', sun: 30, lock: true, answer: 'hide' } },
+            { title: '公転周期', message: '太陽から遠い惑星ほど、公転周期はどうなる？',
+              values: { tab: 'kepler', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sunspots',
+      title: '太陽の自転と黒点',
+      path: '/simulations/sunspots/',
+      tag: '中3 天体',
+      options: [
+        { key: 'day', label: 'はじめの日数', type: 'number', default: null },
+        { key: 'record', label: '記録', type: 'select', default: '', choices: [['', 'そのまま'], ['auto', '0・2・4・6 日目を記録しておく'], ['clear', '消しておく']] },
+        { key: 'lock', label: '自転周期を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '黒点の位置・動き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '黒点の動きからわかること',
+          steps: [
+            { title: '記録', message: '2 日ごとに黒点の位置を記録した。黒点はどのように動いている？',
+              values: { day: 6, record: 'auto', answer: 'show' } },
+            { title: '予想', message: '6 日後、黒点はどこに見える？　形はどうなる？',
+              values: { day: 6, record: 'auto', lock: true, answer: 'hide', predict: 'start' } },
+            { title: 'わかること', message: 'ふちに近い黒点の形と動き方から、太陽についてどんなことがわかる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'regression-line',
+      title: '散布図と回帰直線',
+      path: '/simulations/regression-line/',
+      tag: '数Ⅰ データ',
+      options: [
+        { key: 'data', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['hw', '身長と体重'], ['temp', '気温と売れた数'], ['neg', '勉強時間とゲーム時間'], ['none', '相関なし']] },
+        { key: 'best', label: '回帰直線を表示する', type: 'bool', default: false },
+        { key: 'lock', label: 'データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '回帰直線・相関係数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'いちばん合う直線を探そう',
+          steps: [
+            { title: '直線をひく', message: '◆ を動かして、点にいちばん合う直線をひこう。正方形の面積の合計 S をできるだけ小さく。',
+              values: { data: 'hw', lock: true, answer: 'hide' } },
+            { title: '回帰直線', message: '回帰直線と自分の直線をくらべよう。回帰直線はどの点を通る？',
+              values: { data: 'hw', best: true, answer: 'show' } },
+            { title: '相関と直線', message: 'ほかのデータでも調べよう。相関係数と点の集まり方の関係は？',
+              values: { best: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
