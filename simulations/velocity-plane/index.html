@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>平面上の点の速度・加速度 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>平面上の点の速度・加速度</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="動き" id="crvSeg"><button type="button" data-c="circle">等速円運動</button><button type="button" data-c="ellipse">だ円</button><button type="button" data-c="cycloid">サイクロイド</button><button type="button" data-c="throw">放物運動</button><button type="button" data-c="liss">リサージュ</button></div>
+      <div class="stage"><canvas id="plane" aria-label="点の動き"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="playBtn">▶ 動かす</button><label class="check"><input type="checkbox" id="vChk" checked> 速度（緑）</label><label class="check"><input type="checkbox" id="aChk" checked> 加速度（赤）</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">t</span><input type="range" id="tR" min="0" max="6.2832" step="0.01" data-snap="0,1.5708,3.1416,4.7124" aria-label="時刻 t"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>点 P(x(t), y(t)) の速度 v ＝ (dx/dt, dy/dt)：曲線の接線の向き。速さ |v| ＝ √((dx/dt)² ＋ (dy/dt)²)。</li>
+          <li>加速度 a ＝ (d²x/dt², d²y/dt²)：速度の変わり方。</li>
+          <li>等速円運動 (r cos ωt, r sin ωt)：速さ rω は一定でも、加速度は中心向きで大きさ rω²。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

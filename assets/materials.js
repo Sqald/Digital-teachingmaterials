@@ -8277,5 +8277,75 @@
         },
       ],
     },
+    {
+      id: 'velocity-plane',
+      title: '平面上の点の速度・加速度',
+      path: '/simulations/velocity-plane/',
+      tag: '数Ⅲ 微分の応用',
+      options: [
+        { key: 'curve', label: '動き', type: 'select', default: '', choices: [['', 'そのまま'], ['circle', '等速円運動'], ['ellipse', 'だ円'], ['cycloid', 'サイクロイド'], ['throw', '放物運動'], ['liss', 'リサージュ']] },
+        { key: 'lock', label: '動きを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '速度・加速度ベクトル（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '等速円運動の加速度',
+          steps: [
+            { title: '予想', message: '円の上を同じ速さで回る点。速度と加速度はどちらを向く？　ノートにかこう。',
+              values: { curve: 'circle', lock: true, answer: 'hide' } },
+            { title: '確かめ', message: 'ベクトルを出して確かめよう。加速度の大きさは？',
+              values: { answer: 'show' } },
+            { title: '放物運動', message: '投げた物体の加速度はどうなる？',
+              values: { curve: 'throw', lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'linear-approx',
+      title: '1次の近似式',
+      path: '/simulations/linear-approx/',
+      tag: '数Ⅲ 微分の応用',
+      options: [
+        { key: 'fn', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['sqrt', '√x'], ['sin', 'sin x'], ['exp', 'eˣ'], ['pow', '(1 ＋ x)¹⁰'], ['inv', '1/x']] },
+        { key: 'h', label: 'h', type: 'number', default: null },
+        { key: 'lock', label: '関数と接点を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '本当の値・誤差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '√4.1 を手で計算する',
+          steps: [
+            { title: '近似', message: '√4.1 を、√x の x ＝ 4 での接線を使って求めよう。',
+              values: { fn: 'sqrt', h: 0.1, lock: true, answer: 'hide' } },
+            { title: '誤差', message: 'h を小さくすると、誤差はどう小さくなる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'arc-length',
+      title: '曲線の長さ',
+      path: '/simulations/arc-length/',
+      tag: '数Ⅲ 積分の応用',
+      options: [
+        { key: 'curve', label: '曲線', type: 'select', default: '', choices: [['', 'そのまま'], ['circle', '四分円'], ['pow32', 'y ＝ (2/3)x^(3/2)'], ['para', 'y ＝ x²/2'], ['cycloid', 'サイクロイド']] },
+        { key: 'n', label: '分割の数 n', type: 'number', default: null },
+        { key: 'lock', label: '曲線を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '曲線の長さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '折れ線で長さを測る',
+          steps: [
+            { title: '四分円', message: '折れ線の本数を増やすと、長さはどんな数に近づく？',
+              values: { curve: 'circle', n: 2, answer: 'hide' } },
+            { title: 'サイクロイド', message: 'サイクロイド 1 つ分の長さを予想しよう。',
+              values: { curve: 'cycloid', n: 4, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

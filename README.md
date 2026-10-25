@@ -323,6 +323,9 @@ simulations/
   trig-derivative/          三角関数・指数関数の導関数（数Ⅲ）
   concavity/                第2次導関数と曲線の凹凸（数Ⅲ）
   newton-method/            ニュートン法（数Ⅲ）
+  velocity-plane/           平面上の点の速度・加速度（数Ⅲ）
+  linear-approx/            1次の近似式（数Ⅲ）
+  arc-length/               曲線の長さ（数Ⅲ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
