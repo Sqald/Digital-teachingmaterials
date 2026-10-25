@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>気温と音の伝わり方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 5 / 2; background: #0f2236; border-radius: 10px; overflow: hidden; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.9; }
+    .why li { margin: 4px 0; }
+    #prof { width: 100%; height: 150px; display: block; }
+    .meter { height: 16px; border-radius: 8px; background: #e6e9ed; overflow: hidden; }
+    .meter > div { height: 100%; background: linear-gradient(90deg, #23885b, #e2b04a, #d0402b); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>気温と音の伝わり方（夜は遠くの音がよく聞こえる？）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="時間帯" id="sceneSeg">
+        <button type="button" data-s="day">☀ 昼（地面があたたかい）</button>
+        <button type="button" data-s="night">🌙 夜（地面の近くが冷えた）</button>
+        <button type="button" data-s="even">＝ 気温が同じ</button>
+      </div>
+      <div class="stage"><canvas id="plane" aria-label="音の波面が広がるようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">❚❚ 止める</button>
+        <button class="btn" type="button" id="pulseBtn">〰 音を1回だけ出す</button>
+        <button class="btn" type="button" id="waveBtn">≋ 音を出し続ける</button>
+        <div class="seg" role="group" aria-label="見せ方" id="viewSeg">
+          <button type="button" data-v="wave">波面</button><button type="button" data-v="energy">聞こえる大きさ</button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="rayChk"> 音の進む道すじ（音線）</label>
+        <button class="btn" type="button" id="revealBtn" hidden>答えを見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">左の 📢 から出た音の波面（明るい所が空気の濃い所）。聞く人 🧍 は地面にそってドラッグできます。曲がり方がわかるように、気温による音の速さの差を「強調」倍にしてかいています（波長も実際より長い）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">地面の気温</span><input type="range" id="t0R" min="-10" max="40" step="1" aria-label="地面の近くの気温"><span class="val" id="t0V"></span></div>
+        <div class="slider"><span class="name">上空の気温</span><input type="range" id="t1R" min="-10" max="40" step="1" aria-label="上空（高さ 600 m）の気温"><span class="val" id="t1V"></span></div>
+        <div class="slider"><span class="name">強調</span><input type="range" id="kR" min="1" max="15" step="1" data-snap="1,10" aria-label="速さの差を強調する倍率"><span class="val" id="kV"></span></div>
+        <canvas id="prof" aria-label="高さと気温・音の速さのグラフ"></canvas>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">🧍 で聞こえる大きさ</div>
+        <div class="meter"><div id="meter" style="width:0%"></div></div>
+        <div class="readout" id="hear"></div>
+      </div>
+      <div class="panel">
+        <div class="label">なぜ曲がるの？</div>
+        <ul class="why note">
+          <li>音の速さは気温で変わる：v ＝ 331.5 ＋ 0.6t（m/s）。あたたかい空気ほど速い。</li>
+          <li>波面のうち、あたたかい所にある部分は速く、冷たい所にある部分は遅く進むので、波面は冷たい方へ向きを変える（音は冷たい方へ曲がる）。</li>
+          <li>昼は地面の近くがあたたかいので音は上へ曲がり、遠くでは聞こえにくい（音の影）。夜は地面の近くが冷えるので音は下へ曲がり、地面ではね返りながら遠くまで届く。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/wave2d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

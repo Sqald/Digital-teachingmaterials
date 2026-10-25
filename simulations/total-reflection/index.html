@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全反射と光ファイバー | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 3 / 2; background: #0f2236; border-radius: 10px; overflow: hidden; }
+    .stage.fiber { aspect-ratio: 2 / 1; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 7.2em; }
+    .calc { line-height: 1.9; }
+    .why li { margin: 4px 0; }
+    #rgraph { width: 100%; height: 170px; display: block; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>全反射と光ファイバー（なぜ全部はね返る？）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="モード" id="modeSeg">
+        <button type="button" data-m="boundary">境界での全反射</button>
+        <button type="button" data-m="fiber">光ファイバー</button>
+      </div>
+      <div class="stage" id="stage"><canvas id="plane" aria-label="波面が境界ではね返るようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">❚❚ 止める</button>
+        <button class="btn" type="button" id="pulseBtn">〰 波を1つだけ送る</button>
+        <button class="btn" type="button" id="waveBtn">≋ 波を送り続ける</button>
+        <div class="seg" role="group" aria-label="速さ" id="speedSeg">
+          <button type="button" data-s="1">ゆっくり</button><button type="button" data-s="3">ふつう</button><button type="button" data-s="6">はやく</button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="rayChk"> 進む向き（光線）と角度</label>
+        <label class="check" id="traceRow"><input type="checkbox" id="traceChk"> 境界を走る交点</label>
+        <button class="btn" type="button" id="revealBtn" hidden>答えを見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note" id="note"></p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="angName">θ₁</span><input type="range" id="angR" min="0" max="85" step="1" aria-label="入射角"><span class="val" id="angV"></span></div>
+        <div class="slider"><span class="name">v₁</span><input type="range" id="v1R" min="10" max="30" step="0.1" data-snap="20,22.5" aria-label="波が来る側の速さ"><span class="val" id="v1V"></span></div>
+        <div class="slider"><span class="name">v₂</span><input type="range" id="v2R" min="10" max="30" step="0.1" data-snap="20,22.5,24,28,30" aria-label="向こう側の速さ"><span class="val" id="v2V"></span></div>
+        <div class="slider" id="bendRow"><span class="name">曲</span><input type="range" id="bendR" min="0" max="1" step="0.05" aria-label="ファイバーの曲げぐあい"><span class="val" id="bendV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel" id="graphPanel">
+        <div class="label">入射角と、はね返る光の割合（反射率）</div>
+        <canvas id="rgraph" aria-label="入射角と反射率のグラフ"></canvas>
+      </div>
+      <div class="panel">
+        <div class="label">なぜ全部はね返るの？</div>
+        <ul class="why note">
+          <li>入ってくる波面と境界の交点は、境界にそって v₁ ÷ sin θ₁ の速さで走る（角度が大きいほど遅い）。</li>
+          <li>向こう側の波面も、この交点についていかないとつながらない。向こう側の波が境界にそって進める速さは、いちばん速くて v₂（境界にそって進むとき）。</li>
+          <li>交点の速さ v₁ ÷ sin θ₁ が v₂ より遅くなると、向こう側の波はついていけない → 波は向こうへ出られず、全部はね返る。これが全反射。境界のすぐ向こうに、少しだけしみ出す波が残る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/wave2d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -18,6 +18,7 @@ assets/chem.js             化学で共通の原子量の表・化学式の読�
 assets/solid3d.js          立体をかく（ドラッグで回す・見えない辺は点線）
 assets/classify.js         検索表で分類する（はい／いいえの図とページ全体）
 assets/geom.js             図形の教材で共通の計算と描画（交点・外心などの点・角のしるし・頂点の名前・等しい辺のしるし）
+assets/wave2d.js           波が面として広がるようすを計算してかく（波の方程式・場所ごとの速さ・屈折・全反射・音の伝わり方）
 docs/ROADMAP.md            教材づくりの計画（フェーズ1：約110個、フェーズ2：約400個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
 teacher/                   先生用：授業パネル
@@ -222,6 +223,9 @@ simulations/
   fossils/                  示相化石と示準化石・地質年代（中1）
   plate-tectonics/          プレートの動きと地震・火山（中1）
   humidity/                 湿度と露点（中2）
+  wave-refraction/          波面で見る屈折（なぜそうなる？）
+  total-reflection/         全反射と光ファイバー（なぜそうなる？）
+  sound-refraction/         気温と音の伝わり方（なぜそうなる？）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

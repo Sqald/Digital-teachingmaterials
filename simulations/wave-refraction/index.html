@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波面で見る屈折 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 3 / 2; background: #0f2236; border-radius: 10px; overflow: hidden; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 7.2em; }
+    .calc { line-height: 1.9; }
+    .why li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>波面で見る屈折（なぜ曲がる？）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="波と物質" id="presetSeg"></div>
+      <div class="stage"><canvas id="plane" aria-label="波面が境界で曲がるようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">❚❚ 止める</button>
+        <button class="btn" type="button" id="pulseBtn">〰 波を1つだけ送る</button>
+        <button class="btn" type="button" id="waveBtn">≋ 波を送り続ける</button>
+        <div class="seg" role="group" aria-label="速さ" id="speedSeg">
+          <button type="button" data-s="1">ゆっくり</button><button type="button" data-s="3">ふつう</button><button type="button" data-s="6">はやく</button>
+        </div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="rayChk"> 進む向き（光線）と角度</label>
+        <label class="check"><input type="checkbox" id="marchChk"> 行進する列のたとえ</label>
+        <button class="btn" type="button" id="revealBtn" hidden>境界の先を見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">明るい帯が波の山、暗い帯が谷です。山の帯（波面）がそろって進む向きが、波（光）の進む向きです。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">θ₁</span><input type="range" id="angR" min="0" max="80" step="1" data-snap="30,45,60" aria-label="入射角"><span class="val" id="angV"></span></div>
+        <div class="slider"><span class="name">v₁</span><input type="range" id="v1R" aria-label="上の物質での速さ"><span class="val" id="v1V"></span></div>
+        <div class="slider"><span class="name">v₂</span><input type="range" id="v2R" aria-label="下の物質での速さ"><span class="val" id="v2V"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">なぜ曲がるの？</div>
+        <ul class="why note" id="why">
+          <li>波面（山の帯）の片方のはしが先に境界に着くと、そのはしから先に遅く（速く）なる。</li>
+          <li>まだ境界に着いていないはしは、もとの速さのまま進むので、波面の向きが変わる。</li>
+          <li>振動数（1秒にゆれる回数）は変わらないので、遅い所では波長が短くなる。波長 λ ＝ v ÷ f。</li>
+          <li>「行進する列」：腕を組んで横に並んだ列が、斜めにぬかるみに入ると、先に入った人から遅くなって列が曲がる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/wave2d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
