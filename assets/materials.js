@@ -6625,5 +6625,75 @@
         },
       ],
     },
+    {
+      id: 'variance-sd',
+      title: '分散と標準偏差',
+      path: '/simulations/variance-sd/',
+      tag: '数Ⅰ データ',
+      options: [
+        { key: 'data', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['A', 'A 組'], ['B', 'B 組'], ['C', 'ばらばら']] },
+        { key: 'lock', label: 'データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '分散・標準偏差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ばらつきを数で表す',
+          steps: [
+            { title: '平均は同じ', message: 'A 組と B 組は平均が同じ。ばらつきのちがいをどう数で表す？',
+              values: { data: 'A', answer: 'hide' } },
+            { title: '正方形', message: '偏差の 2 乗の正方形の平均が分散。A 組と B 組の分散・標準偏差を求めよう。',
+              values: { data: 'B', answer: 'hide' } },
+            { title: '動かす', message: '点を動かして、分散が 0 になるとき、大きくなるときを調べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'data-transform',
+      title: '変量の変換と偏差値',
+      path: '/simulations/data-transform/',
+      tag: '数Ⅰ データ',
+      options: [
+        { key: 'preset', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['add', '＋10 点する'], ['dbl', '2 倍する'], ['f', '℃ → °F'], ['z', '偏差値にする']] },
+        { key: 'lock', label: 'a・b を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '変換後の平均・分散・偏差値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '変換すると平均・分散はどう変わる？',
+          steps: [
+            { title: '全員に 10 点', message: '全員の点に 10 点たすと、平均・分散・標準偏差はどうなる？',
+              values: { preset: 'add', lock: true, answer: 'hide' } },
+            { title: '2 倍', message: '全員の点を 2 倍すると？',
+              values: { preset: 'dbl', lock: true, answer: 'hide' } },
+            { title: '偏差値', message: '平均 50、標準偏差 10 になるように変換したものが偏差値。8 番の人の偏差値は？',
+              values: { preset: 'z', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'outliers',
+      title: '外れ値と四分位範囲',
+      path: '/simulations/outliers/',
+      tag: '数Ⅰ データ',
+      options: [
+        { key: 'data', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['a', '通学時間'], ['b', 'おこづかい']] },
+        { key: 'lock', label: 'データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '箱ひげ図・外れ値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '外れ値を見つける',
+          steps: [
+            { title: '判定', message: '通学時間のデータに外れ値はある？　四分位範囲から基準を求めよう。',
+              values: { data: 'a', lock: true, answer: 'hide' } },
+            { title: '影響', message: 'いちばん大きい値を動かすと、平均と中央値はどう変わる？',
+              values: { data: 'a', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

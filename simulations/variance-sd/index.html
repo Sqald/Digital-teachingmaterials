@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分散と標準偏差 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .calc { line-height: 1.85; }
+    table.values td, table.values th { font-size: 0.82rem; font-style: normal; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>分散と標準偏差（偏差の 2 乗の正方形）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="データ" id="dataSeg"><button type="button" data-k="A">A 組</button><button type="button" data-k="B">B 組</button><button type="button" data-k="C">ばらばら</button></div>
+      <div class="stage"><canvas id="plane" aria-label="データの点と偏差の正方形"></canvas></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="sqChk" checked> 偏差の 2 乗（正方形）</label>
+        <label class="check"><input type="checkbox" id="avgChk" checked> 正方形の平均（分散）と標準偏差</label>
+        <button class="btn" type="button" id="addBtn">＋ 点を加える</button>
+        <button class="btn" type="button" id="delBtn">− 点を減らす</button>
+      </div>
+      <p class="stage-note">点を左右にドラッグできます（0.5 点きざみ）。正方形の 1 辺は平均からのずれ（偏差）。</p>
+      <div class="table-wrap"><table class="values" id="tbl"></table></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel"><div class="readout calc" id="calc"></div></div>
+      <div class="panel">
+        <div class="label">ことば</div>
+        <ul class="note">
+          <li>偏差 ＝ 値 − 平均。偏差の合計はいつも 0 なので、ばらつきは偏差の 2 乗で考える。</li>
+          <li>分散 s² ＝ 偏差の 2 乗の平均（正方形の面積の平均）。</li>
+          <li>標準偏差 s ＝ √分散（平均の面積の正方形の 1 辺）。もとのデータと同じ単位。</li>
+          <li>s² ＝（2 乗の平均）−（平均）² でも計算できる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

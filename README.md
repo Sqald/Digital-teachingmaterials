@@ -253,6 +253,9 @@ simulations/
   root-location/            二次方程式の解の配置（数Ⅰ）
   triangle-area-trig/       三角形の面積と三角比（数Ⅰ）
   surveying/                三角比の利用・測量（数Ⅰ）
+  variance-sd/              分散と標準偏差（数Ⅰ）
+  data-transform/           変量の変換と偏差値（数Ⅰ）
+  outliers/                 外れ値と四分位範囲（数Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
