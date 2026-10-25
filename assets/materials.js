@@ -6223,5 +6223,84 @@
         },
       ],
     },
+    {
+      id: 'seasons',
+      title: '季節の変化と地軸の傾き',
+      path: '/simulations/seasons/',
+      tag: '中3 天体',
+      options: [
+        { key: 'day', label: '日付（1 月 1 日からの日数）', type: 'number', default: null },
+        { key: 'tilt', label: '地軸の傾き（度）', type: 'number', default: null },
+        { key: 'lat', label: '緯度', type: 'number', default: null },
+        { key: 'lock', label: '地軸の傾きと緯度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '南中高度・昼の長さ・日射量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '季節が生まれるわけ',
+          steps: [
+            { title: '夏至と冬至', message: '北緯 35° の夏至と冬至で、南中高度と昼の長さをくらべよう。',
+              values: { day: 172, tilt: 23.4, lat: 35, lock: true, answer: 'hide' } },
+            { title: '光の集まり方', message: '南中高度が低いと、同じ光が当たる面積はどうなる？',
+              values: { day: 355, tilt: 23.4, lat: 35, answer: 'show' } },
+            { title: '傾きがないと', message: '地軸の傾きを 0° にすると、季節はどうなる？',
+              values: { tilt: 0, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'moon-phases',
+      title: '月の満ち欠けと日食・月食',
+      path: '/simulations/moon-phases/',
+      tag: '中3 天体',
+      options: [
+        { key: 'age', label: '月齢（日、0〜29.5）', type: 'number', default: null },
+        { key: 'time', label: '時刻（0〜24）', type: 'number', default: null },
+        { key: 'eight', label: '8 つの位置の月を表示する', type: 'bool', default: false },
+        { key: 'lock', label: '月齢を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '月の形・見える方位（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '月の形と見える時刻',
+          steps: [
+            { title: '予想', message: '月がこの位置にあるとき、地球からはどんな形に見える？',
+              values: { age: 7.4, time: 18, lock: true, answer: 'hide' } },
+            { title: '1 か月の変化', message: '日にちを進めて、月の形の変わり方を確かめよう。8 つの位置も表示しよう。',
+              values: { age: 0, time: 18, eight: true, answer: 'show' } },
+            { title: '見える時刻', message: '満月は何時ごろ南の空に見える？　時刻を動かして確かめよう。',
+              values: { age: 14.8, time: 0, answer: 'show' } },
+            { title: '日食・月食', message: '新月のたびに日食が起こらないのはなぜ？　交点の向きを変えてみよう。',
+              values: { age: 0, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'venus-phases',
+      title: '金星の見え方',
+      path: '/simulations/venus-phases/',
+      tag: '中3 天体',
+      options: [
+        { key: 'day', label: '日数（0〜584、0 が内合）', type: 'number', default: null },
+        { key: 'fix', label: '地球を止める（金星だけ動かす）', type: 'bool', default: false },
+        { key: 'lock', label: '金星を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '見え方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '金星の満ち欠け',
+          steps: [
+            { title: '予想', message: '金星がこの位置のとき、望遠鏡ではどんな形・大きさに見える？　いつ、どの方位の空に見える？',
+              values: { day: 60, fix: true, lock: true, answer: 'hide' } },
+            { title: '動かして調べる', message: '金星を動かして、形と大きさの変わり方を調べよう。',
+              values: { fix: true, answer: 'show' } },
+            { title: '真夜中', message: '金星が真夜中に見えないのはなぜ？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

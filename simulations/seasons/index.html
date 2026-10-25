@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>季節の変化と地軸の傾き | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #orbit, #side { width: 100%; aspect-ratio: 4 / 3; display: block; background: #0d1626; border-radius: 10px; }
+    #graph { width: 100%; height: 220px; display: block; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 5.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>季節の変化と地軸の傾き</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">公転のようす（上から見た図。ドラッグで地球を動かせる）</div><canvas id="orbit" aria-label="公転と地軸"></canvas></div>
+        <div><div class="label">太陽から見た地球（昼と夜）</div><canvas id="side" aria-label="太陽の光が当たる地球"></canvas></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="playBtn">▶ 1 年を動かす</button></div>
+      <div class="label">1 年の変化（その緯度で）</div>
+      <canvas id="graph" aria-label="1年の南中高度・昼の長さ・日射量"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">日付</span><input type="range" id="dR" min="1" max="365" step="1" data-int data-snap="80,172,266,355" aria-label="日付"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">地軸の傾き</span><input type="range" id="tiltR" min="0" max="45" step="0.1" data-snap="23.4" aria-label="地軸の傾き"><span class="val" id="tiltV"></span></div>
+        <div class="slider"><span class="name">緯度</span><input type="range" id="latR" min="-90" max="90" step="1" data-snap="35,0,66.6" aria-label="緯度"><span class="val" id="latV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="note">
+          <li>地軸は公転面に垂直な方向から約 23.4° 傾いたまま、同じ向きをさして公転する。</li>
+          <li>夏至のころは北半球が太陽の方に傾き、南中高度が高く、昼が長い。冬至のころは逆。</li>
+          <li>南中高度が高いと、同じ面積に当たる光が多くなる（光が集中する）。昼も長いので、1 日に受けとるエネルギーが多くなり、暑くなる。</li>
+          <li>地軸の傾きを 0° にすると、1 年中季節の変化がなくなる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

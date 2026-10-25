@@ -238,6 +238,9 @@ simulations/
   sea-land-breeze/          海陸風と季節風（中2）
   sun-diurnal/              太陽の1日の動き・透明半球（中3）
   star-motion/              星の日周運動と年周運動（中3）
+  seasons/                  季節の変化と地軸の傾き（中3）
+  moon-phases/              月の満ち欠けと日食・月食（中3）
+  venus-phases/             金星の見え方（中3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

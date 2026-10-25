@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>月の満ち欠けと日食・月食 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 560px; background: #0b1426; border-radius: 10px; overflow: hidden; }
+    #look { width: 100%; height: 200px; display: block; background: #0b1426; border-radius: 10px; }
+    #tilt { width: 100%; height: 110px; display: block; background: #0b1426; border-radius: 10px; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>月の満ち欠けと日食・月食</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="地球のまわりを回る月（北極の上から見た図）"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 日にちを進める</button>
+        <label class="check"><input type="checkbox" id="eightChk"> 8 つの位置の月</label>
+        <button class="btn" type="button" id="revealBtn" hidden>見え方を見せる</button>
+      </div>
+      <p class="stage-note">北極の上から見た図（大きさと距離は実際とちがう）。月をドラッグして動かせます。地球の上の人は、時刻とともに回ります。</p>
+      <div class="label">月の公転面の傾き（横から見た図）：日食・月食はいつも起こるわけではない</div>
+      <canvas id="tilt" aria-label="月の公転面の傾き"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">月齢</span><input type="range" id="ageR" min="0" max="29.5" step="0.5" data-snap="0,7.4,14.8,22.1" aria-label="月齢（日）"><span class="val" id="ageV"></span></div>
+        <div class="slider"><span class="name">時刻</span><input type="range" id="hR" min="0" max="24" step="0.5" data-snap="6,12,18" aria-label="時刻"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">交点の向き</span><input type="range" id="nodeR" min="0" max="360" step="5" aria-label="月の公転面が地球の公転面と交わる向き"><span class="val" id="nodeV"></span></div>
+        <div class="label">地球から見た月</div>
+        <canvas id="look" aria-label="地球から見た月の形"></canvas>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="note">
+          <li>月は太陽の光を反射して光る。いつも太陽の側の半分が明るい。</li>
+          <li>月が地球のまわりを約 29.5 日で回るので、地球から見える明るい部分の形が変わる（新月 → 上弦 → 満月 → 下弦）。</li>
+          <li>月が南中する時刻は、新月 12 時、上弦 18 時、満月 0 時、下弦 6 時。1 日に約 50 分ずつおそくなる。</li>
+          <li>太陽・月・地球が一直線にならぶと日食（新月のとき）、太陽・地球・月だと月食（満月のとき）。月の公転面は約 5° 傾いているので、毎月は起こらない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
