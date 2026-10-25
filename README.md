@@ -332,6 +332,9 @@ simulations/
   numerical-integration/    数値積分（台形公式・シンプソンの公式）（数Ⅲ 発展）
   wave-graphs/              波の y-x グラフと y-t グラフ（物理基礎）
   spring-combination/       ばねの直列・並列（物理基礎）
+  rocket/                   ロケットの推進と運動量（物理）
+  self-induction/           自己誘導と相互誘導（物理）
+  decay-chain/              放射線の種類と崩壊系列（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

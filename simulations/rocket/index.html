@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ロケットの推進と運動量 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    #scene { width: 100%; aspect-ratio: 3.2 / 1; display: block; background: #0f1d33; border-radius: 10px; }
+    #graph { width: 100%; aspect-ratio: 2.4 / 1; display: block; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ロケットの推進と運動量</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="場面" id="modeSeg"><button type="button" data-m="rocket">ロケットの噴射</button><button type="button" data-m="split">物体の分裂</button></div>
+      <canvas id="scene" aria-label="ロケット"></canvas>
+      <div id="graphWrap"><div class="label">速さ（縦）と、噴射した燃料の質量（横）</div><canvas id="graph" aria-label="速さのグラフ"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 噴射する</button><button class="btn" type="button" id="resetBtn">もどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="rocketCtl">
+        <div class="slider"><span class="name">全体の質量</span><input type="range" id="m0R" min="10" max="1000" step="10" data-snap="100,500" aria-label="はじめの質量"><span class="val" id="m0V"></span></div>
+        <div class="slider"><span class="name">燃料の割合</span><input type="range" id="fR" min="0" max="0.95" step="0.01" data-snap="0.5,0.9" aria-label="燃料の割合"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">噴射の速さ u</span><input type="range" id="uR" min="100" max="4000" step="50" data-snap="1000,3000" aria-label="噴射の速さ"><span class="val" id="uV"></span></div>
+        <div class="slider"><span class="name">何回に分ける</span><input type="range" id="nR" min="1" max="100" step="1" data-int data-snap="1,2,10" aria-label="噴射の回数"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel" id="splitCtl">
+        <div class="slider"><span class="name">はじめの速さ</span><input type="range" id="v0R" min="-5" max="5" step="0.1" data-snap="0" aria-label="はじめの速さ"><span class="val" id="v0V"></span></div>
+        <div class="slider"><span class="name">質量 m₁</span><input type="range" id="m1R" min="0.5" max="10" step="0.5" aria-label="m1"><span class="val" id="m1V"></span></div>
+        <div class="slider"><span class="name">質量 m₂</span><input type="range" id="m2R" min="0.5" max="10" step="0.5" aria-label="m2"><span class="val" id="m2V"></span></div>
+        <div class="slider"><span class="name">m₁ の速度 v₁</span><input type="range" id="v1R" min="-10" max="10" step="0.1" data-snap="0" aria-label="v1"><span class="val" id="v1V"></span></div>
+      </div>
+      <div class="panel"><div class="readout calc" id="calc"></div></div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>外から力がはたらかなければ、運動量の和 Σmv は変わらない（運動量保存の法則）。</li>
+          <li>質量 M のロケットが、Δm のガスを（ロケットから見て）後ろ向きに u で出すと、ロケットは Δv ＝ uΔm/M 速くなる。</li>
+          <li>細かく分けるほど、速さは u log(M₀/M) に近づく（ツィオルコフスキーの式）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

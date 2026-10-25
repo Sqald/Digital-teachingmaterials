@@ -8496,5 +8496,78 @@
         },
       ],
     },
+    {
+      id: 'rocket',
+      title: 'ロケットの推進と運動量',
+      path: '/simulations/rocket/',
+      tag: '物理 運動量',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['rocket', 'ロケットの噴射'], ['split', '物体の分裂']] },
+        { key: 'n', label: '噴射の回数', type: 'number', default: null },
+        { key: 'lock', label: '条件を変えられないようにする（回数・v₁ は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ガスを後ろに出すと進む',
+          steps: [
+            { title: '分裂', message: '止まっている物体が 2 つに分かれた。m₂ の速度は？',
+              values: { mode: 'split', answer: 'hide' } },
+            { title: '1 回で全部', message: '燃料を 1 回で全部出すと、速さはいくら？',
+              values: { mode: 'rocket', n: 1, lock: true, answer: 'hide' } },
+            { title: '分けて出す', message: '何回にも分けて出すと、速さは増える？　減る？',
+              values: { n: 10, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'self-induction',
+      title: '自己誘導と相互誘導',
+      path: '/simulations/self-induction/',
+      tag: '物理 電磁誘導',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'スイッチを入れる'], ['off', 'スイッチを切る'], ['mutual', '相互誘導']] },
+        { key: 'lock', label: '場面と値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・時定数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'コイルは電流の変化をきらう',
+          steps: [
+            { title: '入れたとき', message: 'スイッチを入れると、電流はどう増える？　グラフを予想しよう。',
+              values: { mode: 'on', lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: 'スイッチを入れて確かめよう。L を大きくすると？',
+              values: { lock: false, answer: 'show' } },
+            { title: '切ったとき', message: 'スイッチを切ると、電流と電圧はどうなる？',
+              values: { mode: 'off', answer: 'hide', predict: 'start' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'decay-chain',
+      title: '放射線の種類と崩壊系列',
+      path: '/simulations/decay-chain/',
+      tag: '物理 原子',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['chain', 'ウランの崩壊系列'], ['pen', '放射線の透過力']] },
+        { key: 'reset', label: 'ウラン 238 から始める', type: 'bool', default: false },
+        { key: 'lock', label: '見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '次の崩壊・止まる場所（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '原子核が変わっていく',
+          steps: [
+            { title: '透過力', message: 'α・β・γ 線は、紙・アルミニウム・鉛のどこで止まる？',
+              values: { mode: 'pen', lock: true, answer: 'hide' } },
+            { title: '崩壊系列', message: 'ウラン 238 が α 崩壊すると、何になる？　次々に予想しよう。',
+              values: { mode: 'chain', reset: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
