@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>極座標と極方程式 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 560px; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>極座標と極方程式</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="曲線" id="curveSeg"><button type="button" data-c="circle">円 r ＝ 2a cos θ</button><button type="button" data-c="cardioid">カージオイド</button><button type="button" data-c="rose">正葉曲線</button><button type="button" data-c="spiral">らせん r ＝ aθ</button><button type="button" data-c="lemn">レムニスケート</button></div>
+      <div class="stage"><canvas id="plane" aria-label="極方程式のグラフ"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="playBtn">▶ θ を動かしてかく</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="0.5" max="3" step="0.1" aria-label="a"><span class="val" id="aV"></span></div>
+        <div class="slider" id="kRow"><span class="name">k</span><input type="range" id="kR" min="1" max="8" step="1" data-int aria-label="k（葉の数）"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">θ</span><input type="range" id="tR" min="0" max="720" step="1" data-snap="90,180,360" aria-label="θ（度）"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>極座標 (r, θ)：原点からの距離 r と、x 軸の正の向きからの角 θ。x ＝ r cos θ、y ＝ r sin θ。</li>
+          <li>極方程式 r ＝ f(θ)：θ を回しながら、その向きに f(θ) の距離の点をとる。r が負なら反対向き。</li>
+          <li>正葉曲線 r ＝ a cos kθ の葉は、k が奇数なら k 枚、偶数なら 2k 枚。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

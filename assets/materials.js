@@ -8003,5 +8003,73 @@
         },
       ],
     },
+    {
+      id: 'polar-coordinates',
+      title: '極座標と極方程式',
+      path: '/simulations/polar-coordinates/',
+      tag: '数C 平面上の曲線',
+      options: [
+        { key: 'curve', label: '曲線', type: 'select', default: '', choices: [['', 'そのまま'], ['circle', '円'], ['cardioid', 'カージオイド'], ['rose', '正葉曲線'], ['spiral', 'らせん'], ['lemn', 'レムニスケート']] },
+        { key: 'k', label: '（正葉曲線）k', type: 'number', default: null },
+        { key: 'lock', label: '曲線と値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '曲線の形（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '極方程式の曲線',
+          steps: [
+            { title: 'カージオイド', message: 'r ＝ a(1 ＋ cos θ) は、θ を回すとどんな形になる？',
+              values: { curve: 'cardioid', answer: 'hide' } },
+            { title: '正葉曲線', message: 'r ＝ a cos kθ の葉の数は、k とどんな関係？',
+              values: { curve: 'rose', k: 3, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'complex-rotation',
+      title: '複素数の積と回転',
+      path: '/simulations/complex-rotation/',
+      tag: '数C 複素数平面',
+      options: [
+        { key: 'r', label: '|w|', type: 'number', default: null },
+        { key: 'theta', label: 'w の偏角（度）', type: 'number', default: null },
+        { key: 'lock', label: 'w を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '積の位置（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'かけると回る',
+          steps: [
+            { title: 'i をかける', message: 'z に i をかけると、点はどこへ動く？',
+              values: { r: 1, theta: 90, lock: true, answer: 'hide' } },
+            { title: '一般の w', message: '|w| と偏角を変えて、図形がどう変わるか見よう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'matrix-transform',
+      title: '行列と一次変換',
+      path: '/simulations/matrix-transform/',
+      tag: '数C 発展',
+      options: [
+        { key: 'preset', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['rot', '回転 30°'], ['ref', 'x 軸で対称'], ['shear', 'ずらす'], ['scale', '拡大'], ['zero', 'つぶれる']] },
+        { key: 'lock', label: '成分を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'うつった図形・行列式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '行列で図形を動かす',
+          steps: [
+            { title: '予想', message: '行列 (1 1 ／ 0 1) で正方形はどんな形になる？',
+              values: { preset: 'shear', lock: true, answer: 'hide' } },
+            { title: '行列式', message: '面積は何倍？　行列式とくらべよう。つぶれるのはどんなとき？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

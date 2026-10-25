@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>複素数の積と回転 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 560px; }
+    .side .slider { grid-template-columns: 3.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>複素数の積と回転</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="複素数平面"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="shapeChk" checked> 図形（家の形）にもかける</label><button class="btn" type="button" id="eqBtn">正三角形をつくる（60° 回転）</button></div>
+      <p class="stage-note">点 z はドラッグできます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">かける数 w ＝ r(cos θ ＋ i sin θ)</div>
+        <div class="slider"><span class="name">|w|＝r</span><input type="range" id="rR" min="0.25" max="2.5" step="0.05" data-snap="1,2,0.5" aria-label="w の絶対値"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">θ</span><input type="range" id="tR" min="-180" max="180" step="1" data-snap="0,30,45,60,90,120,180,-90,-60" aria-label="w の偏角"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>|zw| ＝ |z||w|、arg(zw) ＝ arg z ＋ arg w。w をかけると、原点のまわりに θ 回して r 倍する。</li>
+          <li>i をかけると 90° 回転、−1 をかけると 180° 回転。</li>
+          <li>点 β を、点 α のまわりに θ 回す：γ − α ＝ (cos θ ＋ i sin θ)(β − α)。60° 回すと正三角形ができる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

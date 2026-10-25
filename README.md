@@ -311,6 +311,9 @@ simulations/
   vector-equation/          ベクトル方程式（数C）
   space-vectors/            空間ベクトルと座標（数C）
   plane-sphere/             空間の平面と球の方程式（数C）
+  polar-coordinates/        極座標と極方程式（数C）
+  complex-rotation/         複素数の積と回転（数C）
+  matrix-transform/         行列と一次変換（数C 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
