@@ -6695,5 +6695,81 @@
         },
       ],
     },
+    {
+      id: 'permutations',
+      title: '順列と円順列',
+      path: '/simulations/permutations/',
+      tag: '数A 場合の数',
+      options: [
+        { key: 'mode', label: '並べ方', type: 'select', default: '', choices: [['', 'そのまま'], ['line', '1 列に並べる'], ['circle', '円く並べる'], ['bead', 'じゅず']] },
+        { key: 'n', label: 'n', type: 'number', default: null },
+        { key: 'r', label: 'r（1 列のとき）', type: 'number', default: null },
+        { key: 'lock', label: 'n・r と並べ方を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '個数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '並べ方を数える',
+          steps: [
+            { title: '順列', message: '4 人から 3 人を選んで 1 列に並べる方法は何通り？',
+              values: { mode: 'line', n: 4, r: 3, lock: true, answer: 'hide' } },
+            { title: '円順列', message: '4 人が円いテーブルに座る。回すと同じになるものを 1 通りと数えると？',
+              values: { mode: 'circle', n: 4, lock: true, answer: 'hide' } },
+            { title: 'じゅず', message: '4 色の玉でじゅずを作ると？　裏返すと同じものも考えよう。',
+              values: { mode: 'bead', n: 4, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'combinations',
+      title: '組合せとパスカルの三角形',
+      path: '/simulations/combinations/',
+      tag: '数A 場合の数',
+      options: [
+        { key: 'n', label: 'n', type: 'number', default: null },
+        { key: 'r', label: 'r', type: 'number', default: null },
+        { key: 'lock', label: 'n・r を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '個数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '組合せの数',
+          steps: [
+            { title: '並べ方から', message: '5 人から 2 人を選ぶ方法は？　並べ方 ₅P₂ を同じ組合せごとにまとめよう。',
+              values: { n: 5, r: 2, lock: true, answer: 'hide' } },
+            { title: 'パスカルの三角形', message: 'パスカルの三角形の数が nCr になっていることを確かめよう。上の 2 つの数の和になっている？',
+              values: { n: 6, r: 3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'conditional-probability',
+      title: '条件付き確率（検査の例）',
+      path: '/simulations/conditional-probability/',
+      tag: '数A 確率',
+      options: [
+        { key: 'prev', label: '病気の人の割合（％）', type: 'number', default: null },
+        { key: 'sens', label: '病気の人が陽性になる確率（％）', type: 'number', default: null },
+        { key: 'spec', label: '病気でない人が陰性になる確率（％）', type: 'number', default: null },
+        { key: 'posOnly', label: '陽性の人だけを見る', type: 'bool', default: false },
+        { key: 'lock', label: '割合と確率を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '条件付き確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '陽性なら本当に病気？',
+          steps: [
+            { title: '予想', message: '病気の人が 1％。検査は病気の人の 90％ を陽性、病気でない人の 95％ を陰性と正しく判定する。陽性の人が本当に病気の確率は？',
+              values: { prev: 1, sens: 90, spec: 95, lock: true, answer: 'hide' } },
+            { title: '人数で考える', message: '陽性の人だけを見よう。病気の人とそうでない人、どちらが多い？',
+              values: { prev: 1, sens: 90, spec: 95, posOnly: true, answer: 'show' } },
+            { title: '条件を変える', message: '病気の人の割合を 10％ にすると？　検査の精度を上げると？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

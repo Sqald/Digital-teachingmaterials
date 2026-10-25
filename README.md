@@ -256,6 +256,9 @@ simulations/
   variance-sd/              分散と標準偏差（数Ⅰ）
   data-transform/           変量の変換と偏差値（数Ⅰ）
   outliers/                 外れ値と四分位範囲（数Ⅰ）
+  permutations/             順列と円順列・じゅず順列（数A）
+  combinations/             組合せとパスカルの三角形（数A）
+  conditional-probability/  条件付き確率・検査の例（数A）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

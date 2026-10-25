@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>条件付き確率 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #dots, #area { width: 100%; display: block; }
+    #dots { aspect-ratio: 8 / 5; } #area { aspect-ratio: 1 / 1; }
+    .side .slider { grid-template-columns: 6.2em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.88rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .key span { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin: 0 4px 0 10px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>条件付き確率（病気の検査の例）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">10000 人の場合（1 つの点 ＝ 10 人）</div><canvas id="dots" aria-label="人数の図"></canvas></div>
+        <div><div class="label">面積図（たて：病気かどうか、横：検査の結果）</div><canvas id="area" aria-label="面積図"></canvas></div>
+      </div>
+      <div class="note key"><span style="background:#d0402b"></span>病気で陽性<span style="background:#f2b6a8"></span>病気で陰性<span style="background:#8a4fd1"></span>病気でないのに陽性<span style="background:#d9dee4"></span>病気でなく陰性</div>
+      <div class="row"><label class="check"><input type="checkbox" id="posChk"> 陽性の人だけを見る</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">病気の人の割合</span><input type="range" id="pR" min="0.1" max="50" step="0.1" data-snap="1,5,10" aria-label="病気の人の割合（％）"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">病気の人が陽性</span><input type="range" id="seR" min="50" max="100" step="0.5" data-snap="90,99" aria-label="病気の人が陽性になる確率（％）"><span class="val" id="seV"></span></div>
+        <div class="slider"><span class="name">病気でない人が陰性</span><input type="range" id="spR" min="50" max="100" step="0.5" data-snap="90,95,99" aria-label="病気でない人が陰性になる確率（％）"><span class="val" id="spV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>A が起こったときに B が起こる確率を条件付き確率 P<sub>A</sub>(B) ＝ P(A ∩ B) ÷ P(A) という。</li>
+          <li>陽性だった人のうち本当に病気の人の割合 ＝（病気で陽性）÷（陽性の人全体）。</li>
+          <li>病気の人がとても少ないと、病気でない人の中のわずかな「まちがって陽性」の人数の方が多くなることがある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

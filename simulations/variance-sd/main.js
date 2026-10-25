@@ -11,7 +11,7 @@ const $ = (id) => document.getElementById(id);
 const SETS = { A: [4, 5, 5, 6, 6, 6, 7, 7, 8, 6], B: [1, 3, 4, 6, 6, 6, 8, 9, 10, 7], C: [0, 2, 3, 9, 10, 11, 12, 1, 6, 6] };
 const state = { set: 'A', xs: SETS.A.slice(), sq: true, avg: true };
 const lesson = { answer: 'show', lock: false };
-const plane = new Plane($("plane"), { xmin: -1, xmax: 13, ymin: -3, ymax: 7 });
+const plane = new Plane($('plane'), { xmin: -1, xmax: 13, ymin: -3, ymax: 7 });
 const stats = (xs) => { const n = xs.length, m = xs.reduce((s, x) => s + x, 0) / n, v = xs.reduce((s, x) => s + (x - m) ** 2, 0) / n; return { n, m, v, s: Math.sqrt(v), m2: xs.reduce((s, x) => s + x * x, 0) / n }; };
 // 点の高さ（同じ値は積み上げる）
 function ys() { const cnt = {}; return state.xs.map((x) => { const k = x.toFixed(2); cnt[k] = (cnt[k] || 0) + 1; return -0.55 - 0.5 * cnt[k]; }); }
