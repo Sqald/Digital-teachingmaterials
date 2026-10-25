@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数学的帰納法 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .calc { line-height: 1.85; }
+    ol.proof li { margin: 6px 0; padding: 4px 8px; border-radius: 8px; color: #9aa5b1; }
+    ol.proof li.on { color: #1f2933; background: #f4f6f8; }
+    ol.proof li.cur { background: #fdeee6; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>数学的帰納法（ドミノ倒し）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="ドミノ"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="pushBtn">▶ 1 枚目をたおす</button>
+        <button class="btn" type="button" id="resetBtn">↺ もどす</button>
+        <label class="check"><input type="checkbox" id="firstChk" checked> 1 枚目がたおれる（n ＝ 1 で成り立つ）</label>
+        <label class="check"><input type="checkbox" id="chainChk" checked> どの k でも、k 枚目がたおれると k＋1 枚目もたおれる</label>
+      </div>
+      <div class="label">証明：1 ＋ 2 ＋ … ＋ n ＝ n(n ＋ 1)/2</div>
+      <ol class="proof" id="proof"></ol>
+      <div class="row"><button class="btn" type="button" id="nextBtn">次の行 ▶</button><button class="btn" type="button" id="allBtn">全部見る</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">n</span><input type="range" id="nR" min="1" max="30" step="1" data-int aria-label="確かめる n"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">数学的帰納法</div>
+        <ul class="note">
+          <li>[1] n ＝ 1 のとき成り立つことを示す（1 枚目がたおれる）。</li>
+          <li>[2] n ＝ k で成り立つと仮定して、n ＝ k ＋ 1 でも成り立つことを示す（どのドミノも次をたおす）。</li>
+          <li>[1][2] がそろうと、すべての自然数 n で成り立つ。どちらかが欠けると、たおれないドミノが出る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

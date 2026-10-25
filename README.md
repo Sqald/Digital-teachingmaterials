@@ -292,6 +292,9 @@ simulations/
   area-between/             2つの曲線で囲まれた面積（数Ⅱ）
   integral-function/        定積分で表された関数（数Ⅱ）
   arithmetic-series/        等差数列とその和（数B）
+  geometric-series/         等比数列と複利（数B）
+  sigma-sums/               Σ と和の公式（数B）
+  induction/                数学的帰納法（数B）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

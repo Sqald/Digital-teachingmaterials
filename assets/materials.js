@@ -7575,5 +7575,78 @@
         },
       ],
     },
+    {
+      id: 'geometric-series',
+      title: '等比数列と複利',
+      path: '/simulations/geometric-series/',
+      tag: '数B 数列',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['sum', '等比数列の和'], ['comp', '複利と単利'], ['loan', 'ローンの返済']] },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '和・金額（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '等比数列とくらし',
+          steps: [
+            { title: '和', message: '初項 4、公比 1/2 の等比数列の和は、項を増やすとどうなる？',
+              values: { mode: 'sum', answer: 'hide' } },
+            { title: '複利', message: '100 万円を年利 5％ の複利で 20 年預けると？　単利とくらべよう。',
+              values: { mode: 'comp', answer: 'hide' } },
+            { title: 'ローン', message: '3000 万円を年利 1.5％、35 年で返すと、毎月いくら？',
+              values: { mode: 'loan', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sigma-sums',
+      title: 'Σ と和の公式（図で考える）',
+      path: '/simulations/sigma-sums/',
+      tag: '数B 数列',
+      options: [
+        { key: 'mode', label: '公式', type: 'select', default: '', choices: [['', 'そのまま'], ['1', 'Σk'], ['2', 'Σk²'], ['3', 'Σk³']] },
+        { key: 'n', label: 'n', type: 'number', default: null },
+        { key: 'lock', label: 'n を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '公式の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '和の公式を図で',
+          steps: [
+            { title: 'Σk', message: '1 ＋ 2 ＋ … ＋ n を、階段 2 つで長方形にして求めよう。',
+              values: { mode: '1', n: 5, answer: 'hide' } },
+            { title: 'Σk³', message: '1³ ＋ 2³ ＋ … ＋ n³ が (1 ＋ 2 ＋ … ＋ n)² になるのはなぜ？',
+              values: { mode: '3', n: 4, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'induction',
+      title: '数学的帰納法',
+      path: '/simulations/induction/',
+      tag: '数B 数列',
+      options: [
+        { key: 'first', label: '1 枚目がたおれる（[1]）', type: 'bool', default: true },
+        { key: 'chain', label: 'k なら k＋1 もたおれる（[2]）', type: 'bool', default: true },
+        { key: 'proof', label: '証明', type: 'select', default: 'step', choices: [['step', '1 行ずつ'], ['all', 'はじめから全部']] },
+        { key: 'lock', label: '[1][2] を切りかえられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ドミノ倒しで考える',
+          steps: [
+            { title: 'ドミノ', message: 'ドミノを全部たおすには、どんなことが言えればよい？',
+              values: { first: true, chain: true, answer: 'show' } },
+            { title: '欠けると', message: '[1] や [2] が欠けると、どうなる？',
+              values: { first: true, chain: false, answer: 'hide' } },
+            { title: '証明', message: '1 ＋ 2 ＋ … ＋ n ＝ n(n＋1)/2 を数学的帰納法で証明しよう。',
+              values: { first: true, chain: true, proof: 'step', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
