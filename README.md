@@ -329,6 +329,9 @@ simulations/
   volume-slices/            断面積から立体の体積（数Ⅲ）
   differential-eq/          微分方程式（増え方のモデル）（数Ⅲ 発展）
   taylor/                   関数の近似（多項式で近づける）（数Ⅲ 発展）
+  numerical-integration/    数値積分（台形公式・シンプソンの公式）（数Ⅲ 発展）
+  wave-graphs/              波の y-x グラフと y-t グラフ（物理基礎）
+  spring-combination/       ばねの直列・並列（物理基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

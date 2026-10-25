@@ -8421,5 +8421,80 @@
         },
       ],
     },
+    {
+      id: 'numerical-integration',
+      title: '数値積分（台形公式・シンプソンの公式）',
+      path: '/simulations/numerical-integration/',
+      tag: '数Ⅲ 発展',
+      options: [
+        { key: 'fn', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['pi', '4/(1 ＋ x²)'], ['sin', 'sin x'], ['exp', 'eˣ'], ['sq', 'x²'], ['gauss', 'e^(−x²)']] },
+        { key: 'method', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['left', '長方形（左端）'], ['mid', '長方形（中点）'], ['trap', '台形'], ['simp', 'シンプソン']] },
+        { key: 'n', label: '分割の数 n', type: 'number', default: null },
+        { key: 'lock', label: '関数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '正確な値・誤差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '面積で π を求める',
+          steps: [
+            { title: '台形', message: '∫₀¹ 4/(1 ＋ x²) dx を台形で近似。n を 2 倍にすると誤差はどうなる？',
+              values: { fn: 'pi', method: 'trap', n: 4, lock: true, answer: 'hide' } },
+            { title: 'シンプソン', message: '放物線でつなぐと、誤差はどれくらい小さくなる？',
+              values: { method: 'simp', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'wave-graphs',
+      title: '波の y-x グラフと y-t グラフ',
+      path: '/simulations/wave-graphs/',
+      tag: '物理基礎 波',
+      options: [
+        { key: 'dir', label: '進む向き', type: 'select', default: '', choices: [['', 'そのまま'], ['right', '右'], ['left', '左']] },
+        { key: 'x0', label: '位置 x₀（m）', type: 'number', default: null },
+        { key: 'lock', label: '波の条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'y-t グラフ・媒質の向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '写真と記録',
+          steps: [
+            { title: '予想', message: '右へ進む波で、x ＝ 2 m の点の y-t グラフはどうなる？　かいてみよう。',
+              values: { dir: 'right', x0: 2, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '動かして確かめよう。媒質の動く向きは？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'spring-combination',
+      title: 'ばねの直列・並列',
+      path: '/simulations/spring-combination/',
+      tag: '物理基礎 力',
+      options: [
+        { key: 'mode', label: 'つなぎ方', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '1 本'], ['series', '直列'], ['parallel', '並列']] },
+        { key: 'k1', label: 'k₁（N/m）', type: 'number', default: null },
+        { key: 'k2', label: 'k₂（N/m）', type: 'number', default: null },
+        { key: 'W', label: '重さ W（N）', type: 'number', default: null },
+        { key: 'lock', label: 'つなぎ方とばねを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'のび（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（つるす前に予想）']] },
+      ],
+      samples: [
+        {
+          title: '2 本つなぐと？',
+          steps: [
+            { title: '1 本', message: 'k ＝ 20 N/m のばねに 2 N のおもり。のびは？',
+              values: { mode: 'one', k1: 20, k2: 20, W: 2, answer: 'show' } },
+            { title: '直列を予想', message: '同じばねを 2 本直列にすると、のびは何 cm？',
+              values: { mode: 'series', lock: true, answer: 'hide' } },
+            { title: '並列を予想', message: '並列にすると？',
+              values: { mode: 'parallel', lock: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
