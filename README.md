@@ -296,6 +296,9 @@ simulations/
   geometric-series/         等比数列と複利（数B）
   sigma-sums/               Σ と和の公式（数B）
   induction/                数学的帰納法（数B）
+  cobweb/                   漸化式とくもの巣図（数B）
+  random-variable/          確率変数の期待値と分散（数B）
+  normal-distribution/      正規分布と標準化（数B）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

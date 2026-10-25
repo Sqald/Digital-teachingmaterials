@@ -7648,5 +7648,76 @@
         },
       ],
     },
+    {
+      id: 'cobweb',
+      title: '漸化式とくもの巣図',
+      path: '/simulations/cobweb/',
+      tag: '数B 数列',
+      options: [
+        { key: 'mode', label: '漸化式', type: 'select', default: '', choices: [['', 'そのまま'], ['lin', 'aₙ₊₁ ＝ paₙ ＋ q'], ['log', 'aₙ₊₁ ＝ raₙ(1 − aₙ)']] },
+        { key: 'p', label: 'p', type: 'number', default: null },
+        { key: 'q', label: 'q', type: 'number', default: null },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '一般項・ふるまい（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'くもの巣図で漸化式を見る',
+          steps: [
+            { title: '近づく', message: 'aₙ₊₁ ＝ 0.5aₙ ＋ 2。数列はどんな値に近づく？　くもの巣図で確かめよう。',
+              values: { mode: 'lin', p: 0.5, q: 2, lock: true, answer: 'hide' } },
+            { title: 'p を変える', message: 'p を負にしたり、1 より大きくしたりすると？',
+              values: { mode: 'lin', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'random-variable',
+      title: '確率変数の期待値と分散',
+      path: '/simulations/random-variable/',
+      tag: '数B 統計',
+      options: [
+        { key: 'preset', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['dice', 'さいころの目'], ['coin', 'コイン 3 枚の表の数'], ['free', '自由に作る']] },
+        { key: 'lock', label: '確率を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '期待値・分散（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '期待値と分散',
+          steps: [
+            { title: 'さいころ', message: 'さいころの目 X の期待値と分散は？',
+              values: { preset: 'dice', lock: true, answer: 'hide' } },
+            { title: '変換', message: 'Y ＝ 2X ＋ 3 の期待値と分散は？　公式で確かめよう。',
+              values: { preset: 'dice', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'normal-distribution',
+      title: '正規分布と標準化',
+      path: '/simulations/normal-distribution/',
+      tag: '数B 統計',
+      options: [
+        { key: 'mu', label: '平均 μ', type: 'number', default: null },
+        { key: 's', label: '標準偏差 σ', type: 'number', default: null },
+        { key: 'a', label: '下の値 a', type: 'number', default: null },
+        { key: 'b', label: '上の値 b', type: 'number', default: null },
+        { key: 'lock', label: 'μ と σ を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '正規分布の確率',
+          steps: [
+            { title: '標準化', message: 'テストの点が N(60, 10²) にしたがうとき、50 点以上 75 点以下の人の割合は？',
+              values: { mu: 60, s: 10, a: 50, b: 75, lock: true, answer: 'hide' } },
+            { title: 'σ の目安', message: 'μ ± σ、μ ± 2σ の範囲には何％入る？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

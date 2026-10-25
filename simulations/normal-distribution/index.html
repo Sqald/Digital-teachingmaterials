@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正規分布と標準化 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .g { width: 100%; aspect-ratio: 16 / 7; display: block; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>正規分布と標準化</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">N(μ, σ²) と、a ≦ X ≦ b の確率（面積）</div>
+      <canvas class="g" id="g1" aria-label="正規分布"></canvas>
+      <div class="label">標準化 Z ＝ (X − μ)/σ：標準正規分布 N(0, 1)</div>
+      <canvas class="g" id="g2" aria-label="標準正規分布"></canvas>
+      <div class="row"><button class="btn" type="button" data-k="1">μ ± σ</button><button class="btn" type="button" data-k="2">μ ± 2σ</button><button class="btn" type="button" data-k="3">μ ± 3σ</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">μ</span><input type="range" id="muR" min="0" max="100" step="1" aria-label="平均 μ"><span class="val" id="muV"></span></div>
+        <div class="slider"><span class="name">σ</span><input type="range" id="sR" min="1" max="30" step="0.5" aria-label="標準偏差 σ"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="-50" max="150" step="0.5" aria-label="下の値 a"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">b</span><input type="range" id="bR" min="-50" max="150" step="0.5" aria-label="上の値 b"><span class="val" id="bV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>正規分布 N(μ, σ²) は、μ を中心に左右対称な山。σ が大きいほど低く広がる（全体の面積は 1）。</li>
+          <li>Z ＝ (X − μ)/σ と変換すると N(0, 1) になる。確率は正規分布表（または面積）で求める。</li>
+          <li>μ ± σ に約 68.3％、μ ± 2σ に約 95.4％、μ ± 3σ に約 99.7％。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
