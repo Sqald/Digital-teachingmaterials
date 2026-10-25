@@ -6982,5 +6982,81 @@
         },
       ],
     },
+    {
+      id: 'diophantine',
+      title: '不定方程式 ax＋by＝c',
+      path: '/simulations/diophantine/',
+      tag: '数A 整数',
+      options: [
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'c', label: 'c', type: 'number', default: null },
+        { key: 'lock', label: 'a・b・c を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '整数解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '整数解を求めよう',
+          steps: [
+            { title: '1 つの解', message: '7x ＋ 5y ＝ 3 の整数解を 1 つ見つけよう。互除法を逆にたどると？',
+              values: { a: 7, b: 5, c: 3, lock: true, answer: 'hide' } },
+            { title: 'すべての解', message: '格子点はどんな間かくでならんでいる？　一般解を求めよう。',
+              values: { a: 7, b: 5, c: 3, answer: 'show' } },
+            { title: '解がないとき', message: '6x ＋ 4y ＝ 3 に整数解がないのはなぜ？',
+              values: { a: 6, b: 4, c: 3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'circle-tangent-line',
+      title: '円の接線の方程式',
+      path: '/simulations/circle-tangent-line/',
+      tag: '数Ⅱ 図形と方程式',
+      options: [
+        { key: 'mode', label: '問題', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '円周上の点での接線'], ['out', '円の外の点から引いた接線']] },
+        { key: 'r', label: '半径 r', type: 'number', default: null },
+        { key: 'lock', label: '半径と問題を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '接線の式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '円の接線',
+          steps: [
+            { title: '円周上の点', message: '円 x² ＋ y² ＝ 25 上の点 (3, 4) における接線の方程式は？',
+              values: { mode: 'on', r: 5, lock: true, answer: 'hide' } },
+            { title: '外の点から', message: '円の外の点から引いた 2 本の接線と接点を求めよう。',
+              values: { mode: 'out', r: 5, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'log-equations',
+      title: '指数・対数の方程式と不等式',
+      path: '/simulations/log-equations/',
+      tag: '数Ⅱ 指数・対数',
+      options: [
+        { key: 'mode', label: '式', type: 'select', default: '', choices: [['', 'そのまま'], ['exp', 'aˣ と k'], ['log', 'logₐ x と k']] },
+        { key: 'rel', label: '式の形', type: 'select', default: '', choices: [['', 'そのまま'], ['eq', '＝'], ['gt', '＞'], ['lt', '＜']] },
+        { key: 'a', label: '底 a', type: 'number', default: null },
+        { key: 'k', label: 'k', type: 'number', default: null },
+        { key: 'lock', label: '底と k を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'グラフで解く',
+          steps: [
+            { title: '指数の不等式', message: '2ˣ ＞ 4 の解は？　グラフ y ＝ 2ˣ と y ＝ 4 で考えよう。',
+              values: { mode: 'exp', rel: 'gt', a: 2, k: 4, lock: true, answer: 'hide' } },
+            { title: '底が 1 より小さい', message: '(1/2)ˣ ＞ 4 では？　不等号の向きに注意しよう。',
+              values: { mode: 'exp', rel: 'gt', a: 0.5, k: 4, answer: 'hide' } },
+            { title: '対数', message: 'log₂ x ＜ 3 の解は？　真数条件も忘れずに。',
+              values: { mode: 'log', rel: 'lt', a: 2, k: 3, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

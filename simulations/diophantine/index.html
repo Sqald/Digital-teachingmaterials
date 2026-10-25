@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不定方程式 ax＋by＝c | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 3.6em; }
+    .calc { line-height: 1.8; }
+    .eu { font-family: ui-monospace, Menlo, monospace; white-space: pre; line-height: 1.55; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>不定方程式 ax ＋ by ＝ c</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="直線と格子点"></canvas></div>
+      <p class="stage-note">直線 ax ＋ by ＝ c の上の格子点（x, y が整数の点）が整数解。オレンジの点は t で動きます。</p>
+      <div class="label">ユークリッドの互除法と、1 つの解の見つけ方</div>
+      <div class="readout eu" id="eu"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="1" max="30" step="1" data-int aria-label="a"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">b</span><input type="range" id="bR" min="1" max="30" step="1" data-int aria-label="b"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">c</span><input type="range" id="cR" min="-60" max="60" step="1" data-int aria-label="c"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">t</span><input type="range" id="tR" min="-5" max="5" step="1" data-int aria-label="t"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>g ＝ gcd(a, b) とする。c が g の倍数のときだけ整数解がある。</li>
+          <li>互除法を逆にたどると、ax ＋ by ＝ g の解が 1 つ見つかる。それを c/g 倍すると ax ＋ by ＝ c の解 (x₀, y₀)。</li>
+          <li>すべての解：x ＝ x₀ ＋ (b/g)t、y ＝ y₀ − (a/g)t（t は整数）。格子点は直線の上に等間隔にならぶ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
