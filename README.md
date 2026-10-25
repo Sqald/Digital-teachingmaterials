@@ -280,6 +280,9 @@ simulations/
   factor-theorem/           因数定理と高次方程式（数Ⅱ）
   am-gm/                    相加平均と相乗平均の関係（数Ⅱ）
   line-equations/           直線の方程式と2直線の関係（数Ⅱ）
+  circle-equation/          円の方程式（数Ⅱ）
+  locus/                    軌跡・アポロニウスの円（数Ⅱ）
+  radian/                   弧度法（数Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

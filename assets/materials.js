@@ -7281,5 +7281,81 @@
         },
       ],
     },
+    {
+      id: 'circle-equation',
+      title: '円の方程式',
+      path: '/simulations/circle-equation/',
+      tag: '数Ⅱ 図形と方程式',
+      options: [
+        { key: 'mode', label: '式の形', type: 'select', default: '', choices: [['', 'そのまま'], ['std', '中心と半径から'], ['gen', '一般形から']] },
+        { key: 'l', label: '（一般形）l', type: 'number', default: null },
+        { key: 'm', label: '（一般形）m', type: 'number', default: null },
+        { key: 'n', label: '（一般形）n', type: 'number', default: null },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '展開・中心と半径（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '円の方程式',
+          steps: [
+            { title: '標準形', message: '中心 (2, −1)、半径 3 の円の方程式を、展開した形でも表そう。',
+              values: { mode: 'std', answer: 'hide' } },
+            { title: '一般形から', message: 'x² ＋ y² − 4x ＋ 2y − 4 ＝ 0 はどんな図形？　平方完成しよう。',
+              values: { mode: 'gen', l: -4, m: 2, n: -4, lock: true, answer: 'hide' } },
+            { title: '円にならない', message: 'n を大きくすると、図形はどうなる？',
+              values: { mode: 'gen', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'locus',
+      title: '軌跡（アポロニウスの円）',
+      path: '/simulations/locus/',
+      tag: '数Ⅱ 図形と方程式',
+      options: [
+        { key: 'mode', label: '条件', type: 'select', default: '', choices: [['', 'そのまま'], ['apo', 'PA : PB ＝ m : n'], ['bis', 'PA ＝ PB'], ['mid', '円上の点と定点の中点']] },
+        { key: 'm', label: 'm', type: 'number', default: null },
+        { key: 'n', label: 'n', type: 'number', default: null },
+        { key: 'showLocus', label: '軌跡をはじめから表示する', type: 'bool', default: false },
+        { key: 'lock', label: 'A・B と比を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '軌跡の式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '条件をみたす点はどこに集まる？',
+          steps: [
+            { title: '探す', message: 'PA : PB ＝ 2 : 1 となる点 P をたくさん見つけよう。どんな形にならぶ？',
+              values: { mode: 'apo', m: 2, n: 1, lock: true, answer: 'hide' } },
+            { title: '式で', message: 'P(x, y) とおいて式を立てると？　内分点・外分点との関係も見よう。',
+              values: { mode: 'apo', m: 2, n: 1, showLocus: true, answer: 'show' } },
+            { title: '中点の軌跡', message: '円周上を動く点 Q と A の中点 M は、どんな図形をえがく？',
+              values: { mode: 'mid', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'radian',
+      title: '弧度法（ラジアン）',
+      path: '/simulations/radian/',
+      tag: '数Ⅱ 三角関数',
+      options: [
+        { key: 'deg', label: '中心角（度）', type: 'number', default: null },
+        { key: 'lock', label: '角と半径を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ラジアン・弧の長さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '1 ラジアンってどのくらい？',
+          steps: [
+            { title: 'まきつける', message: '半径の長さのひもを弧にまきつけると、180° の弧には何本分？',
+              values: { deg: 180, answer: 'hide' } },
+            { title: '換算', message: '60°、90°、270° は何ラジアン？　弧の長さとおうぎ形の面積も求めよう。',
+              values: { deg: 60, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

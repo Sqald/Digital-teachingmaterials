@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>軌跡（アポロニウスの円） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 2.6em minmax(0, 1fr) 3.8em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>軌跡（条件をみたす点の集まり）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="条件" id="modeSeg"><button type="button" data-m="apo">PA : PB ＝ m : n</button><button type="button" data-m="bis">PA ＝ PB</button><button type="button" data-m="mid">円上の点と定点の中点</button></div>
+      <div class="stage"><canvas id="plane" aria-label="軌跡"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="sprayBtn">● 条件をみたす点をたくさん探す</button>
+        <button class="btn" type="button" id="clearBtn">点を消す</button>
+        <button class="btn" type="button" id="revealBtn">軌跡の式を見せる</button>
+      </div>
+      <p class="stage-note" id="note"></p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="mRow"><span class="name">m</span><input type="range" id="mR" min="1" max="5" step="0.5" aria-label="m"><span class="val" id="mV"></span></div>
+        <div class="slider" id="nRow"><span class="name">n</span><input type="range" id="nR" min="1" max="5" step="0.5" aria-label="n"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>軌跡を求めるには、P(x, y) とおいて条件を式にし、x・y の関係を求める。</li>
+          <li>PA : PB ＝ m : n（m ≠ n）の点の軌跡は円（アポロニウスの円）。AB を m : n に内分する点と外分する点を直径の両はしとする。m ＝ n なら垂直二等分線。</li>
+          <li>円周上を動く点 Q と定点 A の中点 M の軌跡は、半径が半分の円。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
