@@ -244,6 +244,9 @@ simulations/
   solar-system/             太陽系の惑星（中3）
   sunspots/                 太陽の自転と黒点（中3）
   regression-line/          散布図と回帰直線（数Ⅰ）
+  pascal-paths/             最短経路の数え方（数A）
+  random-walk/              ランダムウォーク（数A）
+  sets-venn/                集合とベン図（数Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

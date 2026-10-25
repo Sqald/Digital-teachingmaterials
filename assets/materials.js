@@ -6378,5 +6378,86 @@
         },
       ],
     },
+    {
+      id: 'pascal-paths',
+      title: '最短経路の数え方',
+      path: '/simulations/pascal-paths/',
+      tag: '数A 場合の数',
+      options: [
+        { key: 'm', label: '横の区画の数', type: 'number', default: null },
+        { key: 'n', label: 'たての区画の数', type: 'number', default: null },
+        { key: 'pass', label: '必ず通る点', type: 'select', default: '', choices: [['', 'なし'], ['center', 'まん中あたりに置く']] },
+        { key: 'block', label: '通れない道', type: 'select', default: '', choices: [['', 'なし'], ['one', 'まん中あたりに 1 本']] },
+        { key: 'lock', label: '格子と道を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '道の数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '最短経路を数えよう',
+          steps: [
+            { title: '数える', message: '横 5・たて 4 の格子で、A から B への最短経路は何通り？',
+              values: { m: 5, n: 4, lock: true, answer: 'hide' } },
+            { title: '組合せで', message: '交差点のたし算と、→ と ↑ の並べ方（組合せ）でくらべよう。',
+              values: { m: 5, n: 4, answer: 'show' } },
+            { title: '条件つき', message: '点 P を必ず通る道、通れない道があるときは？',
+              values: { m: 5, n: 4, pass: 'center', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'random-walk',
+      title: 'ランダムウォーク',
+      path: '/simulations/random-walk/',
+      tag: '数A 確率',
+      options: [
+        { key: 'people', label: '人数', type: 'number', default: null },
+        { key: 'steps', label: '歩数', type: 'number', default: null },
+        { key: 'p', label: '右へ進む確率 p', type: 'number', default: null },
+        { key: 'lock', label: '人数・歩数・確率を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '理論の平均・標準偏差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '位置の分布はどう広がる？',
+          steps: [
+            { title: '1 人', message: 'コインを投げて、表なら右、裏なら左へ進む。100 歩後、どこにいるかな？',
+              values: { people: 1, steps: 100, p: 0.5, answer: 'hide' } },
+            { title: '大勢', message: '500 人が歩くと、位置の分布はどんな形になる？',
+              values: { people: 500, steps: 100, p: 0.5, answer: 'hide' } },
+            { title: '広がり方', message: '歩数を 4 倍にすると、広がりは何倍？　p を変えるとどうなる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sets-venn',
+      title: '集合とベン図',
+      path: '/simulations/sets-venn/',
+      tag: '数Ⅰ 集合',
+      options: [
+        { key: 'a', label: '集合 A', type: 'select', default: '', choices: [['', 'そのまま'], ['m2', '2 の倍数'], ['m3', '3 の倍数'], ['m4', '4 の倍数'], ['m5', '5 の倍数'], ['m6', '6 の倍数'], ['prime', '素数'], ['sq', '平方数'], ['le10', '10 以下'], ['d24', '24 の約数'], ['odd', '奇数']] },
+        { key: 'b', label: '集合 B', type: 'select', default: '', choices: [['', 'そのまま'], ['m2', '2 の倍数'], ['m3', '3 の倍数'], ['m4', '4 の倍数'], ['m5', '5 の倍数'], ['m6', '6 の倍数'], ['prime', '素数'], ['sq', '平方数'], ['le10', '10 以下'], ['d24', '24 の約数'], ['odd', '奇数']] },
+        { key: 'useC', label: '集合 C も使う', type: 'bool', default: false },
+        { key: 'op', label: 'はじめの式', type: 'select', default: '', choices: [['', 'そのまま'], ['AnB', 'A ∩ B'], ['AuB', 'A ∪ B'], ['Ac', 'A の補集合'], ['AuBc', 'A ∪ B の補集合'], ['AcnBc', 'A̅ ∩ B̅']] },
+        { key: 'N', label: '全体 U の要素の数', type: 'number', default: null },
+        { key: 'lock', label: '集合を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '領域と個数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '集合の個数',
+          steps: [
+            { title: '共通部分と和集合', message: '1〜30 のうち、2 の倍数の集合 A と 3 の倍数の集合 B。A ∩ B、A ∪ B の要素は？',
+              values: { a: 'm2', b: 'm3', useC: false, op: 'AnB', N: 30, lock: true, answer: 'hide' } },
+            { title: 'ド・モルガン', message: '「A ∪ B の補集合」と「A̅ ∩ B̅」をくらべよう。',
+              values: { op: 'AuBc', answer: 'show' } },
+            { title: '3 つの集合', message: '5 の倍数の集合 C も加えて、n(A ∪ B ∪ C) を求めよう。',
+              values: { useC: true, op: 'AuBuC', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
