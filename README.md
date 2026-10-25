@@ -320,6 +320,9 @@ simulations/
   infinite-series/          無限級数（数Ⅲ）
   napier-e/                 自然対数の底 e（数Ⅲ）
   derivative-rules/         積・合成関数の微分（数Ⅲ）
+  trig-derivative/          三角関数・指数関数の導関数（数Ⅲ）
+  concavity/                第2次導関数と曲線の凹凸（数Ⅲ）
+  newton-method/            ニュートン法（数Ⅲ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

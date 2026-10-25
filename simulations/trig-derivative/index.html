@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三角関数・指数関数の導関数 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-rows: auto auto; gap: 6px; }
+    .two canvas { width: 100%; aspect-ratio: 2.4 / 1; display: block; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>三角関数・指数関数の導関数</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="関数" id="fnSeg"><button type="button" data-f="sin">sin x</button><button type="button" data-f="cos">cos x</button><button type="button" data-f="exp">eˣ</button><button type="button" data-f="pow2">2ˣ</button><button type="button" data-f="log">log x</button></div>
+      <div class="two">
+        <div><div class="label">y ＝ f(x) と接線</div><canvas id="g1" aria-label="関数と接線"></canvas></div>
+        <div><div class="label">接線の傾きを点でうつす（y ＝ f′(x) のグラフになる）</div><canvas id="g2" aria-label="傾きのグラフ"></canvas></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="playBtn">▶ 接点を動かして傾きをうつす</button><button class="btn" type="button" id="clearBtn">点を消す</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">x</span><input type="range" id="xR" min="-6.3" max="6.3" step="0.01" data-snap="0,1.5708,3.1416,-1.5708,-3.1416,1" aria-label="接点の x"><span class="val" id="xV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>接点を動かし、接線の傾きを下のグラフに点でうつしていくと、導関数のグラフができる。</li>
+          <li>(sin x)′ ＝ cos x、(cos x)′ ＝ −sin x（x はラジアン）。</li>
+          <li>(eˣ)′ ＝ eˣ（自分自身）、(aˣ)′ ＝ aˣ log a、(log x)′ ＝ 1/x。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

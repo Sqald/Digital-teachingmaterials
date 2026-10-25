@@ -8206,5 +8206,76 @@
         },
       ],
     },
+    {
+      id: 'trig-derivative',
+      title: '三角関数・指数関数の導関数',
+      path: '/simulations/trig-derivative/',
+      tag: '数Ⅲ 微分',
+      options: [
+        { key: 'fn', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['sin', 'sin x'], ['cos', 'cos x'], ['exp', 'eˣ'], ['pow2', '2ˣ'], ['log', 'log x']] },
+        { key: 'lock', label: '関数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '導関数の曲線と式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（点をうつして予想）']] },
+      ],
+      samples: [
+        {
+          title: 'sin x を微分すると？',
+          steps: [
+            { title: '予想', message: 'sin x の接線の傾きを点でうつすと、どんなグラフになる？',
+              values: { fn: 'sin', lock: true, answer: 'hide' } },
+            { title: '確かめ', message: '導関数の曲線を出して確かめよう。cos x では？',
+              values: { answer: 'show', lock: false } },
+            { title: 'eˣ', message: 'eˣ の傾きのグラフは？',
+              values: { fn: 'exp', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'concavity',
+      title: '第2次導関数と曲線の凹凸',
+      path: '/simulations/concavity/',
+      tag: '数Ⅲ 微分の応用',
+      options: [
+        { key: 'fn', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['cubic', 'x³ − 3x'], ['quart', 'x⁴ − 4x³'], ['xexp', 'x e⁻ˣ'], ['gauss', 'e^(−x²/2)'], ['sin', 'sin x']] },
+        { key: 'lock', label: '関数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '凹凸・変曲点・表（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（表を自分でかく）']] },
+      ],
+      samples: [
+        {
+          title: '凹凸を調べよう',
+          steps: [
+            { title: '接線の回り方', message: '接線を左から右へ動かすと、回る向きはどこで変わる？',
+              values: { fn: 'cubic', lock: true, answer: 'hide' } },
+            { title: '表', message: 'x⁴ − 4x³ の増減・凹凸の表をかいて、答えとくらべよう。',
+              values: { fn: 'quart', answer: 'hide' } },
+            { title: '答え', message: '表とグラフを確かめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'newton-method',
+      title: 'ニュートン法',
+      path: '/simulations/newton-method/',
+      tag: '数Ⅲ 微分の応用',
+      options: [
+        { key: 'fn', label: '方程式', type: 'select', default: '', choices: [['', 'そのまま'], ['sqrt2', 'x² − 2 ＝ 0'], ['cubic', 'x³ − 2x − 5 ＝ 0'], ['cos', 'cos x − x ＝ 0'], ['cycle', 'x³ − 2x ＋ 2 ＝ 0']] },
+        { key: 'x0', label: '初期値 x₀', type: 'number', default: null },
+        { key: 'lock', label: '初期値と方程式を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '本当の解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '接線で √2 を求める',
+          steps: [
+            { title: '予想', message: 'x₀ ＝ 3 から接線を 3 回ひくと、√2 に何けたまで近づく？',
+              values: { fn: 'sqrt2', x0: 3, lock: true, answer: 'hide' } },
+            { title: 'うまくいかない例', message: 'x³ − 2x ＋ 2 ＝ 0 を x₀ ＝ 0 から始めると？',
+              values: { fn: 'cycle', x0: 0, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
