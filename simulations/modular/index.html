@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>整数の割り算と余り | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 540px; }
+    .side .slider { grid-template-columns: 2.6em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>整数の割り算と余り（合同式）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="見るもの" id="modeSeg"><button type="button" data-m="rem">余り</button><button type="button" data-m="ops">たし算・かけ算</button><button type="button" data-m="pow">べき乗の周期</button></div>
+      <div class="stage"><canvas id="plane" aria-label="余りの時計"></canvas></div>
+      <p class="stage-note">n 個の目もりの時計。数を 1 つずつ進めると、n 進むごとに同じ目もりにもどる → 目もりが「n でわった余り」。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">n</span><input type="range" id="nR" min="2" max="24" step="1" data-int data-snap="7,12" aria-label="わる数 n"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="-30" max="200" step="1" data-int aria-label="a"><span class="val" id="aV"></span></div>
+        <div class="slider" id="bRow"><span class="name">b</span><input type="range" id="bR" min="0" max="200" step="1" data-int aria-label="b"><span class="val" id="bV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>a を n でわった余りが r のとき、a ≡ r (mod n) と書く（a − r が n の倍数）。負の数も 0〜n−1 の余りにする。</li>
+          <li>a ≡ a′、b ≡ b′ なら、a ＋ b ≡ a′ ＋ b′、ab ≡ a′b′（余りだけで計算してよい）。</li>
+          <li>aᵏ を n でわった余りは、どこかで同じ値にもどり、くり返す（周期）。一の位を求める問題などに使える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -6906,5 +6906,81 @@
         },
       ],
     },
+    {
+      id: 'two-circles',
+      title: '2つの円の位置関係と共通接線',
+      path: '/simulations/two-circles/',
+      tag: '数A 図形の性質',
+      options: [
+        { key: 'r1', label: 'r₁', type: 'number', default: null },
+        { key: 'r2', label: 'r₂', type: 'number', default: null },
+        { key: 'd', label: '中心間の距離 d', type: 'number', default: null },
+        { key: 'lock', label: '半径を変えられないようにする（d は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '位置関係・接線の本数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '5 つの位置関係',
+          steps: [
+            { title: '予想', message: '半径 3 と 2 の円。中心間の距離 d を小さくしていくと、位置関係と共通接線の本数はどう変わる？',
+              values: { r1: 3, r2: 2, d: 7, lock: true, answer: 'hide' } },
+            { title: '境目', message: 'd ＝ 5（和）と d ＝ 1（差）のとき、何が起こる？',
+              values: { r1: 3, r2: 2, d: 5, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'base-n',
+      title: 'n 進法',
+      path: '/simulations/base-n/',
+      tag: '数A 整数',
+      options: [
+        { key: 'N', label: '10 進法の数', type: 'number', default: null },
+        { key: 'base', label: '何進法か（2〜16）', type: 'number', default: null },
+        { key: 'lock', label: '数と進法を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'n 進法の表し方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '10 進法と n 進法',
+          steps: [
+            { title: '2 進法', message: '45 を 2 進法で表そう。2 でわった余りを下から読む。',
+              values: { N: 45, base: 2, lock: true, answer: 'hide' } },
+            { title: 'ほかの進法', message: '45 を 3 進法・5 進法・16 進法で表すと？',
+              values: { N: 45, base: 3, answer: 'hide' } },
+            { title: '小数', message: '0.5 や 0.1 を 2 進法で表すと？　0.1 は終わる？',
+              values: { N: 0, base: 2, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'modular',
+      title: '整数の割り算と余り（合同式）',
+      path: '/simulations/modular/',
+      tag: '数A 整数',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['rem', '余り'], ['ops', 'たし算・かけ算'], ['pow', 'べき乗の周期']] },
+        { key: 'n', label: 'わる数 n', type: 'number', default: null },
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'lock', label: 'n と見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '余り（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '余りで考える',
+          steps: [
+            { title: '余り', message: '100 を 7 でわった余りは？　時計の目もりで考えよう。',
+              values: { mode: 'rem', n: 7, a: 100, answer: 'hide' } },
+            { title: '余りだけで計算', message: 'a ＋ b、ab を 7 でわった余りは、a と b の余りだけで求められる？',
+              values: { mode: 'ops', n: 7, a: 23, b: 12, answer: 'hide' } },
+            { title: '一の位', message: '3ⁿ の一の位は？（10 でわった余り）周期を見つけよう。',
+              values: { mode: 'pow', n: 10, a: 3, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -265,6 +265,9 @@ simulations/
   ceva-menelaus/            チェバの定理・メネラウスの定理（数A）
   power-of-point/           方べきの定理（数A）
   tangent-chord/            接弦定理（数A）
+  two-circles/              2つの円の位置関係と共通接線（数A）
+  base-n/                   n 進法（数A）
+  modular/                  整数の割り算と余り・合同式（数A）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

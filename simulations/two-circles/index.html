@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2つの円の位置関係と共通接線 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    #dLine { width: 100%; height: 90px; display: block; }
+    .side .slider { grid-template-columns: 2.6em minmax(0, 1fr) 4.2em; }
+    .calc { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>2つの円の位置関係と共通接線</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="2つの円と共通接線"></canvas></div>
+      <div class="label">中心間の距離 d と、半径の差・和</div>
+      <canvas id="dLine" aria-label="d と半径の和・差"></canvas>
+      <div class="row"><label class="check"><input type="checkbox" id="tanChk" checked> 共通接線</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">r₁</span><input type="range" id="r1R" min="0.5" max="5" step="0.1" aria-label="円 O₁ の半径"><span class="val" id="r1V"></span></div>
+        <div class="slider"><span class="name">r₂</span><input type="range" id="r2R" min="0.5" max="5" step="0.1" aria-label="円 O₂ の半径"><span class="val" id="r2V"></span></div>
+        <div class="slider"><span class="name">d</span><input type="range" id="dR" min="0" max="12" step="0.1" aria-label="中心間の距離"><span class="val" id="dV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">5 つの位置関係（r₁ ＞ r₂ とする）</div>
+        <ul class="note">
+          <li>d ＞ r₁ ＋ r₂：離れている（共通接線 4 本）</li>
+          <li>d ＝ r₁ ＋ r₂：外接（3 本）</li>
+          <li>r₁ − r₂ ＜ d ＜ r₁ ＋ r₂：2 点で交わる（2 本）</li>
+          <li>d ＝ r₁ − r₂：内接（1 本）</li>
+          <li>d ＜ r₁ − r₂：一方が他方の内部（0 本）</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
