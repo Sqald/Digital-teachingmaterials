@@ -5982,5 +5982,88 @@
         },
       ],
     },
+    {
+      id: 'rainbow',
+      title: '虹ができるしくみ',
+      path: '/simulations/rainbow/',
+      tag: '中1〜物理 光',
+      options: [
+        { key: 'light', label: '光', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '1 つの色'], ['white', '白い光（7 色）']] },
+        { key: 'b', label: '光を入れる高さ b（0〜0.99）', type: 'number', default: null },
+        { key: 'sun', label: '太陽の高さ（度）', type: 'number', default: null },
+        { key: 'secondary', label: '2 回反射する光（副虹）を表示する', type: 'bool', default: false },
+        { key: 'lock', label: '高さ b と波長を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '水滴から出る光・虹の角（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '虹はなぜ 42° に見える？',
+          steps: [
+            { title: '予想', message: '水滴に入った光は、屈折・反射・屈折してどちらへ出ていくかな？　予想してかこう。',
+              values: { light: 'one', b: 0.6, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '高さを変える', message: '入れる高さ b を変えると、出ていく角度はどう変わる？　いちばん大きい角度は？',
+              values: { light: 'one', answer: 'show' } },
+            { title: '光が集まる', message: 'たくさんの光を入れると、どの角度に光が集まる？　色によるちがいは？',
+              values: { light: 'white', answer: 'show' } },
+            { title: '空で見ると', message: '太陽の高さを変えて、虹が見える時間帯を考えよう。副虹も出してみよう。',
+              values: { light: 'white', secondary: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sky-color',
+      title: '空が青く夕焼けが赤いわけ',
+      path: '/simulations/sky-color/',
+      tag: '中1〜物理 光',
+      options: [
+        { key: 'sun', label: '太陽の高さ（度、0〜90）', type: 'number', default: null },
+        { key: 'particle', label: '粒の大きさ（4：空気の分子 〜 0：雲の水てき）', type: 'number', default: null },
+        { key: 'lock', label: '太陽の高さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '太陽と空の色（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '空の色はなぜ変わる？',
+          steps: [
+            { title: '昼の空', message: '昼、空はなぜ青い？　光の粒の動きを見てみよう。どの色がよく散らばる？',
+              values: { sun: 60, particle: 4, answer: 'show' } },
+            { title: '夕方を予想', message: '太陽が低くなると、太陽と空は何色に見えるかな？　予想してから色を開こう。',
+              values: { sun: 3, particle: 4, lock: true, answer: 'hide' } },
+            { title: '雲はなぜ白い', message: '粒を大きくすると（雲の水てき）、色はどうなる？',
+              values: { sun: 60, particle: 0, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mirage',
+      title: '逃げ水と蜃気楼',
+      path: '/simulations/mirage/',
+      tag: '中1〜物理 光',
+      options: [
+        { key: 'scene', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['road', '逃げ水（熱い道路）'], ['sea', '浮き上がる蜃気楼（冷たい海）']] },
+        { key: 'dt', label: '地面（海面）と空気の温度の差（℃）', type: 'number', default: null },
+        { key: 'lock', label: '場面と温度などを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '見え方・曲がる向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '道路に水たまりが見えるのはなぜ？',
+          steps: [
+            { title: '予想', message: '夏の熱い道路。道路のすぐ上の空気は熱い。光はどちらへ曲がるかな？　光の道すじを予想してかこう。',
+              values: { scene: 'road', dt: 20, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '逃げ水', message: '空からの光はどこから目に入る？　車はどう見える？',
+              values: { scene: 'road', dt: 20, answer: 'show' } },
+            { title: '温度の差', message: '温度の差を 0 にしたり、大きくしたりしてみよう。',
+              values: { scene: 'road', answer: 'show' } },
+            { title: '冷たい海', message: '海が冷たいと、遠くの島はどう見える？',
+              values: { scene: 'sea', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

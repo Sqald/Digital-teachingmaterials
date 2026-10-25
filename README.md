@@ -229,6 +229,9 @@ simulations/
   modulation/               電波の変調 AM・FM・デジタル（なぜそうなる？）
   bandwidth/                高い周波数ほど多くの情報を送れるわけ（なぜそうなる？）
   antenna-radiation/        電波が出るしくみ・アンテナ（なぜそうなる？）
+  rainbow/                  虹ができるしくみ（なぜそうなる？）
+  sky-color/                空が青く夕焼けが赤いわけ（なぜそうなる？）
+  mirage/                   逃げ水と蜃気楼（なぜそうなる？）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

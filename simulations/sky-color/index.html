@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空が青く夕焼けが赤いわけ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; background: #08101c; border-radius: 10px; overflow: hidden; }
+    #spec { width: 100%; height: 190px; display: block; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .sw { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sw div { border-radius: 12px; height: 70px; display: flex; align-items: flex-end; padding: 6px 8px; font-weight: 700; font-size: 0.85rem; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.7); border: 1px solid var(--line); cursor: default; }
+    .sw div.hid { background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 6px, #fff 6px, #fff 12px) !important; color: #5b6672; text-shadow: none; cursor: pointer; }
+    .why li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>空が青く夕焼けが赤いわけ（光の散乱）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="大気の中で光の粒が散らばるようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">❚❚ 止める</button>
+        <div class="seg" role="group" aria-label="時刻" id="timeSeg"><button type="button" data-h="60">☀ 昼</button><button type="button" data-h="15">🌤 夕方前</button><button type="button" data-h="3">🌇 夕方</button></div>
+      </div>
+      <p class="stage-note">太陽の光にはいろいろな色がまざっています。空気の粒に当たると、光は向きを変えて散らばります（散乱）。青い光ほど散らばりやすい。大気の厚さは実際より大きくかいています。</p>
+      <div class="label">光の色ごとの強さ（スペクトル）</div>
+      <canvas id="spec" aria-label="光の色ごとの強さ"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">太陽の高さ</span><input type="range" id="hR" min="0" max="90" step="1" data-snap="3,15,30,60" aria-label="太陽の高さ（度）"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">粒の大きさ</span><input type="range" id="qR" min="0" max="4" step="0.5" data-snap="4" aria-label="散らばりやすさの波長による差（4 で空気の分子、0 で雲の水てき）"><span class="val" id="qV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">見える色（押すと開く）</div>
+        <div class="sw"><div id="swSun">太陽の色</div><div id="swSky">太陽の近くの空の色</div></div>
+      </div>
+      <div class="panel">
+        <div class="label">なぜ空は青く、夕焼けは赤いの？</div>
+        <ul class="why note">
+          <li>空気の分子のように光の波長より小さな粒は、波長の 4 乗に反比例して光を散らす。青（450 nm）は赤（700 nm）の約 6 倍散らばる。</li>
+          <li>昼：散らばった青い光が空のあちこちから目に入る → 空が青い。太陽はほぼ白く見える。</li>
+          <li>夕方：光が大気の中を長く通るので、青い光は途中で散らばってなくなり、赤い光が残って届く → 太陽と夕焼けが赤い。</li>
+          <li>雲の水てきのように大きな粒は、どの色も同じくらい散らす → 雲は白い（粒の大きさを 0 にしてみよう）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逃げ水と蜃気楼 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 2 / 1; background: #fff; }
+    #view { width: 100%; height: 200px; display: block; border-radius: 10px; }
+    #prof { width: 100%; height: 140px; display: block; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .why li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>逃げ水と蜃気楼（空気で光が曲がる）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="場面" id="sceneSeg">
+        <button type="button" data-s="road">🚗 逃げ水（熱い道路）</button>
+        <button type="button" data-s="sea">🏝 浮き上がる蜃気楼（冷たい海）</button>
+      </div>
+      <div class="label">横から見た光の道すじ（目から逆にたどった光。たては横より何十倍も大きくかいている）</div>
+      <div class="stage"><canvas id="plane" aria-label="光の道すじ"></canvas></div>
+      <div class="row">
+        <button class="btn" type="button" id="revealBtn" hidden>見え方を見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">青い線は空から、灰色の線は地面（海）から、だいだい色の線は向こうの物から目に届く光です。</p>
+      <div class="label">目に見えるようす</div>
+      <canvas id="view" aria-label="目に見えるようす"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">温度の差</span><input type="range" id="dtR" min="-20" max="30" step="1" data-snap="0" aria-label="地面（海面）と空気の温度の差"><span class="val" id="dtV"></span></div>
+        <div class="slider"><span class="name">目の高さ</span><input type="range" id="eyeR" aria-label="目の高さ"><span class="val" id="eyeV"></span></div>
+        <div class="slider"><span class="name">物まで</span><input type="range" id="distR" aria-label="向こうの物までの距離"><span class="val" id="distV"></span></div>
+        <canvas id="prof" aria-label="高さと気温"></canvas>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">なぜそう見えるの？</div>
+        <ul class="why note">
+          <li>あたたかい空気はうすく（密度が小さく）、光が少し速く進む。冷たい空気は濃く、光が少し遅い。</li>
+          <li>光の波面のうち、速い所にある部分が先に進むので、光は冷たい（濃い）空気の方へ曲がる。音と同じしくみ。</li>
+          <li>逃げ水：道路のすぐ上が熱いので、ななめ下へ向かった光が上へ曲がる。空からの光が下から目に入り、道路に空がうつった水たまりのように見える（近づくと逃げる）。</li>
+          <li>冷たい海の上では、光が下へ曲がるので、遠くの島や船が浮き上がったり、ふだんは地平線の下で見えない物が見えたりする。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

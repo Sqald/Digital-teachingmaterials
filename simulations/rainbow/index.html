@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>虹ができるしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 560px; background: #0e1a2a; border-radius: 10px; overflow: hidden; }
+    .g { width: 100%; height: 170px; display: block; }
+    #sky { width: 100%; height: 230px; display: block; border-radius: 10px; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 5.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .why li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>虹ができるしくみ（なぜ 42° に色が並ぶ？）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="光" id="lightSeg">
+        <button type="button" data-l="one">1 つの色</button><button type="button" data-l="white">白い光（7 色）</button>
+      </div>
+      <div class="stage"><canvas id="plane" aria-label="水滴の中を進む光"></canvas></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="bundleChk" checked> たくさんの光を入れる</label>
+        <label class="check"><input type="checkbox" id="secChk"> 2 回反射する光（副虹）</label>
+        <button class="btn" type="button" id="revealBtn" hidden>答えを見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">左から太陽の光（平行な光）が水滴に入り、屈折 → 中で反射 → 屈折して出ていきます。白い点をドラッグすると、光を入れる高さ b を変えられます。</p>
+      <div class="label">見る人から見た空（太陽を背にして）</div>
+      <canvas id="sky" aria-label="見る人から見た虹"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">入れる高さ b</span><input type="range" id="bR" min="0" max="1" step="0.01" data-snap="0.86" aria-label="光を入れる高さ（水滴の半径を 1）"><span class="val" id="bV"></span></div>
+        <div class="slider" id="lamRow"><span class="name">光の波長</span><input type="range" id="lamR" min="400" max="700" step="10" data-snap="450,550,650" aria-label="光の波長（nm）"><span class="val" id="lamV"></span></div>
+        <div class="slider"><span class="name">太陽の高さ</span><input type="range" id="sunR" min="0" max="60" step="1" data-snap="42" aria-label="太陽の高さ（度）"><span class="val" id="sunV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">入れる高さ b と、出ていく光の角度（太陽と反対の方向から）</div>
+        <canvas class="g" id="gb" aria-label="入れる高さと出ていく角度のグラフ"></canvas>
+        <div class="label">角度ごとの光の量（たくさんの光を入れたとき）</div>
+        <canvas class="g" id="gh" aria-label="角度ごとの光の量"></canvas>
+      </div>
+      <div class="panel">
+        <div class="label">なぜ 42° に虹ができるの？</div>
+        <ul class="why note">
+          <li>入れる高さ b を変えると、出ていく角度は変わるが、約 42° より大きくはならない。いちばん大きい角度のあたりでは、b を変えても角度がほとんど変わらないので、光がそこに集まって明るくなる。</li>
+          <li>水の屈折率は色で少しちがう（紫ほど大きく曲がる）。集まる角度は赤が約 42°、紫が約 40° なので、虹は外側が赤、内側が紫になる。</li>
+          <li>太陽と反対の方向（自分の影の頭の方向）から 42° の所にある水滴が光って見える → 円の形。太陽が高いと、虹は地平線の下に沈んで見えない（虹は朝や夕方に見える）。</li>
+          <li>中で 2 回反射すると、約 51° に色の順が逆の副虹ができる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
