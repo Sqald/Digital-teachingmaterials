@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>断面積から立体の体積 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 3.4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>断面積から立体の体積</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="立体" id="solSeg"><button type="button" data-s="cone">円錐</button><button type="button" data-s="sphere">球</button><button type="button" data-s="pyramid">四角錐</button><button type="button" data-s="twist">ねじれた四角柱</button></div>
+      <div class="stage"><canvas id="plane" aria-label="うすい板を積んだ立体"></canvas></div>
+      <p class="stage-note">図をドラッグすると回せます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">n</span><input type="range" id="nR" min="1" max="60" step="1" data-int aria-label="板の枚数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>立体を高さ z で切った断面の面積を S(z) とする。厚さ Δz の板の体積はおよそ S(z)Δz。</li>
+          <li>板を n 枚積んだ体積 ΣS(zₖ)Δz は、n を増やすと V ＝ ∫S(z)dz に近づく。</li>
+          <li>断面積がどの高さでも同じなら、ねじれていても体積は同じ（カヴァリエリの原理）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/solid3d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

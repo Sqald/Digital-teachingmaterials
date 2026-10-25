@@ -8347,5 +8347,79 @@
         },
       ],
     },
+    {
+      id: 'volume-slices',
+      title: '断面積から立体の体積',
+      path: '/simulations/volume-slices/',
+      tag: '数Ⅲ 積分の応用',
+      options: [
+        { key: 'solid', label: '立体', type: 'select', default: '', choices: [['', 'そのまま'], ['cone', '円錐'], ['sphere', '球'], ['pyramid', '四角錐'], ['twist', 'ねじれた四角柱']] },
+        { key: 'n', label: '板の枚数 n', type: 'number', default: null },
+        { key: 'lock', label: '立体を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '体積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '板を積んで体積を求める',
+          steps: [
+            { title: '球', message: '球をうすい板に分けると、板の体積の和はどんな値に近づく？',
+              values: { solid: 'sphere', n: 4, lock: true, answer: 'hide' } },
+            { title: 'カヴァリエリ', message: 'ねじれた四角柱の体積は、ねじれていない四角柱とくらべて？',
+              values: { solid: 'twist', n: 8, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'differential-eq',
+      title: '微分方程式（増え方のモデル）',
+      path: '/simulations/differential-eq/',
+      tag: '数Ⅲ 発展',
+      options: [
+        { key: 'model', label: 'モデル', type: 'select', default: '', choices: [['', 'そのまま'], ['exp', 'ふえる'], ['cool', '冷える'], ['logi', 'ロジスティック']] },
+        { key: 'lock', label: 'モデルと値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '解曲線と式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '傾きの線から曲線を予想',
+          steps: [
+            { title: '冷える', message: '90℃ のお茶が 20℃ の部屋で冷えていく。小さな線にそって、温度のグラフを予想しよう。',
+              values: { model: 'cool', lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '解曲線を出して、予想とくらべよう。',
+              values: { answer: 'show' } },
+            { title: 'ロジスティック', message: '上限があるふえ方は、どんな曲線？',
+              values: { model: 'logi', lock: false, answer: 'hide', predict: 'start' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'taylor',
+      title: '関数の近似（多項式で近づける）',
+      path: '/simulations/taylor/',
+      tag: '数Ⅲ 発展',
+      options: [
+        { key: 'fn', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['sin', 'sin x'], ['cos', 'cos x'], ['exp', 'eˣ'], ['log', 'log(1 ＋ x)'], ['geo', '1/(1 − x)']] },
+        { key: 'n', label: '次数', type: 'number', default: null },
+        { key: 'lock', label: '関数と次数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '多項式のグラフと値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'sin x を多項式で',
+          steps: [
+            { title: '1 次', message: 'sin x ≒ x。どのあたりまで近い？',
+              values: { fn: 'sin', n: 1, answer: 'show', predict: 'off' } },
+            { title: '3 次を予想', message: 'x − x³/6 のグラフはどうなる？　かいてみよう。',
+              values: { n: 3, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '次数を上げる', message: '次数を上げると、近づく範囲はどうなる？',
+              values: { lock: false, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

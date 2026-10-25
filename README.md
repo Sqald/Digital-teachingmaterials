@@ -326,6 +326,9 @@ simulations/
   velocity-plane/           平面上の点の速度・加速度（数Ⅲ）
   linear-approx/            1次の近似式（数Ⅲ）
   arc-length/               曲線の長さ（数Ⅲ）
+  volume-slices/            断面積から立体の体積（数Ⅲ）
+  differential-eq/          微分方程式（増え方のモデル）（数Ⅲ 発展）
+  taylor/                   関数の近似（多項式で近づける）（数Ⅲ 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
