@@ -25,6 +25,7 @@ teacher/                   先生用：授業パネル
 teacher/flows/             先生用：授業の流れを作る・直す
 board/                     先生用：板書計画（黒板に文字・手書きを置いてPNGで保存）
 functions/api/classes/     授業モードのAPI（Pages Functions + D1）
+functions/docs/            docs/ を Web で見せない（/docs/ 以下は 404）
 _redirects                 /c/<授業コード> で直接参加できるようにする
 simulations/
   water-tank/              水そうに水を入れると？（水面の高さと時間のグラフ）
