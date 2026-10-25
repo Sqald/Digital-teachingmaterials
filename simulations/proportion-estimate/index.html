@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>母比率の推定 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>母比率の推定（世論調査）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">調査をくり返したときの 95％ 信頼区間（赤：本当の割合 p をふくまなかった区間）</div>
+      <div class="stage"><canvas id="plane" aria-label="信頼区間"></canvas></div>
+      <div class="row"><button class="btn" type="button" data-k="1">1 回調査する</button><button class="btn primary" type="button" data-k="20">20 回</button><button class="btn" type="button" data-k="100">100 回</button><button class="btn" type="button" id="clearBtn">リセット</button><label class="check"><input type="checkbox" id="pChk" checked> 本当の割合 p を表示</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">本当の割合 p</span><input type="range" id="pR" min="0.05" max="0.95" step="0.01" aria-label="母比率"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">調べる人数 n</span><input type="range" id="nR" min="20" max="3000" step="10" data-int data-snap="100,400,1000,2500" aria-label="標本の大きさ"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+        <div class="label">計算機：誤差を ±E にしたい</div>
+        <div class="slider"><span class="name">誤差 E</span><input type="range" id="eR" min="0.005" max="0.1" step="0.005" data-snap="0.01,0.02,0.03,0.05" aria-label="許せる誤差"><span class="val" id="eV"></span></div>
+        <div class="readout calc" id="need"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>n 人のうち賛成の割合 p̂。n が大きいとき、母比率 p の 95％ 信頼区間は　p̂ ± 1.96√(p̂(1 − p̂)/n)。</li>
+          <li>何回も調査すると、約 95％ の区間が本当の p をふくむ。</li>
+          <li>区間の幅は 1/√n に比例：誤差を半分にするには 4 倍の人数が必要。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

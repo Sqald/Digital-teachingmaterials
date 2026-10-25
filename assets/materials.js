@@ -7719,5 +7719,79 @@
         },
       ],
     },
+    {
+      id: 'clt',
+      title: '標本平均の分布（中心極限定理）',
+      path: '/simulations/clt/',
+      tag: '数B 統計',
+      options: [
+        { key: 'pop', label: '母集団', type: 'select', default: '', choices: [['', 'そのまま'], ['uni', '一様'], ['skew', 'かたよった分布'], ['bi', '山が 2 つ'], ['dice', 'さいころ']] },
+        { key: 'n', label: '標本の大きさ n', type: 'number', default: null },
+        { key: 'lock', label: '母集団と n を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '理論の分布（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '標本平均の分布はどんな形？',
+          steps: [
+            { title: 'n ＝ 1', message: 'かたよった母集団から 1 個ずつ取り出すと、ヒストグラムはどんな形？',
+              values: { pop: 'skew', n: 1, answer: 'hide' } },
+            { title: 'n を大きく', message: 'n ＝ 5、30 にすると、標本平均の分布はどうなる？　予想しよう。',
+              values: { pop: 'skew', n: 30, answer: 'hide' } },
+            { title: 'ほかの母集団', message: '山が 2 つの母集団でも同じ？',
+              values: { pop: 'bi', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'proportion-estimate',
+      title: '母比率の推定',
+      path: '/simulations/proportion-estimate/',
+      tag: '数B 統計',
+      options: [
+        { key: 'n', label: '調べる人数 n', type: 'number', default: null },
+        { key: 'showP', label: '本当の割合 p を表示する', type: 'bool', default: true },
+        { key: 'lock', label: 'p と n を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ふくんだ割合・必要な人数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '世論調査の誤差',
+          steps: [
+            { title: '1 回の調査', message: '400 人に聞いた賛成の割合から、全体の割合を推定しよう。',
+              values: { n: 400, showP: false, answer: 'hide' } },
+            { title: 'くり返す', message: '100 回調査すると、本当の割合をふくむ区間はいくつ？',
+              values: { n: 400, showP: true, answer: 'hide' } },
+            { title: '人数と誤差', message: '誤差を ±3％ にするには、何人に聞けばよい？',
+              values: { answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ellipse-string',
+      title: '楕円・双曲線・放物線の定義',
+      path: '/simulations/ellipse-string/',
+      tag: '数C 平面上の曲線',
+      options: [
+        { key: 'mode', label: '曲線', type: 'select', default: '', choices: [['', 'そのまま'], ['ell', '楕円'], ['hyp', '双曲線'], ['par', '放物線']] },
+        { key: 'lock', label: 'a と焦点を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '曲線と方程式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '定義から曲線をかく',
+          steps: [
+            { title: '楕円', message: '2 つの焦点からの距離の和が一定の点をかくと？',
+              values: { mode: 'ell', answer: 'hide' } },
+            { title: '双曲線', message: '距離の差が一定なら？',
+              values: { mode: 'hyp', answer: 'hide' } },
+            { title: '放物線', message: '焦点と準線からの距離が等しい点は？',
+              values: { mode: 'par', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

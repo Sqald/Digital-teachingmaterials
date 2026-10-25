@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>標本平均の分布（中心極限定理） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .g { width: 100%; aspect-ratio: 16 / 6; display: block; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>標本平均の分布（中心極限定理）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="母集団" id="popSeg"><button type="button" data-p="uni">一様（0〜10）</button><button type="button" data-p="skew">かたよった分布</button><button type="button" data-p="bi">山が 2 つ</button><button type="button" data-p="dice">さいころ</button></div>
+      <div class="label">母集団の分布</div>
+      <canvas class="g" id="g1" aria-label="母集団の分布"></canvas>
+      <div class="label">標本平均 X̄ のヒストグラム（赤：正規分布 N(μ, σ²/n)）</div>
+      <canvas class="g" id="g2" aria-label="標本平均の分布"></canvas>
+      <div class="row"><button class="btn" type="button" data-k="1">標本を 1 回</button><button class="btn" type="button" data-k="100">100 回</button><button class="btn primary" type="button" data-k="1000">1000 回</button><button class="btn" type="button" id="clearBtn">リセット</button><label class="check"><input type="checkbox" id="curveChk" checked> 正規分布の曲線</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">標本の大きさ n</span><input type="range" id="nR" min="1" max="100" step="1" data-int data-snap="1,2,5,10,30,100" aria-label="標本の大きさ"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>母集団から n 個取り出した平均 X̄ は、取り出すたびに変わる確率変数。E(X̄) ＝ μ、σ(X̄) ＝ σ/√n。</li>
+          <li>n が大きいと、母集団の形によらず X̄ の分布は正規分布 N(μ, σ²/n) に近づく（中心極限定理）。</li>
+          <li>n を 4 倍にすると、ばらつきは半分になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

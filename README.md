@@ -299,6 +299,9 @@ simulations/
   cobweb/                   漸化式とくもの巣図（数B）
   random-variable/          確率変数の期待値と分散（数B）
   normal-distribution/      正規分布と標準化（数B）
+  clt/                      標本平均の分布・中心極限定理（数B）
+  proportion-estimate/      母比率の推定（数B）
+  ellipse-string/           楕円・双曲線・放物線の定義（数C）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
