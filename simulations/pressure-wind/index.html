@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>気圧と風 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 5 / 3; background: #f6f9fc; border-radius: 10px; overflow: hidden; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>気圧と風（高気圧・低気圧のまわりの風）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <div class="seg" role="group" aria-label="半球" id="hemiSeg"><button type="button" data-h="N">北半球</button><button type="button" data-h="S">南半球</button></div>
+        <div class="seg" role="group" aria-label="高さ" id="levelSeg"><button type="button" data-l="ground">地上</button><button type="button" data-l="upper">上空</button><button type="button" data-l="none">自転なし</button></div>
+      </div>
+      <div class="stage"><canvas id="plane" aria-label="等圧線と風"></canvas></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="arrowChk" checked> 風の矢印</label>
+        <label class="check"><input type="checkbox" id="flowChk" checked> 空気の流れ（動く点）</label>
+        <button class="btn" type="button" id="revealBtn" hidden>風を見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 予想をかく</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <p class="stage-note">「高」「低」と 🚩 はドラッグできます。等圧線は 4 hPa ごと（太い線は 20 hPa ごと）。1 目もりは約 100 km。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">高気圧</span><input type="range" id="hiR" min="0" max="30" step="1" aria-label="高気圧の強さ（hPa）"><span class="val" id="hiV"></span></div>
+        <div class="slider"><span class="name">低気圧</span><input type="range" id="loR" min="0" max="40" step="1" aria-label="低気圧の強さ（hPa）"><span class="val" id="loV"></span></div>
+        <div class="slider"><span class="name">広がり</span><input type="range" id="sgR" min="1.5" max="5" step="0.1" aria-label="高気圧・低気圧の広がり"><span class="val" id="sgV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="note">
+          <li>空気は気圧の高い所から低い所へ押される。等圧線の間かくがせまいほど、押す力が強く、風が強い。</li>
+          <li>地球が自転しているので、動く空気は北半球では右へ（南半球では左へ）曲げられる（転向力）。</li>
+          <li>地上では地面との摩擦があるので、風は等圧線をななめに横切る：北半球の高気圧からは時計回りにふき出し、低気圧へは反時計回りにふきこむ。上空では等圧線にそってふく。</li>
+          <li>低気圧の中心では空気が集まって上昇するので雲ができやすく、高気圧では下降するので晴れやすい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

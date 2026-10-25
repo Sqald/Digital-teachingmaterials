@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雲のでき方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 2 / 1; background: #dcebf8; border-radius: 10px; overflow: hidden; }
+    #graph { width: 100%; height: 240px; display: block; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 5.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>雲のでき方（上昇する空気とフェーン現象）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="山をこえる空気"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="goBtn">▶ 空気のかたまりを動かす</button>
+        <button class="btn" type="button" id="resetBtn">↺ ふもとにもどす</button>
+      </div>
+      <div class="slider"><span class="name" style="font-style:normal;font-size:0.9rem">位置</span><input type="range" id="posR" min="0" max="1" step="0.01" aria-label="空気のかたまりの位置"><span class="val" id="posV"></span></div>
+      <div class="label">高さと温度（空気のかたまり）</div>
+      <canvas id="graph" aria-label="高さと温度のグラフ"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">ふもとの気温</span><input type="range" id="tR" min="0" max="35" step="1" aria-label="ふもとの気温"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">湿度</span><input type="range" id="hR" min="20" max="100" step="1" aria-label="ふもとの湿度"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">山の高さ</span><input type="range" id="mR" min="0" max="3000" step="100" aria-label="山の高さ"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="note">
+          <li>空気は上昇すると、まわりの気圧が低いのでふくらみ（膨張）、温度が下がる。雲ができる前は 100 m で約 1℃。</li>
+          <li>温度が露点まで下がると、水蒸気が水てきになって雲ができる（雲ができ始める高さ ≈ 125 m ×（気温 − 露点））。</li>
+          <li>雲ができている間は、水蒸気が水になるときに出す熱で、下がり方が 100 m で約 0.5℃ になる。</li>
+          <li>山をこえて下りる空気は 100 m で約 1℃ 上がるので、反対側のふもとでは、高温で乾いた風になる（フェーン現象）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

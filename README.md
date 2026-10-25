@@ -232,6 +232,9 @@ simulations/
   rainbow/                  虹ができるしくみ（なぜそうなる？）
   sky-color/                空が青く夕焼けが赤いわけ（なぜそうなる？）
   mirage/                   逃げ水と蜃気楼（なぜそうなる？）
+  cloud-formation/          雲のでき方・フェーン現象（中2）
+  pressure-wind/            気圧と風・高気圧と低気圧（中2）
+  fronts/                   前線と天気の変化（中2）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

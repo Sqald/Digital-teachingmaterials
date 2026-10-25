@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>前線と天気の変化 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 3 / 1; background: #eef4fb; border-radius: 10px; overflow: hidden; }
+    .g { position: relative; width: 100%; height: 150px; }
+    .g canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 5.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .now { font-size: 1.1rem; line-height: 1.8; }
+    .now .icon { font-size: 2.4rem; }
+    table.values td { font-size: 0.8rem; min-width: 2.2em; }
+    table.values th { font-size: 0.8rem; font-style: normal; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>前線と天気の変化（温暖前線・寒冷前線の通過）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">西 ← 前線の断面（たては横より何百倍も大きくかいている）→ 東</div>
+      <div class="stage"><canvas id="plane" aria-label="前線の断面"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 時間を進める</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+        <button class="btn" type="button" id="revealBtn" hidden>記録を見せる</button>
+        <span id="predictTools" class="row">
+          <button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 気温の変化を予想する</button>
+          <button class="btn" id="clearPredictBtn" type="button">予想を消す</button>
+        </span>
+      </div>
+      <div class="label">町 🏠 の気温（℃）</div>
+      <div class="g stage" style="aspect-ratio:auto"><canvas id="tC" aria-label="気温の記録"></canvas></div>
+      <div class="label">気圧（hPa）</div>
+      <div class="g" style="height:110px"><canvas id="pC" aria-label="気圧の記録"></canvas></div>
+      <div class="table-wrap"><table class="values" id="tbl"></table></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="0" max="48" step="1" aria-label="時刻（時間）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">寒冷前線の速さ</span><input type="range" id="vcR" min="25" max="60" step="1" aria-label="寒冷前線の速さ（km/h）"><span class="val" id="vcV"></span></div>
+        <div class="readout now" id="now"></div>
+      </div>
+      <div class="panel">
+        <div class="label">しくみ</div>
+        <ul class="note">
+          <li>温暖前線：あたたかい空気が冷たい空気の上にゆるやかにはい上がる。広い範囲に乱層雲ができ、長い時間おだやかな雨。通過後は気温が上がり、南寄りの風になる。</li>
+          <li>寒冷前線：冷たい空気があたたかい空気の下にもぐりこみ、あたたかい空気を急に持ち上げる。積乱雲ができ、短い時間に強い雨・雷・突風。通過後は気温が急に下がり、北寄りの風になる。</li>
+          <li>寒冷前線は温暖前線より速く進み、追いつくと閉そく前線になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

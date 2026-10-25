@@ -6065,5 +6065,82 @@
         },
       ],
     },
+    {
+      id: 'cloud-formation',
+      title: '雲のでき方（フェーン現象）',
+      path: '/simulations/cloud-formation/',
+      tag: '中2 気象',
+      options: [
+        { key: 'temp', label: 'ふもとの気温（℃）', type: 'number', default: null },
+        { key: 'humidity', label: 'ふもとの湿度（％）', type: 'number', default: null },
+        { key: 'mountain', label: '山の高さ（m）', type: 'number', default: null },
+        { key: 'lock', label: '気温・湿度・山の高さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '雲ができる高さ・反対側の気温（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '雲ができる高さとフェーン現象',
+          steps: [
+            { title: '雲ができる高さ', message: '気温 25℃、湿度 70％ の空気が山をのぼる。何 m で雲ができ始める？',
+              values: { temp: 25, humidity: 70, mountain: 2000, lock: true, answer: 'hide' } },
+            { title: '山をこえると', message: '山をこえて反対側のふもとに下りた空気は何℃？',
+              values: { temp: 25, humidity: 70, mountain: 2000, lock: true, answer: 'hide' } },
+            { title: '条件を変える', message: '湿度や山の高さを変えて、雲のでき方と反対側の気温を調べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pressure-wind',
+      title: '気圧と風（高気圧・低気圧）',
+      path: '/simulations/pressure-wind/',
+      tag: '中2 気象',
+      options: [
+        { key: 'hemi', label: '半球', type: 'select', default: '', choices: [['', 'そのまま'], ['N', '北半球'], ['S', '南半球']] },
+        { key: 'level', label: '高さ', type: 'select', default: '', choices: [['', 'そのまま'], ['ground', '地上'], ['upper', '上空'], ['none', '自転なし']] },
+        { key: 'lock', label: '高気圧・低気圧を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '風の向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '高気圧・低気圧のまわりの風',
+          steps: [
+            { title: '予想', message: '高気圧と低気圧のまわりで、風はどの向きにふくかな？　矢印をかいて予想しよう。',
+              values: { hemi: 'N', level: 'ground', lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめる', message: '低気圧のまわりの風は、どちら回りにふきこんでいる？　等圧線の間かくと風の強さも見よう。',
+              values: { hemi: 'N', level: 'ground', answer: 'show' } },
+            { title: '自転の効果', message: '「自転なし」「上空」「南半球」にすると、風の向きはどう変わる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fronts',
+      title: '前線と天気の変化',
+      path: '/simulations/fronts/',
+      tag: '中2 気象',
+      options: [
+        { key: 'time', label: 'はじめの時刻（時間後、0〜48）', type: 'number', default: null },
+        { key: 'lock', label: '寒冷前線の速さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '気温・気圧・天気の記録（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '前線が通過すると天気はどう変わる？',
+          steps: [
+            { title: '予想', message: '温暖前線と寒冷前線が町を通過する。気温はどう変わるかな？　グラフに予想をかこう。',
+              values: { time: 0, answer: 'hide', predict: 'start' } },
+            { title: '温暖前線', message: '時間を進めて、温暖前線が通過する前後の天気・気温・風向を記録しよう。',
+              values: { time: 0, answer: 'show' } },
+            { title: '寒冷前線', message: '寒冷前線が通過するときは？　温暖前線とのちがいをまとめよう。',
+              values: { time: 24, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
