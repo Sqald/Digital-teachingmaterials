@@ -314,6 +314,9 @@ simulations/
   polar-coordinates/        極座標と極方程式（数C）
   complex-rotation/         複素数の積と回転（数C）
   matrix-transform/         行列と一次変換（数C 発展）
+  function-inverse/         逆関数と合成関数（数Ⅲ）
+  rational-function/        分数関数のグラフ（数Ⅲ）
+  irrational-function/      無理関数のグラフ（数Ⅲ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

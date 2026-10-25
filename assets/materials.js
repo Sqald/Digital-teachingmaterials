@@ -8071,5 +8071,74 @@
         },
       ],
     },
+    {
+      id: 'function-inverse',
+      title: '逆関数と合成関数',
+      path: '/simulations/function-inverse/',
+      tag: '数Ⅲ 関数',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['inv', '逆関数'], ['comp', '合成関数']] },
+        { key: 'f', label: 'f(x)', type: 'select', default: '', choices: [['', 'そのまま'], ['lin', '2x ＋ 1'], ['sq', 'x²（x ≧ 0）'], ['exp', '2ˣ'], ['cube', 'x³'], ['frac', '1/x'], ['sin', 'x − 1']] },
+        { key: 'g', label: 'g(x)', type: 'select', default: '', choices: [['', 'そのまま'], ['lin', '2x ＋ 1'], ['sq', 'x²（x ≧ 0）'], ['exp', '2ˣ'], ['cube', 'x³'], ['frac', '1/x'], ['sin', 'x − 1']] },
+        { key: 'lock', label: '関数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '逆関数・合成の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '逆関数と合成関数',
+          steps: [
+            { title: '逆関数', message: 'y ＝ 2ˣ の逆関数のグラフはどうなる？　y ＝ x について折り返そう。',
+              values: { mode: 'inv', f: 'exp', lock: true, answer: 'hide' } },
+            { title: '合成', message: 'f(x) ＝ 2x ＋ 1、g(x) ＝ x² のとき、g(f(x)) と f(g(x)) は同じ？',
+              values: { mode: 'comp', f: 'lin', g: 'sq', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'rational-function',
+      title: '分数関数のグラフ',
+      path: '/simulations/rational-function/',
+      tag: '数Ⅲ 関数',
+      options: [
+        { key: 'mode', label: '式の形', type: 'select', default: '', choices: [['', 'そのまま'], ['std', 'k/(x − p) ＋ q'], ['gen', '(ax ＋ b)/(cx ＋ d)']] },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '漸近線（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '漸近線を見つけよう',
+          steps: [
+            { title: '平行移動', message: 'y ＝ 2/(x − 1) − 1 は y ＝ 2/x をどう動かしたもの？　漸近線は？',
+              values: { mode: 'std', lock: true, answer: 'hide' } },
+            { title: '式を直す', message: 'y ＝ (2x ＋ 1)/(x − 1) の漸近線を求めよう。',
+              values: { mode: 'gen', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'irrational-function',
+      title: '無理関数のグラフ',
+      path: '/simulations/irrational-function/',
+      tag: '数Ⅲ 関数',
+      options: [
+        { key: 'm', label: '直線の傾き m', type: 'number', default: null },
+        { key: 'n', label: '直線の切片 n', type: 'number', default: null },
+        { key: 'lock', label: '無理関数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '共有点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '共有点の個数',
+          steps: [
+            { title: '予想', message: 'y ＝ √(x ＋ 2) と y ＝ 0.5x ＋ 1 の共有点はいくつ？',
+              values: { m: 0.5, n: 1, lock: true, answer: 'hide' } },
+            { title: 'まぎれこむ解', message: '2 乗して解いた解は、全部が共有点？　n を動かして個数の変わり目を探そう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
