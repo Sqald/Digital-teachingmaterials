@@ -6459,5 +6459,89 @@
         },
       ],
     },
+    {
+      id: 'logic-conditions',
+      title: '命題と必要条件・十分条件',
+      path: '/simulations/logic-conditions/',
+      tag: '数Ⅰ 集合と命題',
+      options: [
+        { key: 'mode', label: '範囲の表し方', type: 'select', default: '', choices: [['', 'そのまま'], ['line', '数直線'], ['plane', '平面']] },
+        { key: 'p1', label: 'p の左はし a', type: 'number', default: null },
+        { key: 'p2', label: 'p の右はし b', type: 'number', default: null },
+        { key: 'q1', label: 'q の左はし c', type: 'number', default: null },
+        { key: 'q2', label: 'q の右はし d', type: 'number', default: null },
+        { key: 'lock', label: '範囲を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '真偽・必要十分（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '必要条件・十分条件を見分ける',
+          steps: [
+            { title: '判断する', message: 'p：1 ≦ x ≦ 3、q：0 ≦ x ≦ 5。p は q であるための何条件？',
+              values: { mode: 'line', p1: 1, p2: 3, q1: 0, q2: 5, lock: true, answer: 'hide' } },
+            { title: '反例', message: '範囲を動かして、「p ⇒ q」が偽になるときの反例を見つけよう。',
+              values: { mode: 'line', answer: 'show' } },
+            { title: '平面で', message: '円と正方形の範囲で、必要条件・十分条件になる r と s の関係は？',
+              values: { mode: 'plane', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'absolute-value',
+      title: '絶対値と方程式・不等式',
+      path: '/simulations/absolute-value/',
+      tag: '数Ⅰ 数と式',
+      options: [
+        { key: 'p', label: 'p', type: 'number', default: null },
+        { key: 'q', label: 'q', type: 'number', default: null },
+        { key: 'k', label: 'k', type: 'number', default: null },
+        { key: 'rel', label: '式の形', type: 'select', default: '', choices: [['', 'そのまま'], ['eq', '＝'], ['lt', '＜'], ['le', '≦'], ['gt', '＞'], ['ge', '≧']] },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '絶対値を距離と考える',
+          steps: [
+            { title: '方程式', message: '|x − 2| ＝ 3 を解こう。数直線で 2 からの距離が 3 の点は？',
+              values: { p: 1, q: -2, k: 3, rel: 'eq', lock: true, answer: 'hide' } },
+            { title: '不等式', message: '|x − 2| ＜ 3、|x − 2| ＞ 3 の解は？　グラフでも確かめよう。',
+              values: { p: 1, q: -2, k: 3, rel: 'lt', answer: 'hide' } },
+            { title: '係数がある', message: '|2x ＋ 1| ≦ 5 は？　p が負のときも確かめよう。',
+              values: { p: 2, q: 1, k: 5, rel: 'le', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'linear-inequality',
+      title: '一次不等式と連立不等式',
+      path: '/simulations/linear-inequality/',
+      tag: '数Ⅰ 数と式',
+      options: [
+        { key: 'mode', label: '問題の形', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '一次不等式'], ['sys', '連立不等式'], ['int', '整数解の個数']] },
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'c', label: 'c', type: 'number', default: null },
+        { key: 'd', label: 'd', type: 'number', default: null },
+        { key: 'count', label: '（整数解）ほしい個数', type: 'number', default: null },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '不等式を解こう',
+          steps: [
+            { title: '一次不等式', message: '−2x ＋ 3 ＜ x − 6 を解こう。負の数でわるとき、何に気をつける？',
+              values: { mode: 'one', a: -2, b: 3, c: 1, d: -6, lock: true, answer: 'hide' } },
+            { title: '連立', message: '2 つの不等式を同時にみたす範囲は？　数直線で重なる所を見よう。',
+              values: { mode: 'sys', answer: 'hide' } },
+            { title: '整数解', message: '2 ＜ x ＜ a の整数解がちょうど 3 個になる a の範囲は？　はしの値に注意しよう。',
+              values: { mode: 'int', count: 3, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

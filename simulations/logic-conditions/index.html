@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>命題と必要条件・十分条件 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 2.8em minmax(0, 1fr) 4.4em; }
+    .calc { line-height: 1.85; }
+    .big { font-size: 1.15rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>命題と必要条件・十分条件</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="範囲の表し方" id="modeSeg"><button type="button" data-m="line">数直線（x の範囲）</button><button type="button" data-m="plane">平面（点 (x, y) の範囲）</button></div>
+      <div class="stage"><canvas id="plane" aria-label="条件 p・q の範囲"></canvas></div>
+      <p class="stage-note">青：条件 p をみたす範囲 P、赤：条件 q をみたす範囲 Q。P が Q にすっぽり入っていれば「p ならば q」は真。はみ出した所の点が反例です。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="lineCtl">
+        <div class="label" style="color:#1f7ad1">p：a ≦ x ≦ b</div>
+        <div class="slider"><span class="name">a</span><input type="range" id="p1R" min="-6" max="6" step="0.5" aria-label="p の左はし"><span class="val" id="p1V"></span></div>
+        <div class="slider"><span class="name">b</span><input type="range" id="p2R" min="-6" max="6" step="0.5" aria-label="p の右はし"><span class="val" id="p2V"></span></div>
+        <div class="label" style="color:#d0402b">q：c ≦ x ≦ d</div>
+        <div class="slider"><span class="name">c</span><input type="range" id="q1R" min="-6" max="6" step="0.5" aria-label="q の左はし"><span class="val" id="q1V"></span></div>
+        <div class="slider"><span class="name">d</span><input type="range" id="q2R" min="-6" max="6" step="0.5" aria-label="q の右はし"><span class="val" id="q2V"></span></div>
+      </div>
+      <div class="panel" id="planeCtl">
+        <div class="label" style="color:#1f7ad1">p：x² ＋ y² ≦ r²</div>
+        <div class="slider"><span class="name">r</span><input type="range" id="rR" min="0.5" max="5" step="0.1" aria-label="円の半径"><span class="val" id="rV"></span></div>
+        <div class="label" style="color:#d0402b">q：|x| ≦ s かつ |y| ≦ s</div>
+        <div class="slider"><span class="name">s</span><input type="range" id="sR" min="0.5" max="5" step="0.1" aria-label="正方形の半分の長さ"><span class="val" id="sV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">ことば</div>
+        <ul class="note">
+          <li>「p ならば q」が真のとき、p は q であるための十分条件、q は p であるための必要条件。</li>
+          <li>P ⊂ Q（P が Q に含まれる）とき「p ⇒ q」は真。両方向とも真なら必要十分条件（P ＝ Q）。</li>
+          <li>偽を示すには、p をみたすのに q をみたさない例（反例）を 1 つあげればよい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

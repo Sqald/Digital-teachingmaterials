@@ -247,6 +247,9 @@ simulations/
   pascal-paths/             最短経路の数え方（数A）
   random-walk/              ランダムウォーク（数A）
   sets-venn/                集合とベン図（数Ⅰ）
+  logic-conditions/         命題と必要条件・十分条件（数Ⅰ）
+  absolute-value/           絶対値と方程式・不等式（数Ⅰ）
+  linear-inequality/        一次不等式と連立不等式（数Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

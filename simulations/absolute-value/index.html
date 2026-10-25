@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>絶対値と方程式・不等式 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    #lineC { width: 100%; height: 110px; display: block; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>絶対値と方程式・不等式</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">数直線：|x − a| は「x と a の距離」（点 x をドラッグ）</div>
+      <canvas id="lineC" aria-label="数直線上の距離"></canvas>
+      <div class="label">グラフ：y ＝ |px ＋ q| と y ＝ k</div>
+      <div class="stage"><canvas id="plane" aria-label="絶対値のグラフ"></canvas></div>
+      <div class="seg" role="group" aria-label="式の形" id="relSeg">
+        <button type="button" data-r="eq">＝</button><button type="button" data-r="lt">＜</button><button type="button" data-r="le">≦</button><button type="button" data-r="gt">＞</button><button type="button" data-r="ge">≧</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">p</span><input type="range" id="pR" min="-4" max="4" step="0.5" aria-label="p"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">q</span><input type="range" id="qR" min="-8" max="8" step="0.5" aria-label="q"><span class="val" id="qV"></span></div>
+        <div class="slider"><span class="name">k</span><input type="range" id="kR" min="-2" max="8" step="0.5" aria-label="k"><span class="val" id="kV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>|A| ＝ A（A ≧ 0）、−A（A ＜ 0）。|x − a| は数直線上の x と a の距離。</li>
+          <li>k ＞ 0 のとき、|A| ＝ k ⇔ A ＝ ±k、|A| ＜ k ⇔ −k ＜ A ＜ k、|A| ＞ k ⇔ A ＜ −k または A ＞ k。</li>
+          <li>グラフでは、y ＝ |px ＋ q| が直線 y ＝ k より下（上）にある x の範囲が解。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

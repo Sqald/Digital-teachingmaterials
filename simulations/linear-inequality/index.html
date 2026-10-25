@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一次不等式と連立不等式 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    #cntC { width: 100%; height: 200px; display: block; }
+    .side .slider { grid-template-columns: 2.6em minmax(0, 1fr) 4.4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>一次不等式と連立不等式</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="問題の形" id="modeSeg"><button type="button" data-m="one">一次不等式</button><button type="button" data-m="sys">連立不等式</button><button type="button" data-m="int">整数解の個数</button></div>
+      <div class="stage"><canvas id="plane" aria-label="数直線上の解"></canvas></div>
+      <div id="cntWrap"><div class="label">a と整数解の個数（a を動かすと、個数が階段のように変わる）</div><canvas id="cntC" aria-label="a と整数解の個数のグラフ"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="oneCtl">
+        <div class="label" id="ineq1"></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="-5" max="5" step="0.5" aria-label="a"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">b</span><input type="range" id="bR" min="-10" max="10" step="0.5" aria-label="b"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">c</span><input type="range" id="cR" min="-5" max="5" step="0.5" aria-label="c"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">d</span><input type="range" id="dR" min="-10" max="10" step="0.5" aria-label="d"><span class="val" id="dV"></span></div>
+        <div class="slider" id="eRow"><span class="name">e</span><input type="range" id="eR" min="-10" max="10" step="0.5" aria-label="2 つめの不等式の右辺"><span class="val" id="eV"></span></div>
+      </div>
+      <div class="panel" id="intCtl">
+        <div class="label" id="ineq3"></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="iaR" min="1" max="10" step="0.1" aria-label="a"><span class="val" id="iaV"></span></div>
+        <div class="slider"><span class="name">個数</span><input type="range" id="kR" min="1" max="6" step="1" data-int aria-label="ほしい整数解の個数"><span class="val" id="kV"></span></div>
+        <label class="check"><input type="checkbox" id="eqChk"> x ≦ a（等号をふくむ）</label>
+      </div>
+      <div class="panel"><div class="readout calc" id="calc"></div></div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
