@@ -8140,5 +8140,71 @@
         },
       ],
     },
+    {
+      id: 'infinite-series',
+      title: '無限級数（図で考える）',
+      path: '/simulations/infinite-series/',
+      tag: '数Ⅲ 極限',
+      options: [
+        { key: 'a', label: '初項 a', type: 'number', default: null },
+        { key: 'r', label: '公比 r', type: 'number', default: null },
+        { key: 'lock', label: 'a・r を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '和・収束（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '無限にたすと？',
+          steps: [
+            { title: '正方形', message: '1/2 ＋ 1/4 ＋ 1/8 ＋ … はいくつになる？　正方形をぬっていこう。',
+              values: { a: 0.5, r: 0.5, lock: true, answer: 'hide' } },
+            { title: '収束の条件', message: 'r を変えて、収束するときと発散するときを調べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'napier-e',
+      title: '自然対数の底 e',
+      path: '/simulations/napier-e/',
+      tag: '数Ⅲ 極限・微分',
+      options: [
+        { key: 'a', label: '底 a', type: 'number', default: null },
+        { key: 'answer', label: 'e・傾き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'e はどんな数？',
+          steps: [
+            { title: '複利', message: '(1 ＋ 1/n)ⁿ で n を大きくすると、どんな数に近づく？',
+              values: { answer: 'hide' } },
+            { title: '傾き 1', message: 'y ＝ aˣ の x ＝ 0 での傾きが 1 になる a を探そう。',
+              values: { a: 2, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'derivative-rules',
+      title: '積・合成関数の微分',
+      path: '/simulations/derivative-rules/',
+      tag: '数Ⅲ 微分',
+      options: [
+        { key: 'mode', label: '公式', type: 'select', default: '', choices: [['', 'そのまま'], ['prod', '積の微分'], ['chain', '合成関数の微分']] },
+        { key: 'lock', label: '公式を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '導関数の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '公式を図で',
+          steps: [
+            { title: '積', message: '長方形の面積 f(x)g(x) は、x が少しふえるとどれだけふえる？',
+              values: { mode: 'prod', answer: 'hide' } },
+            { title: '合成', message: '歯車の回る速さの比から、合成関数の微分を考えよう。',
+              values: { mode: 'chain', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

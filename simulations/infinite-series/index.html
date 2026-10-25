@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>無限級数 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #sq { width: 100%; aspect-ratio: 1 / 1; display: block; }
+    #gr { width: 100%; aspect-ratio: 4 / 3; display: block; }
+    .side .slider { grid-template-columns: 2.4em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>無限級数（図で考える）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">1 辺 1 の正方形を、半分・その半分…とぬる（r ＝ 1/2）</div><canvas id="sq" aria-label="正方形をぬる図"></canvas></div>
+        <div><div class="label">部分和 Sₙ（横：n）</div><canvas id="gr" aria-label="部分和のグラフ"></canvas></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">n</span><input type="range" id="nR" min="1" max="30" step="1" data-int aria-label="項の数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="0.25" max="3" step="0.25" data-snap="0.5,1" aria-label="初項"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">r</span><input type="range" id="rR" min="-1.2" max="1.2" step="0.05" data-snap="0.5,-0.5,0.1,1,-1" aria-label="公比"><span class="val" id="rV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>無限級数 a ＋ ar ＋ ar² ＋ … の値は、部分和 Sₙ の極限。</li>
+          <li>|r| ＜ 1 なら Sₙ ＝ a(1 − rⁿ)/(1 − r) → a/(1 − r) に収束。|r| ≧ 1 なら発散（a ≠ 0）。</li>
+          <li>1/2 ＋ 1/4 ＋ 1/8 ＋ … ＝ 1（正方形がぴったりうまる）。0.999… ＝ 9/10 ＋ 9/100 ＋ … ＝ 1。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

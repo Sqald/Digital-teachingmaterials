@@ -317,6 +317,9 @@ simulations/
   function-inverse/         逆関数と合成関数（数Ⅲ）
   rational-function/        分数関数のグラフ（数Ⅲ）
   irrational-function/      無理関数のグラフ（数Ⅲ）
+  infinite-series/          無限級数（数Ⅲ）
+  napier-e/                 自然対数の底 e（数Ⅲ）
+  derivative-rules/         積・合成関数の微分（数Ⅲ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

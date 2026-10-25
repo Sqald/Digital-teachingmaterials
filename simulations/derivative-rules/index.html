@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>積・合成関数の微分 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 2.6em minmax(0, 1fr) 4em; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>積・合成関数の微分（図で考える）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="公式" id="modeSeg"><button type="button" data-m="prod">積の微分（長方形の面積）</button><button type="button" data-m="chain">合成関数の微分（歯車）</button></div>
+      <div class="stage"><canvas id="plane" aria-label="図"></canvas></div>
+      <div class="row" id="playRow"><button class="btn primary" type="button" id="playBtn">▶ 回す</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">x</span><input type="range" id="xR" min="0.2" max="2.5" step="0.05" aria-label="x"><span class="val" id="xV"></span></div>
+        <div class="slider" id="hRow"><span class="name">Δx</span><input type="range" id="hR" min="0.01" max="0.8" step="0.01" aria-label="x の増え方"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>積：たて f(x)、横 g(x) の長方形の面積 f g。x が Δx ふえると、面積は f Δg ＋ g Δf ＋ Δf Δg ふえる。Δx → 0 で (fg)′ ＝ f′g ＋ fg′。</li>
+          <li>合成：y ＝ f(u)、u ＝ g(x)。x の歯車が 1 回すと u は g′ 倍、u が回ると y は f′ 倍 → dy/dx ＝ f′(u) g′(x)。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
