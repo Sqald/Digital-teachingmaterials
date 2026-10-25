@@ -7207,5 +7207,79 @@
         },
       ],
     },
+    {
+      id: 'factor-theorem',
+      title: '因数定理と高次方程式',
+      path: '/simulations/factor-theorem/',
+      tag: '数Ⅱ 高次方程式',
+      options: [
+        { key: 'preset', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['0', 'x³ − 6x² ＋ 11x − 6'], ['1', '2x³ − 3x² − 3x ＋ 2'], ['2', 'x³ − 1'], ['3', 'x³ ＋ x² − 2']] },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '因数分解と解（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '3 次方程式を解こう',
+          steps: [
+            { title: '候補を調べる', message: 'x³ − 6x² ＋ 11x − 6 ＝ 0。P(a) ＝ 0 になる a を候補から探そう。',
+              values: { preset: '0', lock: true, answer: 'hide' } },
+            { title: '分数の候補', message: '2x³ − 3x² − 3x ＋ 2 では、分数の候補も必要。どれが解？',
+              values: { preset: '1', lock: true, answer: 'hide' } },
+            { title: '虚数解', message: 'x³ − 1 ＝ 0 の残りの解は？',
+              values: { preset: '2', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'am-gm',
+      title: '相加平均と相乗平均の関係',
+      path: '/simulations/am-gm/',
+      tag: '数Ⅱ 式と証明',
+      options: [
+        { key: 'mode', label: '図', type: 'select', default: '', choices: [['', 'そのまま'], ['semi', '半円の図'], ['rect', '長方形と正方形'], ['graph', 'x ＋ 1/x の最小']] },
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'b', label: 'b', type: 'number', default: null },
+        { key: 'lock', label: 'a・b を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '相乗平均・最小値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '(a＋b)/2 ≧ √ab',
+          steps: [
+            { title: '半円', message: '半径と、分点の真上の高さをくらべよう。どちらが長い？　等しくなるのは？',
+              values: { mode: 'semi', a: 6, b: 2, answer: 'hide' } },
+            { title: '長方形', message: '同じ面積の長方形と正方形、まわりの長さはどちらが短い？',
+              values: { mode: 'rect', answer: 'hide' } },
+            { title: '最小値', message: 'x ＞ 0 のとき、x ＋ 1/x の最小値は？',
+              values: { mode: 'graph', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'line-equations',
+      title: '直線の方程式と2直線の関係',
+      path: '/simulations/line-equations/',
+      tag: '数Ⅱ 図形と方程式',
+      options: [
+        { key: 'mode', label: '問題', type: 'select', default: '', choices: [['', 'そのまま'], ['two', '2 点を通る直線'], ['pp', '平行・垂直な直線'], ['dist', '点と直線の距離']] },
+        { key: 'lock', label: 'A・B を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '式・距離（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '直線の方程式',
+          steps: [
+            { title: '2 点を通る', message: 'A(−3, −1)、B(3, 2) を通る直線の方程式は？',
+              values: { mode: 'two', lock: true, answer: 'hide' } },
+            { title: '平行・垂直', message: '点 C を通り、AB に平行な直線と垂直な直線は？',
+              values: { mode: 'pp', answer: 'hide' } },
+            { title: '距離', message: '点 C と直線 AB の距離を公式で求めよう。',
+              values: { mode: 'dist', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

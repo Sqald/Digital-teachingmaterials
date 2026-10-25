@@ -277,6 +277,9 @@ simulations/
   binomial-theorem/         二項定理と係数（数Ⅱ）
   polynomial-division/      整式の割り算と剰余の定理（数Ⅱ）
   complex-roots/            複素数と二次方程式の解（数Ⅱ）
+  factor-theorem/           因数定理と高次方程式（数Ⅱ）
+  am-gm/                    相加平均と相乗平均の関係（数Ⅱ）
+  line-equations/           直線の方程式と2直線の関係（数Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

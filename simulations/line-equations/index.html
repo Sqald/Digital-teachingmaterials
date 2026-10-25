@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>直線の方程式と2直線の関係 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>直線の方程式と2直線の関係</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="問題" id="modeSeg"><button type="button" data-m="two">2 点を通る直線</button><button type="button" data-m="pp">平行・垂直な直線</button><button type="button" data-m="dist">点と直線の距離</button></div>
+      <div class="stage"><canvas id="plane" aria-label="直線"></canvas></div>
+      <p class="stage-note">点はドラッグできます（格子点でピタッと止まる）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel"><div class="readout calc" id="calc"></div></div>
+      <div class="panel">
+        <div class="label">公式</div>
+        <ul class="note">
+          <li>2 点 (x₁, y₁)、(x₂, y₂) を通る直線：y − y₁ ＝ (y₂ − y₁)/(x₂ − x₁) · (x − x₁)。</li>
+          <li>傾き m₁・m₂ の 2 直線は　平行 ⇔ m₁ ＝ m₂、垂直 ⇔ m₁m₂ ＝ −1。</li>
+          <li>点 (x₀, y₀) と直線 ax ＋ by ＋ c ＝ 0 の距離 ＝ |ax₀ ＋ by₀ ＋ c| ÷ √(a² ＋ b²)。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/geom.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
