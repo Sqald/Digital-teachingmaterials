@@ -104,6 +104,59 @@
       color: var(--ink-soft);
     }
 
+    /* さがす・しぼりこむ（assets/catalog.js） */
+    .finder {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      background: rgba(245, 243, 238, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    .finder-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+    .finder-row + .finder-row { margin-top: 8px; }
+    .finder input[type="search"] {
+      flex: 1 1 280px;
+      font: inherit;
+      font-size: 1rem;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      color: var(--ink);
+    }
+    .finder input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .finder select {
+      font: inherit;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--ink);
+      max-width: 100%;
+    }
+    .finder .group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .finder .group-label { font-size: 0.8rem; color: var(--ink-soft); margin-right: 2px; }
+    .chip {
+      padding: 4px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .finder-count { font-size: 0.85rem; color: var(--ink-soft); }
+    .finder-clear { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: 0.85rem; cursor: pointer; color: var(--ink-soft); }
+    .finder-empty { padding: 40px 0; text-align: center; color: var(--ink-soft); }
+    @media (max-width: 600px) {
+      .finder { position: static; padding: 10px 16px; }
+      .hero, .section { padding-left: 16px; padding-right: 16px; }
+    }
+
     footer {
       text-align: center;
       color: var(--ink-soft);
@@ -121,7 +174,21 @@
     </div>
   </header>
 
+  <div class="finder" id="finder" role="search" hidden>
+    <div class="finder-row">
+      <input type="search" id="finderQ" placeholder="教材をさがす（例：二次関数、てこ、屈折、中2 電流）" aria-label="教材をさがす" autocomplete="off">
+      <span class="finder-count" id="finderCount"></span>
+      <button type="button" class="finder-clear" id="finderClear" hidden>条件をクリア</button>
+    </div>
+    <div class="finder-row">
+      <div class="group"><span class="group-label">教科</span><span class="group" id="kindChips"></span></div>
+      <div class="group"><span class="group-label">学年</span><span class="group" id="gradeChips"></span></div>
+      <select id="secSel" aria-label="分野"></select>
+    </div>
+  </div>
+
   <main class="section">
+    <p class="finder-empty" id="finderEmpty" hidden>見つかりませんでした。ことばを変えるか、条件をクリアしてください。</p>
     <h2>計算ツール（どの学年でも）</h2>
     <div class="cards">
       <a class="card" href="simulations/graph-plotter/">
@@ -4270,6 +4337,7 @@
     </div>
   </main>
 
+  <script src="assets/catalog.js"></script>
   <footer>Digital Teaching Materials ・ <a href="teacher/">先生用 授業パネル</a> ・ <a href="board/">板書計画</a></footer>
 </body>
 </html>
