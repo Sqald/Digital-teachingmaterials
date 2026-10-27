@@ -10222,5 +10222,87 @@
         },
       ],
     },
+    {
+      id: 'partial-pressure',
+      title: '分圧の法則と混合気体',
+      path: '/simulations/partial-pressure/',
+      tag: '化学 気体',
+      options: [
+        { key: 'a', label: 'N₂（mol）', type: 'number', default: null },
+        { key: 'b', label: 'O₂（mol）', type: 'number', default: null },
+        { key: 'c', label: 'Ar（mol）', type: 'number', default: null },
+        { key: 'V', label: '体積（L）', type: 'number', default: null },
+        { key: 'T', label: '温度（K）', type: 'number', default: null },
+        { key: 'lock', label: '物質量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '全圧・分圧（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '全圧は分圧の和',
+          steps: [
+            { title: '2 種類', message: 'N₂ 1.0 mol と O₂ 0.50 mol を 22.4 L、273 K の容器に入れた。全圧と分圧は？',
+              values: { a: 1, b: 0.5, c: 0, V: 22.4, T: 273, lock: true, answer: 'hide' } },
+            { title: 'モル分率', message: '分圧 ＝ 全圧 × モル分率 になっている？',
+              values: { answer: 'show' } },
+            { title: '空気', message: '空気 1 mol を同じ容器に入れると、酸素の分圧は？',
+              values: { a: 0.78, b: 0.21, c: 0.01, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'real-gas',
+      title: '理想気体と実在気体',
+      path: '/simulations/real-gas/',
+      tag: '化学 気体',
+      options: [
+        { key: 'gases', label: '気体（h2,he,n2,ch4,co2,nh3 をカンマで）', type: 'text', default: '' },
+        { key: 'T', label: '温度（K）', type: 'number', default: null },
+        { key: 'parts', label: '分子間力だけ・大きさだけの線を見せる', type: 'bool' },
+        { key: 'lock', label: '気体を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・Z の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '実在気体のずれ',
+          steps: [
+            { title: '予想', message: '圧力を大きくすると、CO₂ の pV/nRT はどう変わる？　グラフを予想しよう。',
+              values: { gases: 'co2', T: 300, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '2 つの原因', message: 'Z が 1 より小さくなるのは何のため？　大きくなるのは？',
+              values: { parts: true, answer: 'show', predict: 'on' } },
+            { title: 'くらべる', message: 'H₂・N₂・CO₂ をくらべよう。温度を上げると？',
+              values: { gases: 'h2,n2,co2', parts: false, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'colligative',
+      title: '沸点上昇・凝固点降下',
+      path: '/simulations/colligative/',
+      tag: '化学 溶液',
+      options: [
+        { key: 'solvent', label: '溶媒', type: 'select', default: '', choices: [['', 'そのまま'], ['water', '水'], ['benz', 'ベンゼン']] },
+        { key: 'solute', label: '溶質', type: 'select', default: '', choices: [['', 'そのまま'], ['glc', 'グルコース'], ['suc', 'スクロース'], ['nacl', 'NaCl'], ['cacl2', 'CaCl₂'], ['naph', 'ナフタレン']] },
+        { key: 'g', label: '溶質の質量（g）', type: 'number', default: null },
+        { key: 'w', label: '溶媒の質量（g）', type: 'number', default: null },
+        { key: 'lock', label: '溶媒と溶質を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '沸点・凝固点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '溶かすと沸点・凝固点が変わる',
+          steps: [
+            { title: 'グルコース', message: 'グルコース 18 g を水 1 kg にとかした。沸点と凝固点は？',
+              values: { solvent: 'water', solute: 'glc', g: 18, w: 1000, lock: true, answer: 'hide' } },
+            { title: '電解質', message: '同じ物質量の NaCl（5.85 g）ならどうなる？',
+              values: { solute: 'nacl', g: 5.85, answer: 'hide' } },
+            { title: '冷却曲線', message: '溶液の凝固点を冷却曲線から読みとるには？',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

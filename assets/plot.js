@@ -231,7 +231,7 @@
       for (let i = 0; i <= n; i++) {
         const x = from + ((to - from) * i) / n;
         const y = f(x);
-        if (!Number.isFinite(y) || Math.abs(y) > big || (prev !== null && Math.abs(y - prev) > big / 2)) {
+        if (!Number.isFinite(y) || y > r.ymax + big || y < r.ymin - big || (prev !== null && Math.abs(y - prev) > big / 2)) {
           pen = false;
           prev = Number.isFinite(y) ? y : null;
           continue;

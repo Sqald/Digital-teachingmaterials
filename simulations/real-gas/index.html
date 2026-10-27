@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>理想気体と実在気体 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.4 / 1; }
+    .side .slider { grid-template-columns: 4.4em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .checks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>理想気体と実在気体</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="checks" id="gasChecks"></div>
+      <div class="label">圧力 p と Z ＝ pV/(nRT)（理想気体なら いつも 1）</div>
+      <div class="stage"><canvas id="plane" aria-label="Z と圧力のグラフ"></canvas></div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span>
+        <label class="check"><input type="checkbox" id="partChk"> 分子間力だけ・分子の大きさだけの線も（えらんだ 1 つ目の気体）</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">温度 T</span><input type="range" id="tR" min="200" max="1000" step="1" data-snap="273,300,500" aria-label="温度（K）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">圧力 p</span><input type="range" id="pR" min="1" max="800" step="1" data-snap="100,200,400" aria-label="圧力（×10⁵ Pa）"><span class="val" id="pV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>理想気体：分子の大きさがなく、分子間力もない気体。pV ＝ nRT がいつも成り立つ。</li>
+          <li>分子間力があると、分子が引きあって圧力が小さくなる → Z ＜ 1。分子の大きさがあると、動ける空間がへる → Z ＞ 1。</li>
+          <li>高温・低圧ほど理想気体に近づく。分子間力が大きい気体（CO₂・NH₃）ほどずれが大きい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

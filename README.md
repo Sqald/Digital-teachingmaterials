@@ -403,6 +403,9 @@ simulations/
   oxidation-number/         酸化数と酸化還元（化学基礎）
   redox-titration/          酸化還元滴定（過マンガン酸カリウム）（化学基礎）
   ionization-series/        金属のイオン化傾向（化学基礎）
+  partial-pressure/         分圧の法則と混合気体（化学）
+  real-gas/                 理想気体と実在気体（化学）
+  colligative/              沸点上昇・凝固点降下（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
