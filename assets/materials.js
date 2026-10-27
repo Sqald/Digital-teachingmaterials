@@ -11531,5 +11531,82 @@
         },
       ],
     },
+    {
+      id: 'cellular-respiration',
+      title: '呼吸と ATP',
+      path: '/simulations/cellular-respiration/',
+      tag: '生物 代謝',
+      options: [
+        { key: 'oxygen', label: '酸素', type: 'select', default: '', choices: [['', 'そのまま'], ['yes', 'ある（呼吸）'], ['alc', 'ない（アルコール発酵）'], ['lac', 'ない（乳酸発酵）']] },
+        { key: 'stage', label: 'はじめの段階（0〜3）', type: 'number', default: null },
+        { key: 'lock', label: '酸素を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ATP の数・量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ATP はどこでいくつ？',
+          steps: [
+            { title: '呼吸', message: '解糖系・クエン酸回路・電子伝達系で、ATP はそれぞれいくつできる？',
+              values: { oxygen: 'yes', stage: 0, answer: 'hide' } },
+            { title: '発酵', message: '酸素がないと、ATP はいくつ？',
+              values: { oxygen: 'alc', stage: 0 } },
+            { title: '計算', message: 'グルコース 180 g の呼吸で、O₂ は何 g 使う？',
+              values: { oxygen: 'yes', stage: 3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'carbon-cycle',
+      title: '炭素の循環と地球温暖化',
+      path: '/simulations/carbon-cycle/',
+      tag: '生物基礎 生態系',
+      options: [
+        { key: 'fossil', label: '2025 年からの燃焼（今の何倍）', type: 'number', default: null },
+        { key: 'deforest', label: '森林伐採（今の何倍）', type: 'number', default: null },
+        { key: 'year', label: '年', type: 'number', default: null },
+        { key: 'answer', label: 'これからの CO₂・気温（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'これからの CO₂',
+          steps: [
+            { title: 'これまで', message: '1850 年から今まで、CO₂ 濃度はどう変わった？　なぜ？',
+              values: { year: 2025, answer: 'show' } },
+            { title: '予想', message: '今と同じだけ燃やし続けると、2100 年にはどうなる？　グラフを予想しよう。',
+              values: { fossil: 1, year: 2100, answer: 'hide', predict: 'start' } },
+            { title: '減らすと', message: '燃焼を半分・0 にすると？',
+              values: { fossil: 0.5, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pcr',
+      title: 'PCR 法と DNA の増幅',
+      path: '/simulations/pcr/',
+      tag: '生物 遺伝子を扱う技術',
+      options: [
+        { key: 'n', label: 'サイクル数', type: 'number', default: null },
+        { key: 'd0', label: 'はじめの DNA の数', type: 'number', default: null },
+        { key: 'e', label: '効率（0.5〜1）', type: 'number', default: null },
+        { key: 'answer', label: 'グラフの先・計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '倍、倍、倍…',
+          steps: [
+            { title: '1 サイクル', message: '1 サイクルで、温度はどう変わり、DNA はどうなる？',
+              values: { n: 0, d0: 1, answer: 'show' } },
+            { title: '予想', message: '30 サイクルで DNA は何倍になる？　グラフを予想しよう。',
+              values: { answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '40 サイクルまで進めると？　頭打ちになるのはなぜ？',
+              values: { n: 40, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

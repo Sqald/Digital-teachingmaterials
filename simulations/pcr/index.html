@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCR 法と DNA の増幅 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 1.1 / 1; display: block; border-radius: 10px; background: #f7f8fa; }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>PCR 法と DNA の増幅</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><canvas id="scene" aria-label="1 サイクルのようす"></canvas></div>
+        <div><div class="label">サイクル数と DNA の量（たて軸は 10 倍ずつの目もり）</div><div class="stage"><canvas id="plane" aria-label="DNA の量のグラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 1 サイクル進める</button><button class="btn" type="button" id="resetBtn">はじめから</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">サイクル数</span><input type="range" id="nR" min="0" max="40" step="1" data-int aria-label="サイクル数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">はじめの数</span><input type="range" id="d0R" min="1" max="1000" step="1" data-snap="1,10,100" aria-label="はじめの DNA の数"><span class="val" id="d0V"></span></div>
+        <div class="slider"><span class="name">効率</span><input type="range" id="eR" min="0.5" max="1" step="0.01" data-snap="0.9,1" aria-label="1 サイクルで複製される割合"><span class="val" id="eV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>PCR 法：DNA の決まった部分を、くり返し複製して大量にふやす方法。</li>
+          <li>1 サイクル：① 95℃ で 2 本鎖をはなす → ② 55℃ ぐらいでプライマーを結合 → ③ 72℃ で DNA ポリメラーゼ（熱に強い）が新しい鎖をつくる。</li>
+          <li>1 サイクルで最大 2 倍。n サイクルで 2ⁿ 倍（30 回で約 10 億倍）。材料が減ると頭打ちになる。感染症の検査や DNA 鑑定に使われる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

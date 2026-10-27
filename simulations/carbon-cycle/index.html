@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>炭素の循環と地球温暖化 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 1.1 / 1; display: block; border-radius: 10px; background: #eef5fb; }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .side .slider { grid-template-columns: 6.2em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>炭素の循環と地球温暖化</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><canvas id="scene" aria-label="炭素の流れ"></canvas></div>
+        <div><div class="label">年と大気中の CO₂ 濃度（ppm）</div><div class="stage"><canvas id="plane" aria-label="CO₂ 濃度のグラフ"></canvas></div></div>
+      </div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">2025 年からの化石燃料の燃焼</span><input type="range" id="fR" min="0" max="2" step="0.01" data-snap="0,0.5,1" aria-label="2025 年からの燃焼量（今の何倍）"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">森林の伐採</span><input type="range" id="dR" min="0" max="2" step="0.01" data-snap="1" aria-label="森林伐採（今の何倍）"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">年</span><input type="range" id="yR" min="1850" max="2100" step="1" data-snap="1950,2000,2025,2050" aria-label="年"><span class="val" id="yV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>炭素は CO₂ として大気・植物・動物・土・海の間をめぐる。光合成で大気からとりこまれ、呼吸・分解で大気へもどる。</li>
+          <li>化石燃料の燃焼や森林の伐採で大気へ出る CO₂ がふえ、海や陸が吸収しきれない分がたまっていく。</li>
+          <li>CO₂ などの温室効果ガスがふえると、地球の平均気温が上がる（地球温暖化）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

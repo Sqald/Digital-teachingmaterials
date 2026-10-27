@@ -454,6 +454,9 @@ simulations/
   linkage/                  連鎖と組換え（生物）
   action-potential/         神経の興奮（活動電位）（生物）
   photosynthesis-rate/      光合成速度と光の強さ（生物）
+  cellular-respiration/     呼吸と ATP（生物）
+  carbon-cycle/             炭素の循環と地球温暖化（生物基礎）
+  pcr/                      PCR 法と DNA の増幅（生物）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
