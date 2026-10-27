@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自然選択と適応 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 1.1 / 1; display: block; border-radius: 10px; }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>自然選択と適応</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>木の幹：</span><div class="seg" role="group" aria-label="環境" id="envSeg"><button type="button" data-e="clean">白っぽい（地衣類が多い）</button><button type="button" data-e="soot">黒っぽい（すすでよごれた）</button></div></div>
+      <div class="two">
+        <div><canvas id="scene" aria-label="木の幹のガ"></canvas></div>
+        <div><div class="label">世代と、暗色型の遺伝子 D の頻度</div><div class="stage"><canvas id="plane" aria-label="グラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 世代を進める</button><button class="btn" type="button" id="resetBtn">はじめから</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">明色型の生存率</span><input type="range" id="sLR" min="0.1" max="1" step="0.01" aria-label="明色型が鳥に食べられずに生き残る割合"><span class="val" id="sLV"></span></div>
+        <div class="slider"><span class="name">暗色型の生存率</span><input type="range" id="sDR" min="0.1" max="1" step="0.01" aria-label="暗色型が鳥に食べられずに生き残る割合"><span class="val" id="sDV"></span></div>
+        <div class="slider"><span class="name">はじめの D の頻度</span><input type="range" id="p0R" min="0.001" max="0.99" step="0.001" data-snap="0.01,0.5" aria-label="はじめの暗色型遺伝子の頻度"><span class="val" id="p0V"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>オオシモフリエダシャクには明色型と暗色型がいる（暗色型の遺伝子 D が顕性）。</li>
+          <li>工業化で幹がすすで黒くなると、目立つ明色型が鳥に多く食べられ、暗色型の割合がふえた（工業暗化）。</li>
+          <li>生存や繁殖に有利な形質をもつ個体の子が多く残り、遺伝子頻度が変わっていくことを自然選択という。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

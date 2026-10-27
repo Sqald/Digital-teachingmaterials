@@ -11373,5 +11373,81 @@
         },
       ],
     },
+    {
+      id: 'hardy-weinberg',
+      title: '遺伝子頻度（ハーディ・ワインベルグ）',
+      path: '/simulations/hardy-weinberg/',
+      tag: '生物 進化',
+      options: [
+        { key: 'p', label: 'A の頻度 p', type: 'number', default: null },
+        { key: 'aa', label: 'aa の割合（ここから p を決める）', type: 'number', default: null },
+        { key: 'lock', label: '頻度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '遺伝子型の割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '遺伝子頻度から遺伝子型の割合',
+          steps: [
+            { title: '計算', message: 'A の頻度が 0.7 のとき、AA・Aa・aa の割合は？',
+              values: { p: 0.7, answer: 'hide' } },
+            { title: '世代をこえて', message: '次の世代に進めても、遺伝子頻度は変わる？',
+              values: { answer: 'show' } },
+            { title: '保因者の割合', message: 'aa が 1 万人に 1 人のとき、Aa（保因者）は何人に 1 人？',
+              values: { aa: 0.0001, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'natural-selection',
+      title: '自然選択と適応',
+      path: '/simulations/natural-selection/',
+      tag: '生物 進化',
+      options: [
+        { key: 'env', label: '木の幹', type: 'select', default: '', choices: [['', 'そのまま'], ['clean', '白っぽい'], ['soot', '黒っぽい']] },
+        { key: 'p0', label: 'はじめの D の頻度', type: 'number', default: null },
+        { key: 'lock', label: '環境と生存率を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・頻度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '工業暗化',
+          steps: [
+            { title: '予想', message: '幹が黒っぽくなると、暗色型の遺伝子の頻度はどう変わる？　グラフを予想しよう。',
+              values: { env: 'soot', p0: 0.01, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '世代を進めて確かめよう。なぜそうなる？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '空気がきれいになると', message: '幹が白っぽくもどると？',
+              values: { env: 'clean', p0: 0.9 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'genetic-drift',
+      title: '遺伝的浮動とびん首効果',
+      path: '/simulations/genetic-drift/',
+      tag: '生物 進化',
+      options: [
+        { key: 'N', label: '集団の大きさ', type: 'number', default: null },
+        { key: 'bottleneck', label: 'びん首（30〜35 世代目）', type: 'bool' },
+        { key: 'answer', label: 'グラフ・固定した数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '小さい集団ほどゆらぐ',
+          steps: [
+            { title: '予想', message: '選択がなくても、遺伝子頻度は変わる？　個体数 10 の集団で予想しよう。',
+              values: { N: 10, bottleneck: false, answer: 'hide', predict: 'start' } },
+            { title: '大きさをくらべる', message: '個体数 500 ではどうなる？',
+              values: { N: 500, answer: 'show', predict: 'on' } },
+            { title: 'びん首効果', message: '途中で個体数が 5 に減ると？',
+              values: { bottleneck: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();

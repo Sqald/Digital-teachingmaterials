@@ -448,6 +448,9 @@ simulations/
   predator-prey/            捕食者と被食者の数の変動（生物）
   population-growth/        個体群の成長（ロジスティック曲線）（生物）
   mark-recapture/           標識再捕法と区画法（生物）
+  hardy-weinberg/           遺伝子頻度（ハーディ・ワインベルグ）（生物）
+  natural-selection/        自然選択と適応（生物）
+  genetic-drift/            遺伝的浮動とびん首効果（生物）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
