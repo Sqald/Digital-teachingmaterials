@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>平衡定数の計算 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .tbl { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 6px; }
+    .tbl td, .tbl th { border: 1px solid var(--line); padding: 3px 6px; text-align: right; }
+    .tbl th { background: #f3f5f7; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>平衡定数の計算</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>反応：</span><select id="rxSel"></select></div>
+      <div class="stage"><canvas id="plane" aria-label="はじめと平衡の物質量"></canvas></div>
+      <div id="tbl"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="n0Name"></span><input type="range" id="n0R" min="0" max="3" step="0.01" data-snap="0.5,1,2" aria-label="はじめの物質量 1（mol）"><span class="val" id="n0V"></span></div>
+        <div class="slider"><span class="name" id="n1Name"></span><input type="range" id="n1R" min="0" max="3" step="0.01" data-snap="0.5,1,2" aria-label="はじめの物質量 2（mol）"><span class="val" id="n1V"></span></div>
+        <div class="slider"><span class="name" id="n2Name"></span><input type="range" id="n2R" min="0" max="3" step="0.01" data-snap="0.5,1,2" aria-label="はじめの物質量 3（mol）"><span class="val" id="n2V"></span></div>
+        <div class="slider" id="n3Row"><span class="name" id="n3Name"></span><input type="range" id="n3R" min="0" max="3" step="0.01" data-snap="0.5,1,2" aria-label="はじめの物質量 4（mol）"><span class="val" id="n3V"></span></div>
+        <div class="slider"><span class="name">体積 V</span><input type="range" id="vR" min="0.5" max="20" step="0.1" data-snap="1,10" aria-label="体積（L）"><span class="val" id="vV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>aA ＋ bB ⇄ cC ＋ dD の平衡定数 K ＝ [C]ᶜ[D]ᵈ ÷ ([A]ᵃ[B]ᵇ)。温度が同じなら、はじめの量によらず一定。</li>
+          <li>反応した量を x として「はじめ・変化・平衡」の表をつくり、K の式に入れて x を求める。</li>
+          <li>Q（今の濃度で計算した値）＜ K なら右へ、Q ＞ K なら左へ進んで平衡になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

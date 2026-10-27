@@ -409,6 +409,9 @@ simulations/
   osmosis/                  浸透圧（化学）
   colloid/                  コロイド溶液（化学）
   hess-law/                 ヘスの法則とエンタルピー（化学）
+  bond-energy/              結合エネルギーと反応エンタルピー（化学）
+  activation-energy/        活性化エネルギーと触媒（化学）
+  equilibrium-constant/     平衡定数の計算（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

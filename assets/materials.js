@@ -10382,5 +10382,84 @@
         },
       ],
     },
+    {
+      id: 'bond-energy',
+      title: '結合エネルギーと反応エンタルピー',
+      path: '/simulations/bond-energy/',
+      tag: '化学 熱化学',
+      options: [
+        { key: 'reaction', label: '反応（0〜3 の番号）', type: 'number', default: null },
+        { key: 'stage', label: '進み方（0 反応物・1 原子・2 生成物）', type: 'number', default: null },
+        { key: 'lock', label: '反応を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ΔH（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '切ってつくる',
+          steps: [
+            { title: '切る', message: 'H₂ と Cl₂ の結合を切ってばらばらの原子にするには、何 kJ 必要？',
+              values: { reaction: 0, stage: 1, lock: true, answer: 'hide' } },
+            { title: 'つくる', message: 'HCl の結合ができるとき、何 kJ 出る？　ΔH は？',
+              values: { stage: 2 } },
+            { title: 'メタンの燃焼', message: 'メタンの燃焼の ΔH を結合エネルギーから求めよう。',
+              values: { reaction: 2, stage: 2, answer: 'hide', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'activation-energy',
+      title: '活性化エネルギーと触媒',
+      path: '/simulations/activation-energy/',
+      tag: '化学 反応の速さ',
+      options: [
+        { key: 'T', label: '温度（K）', type: 'number', default: null },
+        { key: 'Ea', label: '活性化エネルギー（kJ/mol）', type: 'number', default: null },
+        { key: 'dH', label: 'ΔH（kJ/mol）', type: 'number', default: null },
+        { key: 'catalyst', label: '触媒を入れる', type: 'bool' },
+        { key: 'lock', label: 'Ea と ΔH を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '分布・割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '温度と触媒で速くなるわけ',
+          steps: [
+            { title: '予想', message: '温度を上げると、分子のエネルギーの分布はどう変わる？　予想してかこう。',
+              values: { T: 300, Ea: 75, catalyst: false, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '10 K 上げる', message: '10 K 上げると、反応できる分子の割合は何倍？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '触媒', message: '触媒を入れると、Ea と ΔH はどうなる？',
+              values: { catalyst: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'equilibrium-constant',
+      title: '平衡定数の計算',
+      path: '/simulations/equilibrium-constant/',
+      tag: '化学 化学平衡',
+      options: [
+        { key: 'reaction', label: '反応（0〜2 の番号）', type: 'number', default: null },
+        { key: 'amounts', label: 'はじめの物質量（カンマで、例：1,1,0）', type: 'text', default: '' },
+        { key: 'V', label: '体積（L）', type: 'number', default: null },
+        { key: 'lock', label: '反応を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '平衡の量・向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'はじめ・変化・平衡',
+          steps: [
+            { title: 'HI の生成', message: 'H₂ 1.0 mol と I₂ 1.0 mol を 10 L の容器に入れた。平衡のとき HI は何 mol？',
+              values: { reaction: 0, amounts: '1,1,0', V: 10, lock: true, answer: 'hide' } },
+            { title: '体積を変える', message: '体積を変えると平衡の量は変わる？（係数の和が両辺で同じ）',
+              values: { answer: 'show' } },
+            { title: '酢酸エチル', message: '酢酸 1 mol とエタノール 2 mol では、酢酸エチルは何 mol できる？',
+              values: { reaction: 1, amounts: '1,2,0,0', V: 1, answer: 'hide', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();
