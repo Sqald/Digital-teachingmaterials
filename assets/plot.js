@@ -126,13 +126,13 @@
       const { ctx, r } = this;
       const { xs, ys } = this.steps();
       ctx.lineWidth = 1;
-      for (let x = Math.ceil(r.xmin / xs) * xs; x <= r.xmax + 1e-9; x += xs) {
+      for (let x = Math.ceil(r.xmin / xs) * xs; x <= r.xmax + xs * 1e-6; x += xs) {
         const major = Math.abs(x / (xs * 5) - Math.round(x / (xs * 5))) < 1e-6;
         ctx.strokeStyle = major ? COLORS.gridMajor : COLORS.grid;
         const px = Math.round(this.X(x)) + 0.5;
         ctx.beginPath(); ctx.moveTo(px, this.Y(r.ymax)); ctx.lineTo(px, this.Y(r.ymin)); ctx.stroke();
       }
-      for (let y = Math.ceil(r.ymin / ys) * ys; y <= r.ymax + 1e-9; y += ys) {
+      for (let y = Math.ceil(r.ymin / ys) * ys; y <= r.ymax + ys * 1e-6; y += ys) {
         const major = Math.abs(y / (ys * 5) - Math.round(y / (ys * 5))) < 1e-6;
         ctx.strokeStyle = major ? COLORS.gridMajor : COLORS.grid;
         const py = Math.round(this.Y(y)) + 0.5;

@@ -9617,5 +9617,77 @@
         },
       ],
     },
+    {
+      id: 'em-wave',
+      title: '電磁波の種類と性質',
+      path: '/simulations/em-wave/',
+      tag: '物理 電磁波',
+      options: [
+        { key: 's', label: '波長（10 の何乗 m）', type: 'number', default: null },
+        { key: 'lock', label: '波長を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '種類・使われ方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '電磁波のなかま',
+          steps: [
+            { title: 'クイズ', message: '波長 1 mm〜10 cm の電磁波は何？　どんなことに使われている？',
+              values: { s: -2, answer: 'hide' } },
+            { title: '並べる', message: '波長を動かして、電磁波の種類を短い順に並べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'thomson-millikan',
+      title: '電子の比電荷と電気素量',
+      path: '/simulations/thomson-millikan/',
+      tag: '物理 電子と光',
+      options: [
+        { key: 'mode', label: '実験', type: 'select', default: '', choices: [['', 'そのまま'], ['thomson', 'トムソンの実験'], ['millikan', 'ミリカンの油滴の実験']] },
+        { key: 'reset', label: '記録を消して新しい油滴から', type: 'bool', default: false },
+        { key: 'lock', label: '実験を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '本当の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（測って求める）']] },
+      ],
+      samples: [
+        {
+          title: '電子をはかる',
+          steps: [
+            { title: 'トムソン', message: '電場と磁場を調節して、電子線をまっすぐ進ませよう。そのときの速さは？',
+              values: { mode: 'thomson', lock: true, answer: 'hide' } },
+            { title: '比電荷', message: '磁場を切って、スクリーンのずれから e/m を求めよう。',
+              values: {} },
+            { title: 'ミリカン', message: '油滴が止まる電圧をさがして電気量を記録しよう。どんなきまりがある？',
+              values: { mode: 'millikan', reset: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'bohr-model',
+      title: 'ボーアの原子模型と水素のスペクトル',
+      path: '/simulations/bohr-model/',
+      tag: '物理 原子',
+      options: [
+        { key: 'hi', label: 'はじめの軌道 n', type: 'number', default: null },
+        { key: 'lo', label: 'うつる先 n′', type: 'number', default: null },
+        { key: 'clear', label: 'スペクトルを消して始める', type: 'bool', default: false },
+        { key: 'answer', label: '波長・系列（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '水素の光の色',
+          steps: [
+            { title: '計算', message: 'n ＝ 3 から 2 へうつるとき出る光の波長は？　何色？',
+              values: { hi: 3, lo: 2, clear: true, answer: 'hide' } },
+            { title: 'バルマー系列', message: 'n′ ＝ 2 へうつる光を全部出そう。目に見えるのはいくつ？',
+              values: { answer: 'show' } },
+            { title: 'ほかの系列', message: 'n′ ＝ 1 や 3 へうつる光は、どこに出る？',
+              values: { lo: 1 } },
+          ],
+        },
+      ],
+    },
   ];
 })();
