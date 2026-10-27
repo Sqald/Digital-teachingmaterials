@@ -10304,5 +10304,83 @@
         },
       ],
     },
+    {
+      id: 'osmosis',
+      title: '浸透圧',
+      path: '/simulations/osmosis/',
+      tag: '化学 溶液',
+      options: [
+        { key: 'solute', label: '溶質', type: 'select', default: '', choices: [['', 'そのまま'], ['glc', 'スクロース'], ['nacl', 'NaCl']] },
+        { key: 'c', label: '濃度（mol/L）', type: 'number', default: null },
+        { key: 'T', label: '温度（K）', type: 'number', default: null },
+        { key: 'P', label: '右から押す圧力（kPa）', type: 'number', default: null },
+        { key: 'lock', label: '溶質を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '浸透圧・液面差・向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '水はどちらへ動く？',
+          steps: [
+            { title: '予想', message: '純水とスクロース水溶液を半透膜でしきった。どちらの液面が上がる？',
+              values: { solute: 'glc', c: 0.005, T: 300, P: 0, lock: true, answer: 'hide' } },
+            { title: '浸透圧', message: '液面差から浸透圧を求めよう。Π ＝ cRT と同じ？',
+              values: { answer: 'show' } },
+            { title: '逆浸透', message: '溶液側から浸透圧より大きい圧力をかけると？',
+              values: { P: 20, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'colloid',
+      title: 'コロイド溶液',
+      path: '/simulations/colloid/',
+      tag: '化学 溶液',
+      options: [
+        { key: 'mode', label: '現象', type: 'select', default: '', choices: [['', 'そのまま'], ['tyndall', 'チンダル現象'], ['brown', 'ブラウン運動'], ['ep', '電気泳動'], ['coag', '凝析・塩析']] },
+        { key: 'colloid', label: 'コロイド（凝析・塩析）', type: 'select', default: '', choices: [['', 'そのまま'], ['hydrophobic', '疎水コロイド'], ['hydrophilic', '親水コロイド']] },
+        { key: 'ion', label: '加える塩（凝析）', type: 'select', default: '', choices: [['', 'そのまま'], ['cl', 'NaCl'], ['so4', 'Na₂SO₄'], ['po4', 'Na₃PO₄']] },
+        { key: 'lock', label: '現象を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果・わけ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから「結果を見る」）']] },
+      ],
+      samples: [
+        {
+          title: 'コロイドの性質',
+          steps: [
+            { title: 'チンダル現象', message: '光の通り道が見えるのはどのビーカー？',
+              values: { mode: 'tyndall', answer: 'hide' } },
+            { title: '電気泳動', message: '水酸化鉄(Ⅲ) のコロイドはどちらの極へ動く？',
+              values: { mode: 'ep', answer: 'hide' } },
+            { title: '凝析', message: 'NaCl・Na₂SO₄・Na₃PO₄ のうち、少しの量で沈殿させられるのは？',
+              values: { mode: 'coag', colloid: 'hydrophobic', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hess-law',
+      title: 'ヘスの法則とエンタルピー',
+      path: '/simulations/hess-law/',
+      tag: '化学 熱化学',
+      options: [
+        { key: 'example', label: '反応（0〜3 の番号）', type: 'number', default: null },
+        { key: 'path', label: '通り道', type: 'select', default: '', choices: [['', 'そのまま'], ['a', '道 A'], ['b', '道 B'], ['both', '両方']] },
+        { key: 'lock', label: '反応と値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '求める ΔH（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '道すじによらない',
+          steps: [
+            { title: '2 つの道', message: '炭素を燃やして CO₂ にする。直接と、CO を通る道で、ΔH はどうなる？',
+              values: { example: 0, path: 'both', lock: true, answer: 'hide' } },
+            { title: 'メタンの生成', message: '燃焼エンタルピーから、メタンの生成エンタルピーを求めよう。',
+              values: { example: 2, answer: 'hide' } },
+            { title: '自由に', message: 'ΔH₁・ΔH₂ を変えても、ΔH ＝ ΔH₁ ＋ ΔH₂ はいつも成り立つ？',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

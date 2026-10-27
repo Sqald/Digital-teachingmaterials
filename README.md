@@ -406,6 +406,9 @@ simulations/
   partial-pressure/         分圧の法則と混合気体（化学）
   real-gas/                 理想気体と実在気体（化学）
   colligative/              沸点上昇・凝固点降下（化学）
+  osmosis/                  浸透圧（化学）
+  colloid/                  コロイド溶液（化学）
+  hess-law/                 ヘスの法則とエンタルピー（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コロイド溶液 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>コロイド溶液</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="現象" id="modeSeg"><button type="button" data-m="tyndall">チンダル現象</button><button type="button" data-m="brown">ブラウン運動</button><button type="button" data-m="ep">電気泳動</button><button type="button" data-m="coag">凝析・塩析</button></div>
+      <div class="stage"><canvas id="plane" aria-label="コロイドのようす"></canvas></div>
+      <div class="row" id="ctlRow"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="sRow"><span class="name" id="sName"></span><input type="range" id="sR" min="0" max="1" step="0.01" aria-label="量"><span class="val" id="sV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>コロイド粒子：直径 10⁻⁹〜10⁻⁷ m ぐらいの粒子。ろ紙は通るが、半透膜は通らない。</li>
+          <li>チンダル現象：光が粒子に散乱されて、光の通り道が見える。ブラウン運動：まわりの水分子がぶつかって粒子が不規則に動く。</li>
+          <li>電気泳動：粒子が電気を帯びているので、反対の極へ動く。水酸化鉄(Ⅲ) のコロイドは正、粘土は負。</li>
+          <li>疎水コロイドは少しの電解質で沈殿する（凝析）。反対の電荷で価数の大きいイオンほど効く。親水コロイドは多量の電解質で沈殿する（塩析）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浸透圧 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 5.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>浸透圧</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>溶質：</span><div class="seg" role="group" aria-label="溶質" id="soluteSeg"><button type="button" data-s="glc">スクロース（非電解質）</button><button type="button" data-s="nacl">NaCl（電解質）</button></div></div>
+      <div class="stage"><canvas id="plane" aria-label="U 字管と半透膜"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 時間を進める</button><button class="btn" type="button" id="resetBtn">はじめにもどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">溶液の濃度</span><input type="range" id="cR" min="0" max="0.02" step="0.0001" data-snap="0.001,0.005,0.01" aria-label="溶液のモル濃度（mol/L）"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">温度</span><input type="range" id="tR" min="273" max="350" step="1" data-snap="300,310" aria-label="温度（K）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">右から押す圧力</span><input type="range" id="pR" min="0" max="120" step="0.1" aria-label="溶液側から加える圧力（kPa）"><span class="val" id="pV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>半透膜：水分子は通すが、溶質の粒子は通さない膜。</li>
+          <li>水は濃度の小さい方から大きい方へ移動する（浸透）。それをおさえるのに必要な圧力が浸透圧 Π。</li>
+          <li>ファントホッフの法則：Π ＝ cRT（c：溶質の粒子のモル濃度、R ＝ 8.31 × 10³ Pa·L/(K·mol)）。</li>
+          <li>浸透圧より大きい圧力をかけると、溶液から水が出ていく（逆浸透：海水の淡水化）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
