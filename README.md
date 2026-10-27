@@ -360,6 +360,9 @@ simulations/
   restitution/              はね返り係数（物理）
   collision-2d/             平面内の衝突（物理）
   inertial-force/           慣性力（電車・エレベーター）（物理）
+  conical-pendulum/         円すい振り子（物理）
+  vertical-circle/          鉛直面内の円運動（物理）
+  satellite/                人工衛星と宇宙速度（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

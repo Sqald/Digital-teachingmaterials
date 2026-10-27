@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鉛直面内の円運動 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .two .stage { aspect-ratio: 1 / 1; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>鉛直面内の円運動</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="場面" id="modeSeg"><button type="button" data-m="string">糸につけたおもり</button><button type="button" data-m="track">円形のレールの内側</button></div>
+      <div class="two">
+        <div class="stage"><canvas id="scene" aria-label="円運動"></canvas></div>
+        <div><div class="label">張力（垂直抗力）と角度（最下点 0°、最高点 180°）</div><div class="stage" style="aspect-ratio: 1.2 / 1"><canvas id="plane" aria-label="張力のグラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 打ち出す</button><button class="btn" type="button" id="resetBtn">もどす</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">最下点の速さ</span><input type="range" id="vR" min="0.5" max="9" step="0.01" aria-label="最下点での速さ"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">半径 r</span><input type="range" id="rR" min="0.3" max="1.5" step="0.05" data-snap="0.5,1" aria-label="半径"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">質量 m</span><input type="range" id="mR" min="0.1" max="2" step="0.05" data-snap="0.5,1" aria-label="質量"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>力学的エネルギー保存：角度 φ（最下点から）での速さ v² ＝ v₀² − 2gr(1 − cos φ)。</li>
+          <li>中心向きの運動方程式：T − mg cos φ ＝ mv²/r → T ＝ mv²/r ＋ mg cos φ。</li>
+          <li>T（レールなら垂直抗力 N）が 0 になると糸がたるみ（レールからはなれ）、放物運動になる。1 周できる条件 v₀ ≧ √(5gr)。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

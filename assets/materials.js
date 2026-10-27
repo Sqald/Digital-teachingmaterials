@@ -9126,5 +9126,85 @@
         },
       ],
     },
+    {
+      id: 'conical-pendulum',
+      title: '円すい振り子',
+      path: '/simulations/conical-pendulum/',
+      tag: '物理 円運動',
+      options: [
+        { key: 'L', label: '糸の長さ（m）', type: 'number', default: null },
+        { key: 'th', label: '角度（°）', type: 'number', default: null },
+        { key: 'm', label: '質量（kg）', type: 'number', default: null },
+        { key: 'lock', label: '糸の長さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '張力・周期（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '円すい振り子の周期',
+          steps: [
+            { title: '力', message: 'おもりにはたらく力は何と何？　合力はどちらを向く？',
+              values: { L: 1, th: 30, m: 0.5, answer: 'hide' } },
+            { title: '周期', message: '角度を 60° にすると、周期は長くなる？　短くなる？　質量を変えると？',
+              values: { th: 60, lock: true, answer: 'hide' } },
+            { title: '確かめ', message: '答えを開いて確かめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'vertical-circle',
+      title: '鉛直面内の円運動',
+      path: '/simulations/vertical-circle/',
+      tag: '物理 円運動',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['string', '糸につけたおもり'], ['track', '円形のレールの内側']] },
+        { key: 'v0', label: '最下点の速さ（m/s）', type: 'number', default: null },
+        { key: 'r', label: '半径（m）', type: 'number', default: null },
+        { key: 'm', label: '質量（kg）', type: 'number', default: null },
+        { key: 'lock', label: '速さのほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・1 周できる条件（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '1 周できる？',
+          steps: [
+            { title: '予想', message: '半径 1 m。最下点の速さ 6 m/s で 1 周できる？　張力のグラフを予想しよう。',
+              values: { mode: 'string', v0: 6, r: 1, m: 0.5, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '打ち出して確かめよう。糸はどこでたるむ？',
+              values: { predict: 'on' } },
+            { title: '条件', message: '1 周できる最小の速さを求めよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'satellite',
+      title: '人工衛星と宇宙速度',
+      path: '/simulations/satellite/',
+      tag: '物理 万有引力',
+      options: [
+        { key: 'v', label: '打ち出す速さ（km/s）', type: 'number', default: null },
+        { key: 'h', label: '高さ（km）', type: 'number', default: null },
+        { key: 'lock', label: '高さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '宇宙速度・軌道の種類（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから打ち出す）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'ニュートンの大砲',
+          steps: [
+            { title: '予想', message: '速く打ち出すほど遠くに落ちる。もっと速くすると？　軌道をかいて予想しよう。',
+              values: { v: 5, h: 0, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '第一宇宙速度', message: '地球を回り続ける速さをさがそう。軌道を残して比べよう。',
+              values: { predict: 'on' } },
+            { title: '第二宇宙速度', message: 'もっと速くすると？　地球にもどってこなくなる速さは？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

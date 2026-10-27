@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人工衛星と宇宙速度 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 620px; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>人工衛星と宇宙速度</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="地球と打ち出した物体の軌道"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 打ち出す</button><button class="btn" type="button" id="keepBtn">この軌道を残す</button><button class="btn" type="button" id="clearBtn">残した軌道を消す</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 軌道を予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+      <p class="stage-note">ニュートンの大砲：高い山の上から水平に打ち出す（空気の抵抗は考えない）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">打ち出す速さ</span><input type="range" id="vR" min="0" max="13" step="0.01" data-snap="7.91,11.19" aria-label="打ち出す速さ（km/s）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">山の高さ</span><input type="range" id="hR" min="0" max="3000" step="10" data-snap="0,400,1000" aria-label="打ち出す高さ（km）"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>速く投げるほど遠くに落ちる。地面の丸みと同じだけ落ちつづけると、地上に落ちずに回り続ける（人工衛星）。</li>
+          <li>第一宇宙速度：地表すれすれを円運動する速さ。mg ＝ mv²/R → v ＝ √(gR) ≒ 7.9 km/s（約 84 分で 1 周）。</li>
+          <li>第二宇宙速度：地球の引力をふりきる速さ。½mv² ＝ GMm/R → v ＝ √(2gR) ≒ 11.2 km/s。その間はだ円軌道。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

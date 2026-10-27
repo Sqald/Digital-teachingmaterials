@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>円すい振り子 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 4.4em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>円すい振り子</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="円すい振り子"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">❚❚ 止める</button><label class="check"><input type="checkbox" id="forceChk" checked> 力の矢印</label></div>
+      <p class="stage-note">図をドラッグすると回せます。赤：張力　灰：重力　青：合力（中心向き ＝ 向心力）</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">糸の長さ L</span><input type="range" id="lR" min="0.2" max="2" step="0.05" data-snap="0.5,1" aria-label="糸の長さ"><span class="val" id="lV"></span></div>
+        <div class="slider"><span class="name">角度 θ</span><input type="range" id="thR" min="5" max="80" step="0.5" data-snap="30,45,60" aria-label="糸と鉛直線の角度"><span class="val" id="thV"></span></div>
+        <div class="slider"><span class="name">質量 m</span><input type="range" id="mR" min="0.05" max="2" step="0.05" data-snap="0.1,0.5,1" aria-label="質量"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>おもりにはたらく力は、重力 mg と糸の張力 S だけ。その合力が円の中心を向き、等速円運動の向心力になる。</li>
+          <li>たて：S cos θ ＝ mg、よこ：S sin θ ＝ m r ω²（r ＝ L sin θ）。</li>
+          <li>周期 T ＝ 2π√(L cos θ / g)。質量に関係しない。角度が大きいほど速く回る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/solid3d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
