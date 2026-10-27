@@ -388,6 +388,9 @@ simulations/
   semiconductor/            半導体とダイオード（物理）
   gas-reaction-volume/      気体反応の法則とアボガドロの法則（化学基礎）
   combustion-calc/          燃焼の量的関係（化学基礎）
+  electrorefining/          銅の電解精錬と溶融塩電解（化学）
+  reaction-order/           反応速度式と反応の次数（化学）
+  fractional-distillation/  石油の分留（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

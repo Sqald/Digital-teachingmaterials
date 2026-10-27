@@ -9838,5 +9838,76 @@
         },
       ],
     },
+    {
+      id: 'electrorefining',
+      title: '銅の電解精錬と溶融塩電解',
+      path: '/simulations/electrorefining/',
+      tag: '化学 電気分解',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['cu', '銅の電解精錬'], ['al', 'アルミニウムの溶融塩電解']] },
+        { key: 'I', label: '電流（A）', type: 'number', default: null },
+        { key: 't', label: '時間（分）', type: 'number', default: null },
+        { key: 'lock', label: '場面を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '出てくる量・陽極泥（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '純粋な銅をつくる',
+          steps: [
+            { title: '予想', message: '粗銅を陽極にして電気分解すると、Zn・Fe・Ag・Au はどこへ行く？',
+              values: { mode: 'cu', I: 5, t: 0, lock: true, answer: 'hide' } },
+            { title: '計算', message: '5 A で 60 分流すと、陰極に銅は何 g 出る？',
+              values: { t: 60, answer: 'hide' } },
+            { title: 'アルミニウム', message: 'アルミニウムを電気分解でつくるには？　同じ電気量で何 g？',
+              values: { mode: 'al', answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'reaction-order',
+      title: '反応速度式と反応の次数',
+      path: '/simulations/reaction-order/',
+      tag: '化学 反応速度',
+      options: [
+        { key: 'reaction', label: '反応', type: 'select', default: '', choices: [['', 'そのまま'], ['1', 'なぞの反応 1'], ['2', 'なぞの反応 2'], ['3', 'なぞの反応 3']] },
+        { key: 'lock', label: '反応を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '反応速度式・速度定数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（実験して求める）']] },
+      ],
+      samples: [
+        {
+          title: '実験から次数を求める',
+          steps: [
+            { title: '実験', message: '[B] を同じにして [A] を 2 倍・4 倍にすると、速さは何倍？',
+              values: { reaction: '2', lock: true, answer: 'hide' } },
+            { title: 'B も', message: '[A] を同じにして [B] を変えよう。反応速度式は？',
+              values: {} },
+            { title: '確かめ', message: '答えを開いて、グラフの傾きと次数を比べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fractional-distillation',
+      title: '石油の分留',
+      path: '/simulations/fractional-distillation/',
+      tag: '化学 有機化合物',
+      options: [
+        { key: 'h', label: '段の高さ（0〜1）', type: 'number', default: null },
+        { key: 'answer', label: '成分の名前・沸点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '原油を分ける',
+          steps: [
+            { title: '予想', message: '塔のいちばん上と下では、どんな成分がとり出される？',
+              values: { answer: 'hide' } },
+            { title: '確かめ', message: '高さを変えて、温度と成分を確かめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

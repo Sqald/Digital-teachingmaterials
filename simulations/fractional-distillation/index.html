@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>石油の分留 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>石油の分留</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="精留塔"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 原油を加熱する</button></div>
+      <p class="stage-note">塔の段（オレンジの点）をクリックするか、右のスライダーで高さを選ぶ。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">段の高さ</span><input type="range" id="hR" min="0" max="1" step="0.01" aria-label="塔の中の高さ（0 が下）"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>原油はたくさんの炭化水素の混合物。加熱して気体にし、精留塔に送る。</li>
+          <li>塔は下ほど温度が高く上ほど低い。沸点の高い成分は下の段で、低い成分は上の段で液体になってとり出される。</li>
+          <li>炭素の数が多い（分子が大きい）ほど沸点が高い。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
