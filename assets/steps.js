@@ -119,6 +119,7 @@
     }
 
     set(null);
+    if (window.parent === window) designNotes(materialId);
 
     // 授業モード：生徒ページ（親）から設定が届く
     if (window.parent !== window) {
@@ -138,6 +139,42 @@
     }
 
     return { set };
+  }
+
+  // ---------- 先生向け：この教材のねらいと工夫（assets/notes.js） ----------
+  // 生徒の授業画面（iframe）には出さない。開いたときにはじめて notes.js を読みこむ。
+  const notesSrc = (() => { const s = document.currentScript; return s && s.src ? s.src.replace(/steps\.js(\?.*)?$/, 'notes.js') : null; })();
+  let notesLoading = null;
+  function loadNotes() {
+    if (window.DESIGN_NOTES) return Promise.resolve(window.DESIGN_NOTES);
+    if (!notesLoading) notesLoading = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = notesSrc;
+      s.onload = () => resolve(window.DESIGN_NOTES || {});
+      s.onerror = () => resolve({});
+      document.head.append(s);
+    });
+    return notesLoading;
+  }
+  function renderNotes(box, n) {
+    box.textContent = '';
+    if (!n) { box.append(el('p', 'design-notes-none', 'この教材の説明はまだ書かれていません。')); return; }
+    const sec = (title, body) => { const d = el('div', 'design-notes-sec'); d.append(el('div', 'design-notes-h', title)); d.append(body); box.append(d); };
+    const list = (items) => { const ul = el('ul'); items.forEach((t) => ul.append(el('li', '', t))); return ul; };
+    sec('ねらい（生徒に理解させたいこと）', el('p', '', n.aim));
+    if (n.points && n.points.length) sec('そのための工夫', list(n.points));
+    if (n.pitfalls && n.pitfalls.length) sec('つまずきやすいところ', list(n.pitfalls));
+    if (n.caveats && n.caveats.length) sec('数値・モデルについての注意', list(n.caveats));
+  }
+  function designNotes(id) {
+    if (!notesSrc) return;
+    const d = el('details', 'design-notes');
+    const sum = el('summary', '', '先生向け：この教材のねらいと工夫');
+    const box = el('div', 'design-notes-body');
+    d.append(sum, box);
+    d.addEventListener('toggle', () => { if (d.open && !box.dataset.done) { box.dataset.done = '1'; box.textContent = '読みこみ中…'; loadNotes().then((all) => renderNotes(box, all[id])); } });
+    const main = document.querySelector('main');
+    if (main) main.after(d); else document.body.append(d);
   }
 
   function presenter(flow, start, set, materialId) {

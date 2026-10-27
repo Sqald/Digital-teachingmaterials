@@ -128,3 +128,38 @@ body.has-step-bar { padding-bottom: 64px; }
 .step-bar-status.bad { color: #ffb38a; opacity: 1; }
 .step-bar-close { color: #fff; text-decoration: none; padding: 4px 8px; opacity: 0.7; }
 .step-bar-close:hover { opacity: 1; }
+
+/* 先生向け：この教材のねらいと工夫（assets/steps.js が教材ページの下に出す。中身は assets/notes.js） */
+.design-notes {
+  max-width: 1500px;
+  margin: 8px auto 32px;
+  padding: 0 24px;
+  color: var(--ink);
+}
+.design-notes > summary {
+  cursor: pointer;
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  list-style: none;
+}
+.design-notes > summary::-webkit-details-marker { display: none; }
+.design-notes > summary::before { content: '▸ '; }
+.design-notes[open] > summary::before { content: '▾ '; }
+.design-notes-body {
+  margin-top: 10px;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+.design-notes-sec + .design-notes-sec { margin-top: 10px; }
+.design-notes-h { font-weight: 700; font-size: 0.85rem; color: var(--accent); }
+.design-notes-body p { margin: 2px 0 0; }
+.design-notes-body ul { margin: 2px 0 0; padding-left: 1.3em; }
+.design-notes-none { color: var(--ink-soft); }
+@media (max-width: 900px) { .design-notes { padding: 0 16px; } }

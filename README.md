@@ -19,11 +19,13 @@ assets/solid3d.js          立体をかく（ドラッグで回す・見えな�
 assets/classify.js         検索表で分類する（はい／いいえの図とページ全体）
 assets/geom.js             図形の教材で共通の計算と描画（交点・外心などの点・角のしるし・頂点の名前・等しい辺のしるし）
 assets/wave2d.js           波が面として広がるようすを計算してかく（波の方程式・場所ごとの速さ・屈折・全反射・音の伝わり方）
+assets/notes.js            先生向け：教材ごとの「ねらい」と「工夫」（教材ページの下の折りたたみと teacher/notes/ に出る）
 assets/catalog.js          トップページの検索と絞り込み（教科・学年・分野。カードの札と見出しから自動で読みとる。条件は URL に残る）
 docs/ROADMAP.md            教材づくりの計画（フェーズ1：約110個、フェーズ2：約400個）と進捗ログ
 class/                     生徒用：授業コードで参加するページ
 teacher/                   先生用：授業パネル
 teacher/flows/             先生用：授業の流れを作る・直す
+teacher/notes/             先生用：教材のねらいと工夫の一覧（さがせる。まだ書いていないものもわかる）
 board/                     先生用：板書計画（黒板に文字・手書きを置いてPNGで保存）
 functions/api/classes/     授業モードのAPI（Pages Functions + D1）
 functions/docs/            docs/ を Web で見せない（/docs/ 以下は 404）
@@ -336,6 +338,18 @@ simulations/
   rocket/                   ロケットの推進と運動量（物理）
   self-induction/           自己誘導と相互誘導（物理）
   decay-chain/              放射線の種類と崩壊系列（物理）
+  radiation-dose/           放射線の単位と被ばく（物理基礎）
+  vertical-throw/           鉛直投げ上げと自由落下（物理基礎）
+  air-resistance/           空気抵抗と終端速度（物理基礎）
+  action-reaction/          作用・反作用と力のつり合い（物理基礎）
+  pressure-air/             大気圧と水圧・浮力の計算（物理基礎）
+  work-energy/              仕事と運動エネルギーの関係（物理基礎）
+  spring-energy/            弾性力による位置エネルギー（物理基礎）
+  power-efficiency/         仕事率と効率（物理基礎）
+  heat-conduction/          熱の伝わり方と熱平衡（物理基礎）
+  specific-heat-lab/        比熱の測定（熱量計）（物理基礎）
+  fixed-free-end/           自由端反射と固定端反射（物理基礎）
+  resonance-tube/           気柱の共鳴と開口端補正（物理基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

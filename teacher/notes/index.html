@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教材のねらいと工夫 | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <style>
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 16px 24px 64px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 2; }
+    .tools input { flex: 1 1 260px; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .tools .count { color: var(--ink-soft); font-size: 0.9rem; }
+    .tools label { font-size: 0.9rem; color: var(--ink-soft); display: inline-flex; gap: 4px; align-items: center; }
+    .item { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-top: 12px; }
+    .item h2 { margin: 0; font-size: 1.05rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+    .item h2 a { color: var(--ink); }
+    .item .tag { font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .item .missing { color: var(--warm); font-size: 0.9rem; margin: 6px 0 0; }
+    .h { font-weight: 700; font-size: 0.82rem; color: var(--accent); margin-top: 8px; }
+    .item p { margin: 2px 0 0; }
+    .item ul { margin: 2px 0 0; padding-left: 1.3em; }
+    @media (max-width: 600px) { .wrap { padding: 12px 16px 48px; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="/teacher/">← 先生用 授業パネル</a>
+    <h1>教材のねらいと工夫</h1>
+  </header>
+  <div class="wrap">
+    <p style="color: var(--ink-soft); margin: 4px 0 0">それぞれの教材で、生徒に何を理解させたいか、そのためにどんな工夫をしているかの一覧です。教材のページの下にも同じ説明があります。</p>
+    <div class="tools">
+      <input type="search" id="q" placeholder="教材名・ことばでさがす" aria-label="さがす">
+      <label><input type="checkbox" id="missOnly"> まだ書いていないものだけ</label>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="list"></div>
+  </div>
+  <script src="/assets/materials.js"></script>
+  <script src="/assets/notes.js"></script>
+  <script>
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const norm = (s) => s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+    const N = window.DESIGN_NOTES || {};
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const items = (window.MATERIALS || []).map((m) => {
+      const n = N[m.id];
+      const body = n ? [n.aim, ...(n.points || []), ...(n.pitfalls || []), ...(n.caveats || [])].join(' ') : '';
+      return { m, n, text: norm([m.title, m.tag || '', m.id, body].join(' ')) };
+    });
+    const ul = (a) => `<ul>${a.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+    $('list').innerHTML = items.map(({ m, n }, i) => `<section class="item" data-i="${i}"><h2><a href="${esc(m.path)}" target="_blank" rel="noopener">${esc(m.title)}</a>${m.tag ? `<span class="tag">${esc(m.tag)}</span>` : ''}</h2>${n ? `<div class="h">ねらい</div><p>${esc(n.aim)}</p>${n.points && n.points.length ? `<div class="h">工夫</div>${ul(n.points)}` : ''}${n.pitfalls && n.pitfalls.length ? `<div class="h">つまずきやすいところ</div>${ul(n.pitfalls)}` : ''}${n.caveats && n.caveats.length ? `<div class="h">数値・モデルについての注意</div>${ul(n.caveats)}` : ''}` : '<p class="missing">まだ書いていません。</p>'}</section>`).join('');
+    const secs = Array.from(document.querySelectorAll('.item'));
+    function apply() {
+      const w = norm($('q').value).split(/\s+/).filter(Boolean), miss = $('missOnly').checked;
+      let n = 0;
+      secs.forEach((s) => { const it = items[Number(s.dataset.i)], ok = w.every((x) => it.text.includes(x)) && (!miss || !it.n); s.hidden = !ok; if (ok) n++; });
+      const done = items.filter((x) => x.n).length;
+      $('count').textContent = `${n} 件表示（説明あり ${done}／${items.length}）`;
+    }
+    $('q').addEventListener('input', apply); $('missOnly').addEventListener('change', apply);
+    apply();
+  </script>
+</body>
+</html>
