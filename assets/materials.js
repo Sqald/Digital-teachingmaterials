@@ -11449,5 +11449,87 @@
         },
       ],
     },
+    {
+      id: 'linkage',
+      title: '連鎖と組換え',
+      path: '/simulations/linkage/',
+      tag: '生物 遺伝',
+      options: [
+        { key: 'phase', label: 'F₁ の染色体', type: 'select', default: '', choices: [['', 'そのまま'], ['cis', 'A と B が同じ'], ['trans', 'A と b が同じ']] },
+        { key: 'r', label: '組換え価（％）', type: 'number', default: null },
+        { key: 'lock', label: '組換え価を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '比・組換え価（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想・計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '組換え価を求める',
+          steps: [
+            { title: '予想', message: '組換え価が 20% のとき、検定交雑の子の比は？',
+              values: { phase: 'cis', r: 20, lock: true, answer: 'hide' } },
+            { title: '実験', message: '1000 個体を検定交雑して数を数え、組換え価を求めよう。',
+              values: {} },
+            { title: '連鎖のしかた', message: 'A と b が同じ染色体にあると、比はどう変わる？',
+              values: { phase: 'trans', answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'action-potential',
+      title: '神経の興奮（活動電位）',
+      path: '/simulations/action-potential/',
+      tag: '生物 動物の反応',
+      options: [
+        { key: 'mode', label: '対象', type: 'select', default: '', choices: [['', 'そのまま'], ['fiber', '1 本の神経繊維'], ['nerve', '神経（たば）']] },
+        { key: 's', label: '刺激の強さ', type: 'number', default: null },
+        { key: 'n', label: '刺激の回数', type: 'number', default: null },
+        { key: 'gap', label: '刺激の間かく（ms）', type: 'number', default: null },
+        { key: 'lock', label: '対象を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '膜電位のグラフ・興奮の回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '全か無かの法則',
+          steps: [
+            { title: '弱い刺激', message: '刺激を少しずつ強くすると、膜電位はどう変わる？',
+              values: { mode: 'fiber', s: 8, n: 1, answer: 'show' } },
+            { title: '強い刺激', message: '閾値をこえたら、もっと強くすると活動電位は大きくなる？　予想しよう。',
+              values: { s: 30, answer: 'hide', predict: 'start' } },
+            { title: '神経のたば', message: '神経のたばでは、刺激を強くすると反応はどうなる？',
+              values: { mode: 'nerve', s: 20, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'photosynthesis-rate',
+      title: '光合成速度と光の強さ',
+      path: '/simulations/photosynthesis-rate/',
+      tag: '生物 光合成',
+      options: [
+        { key: 'plant', label: '植物', type: 'select', default: '', choices: [['', 'そのまま'], ['sun', '陽生植物'], ['shade', '陰生植物']] },
+        { key: 'I', label: '光の強さ（klx）', type: 'number', default: null },
+        { key: 'C', label: 'CO₂ 濃度（％）', type: 'number', default: null },
+        { key: 'T', label: '温度（℃）', type: 'number', default: null },
+        { key: 'compare', label: 'もう一方の植物も重ねる', type: 'bool' },
+        { key: 'lock', label: '植物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・補償点・限定要因（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '補償点と光飽和点',
+          steps: [
+            { title: '予想', message: '光を強くしていくと、CO₂ の吸収速度はどう変わる？　グラフを予想しよう。',
+              values: { plant: 'sun', answer: 'hide', predict: 'start' } },
+            { title: '限定要因', message: '光が強いとき、CO₂ 濃度を上げるとどうなる？',
+              values: { answer: 'show', predict: 'on', I: 80 } },
+            { title: '陰生植物', message: '陰生植物とくらべよう。弱い光ではどちらが有利？',
+              values: { plant: 'shade', compare: true, I: 5 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>連鎖と組換え | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .cnt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+    .cnt input { width: 100%; font-size: 1rem; padding: 3px; text-align: center; border: 1px solid var(--line); border-radius: 6px; }
+    .cnt label { font-size: 0.8rem; text-align: center; display: block; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>連鎖と組換え</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>F₁（AaBb）の染色体：</span><div class="seg" role="group" aria-label="連鎖のしかた" id="phSeg"><button type="button" data-p="cis">A と B が同じ染色体</button><button type="button" data-p="trans">A と b が同じ染色体</button></div></div>
+      <div class="two">
+        <div><div class="label">減数分裂での乗換え（配偶子のでき方）</div><div class="stage"><canvas id="chrom" aria-label="染色体と乗換え"></canvas></div></div>
+        <div><div class="label">検定交雑（× aabb）の子の割合　棒：理論　点：1000 個体</div><div class="stage"><canvas id="bars" aria-label="子の割合"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="crossBtn">1000 個体を検定交雑</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">組換え価</span><input type="range" id="rR" min="0" max="50" step="0.1" data-snap="10,20" aria-label="組換え価（％）"><span class="val" id="rV"></span></div>
+        <div class="readout calc" id="calc"></div>
+        <div class="label" style="margin-top:8px">数から組換え価を求める（計算機）</div>
+        <div class="cnt"><div><label>[AB]</label><input id="c0" type="number" min="0" value="400"></div><div><label>[Ab]</label><input id="c1" type="number" min="0" value="100"></div><div><label>[aB]</label><input id="c2" type="number" min="0" value="100"></div><div><label>[ab]</label><input id="c3" type="number" min="0" value="400"></div></div>
+        <div class="readout calc" id="calc2"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>同じ染色体にある遺伝子は、いっしょに配偶子に入りやすい（連鎖）。</li>
+          <li>減数分裂のとき相同染色体の一部が入れかわる（乗換え）と、遺伝子の組み合わせが変わる（組換え）。</li>
+          <li>組換え価（％）＝ 組換えでできた配偶子の数 ÷ 全体 × 100。検定交雑の子の表現型の比から求める。遺伝子が離れているほど大きい（最大 50％）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

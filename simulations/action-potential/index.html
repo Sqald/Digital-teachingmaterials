@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>神経の興奮（活動電位） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.7 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>神経の興奮（活動電位）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="対象" id="modeSeg"><button type="button" data-m="fiber">1 本の神経繊維</button><button type="button" data-m="nerve">神経（たくさんの繊維のたば）</button></div>
+      <div class="stage"><canvas id="plane" aria-label="膜電位のグラフ"></canvas></div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">刺激の強さ</span><input type="range" id="sR" min="0" max="40" step="0.1" aria-label="刺激の強さ"><span class="val" id="sV"></span></div>
+        <div class="slider" id="fRow"><span class="name">刺激の回数</span><input type="range" id="nR" min="1" max="5" step="1" data-int aria-label="刺激の回数"><span class="val" id="nV"></span></div>
+        <div class="slider" id="gRow"><span class="name">刺激の間かく</span><input type="range" id="gR" min="2" max="20" step="0.1" data-snap="5,10,15" aria-label="刺激の間かく（ミリ秒）"><span class="val" id="gV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>静止電位：細胞の内側は外側より約 70 mV 低い（−70 mV）。</li>
+          <li>刺激が閾値をこえると Na⁺ が流れこみ、膜電位が一瞬 ＋ になる（活動電位）。その後 K⁺ が流れ出てもとにもどる。</li>
+          <li>全か無かの法則：1 本の繊維では、閾値より弱い刺激では興奮せず、こえるとどんな強さでも同じ大きさの興奮。強さは興奮の回数（頻度）で伝わる。</li>
+          <li>神経（繊維のたば）では、閾値のちがう繊維があるので、刺激を強くすると興奮する繊維がふえ、反応が段階的に大きくなる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>光合成速度と光の強さ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.6 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>光合成速度と光の強さ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>植物：</span><div class="seg" role="group" aria-label="植物" id="plSeg"><button type="button" data-p="sun">陽生植物</button><button type="button" data-p="shade">陰生植物</button></div><label class="check"><input type="checkbox" id="cmpChk"> もう一方も重ねる</label></div>
+      <div class="label">光の強さと CO₂ の吸収速度（見かけの光合成速度）</div>
+      <div class="stage"><canvas id="plane" aria-label="光合成速度のグラフ"></canvas></div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">光の強さ</span><input type="range" id="iR" min="0" max="100" step="0.1" aria-label="光の強さ（キロルクス）"><span class="val" id="iV"></span></div>
+        <div class="slider"><span class="name">CO₂ 濃度</span><input type="range" id="cR" min="0.01" max="0.15" step="0.001" data-snap="0.04" aria-label="二酸化炭素濃度（％）"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">温度</span><input type="range" id="tR" min="0" max="45" step="0.1" data-snap="25" aria-label="温度（℃）"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>見かけの光合成速度 ＝ 光合成速度 − 呼吸速度。暗やみでは呼吸の分だけ CO₂ を出す（マイナス）。</li>
+          <li>補償点：見かけの光合成速度が 0 になる光の強さ。光飽和点：それ以上強くしても速度が変わらない光の強さ。</li>
+          <li>光が強いとき、速度は CO₂ 濃度や温度でおさえられる（限定要因）。陰生植物は補償点・飽和点が低く、弱い光でも生育できる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

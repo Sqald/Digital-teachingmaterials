@@ -451,6 +451,9 @@ simulations/
   hardy-weinberg/           遺伝子頻度（ハーディ・ワインベルグ）（生物）
   natural-selection/        自然選択と適応（生物）
   genetic-drift/            遺伝的浮動とびん首効果（生物）
+  linkage/                  連鎖と組換え（生物）
+  action-potential/         神経の興奮（活動電位）（生物）
+  photosynthesis-rate/      光合成速度と光の強さ（生物）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
