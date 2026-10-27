@@ -10461,5 +10461,83 @@
         },
       ],
     },
+    {
+      id: 'weak-acid',
+      title: '電離平衡と電離度',
+      path: '/simulations/weak-acid/',
+      tag: '化学 電離平衡',
+      options: [
+        { key: 'c', label: '酢酸の濃度（mol/L）', type: 'number', default: null },
+        { key: 'graph', label: 'グラフ', type: 'select', default: '', choices: [['', 'そのまま'], ['alpha', '電離度'], ['ph', 'pH']] },
+        { key: 'answer', label: '電離度・pH・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'うすいほど電離する',
+          steps: [
+            { title: '0.1 mol/L', message: '0.10 mol/L の酢酸は、100 個のうち何個ぐらい電離している？',
+              values: { c: 0.1, graph: 'alpha', answer: 'hide' } },
+            { title: '予想', message: '濃度をうすくすると電離度はどうなる？　グラフを予想しよう。',
+              values: { predict: 'start' } },
+            { title: 'pH', message: '同じ濃度の塩酸と pH をくらべよう。',
+              values: { graph: 'ph', answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'buffer',
+      title: '緩衝液',
+      path: '/simulations/buffer/',
+      tag: '化学 電離平衡',
+      options: [
+        { key: 'a', label: '酢酸（mol/L）', type: 'number', default: null },
+        { key: 'b', label: '酢酸ナトリウム（mol/L）', type: 'number', default: null },
+        { key: 'x', label: '加える量（mmol、負は塩酸）', type: 'number', default: null },
+        { key: 'lock', label: '濃度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'pH・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'pH が変わりにくい',
+          steps: [
+            { title: '予想', message: '純水と緩衝液に塩酸を少しずつ加えると、pH はどう変わる？　グラフを予想しよう。',
+              values: { a: 0.1, b: 0.1, x: 0, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '塩酸 1 mmol を加えたときの pH の変化をくらべよう。',
+              values: { x: -1, answer: 'show', predict: 'on' } },
+            { title: '限界', message: 'たくさん加えるとどうなる？　濃度を変えると？',
+              values: { x: -12, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'solubility-product',
+      title: '溶解度積と沈殿',
+      path: '/simulations/solubility-product/',
+      tag: '化学 電離平衡',
+      options: [
+        { key: 'salt', label: '沈殿', type: 'select', default: '', choices: [['', 'そのまま'], ['agcl', 'AgCl'], ['agbr', 'AgBr'], ['baso4', 'BaSO₄']] },
+        { key: 'cation', label: '陽イオンの濃度（mol/L）', type: 'number', default: null },
+        { key: 'anion', label: '陰イオンの濃度（mol/L）', type: 'number', default: null },
+        { key: 'lock', label: '沈殿を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '判定・境目の線（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '沈殿する？　しない？',
+          steps: [
+            { title: '予想', message: '[Ag⁺] ＝ 1.0 × 10⁻⁵、[Cl⁻] ＝ 1.0 × 10⁻⁶ mol/L になるように混ぜた。沈殿する？',
+              values: { salt: 'agcl', cation: 0.00001, anion: 0.000001, lock: true, answer: 'hide' } },
+            { title: '境目', message: '沈殿する・しないの境目はどんな線になる？',
+              values: { answer: 'show' } },
+            { title: '共通イオン', message: '[Cl⁻] が大きい液の中では、AgCl のとける量はどうなる？',
+              values: { anion: 0.01, lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

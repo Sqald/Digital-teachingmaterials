@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>溶解度積と沈殿 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 0.8 / 1; display: block; border-radius: 10px; background: #f7f8fa; }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 5.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>溶解度積と沈殿</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>沈殿：</span><div class="seg" role="group" aria-label="塩" id="saltSeg"></div></div>
+      <div class="two">
+        <div><canvas id="scene" aria-label="混ぜた液"></canvas></div>
+        <div><div class="label">混ぜたときの濃度（両方とも 10 倍ずつの目もり）　線：[陽イオン][陰イオン] ＝ Ksp</div><div class="stage"><canvas id="plane" aria-label="濃度の図"></canvas></div></div>
+      </div>
+      <p class="stage-note">図の中をクリックしても、濃度を決められます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="mName"></span><input type="range" id="mR" min="-8" max="-1" step="0.01" data-snap="-2,-3,-4,-5" aria-label="陽イオンの濃度の指数"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name" id="xName"></span><input type="range" id="xR" min="-8" max="-1" step="0.01" data-snap="-2,-3,-4,-5" aria-label="陰イオンの濃度の指数"><span class="val" id="xV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>水にとけにくい塩でも、ごくわずかにとけて平衡になる：AgCl（固）⇄ Ag⁺ ＋ Cl⁻</li>
+          <li>溶解度積 Ksp ＝ [Ag⁺][Cl⁻]（温度で決まる）。混ぜたときの濃度の積が Ksp をこえると沈殿ができる。</li>
+          <li>共通イオン効果：NaCl 水溶液の中では [Cl⁻] が大きいので、AgCl はさらにとけにくくなる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

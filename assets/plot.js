@@ -147,7 +147,8 @@
       // opts.ox：y 軸をかく x 座標（棒グラフで 0 の棒と重ならないように、左はしにするときなど）
       // opts.xFormat / yFormat：目もりの数字の書き方（π を使う角度、10 のべき など）
       const ox = opts.ox ?? Math.min(Math.max(0, r.xmin), r.xmax);
-      const oy = Math.min(Math.max(0, r.ymin), r.ymax);
+      // opts.oy：x 軸をかく y 座標（y がすべて負のグラフで下はしにするときなど）
+      const oy = Math.min(Math.max(opts.oy ?? 0, r.ymin), r.ymax);
       ctx.strokeStyle = COLORS.ink;
       ctx.fillStyle = COLORS.ink;
       ctx.lineWidth = 1.6;

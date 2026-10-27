@@ -412,6 +412,9 @@ simulations/
   bond-energy/              結合エネルギーと反応エンタルピー（化学）
   activation-energy/        活性化エネルギーと触媒（化学）
   equilibrium-constant/     平衡定数の計算（化学）
+  weak-acid/                電離平衡と電離度（化学）
+  buffer/                   緩衝液（化学）
+  solubility-product/       溶解度積と沈殿（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

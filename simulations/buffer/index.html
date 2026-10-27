@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>緩衝液 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.5 / 1; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>緩衝液</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">加えた酸・塩基の量と pH（左：塩酸を加える　右：水酸化ナトリウムを加える）　青：緩衝液　灰：純水</div>
+      <div class="stage"><canvas id="plane" aria-label="pH のグラフ"></canvas></div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">酢酸</span><input type="range" id="aR" min="0" max="0.5" step="0.001" data-snap="0.1" aria-label="酢酸の濃度（mol/L）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">酢酸ナトリウム</span><input type="range" id="bR" min="0" max="0.5" step="0.001" data-snap="0.1" aria-label="酢酸ナトリウムの濃度（mol/L）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">加える量</span><input type="range" id="xR" min="-15" max="15" step="0.01" data-snap="0" aria-label="加える酸（負）・塩基（正）の物質量（mmol）"><span class="val" id="xV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>弱酸とその塩（酢酸と酢酸ナトリウム）の混合液は、少しの酸・塩基を加えても pH がほとんど変わらない（緩衝作用）。</li>
+          <li>H⁺ を加えると CH₃COO⁻ ＋ H⁺ → CH₃COOH、OH⁻ を加えると CH₃COOH ＋ OH⁻ → CH₃COO⁻ ＋ H₂O と、加えたものがすぐ反応する。</li>
+          <li>[H⁺] ＝ Ka × [CH₃COOH] ÷ [CH₃COO⁻]。血液も緩衝作用で pH 7.4 ぐらいに保たれている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
