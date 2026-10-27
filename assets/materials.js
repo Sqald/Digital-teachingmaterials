@@ -9689,5 +9689,76 @@
         },
       ],
     },
+    {
+      id: 'de-broglie',
+      title: '物質波と電子の干渉',
+      path: '/simulations/de-broglie/',
+      tag: '物理 粒子と波',
+      options: [
+        { key: 'V', label: '加速電圧（V）', type: 'number', default: null },
+        { key: 'lock', label: '電圧と間かくを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '波長・しまの間かく（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '電子も波？',
+          steps: [
+            { title: '予想', message: '電子を 1 個ずつ二重スリットに通す。スクリーンにはどんな模様ができる？',
+              values: { V: 100, lock: true, answer: 'hide' } },
+            { title: '波長', message: '100 V で加速した電子の波長は？　電圧を上げると？',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'nuclear-energy',
+      title: '核反応と結合エネルギー',
+      path: '/simulations/nuclear-energy/',
+      tag: '物理 原子核',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['defect', '質量欠損'], ['fusion', '核融合'], ['fission', '核分裂']] },
+        { key: 'lock', label: '見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '質量欠損・エネルギー（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '質量がエネルギーに',
+          steps: [
+            { title: '質量欠損', message: '⁴He の質量欠損と結合エネルギーを求めよう。',
+              values: { mode: 'defect', answer: 'hide' } },
+            { title: '核融合・核分裂', message: '軽い原子核の合体、重い原子核の分裂で、なぜエネルギーが出る？　グラフで考えよう。',
+              values: { mode: 'fusion', answer: 'show' } },
+            { title: 'エネルギー', message: '²³⁵U の核分裂 1 回で何 MeV？　1 kg ではどれくらい？',
+              values: { mode: 'fission', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'rutherford',
+      title: 'ラザフォードの散乱実験',
+      path: '/simulations/rutherford/',
+      tag: '物理 原子の構造',
+      options: [
+        { key: 'model', label: '原子のモデル', type: 'select', default: '', choices: [['', 'そのまま'], ['nucleus', 'ラザフォード（原子核）'], ['pudding', 'トムソン（一様）']] },
+        { key: 'lock', label: 'モデルと値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'はね返った数・最接近距離（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '原子の中はどうなっている？',
+          steps: [
+            { title: 'トムソン', message: '正の電気が一様に広がっているとしたら、α 粒子はどう曲がる？',
+              values: { model: 'pudding', lock: true, answer: 'hide', predict: 'start' } },
+            { title: 'ラザフォード', message: '中心に小さな原子核があるとしたら？　大きくはね返るものはある？',
+              values: { model: 'nucleus', answer: 'hide', predict: 'start' } },
+            { title: '原子核の大きさ', message: '最も近づく距離から、原子核の大きさを考えよう。',
+              values: { answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

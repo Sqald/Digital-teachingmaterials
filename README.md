@@ -382,6 +382,9 @@ simulations/
   em-wave/                  電磁波の種類と性質（物理）
   thomson-millikan/         電子の比電荷と電気素量（物理）
   bohr-model/               ボーアの原子模型と水素のスペクトル（物理）
+  de-broglie/               物質波と電子の干渉（物理）
+  nuclear-energy/           核反応と結合エネルギー（物理）
+  rutherford/               ラザフォードの散乱実験（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
