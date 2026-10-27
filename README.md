@@ -445,6 +445,9 @@ simulations/
   biome/                    バイオームと気候（生物基礎）
   succession/               植生の遷移（生物基礎）
   ecological-pyramid/       生態系のエネルギーの流れ（生物基礎）
+  predator-prey/            捕食者と被食者の数の変動（生物）
+  population-growth/        個体群の成長（ロジスティック曲線）（生物）
+  mark-recapture/           標識再捕法と区画法（生物）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

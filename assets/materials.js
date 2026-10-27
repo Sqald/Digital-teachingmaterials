@@ -11289,5 +11289,89 @@
         },
       ],
     },
+    {
+      id: 'predator-prey',
+      title: '捕食者と被食者の数の変動',
+      path: '/simulations/predator-prey/',
+      tag: '生物 個体群',
+      options: [
+        { key: 'a', label: '被食者のふえ方', type: 'number', default: null },
+        { key: 'b', label: '食べられやすさ', type: 'number', default: null },
+        { key: 'c', label: '捕食者のふえ方', type: 'number', default: null },
+        { key: 'd', label: '捕食者の死亡', type: 'number', default: null },
+        { key: 'x0', label: 'はじめの被食者', type: 'number', default: null },
+        { key: 'y0', label: 'はじめの捕食者', type: 'number', default: null },
+        { key: 'lock', label: '係数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・山の時刻（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'ずれてくり返す変動',
+          steps: [
+            { title: '予想', message: 'ウサギとオオヤマネコの数は、時間とともにどう変わる？　グラフを予想しよう。',
+              values: { answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '捕食者の山は、被食者の山より前？　あと？　なぜ？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '条件を変える', message: 'はじめの数をつりあいの点にすると？　捕食者の死亡率を上げると？',
+              values: { x0: 100, y0: 50 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'population-growth',
+      title: '個体群の成長（ロジスティック曲線）',
+      path: '/simulations/population-growth/',
+      tag: '生物 個体群',
+      options: [
+        { key: 'r', label: '増加率 r', type: 'number', default: null },
+        { key: 'K', label: '環境収容力 K', type: 'number', default: null },
+        { key: 'N0', label: 'はじめの数', type: 'number', default: null },
+        { key: 'data', label: '飼育データを重ねる', type: 'bool' },
+        { key: 'answer', label: '成長曲線・密度効果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'S 字形にふえるわけ',
+          steps: [
+            { title: '予想', message: 'ゾウリムシを容器で飼うと、数はどうふえる？　グラフを予想しよう。',
+              values: { r: 0.8, K: 400, N0: 5, data: true, answer: 'hide', predict: 'start' } },
+            { title: '密度効果', message: '数がふえると、1 個体あたりのふえ方はどうなる？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: 'K を変える', message: '容器を大きくする（K を大きくする）と？',
+              values: { K: 800 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mark-recapture',
+      title: '標識再捕法と区画法',
+      path: '/simulations/mark-recapture/',
+      tag: '生物 個体群',
+      options: [
+        { key: 'mode', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['mr', '標識再捕法'], ['q', '区画法']] },
+        { key: 'M', label: '1 回目に捕まえて印をつける数', type: 'number', default: null },
+        { key: 'n', label: '2 回目に捕まえる数', type: 'number', default: null },
+        { key: 'q', label: '区画の数', type: 'number', default: null },
+        { key: 'lock', label: '方法を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '本当の数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（推定してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '数えずに数を見つもる',
+          steps: [
+            { title: '標識再捕法', message: '50 匹に印をつけ、2 回目に 50 匹捕まえた。池の魚は何匹？',
+              values: { mode: 'mr', M: 50, n: 50, answer: 'hide' } },
+            { title: 'ばらつき', message: '50 回ためすと、推定値はどれくらいばらつく？　捕まえる数をふやすと？',
+              values: {} },
+            { title: '区画法', message: '区画法で草原の植物の数を見つもろう。',
+              values: { mode: 'q', q: 5, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

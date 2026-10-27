@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>標識再捕法と区画法 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 1.2 / 1; }
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 3.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>標識再捕法と区画法</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="方法" id="modeSeg"><button type="button" data-m="mr">標識再捕法（池の魚）</button><button type="button" data-m="q">区画法（草原の植物）</button></div>
+      <div class="two">
+        <div><div class="stage"><canvas id="plane" aria-label="池・草原"></canvas></div></div>
+        <div><div class="label">推定値のばらつき（何回もためした結果）</div><div class="stage"><canvas id="hist" aria-label="推定値のヒストグラム"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="runBtn">1 回ためす</button><button class="btn" type="button" id="run50Btn">50 回ためす</button><button class="btn" type="button" id="newBtn">新しい池・草原にする</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="mRow"><span class="name">1 回目に捕まえて印</span><input type="range" id="mR" min="10" max="200" step="1" data-snap="50,100" aria-label="1 回目に捕まえて標識した数"><span class="val" id="mV"></span></div>
+        <div class="slider" id="nRow"><span class="name">2 回目に捕まえる</span><input type="range" id="nR" min="10" max="200" step="1" data-snap="50,100" aria-label="2 回目に捕まえる数"><span class="val" id="nV"></span></div>
+        <div class="slider" id="qRow"><span class="name">区画の数</span><input type="range" id="qR" min="1" max="30" step="1" data-int data-snap="5,10" aria-label="調べる区画の数"><span class="val" id="qV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>標識再捕法：M 匹に印をつけてはなし、よくまざってから n 匹捕まえる。そのうち印のあるのが m 匹なら、全体 N ≒ M × n ÷ m。動き回る動物に使う。</li>
+          <li>区画法：決まった広さの区画をいくつか選んで数え、平均の密度 × 全体の広さで全体を見つもる。動かない植物などに使う。</li>
+          <li>捕まえる数・区画の数をふやすほど、推定値のばらつきが小さくなる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
