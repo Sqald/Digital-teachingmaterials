@@ -424,6 +424,9 @@ simulations/
   polymers/                 高分子の合成（付加重合・縮合重合）（化学）
   amino-acids/              アミノ酸とタンパク質（等電点・電気泳動）（化学）
   saccharides/              糖類の構造と反応（化学）
+  chromatography/           クロマトグラフィー（化学基礎）
+  heating-curve/            加熱曲線と状態変化のエネルギー（化学基礎）
+  metallic-crystal/         金属結合と合金（化学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

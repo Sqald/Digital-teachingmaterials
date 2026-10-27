@@ -10758,5 +10758,80 @@
         },
       ],
     },
+    {
+      id: 'chromatography',
+      title: 'クロマトグラフィー',
+      path: '/simulations/chromatography/',
+      tag: '化学基礎 物質の分離',
+      options: [
+        { key: 'solvent', label: '展開液', type: 'select', default: '', choices: [['', 'そのまま'], ['water', '水'], ['eth', 'エタノール'], ['mix', '水 ＋ エタノール']] },
+        { key: 'mix', label: 'なぞの X の色素（A〜D をカンマで。空なら毎回ちがう）', type: 'text', default: '' },
+        { key: 'lock', label: '展開液を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'X の色素（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（Rf 値から考える）']] },
+      ],
+      samples: [
+        {
+          title: '何がまざっている？',
+          steps: [
+            { title: '展開', message: '水で展開して、それぞれの色素の Rf 値をはかろう。',
+              values: { solvent: 'water', answer: 'hide' } },
+            { title: 'くらべる', message: 'X にふくまれる色素はどれ？',
+              values: {} },
+            { title: '展開液を変える', message: 'エタノールで展開すると、Rf 値はどう変わる？',
+              values: { solvent: 'eth', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'heating-curve',
+      title: '加熱曲線と状態変化のエネルギー',
+      path: '/simulations/heating-curve/',
+      tag: '化学基礎 物質の状態',
+      options: [
+        { key: 'm', label: '水の質量（g）', type: 'number', default: null },
+        { key: 'q', label: 'はじめの熱量（0〜1 の割合）', type: 'number', default: null },
+        { key: 'answer', label: 'グラフの先・熱量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（加熱しながら予想）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '温度が上がらない区間',
+          steps: [
+            { title: '予想', message: '−20℃ の氷を加熱し続けると、温度はどう変わる？　グラフを予想しよう。',
+              values: { m: 100, q: 0, answer: 'hide', predict: 'start' } },
+            { title: '加熱', message: '熱を少しずつ加えよう。温度が変わらない区間で、熱は何に使われている？',
+              values: { predict: 'on' } },
+            { title: '計算', message: '融解と蒸発に必要な熱をくらべよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'metallic-crystal',
+      title: '金属結合と合金',
+      path: '/simulations/metallic-crystal/',
+      tag: '化学基礎 化学結合',
+      options: [
+        { key: 'kind', label: '結晶', type: 'select', default: '', choices: [['', 'そのまま'], ['metal', '金属'], ['alloy', '合金'], ['ionic', 'イオン結晶']] },
+        { key: 'test', label: '調べること', type: 'select', default: '', choices: [['', 'そのまま'], ['hit', 'たたく'], ['volt', '電圧をかける']] },
+        { key: 'lock', label: '結晶を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから「結果を見る」）']] },
+      ],
+      samples: [
+        {
+          title: '金属はなぜのびる？',
+          steps: [
+            { title: '金属', message: '金属をたたくとどうなる？　自由電子に注目しよう。',
+              values: { kind: 'metal', test: 'hit', answer: 'hide' } },
+            { title: 'イオン結晶', message: 'イオン結晶をたたくと？　なぜちがう？',
+              values: { kind: 'ionic', answer: 'hide' } },
+            { title: '合金・電気', message: '合金はなぜかたい？　電圧をかけると？',
+              values: { kind: 'alloy', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

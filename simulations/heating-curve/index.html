@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>加熱曲線と状態変化のエネルギー | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.6 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>加熱曲線と状態変化のエネルギー</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">加えた熱量と温度（−20℃ の氷から）</div>
+      <div class="stage"><canvas id="plane" aria-label="加熱曲線"></canvas></div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">加えた熱量</span><input type="range" id="qR" min="0" max="1" step="0.0005" aria-label="加えた熱量（全体に対する割合）"><span class="val" id="qV"></span></div>
+        <div class="slider"><span class="name">水の質量</span><input type="range" id="mR" min="10" max="500" step="1" data-snap="18,100,180" aria-label="水の質量（g）"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>融解・沸騰しているあいだは、加えた熱が粒子どうしの結びつきを切るのに使われ、温度が変わらない。</li>
+          <li>融解熱 6.0 kJ/mol（334 J/g）、蒸発熱 41 kJ/mol（2257 J/g、100℃）。蒸発の方がずっと大きい。</li>
+          <li>比熱：氷 2.1、水 4.2、水蒸気 2.0 J/(g·K)。温度が上がる区間の傾きは比熱 × 質量 で決まる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
