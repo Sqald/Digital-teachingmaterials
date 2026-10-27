@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>目のしくみと盲斑 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .test { display: flex; justify-content: space-around; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 0; font-size: 2rem; font-weight: 700; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>目のしくみと盲斑</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="見るもの" id="modeSeg"><button type="button" data-m="focus">遠近調節</button><button type="button" data-m="blind">盲斑</button></div>
+      <div class="stage"><canvas id="plane" aria-label="目の断面と光の道すじ"></canvas></div>
+      <div id="testBox" hidden>
+        <p class="stage-note">やってみよう：左目を閉じ、右目で ＋ を見つめたまま、画面に近づいたり遠ざかったりする。● が消えるところがある。</p>
+        <div class="test"><span>＋</span><span style="color:#d0402b">●</span></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="dRow"><span class="name">物までの距離</span><input type="range" id="dR" min="0.1" max="10" step="0.01" data-snap="0.25,0.5,1,5" aria-label="物までの距離（m）"><span class="val" id="dV"></span></div>
+        <div class="slider" id="fRow"><span class="name">水晶体の厚さ</span><input type="range" id="fR" min="0" max="1" step="0.001" aria-label="水晶体の厚さ（0 うすい〜1 厚い）"><span class="val" id="fV"></span></div>
+        <div class="slider" id="aRow"><span class="name">物の方向</span><input type="range" id="aR" min="0" max="30" step="0.1" data-snap="15" aria-label="見つめる点から物までの角度（度）"><span class="val" id="aV"></span></div>
+        <div class="row" id="autoRow"><button class="btn" type="button" id="autoBtn">ピントを自動で合わせる</button></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>光は角膜・水晶体で屈折し、網膜の上に像を結ぶ。網膜の視細胞が光を受けとり、視神経で脳へ伝える。</li>
+          <li>近くを見るときは毛様体の筋肉が縮んで水晶体が厚くなり、焦点距離が短くなる（遠近調節）。</li>
+          <li>盲斑：視神経が網膜を通りぬける所には視細胞がないので、そこに像ができると見えない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

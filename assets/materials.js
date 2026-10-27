@@ -10908,5 +10908,82 @@
         },
       ],
     },
+    {
+      id: 'gene-regulation',
+      title: '遺伝子の発現調節（ラクトースオペロン）',
+      path: '/simulations/gene-regulation/',
+      tag: '生物 遺伝子の発現',
+      options: [
+        { key: 'lactose', label: 'ラクトースがある', type: 'bool' },
+        { key: 'repressorBroken', label: '調節遺伝子がこわれている', type: 'bool' },
+        { key: 'operatorBroken', label: 'オペレーターがこわれている', type: 'bool' },
+        { key: 'lock', label: '突然変異を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '転写の有無・わけ・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '必要なときだけつくる',
+          steps: [
+            { title: 'ラクトースなし', message: 'ラクトースがないとき、分解酵素はつくられる？　なぜ？',
+              values: { lactose: false, repressorBroken: false, operatorBroken: false, answer: 'hide' } },
+            { title: 'ラクトースを加える', message: '途中でラクトースを加えると、酵素の量はどう変わる？　グラフを予想しよう。',
+              values: { predict: 'start' } },
+            { title: '突然変異', message: '調節遺伝子がこわれた大腸菌ではどうなる？',
+              values: { lactose: false, repressorBroken: true, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'auxin',
+      title: '植物ホルモン（オーキシンと屈性）',
+      path: '/simulations/auxin/',
+      tag: '生物 植物の環境応答',
+      options: [
+        { key: 'light', label: '光', type: 'select', default: '', choices: [['', 'そのまま'], ['left', '左から'], ['top', '上から'], ['none', '暗やみ']] },
+        { key: 'tip', label: '先端', type: 'select', default: '', choices: [['', 'そのまま'], ['intact', 'そのまま'], ['cut', '切りとる'], ['cover', 'キャップ'], ['micaLight', '雲母片（光の側）'], ['micaShade', '雲母片（影の側）']] },
+        { key: 'lock', label: '光と先端を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果・わけ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから育てる）']] },
+      ],
+      samples: [
+        {
+          title: '光の方へ曲がるわけ',
+          steps: [
+            { title: '左から光', message: '左から光を当てて育てると？',
+              values: { light: 'left', tip: 'intact', answer: 'hide' } },
+            { title: '先端の実験', message: '先端を切る・キャップをかぶせるとどうなる？',
+              values: { tip: 'cover', answer: 'hide' } },
+            { title: '雲母片', message: '雲母片を影の側・光の側にさしこむと？　オーキシンの動きで説明しよう。',
+              values: { tip: 'micaShade', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'eye-vision',
+      title: '目のしくみと盲斑',
+      path: '/simulations/eye-vision/',
+      tag: '生物 動物の反応',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['focus', '遠近調節'], ['blind', '盲斑']] },
+        { key: 'd', label: '物までの距離（m）', type: 'number', default: null },
+        { key: 'lock', label: '見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '見え方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '近くを見るときの目',
+          steps: [
+            { title: '予想', message: '遠くから近くへ見るものを変えると、水晶体はどうなる？',
+              values: { mode: 'focus', d: 5, answer: 'hide' } },
+            { title: 'ピント', message: '物を 0.25 m に近づけて、水晶体の厚さを変えてピントを合わせよう。',
+              values: { d: 0.25 } },
+            { title: '盲斑', message: '画面の ＋ と ● で盲斑の実験をしよう。● が消えるのはなぜ？',
+              values: { mode: 'blind', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

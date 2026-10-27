@@ -430,6 +430,9 @@ simulations/
   chemical-equation-balance/ 化学反応式の係数合わせ（化学基礎）
   blood-type/               血液型の遺伝（生物）
   sex-linked/               伴性遺伝（赤緑色覚）（生物）
+  gene-regulation/          遺伝子の発現調節（ラクトースオペロン）（生物）
+  auxin/                    植物ホルモン（オーキシンと屈性）（生物）
+  eye-vision/               目のしくみと盲斑（生物）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
