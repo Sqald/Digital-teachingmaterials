@@ -397,6 +397,9 @@ simulations/
   isotopes/                 同位体と原子量（化学基礎）
   ionization-energy/        イオン化エネルギーと電子親和力（化学基礎）
   concentration/            溶液の濃度（質量パーセント・モル濃度）（化学基礎）
+  dilution/                 溶液のうすめ方（化学基礎）
+  ph-scale/                 pH と水素イオン濃度（化学基礎）
+  salt-hydrolysis/          塩の水溶液の性質（化学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>塩の水溶液の性質 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>塩の水溶液の性質</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>酸：</span><div class="seg" role="group" aria-label="酸" id="acidSeg"><button type="button" data-a="hcl">塩酸 HCl（強酸）</button><button type="button" data-a="ac">酢酸 CH₃COOH（弱酸）</button></div></div>
+      <div class="row"><span>塩基：</span><div class="seg" role="group" aria-label="塩基" id="baseSeg"><button type="button" data-b="naoh">水酸化ナトリウム NaOH（強塩基）</button><button type="button" data-b="nh3">アンモニア NH₃（弱塩基）</button></div></div>
+      <div class="stage"><canvas id="plane" aria-label="塩の水溶液のイオン"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="btbChk" checked> BTB 溶液を入れる</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>塩：酸の陰イオンと塩基の陽イオンからできた物質。中和でできる。</li>
+          <li>弱酸の陰イオン（CH₃COO⁻）は水から H⁺ をうばって OH⁻ を生じる → 塩基性。弱塩基の陽イオン（NH₄⁺）は H⁺ を水にわたす → 酸性。</li>
+          <li>強酸 ＋ 強塩基の塩（NaCl）のイオンは水と反応しない → 中性。「強い方の性質が出る」と覚えるとよい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pH と水素イオン濃度 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>pH と水素イオン濃度</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="見るもの" id="modeSeg"><button type="button" data-m="scale">[H⁺] と pH</button><button type="button" data-m="dilute">うすめたときの pH</button></div>
+      <div class="stage"><canvas id="plane" aria-label="pH の目もりとグラフ"></canvas></div>
+      <div class="row" id="predictRow"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div id="scaleBox">
+          <div class="slider"><span class="name">[H⁺] の指数</span><input type="range" id="eR" min="-14" max="0" step="0.01" data-snap="-1,-3,-7,-11,-13" aria-label="水素イオン濃度の指数"><span class="val" id="eV"></span></div>
+        </div>
+        <div id="diluteBox">
+          <div class="seg" role="group" aria-label="溶液" id="solSeg"><button type="button" data-s="acid">塩酸 HCl</button><button type="button" data-s="base">水酸化ナトリウム NaOH</button></div>
+          <div class="slider"><span class="name">はじめの濃度</span><input type="range" id="cR" min="-4" max="0" step="0.01" data-snap="-1,-2,-3" aria-label="はじめの濃度の指数"><span class="val" id="cV"></span></div>
+          <div class="slider"><span class="name">うすめる</span><input type="range" id="kR" min="0" max="8" step="0.01" data-snap="1,2,3,4,5,6,7,8" aria-label="10 の何乗倍にうすめるか"><span class="val" id="kV"></span></div>
+        </div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>pH ＝ −log₁₀[H⁺]。[H⁺] が 1/10 になると pH は 1 大きくなる。</li>
+          <li>水の中ではいつも [H⁺][OH⁻] ＝ 1.0 × 10⁻¹⁴（mol/L)²（25℃）。</li>
+          <li>酸をどれだけうすめても塩基性にはならない。水自身の H⁺ があるので、pH は 7 に近づく。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

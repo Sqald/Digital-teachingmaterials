@@ -10064,5 +10064,85 @@
         },
       ],
     },
+    {
+      id: 'dilution',
+      title: '溶液のうすめ方',
+      path: '/simulations/dilution/',
+      tag: '化学基礎 物質量',
+      options: [
+        { key: 'mode', label: '問い', type: 'select', default: '', choices: [['', 'そのまま'], ['c2', 'うすめた濃度を求める'], ['v1', 'はかりとる体積を求める']] },
+        { key: 'C1', label: 'もとの濃度（mol/L）', type: 'number', default: null },
+        { key: 'V1', label: 'はかる体積（mL）', type: 'number', default: null },
+        { key: 'C2', label: 'ほしい濃度（mol/L）', type: 'number', default: null },
+        { key: 'V2', label: 'メスフラスコ（mL）', type: 'number', default: null },
+        { key: 'lock', label: '問いを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '濃度・体積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '物質量は変わらない',
+          steps: [
+            { title: '10 倍にうすめる', message: '1.0 mol/L の溶液 10 mL を 100 mL にすると、濃度は？',
+              values: { mode: 'c2', C1: 1, V1: 10, V2: 100, lock: true, answer: 'hide' } },
+            { title: '逆に', message: '0.050 mol/L を 250 mL つくるには、1.0 mol/L の溶液を何 mL とる？',
+              values: { mode: 'v1', C1: 1, C2: 0.05, V2: 250, answer: 'hide' } },
+            { title: '確かめ', message: 'C₁V₁ ＝ C₂V₂ で確かめよう。',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ph-scale',
+      title: 'pH と水素イオン濃度',
+      path: '/simulations/ph-scale/',
+      tag: '化学基礎 酸と塩基',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['scale', '[H⁺] と pH'], ['dilute', 'うすめたときの pH']] },
+        { key: 'pH', label: 'はじめの pH（[H⁺] と pH）', type: 'number', default: null },
+        { key: 'solution', label: 'うすめる溶液', type: 'select', default: '', choices: [['', 'そのまま'], ['acid', '塩酸'], ['base', '水酸化ナトリウム']] },
+        { key: 'lock', label: '見るもの・溶液を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'pH・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ（うすめたとき）', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'pH は対数の目もり',
+          steps: [
+            { title: '[H⁺] と pH', message: '[H⁺] が 1/10 になると pH はどう変わる？',
+              values: { mode: 'scale', pH: 3, answer: 'hide' } },
+            { title: 'うすめると', message: '0.1 mol/L の塩酸を 10 倍・100 倍…とうすめていくと pH は？　グラフを予想しよう。',
+              values: { mode: 'dilute', solution: 'acid', lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '10⁸ 倍にうすめると pH 9 になる？',
+              values: { answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'salt-hydrolysis',
+      title: '塩の水溶液の性質',
+      path: '/simulations/salt-hydrolysis/',
+      tag: '化学基礎 酸と塩基',
+      options: [
+        { key: 'acid', label: '酸', type: 'select', default: '', choices: [['', 'そのまま'], ['hcl', '塩酸（強酸）'], ['ac', '酢酸（弱酸）']] },
+        { key: 'base', label: '塩基', type: 'select', default: '', choices: [['', 'そのまま'], ['naoh', '水酸化ナトリウム（強塩基）'], ['nh3', 'アンモニア（弱塩基）']] },
+        { key: 'lock', label: '酸と塩基を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '性質・わけ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '塩の水溶液は中性とは限らない',
+          steps: [
+            { title: '酢酸ナトリウム', message: '酢酸と水酸化ナトリウムからできた塩の水溶液は、何性？',
+              values: { acid: 'ac', base: 'naoh', answer: 'hide' } },
+            { title: '塩化アンモニウム', message: '塩酸とアンモニアからできた塩なら？',
+              values: { acid: 'hcl', base: 'nh3', answer: 'hide' } },
+            { title: 'まとめ', message: '4 つの組み合わせを比べて、きまりを見つけよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
