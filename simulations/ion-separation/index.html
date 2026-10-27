@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金属イオンの系統分離 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .calc { line-height: 1.85; }
+    .ions { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    .steps { margin: 6px 0 0; padding-left: 1.4em; line-height: 1.8; }
+    .steps li.done { color: #5b6672; }
+    .steps li.next { font-weight: 700; color: #1f7ad1; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>金属イオンの系統分離</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">はじめの水溶液にふくまれるイオン</div>
+      <div class="ions" id="ions"></div>
+      <div class="stage"><canvas id="plane" aria-label="試験管と沈殿"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="nextBtn">次の試薬を加えてろ過する ▶</button><button class="btn" type="button" id="resetBtn">はじめから</button><button class="btn" type="button" id="mysteryBtn">なぞの水溶液</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">操作の順番</div>
+        <ol class="steps" id="steps"></ol>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>試薬を決まった順に加え、沈殿したものをろ過で分けていく（系統分離）。順番を変えると、いくつものイオンがまとめて沈殿してしまう。</li>
+          <li>Cl⁻ で沈殿：Ag⁺・Pb²⁺。酸性で H₂S：Cu²⁺ など。塩基性で：Fe³⁺・Al³⁺ は水酸化物、Zn²⁺ は硫化物。CO₃²⁻ で：Ca²⁺・Ba²⁺。最後に残る Na⁺・K⁺ は炎色反応で調べる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

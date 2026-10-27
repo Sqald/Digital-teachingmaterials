@@ -415,6 +415,9 @@ simulations/
   weak-acid/                電離平衡と電離度（化学）
   buffer/                   緩衝液（化学）
   solubility-product/       溶解度積と沈殿（化学）
+  flame-test/               炎色反応と金属イオンの確認（化学）
+  ion-separation/           金属イオンの系統分離（化学）
+  haber/                    アンモニアの工業的製法（ハーバー法）（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>炎色反応と金属イオンの確認 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .calc { line-height: 1.85; }
+    .els { display: flex; flex-wrap: wrap; gap: 4px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>炎色反応と金属イオンの確認</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="els" id="els"></div>
+      <div class="stage"><canvas id="plane" aria-label="炎と分光器で見たスペクトル"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="putBtn">炎に入れる</button><button class="btn" type="button" id="mysteryBtn">なぞの水溶液（どの元素か当てる）</button><label class="check"><input type="checkbox" id="specChk" checked> 分光器で見る</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+        <div class="row" id="guessRow" hidden><span>答え：</span><select id="guessSel"></select><button class="btn" type="button" id="guessBtn">答え合わせ</button></div>
+        <p id="guessMsg"></p>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>アルカリ金属・アルカリ土類金属・銅などの化合物を炎に入れると、元素に特有の色が出る（炎色反応）。</li>
+          <li>炎の熱で電子がエネルギーの高い状態になり、もとにもどるときに決まった波長の光を出す。分光器で見ると、元素ごとに決まった位置に線が見える。</li>
+          <li>Li 赤、Na 黄、K 赤紫、Ca 橙赤、Sr 紅、Ba 黄緑、Cu 青緑。花火の色にも使われる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/color.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -10539,5 +10539,82 @@
         },
       ],
     },
+    {
+      id: 'flame-test',
+      title: '炎色反応と金属イオンの確認',
+      path: '/simulations/flame-test/',
+      tag: '化学 無機物質',
+      options: [
+        { key: 'element', label: '元素（Li・Na・K・Ca・Sr・Ba・Cu）', type: 'text', default: '' },
+        { key: 'mystery', label: 'なぞの水溶液から始める', type: 'bool', default: false },
+        { key: 'spectrum', label: '分光器で見る', type: 'bool' },
+        { key: 'lock', label: '元素を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '炎の色・線（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから「炎に入れる」）']] },
+      ],
+      samples: [
+        {
+          title: '元素ごとの色',
+          steps: [
+            { title: '予想', message: 'ナトリウムをふくむ水溶液を炎に入れると、何色になる？',
+              values: { element: 'Na', answer: 'hide' } },
+            { title: 'スペクトル', message: '分光器で見ると、どんな線が見える？　元素ごとにくらべよう。',
+              values: { spectrum: true, answer: 'show' } },
+            { title: 'なぞの水溶液', message: '炎の色とスペクトルから、元素を当てよう。',
+              values: { mystery: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ion-separation',
+      title: '金属イオンの系統分離',
+      path: '/simulations/ion-separation/',
+      tag: '化学 無機物質',
+      options: [
+        { key: 'ions', label: 'ふくまれるイオン（Ag,Pb,Cu,Fe,Al,Zn,Ca,Ba,Na,K をカンマで）', type: 'text', default: '' },
+        { key: 'mystery', label: 'なぞの水溶液から始める', type: 'bool', default: false },
+        { key: 'lock', label: 'イオンを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '沈殿の物質名・わかったイオン（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '順に沈殿させて分ける',
+          steps: [
+            { title: '6 種類', message: 'Ag⁺・Cu²⁺・Fe³⁺・Zn²⁺・Ca²⁺・Na⁺ をふくむ水溶液。試薬を順に加えると、どこで何が沈殿する？',
+              values: { ions: 'Ag,Cu,Fe,Zn,Ca,Na', answer: 'hide' } },
+            { title: '確かめ', message: '沈殿の物質名と色を確かめよう。',
+              values: { answer: 'show' } },
+            { title: 'なぞの水溶液', message: '結果から、ふくまれていたイオンを考えよう。',
+              values: { mystery: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'haber',
+      title: 'アンモニアの工業的製法（ハーバー法）',
+      path: '/simulations/haber/',
+      tag: '化学 化学平衡',
+      options: [
+        { key: 'T', label: '温度（℃）', type: 'number', default: null },
+        { key: 'P', label: '圧力（×10⁵ Pa）', type: 'number', default: null },
+        { key: 'catalyst', label: '触媒を入れる', type: 'bool' },
+        { key: 'answer', label: 'グラフ・割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '割合と速さのバランス',
+          steps: [
+            { title: '予想', message: '温度を上げると、平衡のアンモニアの割合はどうなる？　圧力を上げると？　グラフを予想しよう。',
+              values: { T: 450, P: 200, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: 'ルシャトリエの原理で説明しよう。',
+              values: { answer: 'show', predict: 'on' } },
+            { title: 'なぜ 450℃？', message: '低温ほど割合が大きいのに、工場ではなぜ 400〜500℃ で行う？　触媒を外すと？',
+              values: { T: 300, catalyst: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();
