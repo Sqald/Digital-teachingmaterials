@@ -811,7 +811,7 @@
   - うすめ方は粒の数（物質量）を同じにかき、色のこさで濃度を見せる。C₂ を求める・V₁ を求めるの 2 つの問い
   - pH は水の電離を入れて計算し、うすめても 7 をこえないことをグラフで（Sketch で予想）
   - 塩の水溶液は 4 つの組み合わせ。pH は 0.10 mol/L のめやす
-- 次のバッチ：119（oxidation-number・redox-titration・ほか 1 つ）
+- 次のバッチ：119（oxidation-number・redox-titration・ionization-series）
 
 ### バッチ117（2026-10-27）同位体・イオン化エネルギー・溶液の濃度
 
