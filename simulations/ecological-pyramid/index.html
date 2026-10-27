@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生態系のエネルギーの流れ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>生態系のエネルギーの流れ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><label class="check"><input type="checkbox" id="logChk"> 横はばを 10 倍ずつの目もりに</label><span>くわしく見る段階：</span><select id="lvSel"><option value="0">生産者</option><option value="1">一次消費者</option><option value="2">二次消費者</option><option value="3">三次消費者</option></select></div>
+      <div class="stage"><canvas id="plane" aria-label="生態ピラミッドとエネルギーの内わけ"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">生産者の効率</span><input type="range" id="e0R" min="0.1" max="5" step="0.01" data-snap="1" aria-label="太陽の光エネルギーのうち生産者が同化する割合（％）"><span class="val" id="e0V"></span></div>
+        <div class="slider"><span class="name">一次消費者へ</span><input type="range" id="e1R" min="2" max="30" step="0.1" data-snap="10" aria-label="生産者から一次消費者へのエネルギー効率（％）"><span class="val" id="e1V"></span></div>
+        <div class="slider"><span class="name">二次消費者へ</span><input type="range" id="e2R" min="2" max="30" step="0.1" data-snap="10" aria-label="一次から二次消費者へのエネルギー効率（％）"><span class="val" id="e2V"></span></div>
+        <div class="slider"><span class="name">三次消費者へ</span><input type="range" id="e3R" min="2" max="30" step="0.1" data-snap="10" aria-label="二次から三次消費者へのエネルギー効率（％）"><span class="val" id="e3V"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>エネルギーは太陽 → 生産者 → 消費者と一方向に流れ、各段階で呼吸などによって熱として失われる（循環しない）。</li>
+          <li>同化量 ＝ 摂食量 − 不消化排出量、生産量 ＝ 同化量 − 呼吸量、成長量 ＝ 生産量 − （被食量 ＋ 死滅量）。</li>
+          <li>エネルギー効率（％）＝ その段階の同化量 ÷ 1 つ前の段階の同化量 × 100。ふつう 10％ 前後なので、上の段階ほど小さいピラミッドになる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

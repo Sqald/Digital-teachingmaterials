@@ -11215,5 +11215,79 @@
         },
       ],
     },
+    {
+      id: 'biome',
+      title: 'バイオームと気候',
+      path: '/simulations/biome/',
+      tag: '生物基礎 バイオーム',
+      options: [
+        { key: 'place', label: '場所（0〜11 の番号）', type: 'number', default: null },
+        { key: 'h', label: '標高（m）', type: 'number', default: null },
+        { key: 'lock', label: '場所を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'バイオームの名前・色分け（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '気温と降水量で決まる',
+          steps: [
+            { title: '東京', message: '東京（15.4℃、1530 mm）のバイオームは？',
+              values: { place: 2, answer: 'hide' } },
+            { title: '世界の都市', message: 'マナウス・カイロ・イルクーツクはどんなバイオーム？',
+              values: { place: 4, answer: 'show' } },
+            { title: '垂直分布', message: '東京の気候で標高 2000 m まで登ると？',
+              values: { place: 2, h: 2000 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'succession',
+      title: '植生の遷移',
+      path: '/simulations/succession/',
+      tag: '生物基礎 植生',
+      options: [
+        { key: 'kind', label: 'はじまり', type: 'select', default: '', choices: [['', 'そのまま'], ['primary', '一次遷移'], ['secondary', '二次遷移']] },
+        { key: 'year', label: '年数', type: 'number', default: null },
+        { key: 'lock', label: 'はじまりを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '段階の名前・光合成の曲線（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '陽樹林から陰樹林へ',
+          steps: [
+            { title: '予想', message: '溶岩の上には、どんな順に植物が入ってくる？',
+              values: { kind: 'primary', year: 0, answer: 'hide' } },
+            { title: '光の変化', message: '林ができると、地面にとどく光はどうなる？　陽樹と陰樹、どちらの幼木が育つ？',
+              values: { year: 180, answer: 'show' } },
+            { title: '二次遷移', message: '山火事のあとの遷移は、なぜ速い？',
+              values: { kind: 'secondary', year: 0 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ecological-pyramid',
+      title: '生態系のエネルギーの流れ',
+      path: '/simulations/ecological-pyramid/',
+      tag: '生物基礎 生態系',
+      options: [
+        { key: 'level', label: 'くわしく見る段階（0〜3）', type: 'number', default: null },
+        { key: 'log', label: '横はばを 10 倍ずつの目もりに', type: 'bool' },
+        { key: 'answer', label: 'エネルギーの量・内わけ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '上ほど小さいピラミッド',
+          steps: [
+            { title: 'ピラミッド', message: 'エネルギー効率が 10% のとき、三次消費者にはどれだけ届く？',
+              values: { level: 1, answer: 'hide' } },
+            { title: '内わけ', message: '一次消費者が食べたエネルギーは、何に使われる？',
+              values: { answer: 'show' } },
+            { title: '10 倍ずつの目もり', message: '目もりを変えて、上の段階の量をくらべよう。',
+              values: { log: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();

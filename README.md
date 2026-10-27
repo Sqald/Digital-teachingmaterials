@@ -442,6 +442,9 @@ simulations/
   immunity/                 免疫のしくみ（一次応答・二次応答）（生物基礎）
   hormone-feedback/         ホルモンとフィードバック調節（生物基礎）
   body-fluid/               体液の濃度の調節（腎臓）（生物基礎）
+  biome/                    バイオームと気候（生物基礎）
+  succession/               植生の遷移（生物基礎）
+  ecological-pyramid/       生態系のエネルギーの流れ（生物基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
