@@ -11138,5 +11138,82 @@
         },
       ],
     },
+    {
+      id: 'immunity',
+      title: '免疫のしくみ（一次応答・二次応答）',
+      path: '/simulations/immunity/',
+      tag: '生物基礎 免疫',
+      options: [
+        { key: 'second', label: '2 回目に入るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['A', '同じ抗原 A'], ['B', 'ちがう抗原 B'], ['none', 'なし']] },
+        { key: 'day', label: '2 回目の日', type: 'number', default: null },
+        { key: 'log', label: 'たて軸を 10 倍ずつの目もりに', type: 'bool' },
+        { key: 'lock', label: '2 回目に入るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '抗体のグラフ・量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '2 回目は速く多い',
+          steps: [
+            { title: '予想', message: '同じ抗原が 40 日目にもう一度入ると、抗体の量はどう変わる？　グラフを予想しよう。',
+              values: { second: 'A', day: 40, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '1 回目と 2 回目で、ふえはじめるまでの日数と量はどうちがう？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: 'ちがう抗原', message: '2 回目がちがう抗原 B だったら？　ワクチンのしくみを説明しよう。',
+              values: { second: 'B' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hormone-feedback',
+      title: 'ホルモンとフィードバック調節',
+      path: '/simulations/hormone-feedback/',
+      tag: '生物基礎 体内環境',
+      options: [
+        { key: 'event', label: 'できごと', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'なし'], ['inject', 'チロキシンを注射'], ['remove', '甲状腺をとりのぞく'], ['iodine', 'ヨウ素不足'], ['cold', '寒い所']] },
+        { key: 'lock', label: 'できごとを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'TRH・TSH のグラフ・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '負のフィードバック',
+          steps: [
+            { title: '注射', message: 'チロキシンを注射すると、TSH はどうなる？　予想しよう。',
+              values: { event: 'inject', answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: 'チロキシンがふだんの量にもどるのはなぜ？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: 'ヨウ素不足', message: 'ヨウ素が足りないと、なぜ甲状腺がはれる？',
+              values: { event: 'iodine' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'body-fluid',
+      title: '体液の濃度の調節（腎臓）',
+      path: '/simulations/body-fluid/',
+      tag: '生物基礎 体内環境',
+      options: [
+        { key: 'urine', label: '1 日の尿の量（L）', type: 'number', default: null },
+        { key: 'inulin', label: 'イヌリンの濃縮率（倍）', type: 'number', default: null },
+        { key: 'adh', label: 'バソプレシンがふえた状態', type: 'bool' },
+        { key: 'answer', label: '原尿の量・再吸収（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '原尿と再吸収',
+          steps: [
+            { title: '原尿の量', message: '尿が 1 日 1.5 L、イヌリンの濃縮率が 120 倍。原尿は 1 日何 L？',
+              values: { urine: 1.5, inulin: 120, adh: false, answer: 'hide' } },
+            { title: '再吸収', message: 'グルコース・尿素・Na⁺ の再吸収率を求めよう。',
+              values: { answer: 'show' } },
+            { title: 'バソプレシン', message: '水を飲まずに汗をかくと、尿はどう変わる？',
+              values: { adh: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();

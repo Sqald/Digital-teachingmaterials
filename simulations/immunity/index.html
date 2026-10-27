@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>免疫のしくみ（一次応答・二次応答） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.7 / 1; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>免疫のしくみ（一次応答・二次応答）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>2 回目に入るもの：</span><div class="seg" role="group" aria-label="2 回目" id="secSeg"><button type="button" data-s="A">同じ抗原 A</button><button type="button" data-s="B">ちがう抗原 B</button><button type="button" data-s="none">なし</button></div>
+        <label class="check"><input type="checkbox" id="logChk" checked> たて軸を 10 倍ずつの目もりに</label></div>
+      <div class="label">日数と血液中の抗体の量（赤：抗原 A に対する抗体　青：抗原 B に対する抗体）</div>
+      <div class="stage"><canvas id="plane" aria-label="抗体の量のグラフ"></canvas></div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">2 回目の日</span><input type="range" id="dR" min="20" max="80" step="1" data-snap="30,40,60" aria-label="2 回目に抗原が入る日"><span class="val" id="dV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>はじめて抗原が入ると、B 細胞が抗体をつくりはじめるまで 1 週間ほどかかり、量も少ない（一次応答）。</li>
+          <li>そのとき一部が記憶細胞になって残る。同じ抗原が 2 回目に入ると、すばやく大量の抗体がつくられる（二次応答）。</li>
+          <li>ワクチン：弱めた・こわした抗原を先に入れて記憶細胞をつくっておく（予防接種）。ちがう抗原には一次応答になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

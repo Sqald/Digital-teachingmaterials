@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>体液の濃度の調節（腎臓） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .tbl { border-collapse: collapse; width: 100%; font-size: 0.86rem; margin-top: 6px; }
+    .tbl td, .tbl th { border: 1px solid var(--line); padding: 3px 5px; text-align: right; }
+    .tbl th { background: #f3f5f7; text-align: center; }
+    #tbl { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>体液の濃度の調節（腎臓）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="腎単位（ネフロン）"></canvas></div>
+      <div id="tbl"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">1 日の尿の量</span><input type="range" id="uR" min="0.5" max="3" step="0.01" data-snap="1.5" aria-label="1 日の尿の量（L）"><span class="val" id="uV"></span></div>
+        <div class="slider"><span class="name">イヌリンの濃縮率</span><input type="range" id="iR" min="40" max="200" step="1" data-snap="120" aria-label="イヌリンの濃縮率（倍）"><span class="val" id="iV"></span></div>
+        <div class="row"><label class="check"><input type="checkbox" id="adhChk"> 水を飲まずに汗をかいた（バソプレシンがふえる）</label></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>腎臓の糸球体で、血液から血球とタンパク質以外の成分がボーマンのうへこし出される（原尿）。</li>
+          <li>細尿管・集合管で、必要な物質（グルコースはほぼ全部、水・Na⁺ は大部分）が再吸収される。</li>
+          <li>イヌリンはこし出されるが再吸収されないので、原尿の量 ＝ 尿の量 × イヌリンの濃縮率。濃縮率 ＝ 尿の濃度 ÷ 血しょうの濃度。</li>
+          <li>バソプレシンは集合管での水の再吸収をふやし、尿をこくして体の水を保つ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

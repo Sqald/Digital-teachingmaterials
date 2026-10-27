@@ -439,6 +439,9 @@ simulations/
   transcription/            転写と翻訳（遺伝暗号）（生物基礎）
   cell-cycle/               細胞周期と DNA 量（生物基礎）
   blood-sugar/              血糖値の調節（生物基礎）
+  immunity/                 免疫のしくみ（一次応答・二次応答）（生物基礎）
+  hormone-feedback/         ホルモンとフィードバック調節（生物基礎）
+  body-fluid/               体液の濃度の調節（腎臓）（生物基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

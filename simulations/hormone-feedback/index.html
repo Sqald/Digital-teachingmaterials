@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ホルモンとフィードバック調節 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 0.8 / 1; display: block; border-radius: 10px; background: #f7f8fa; }
+    .stage { aspect-ratio: 1.2 / 1; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ホルモンとフィードバック調節</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>できごと：</span><select id="evSel"><option value="none">なし（ふだん）</option><option value="inject">チロキシンを注射する</option><option value="remove">甲状腺をとりのぞく</option><option value="iodine">ヨウ素が足りない</option><option value="cold">寒い所に行く</option></select></div>
+      <div class="two">
+        <div><canvas id="scene" aria-label="視床下部・脳下垂体・甲状腺"></canvas></div>
+        <div><div class="label">時間と血液中のホルモンの量（ふだんを 1）</div><div class="stage"><canvas id="plane" aria-label="ホルモンの量のグラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 時間を進める</button><button class="btn" type="button" id="resetBtn">はじめから</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>視床下部 → 甲状腺刺激ホルモン放出ホルモン（TRH）→ 脳下垂体前葉 → 甲状腺刺激ホルモン（TSH）→ 甲状腺 → チロキシン（代謝を高める）。</li>
+          <li>チロキシンが多くなると、視床下部と脳下垂体のはたらきがおさえられ、チロキシンが減る（負のフィードバック）。</li>
+          <li>ヨウ素が足りないとチロキシンがつくれず、TSH がふえ続けて甲状腺がはれる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
