@@ -418,6 +418,9 @@ simulations/
   flame-test/               炎色反応と金属イオンの確認（化学）
   ion-separation/           金属イオンの系統分離（化学）
   haber/                    アンモニアの工業的製法（ハーバー法）（化学）
+  functional-groups/        官能基と有機化合物の性質（化学）
+  elemental-analysis/       元素分析と組成式（化学）
+  aromatic/                 芳香族化合物の反応（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

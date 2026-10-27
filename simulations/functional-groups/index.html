@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>官能基と有機化合物の性質 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .calc { line-height: 1.85; }
+    .tests { display: flex; flex-wrap: wrap; gap: 4px; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 3.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>官能基と有機化合物の性質</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>化合物：</span><select id="cpSel"></select></div>
+      <div class="label">試薬を加えて調べる</div>
+      <div class="tests" id="tests"></div>
+      <div class="stage"><canvas id="plane" aria-label="構造式と試験管"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">アルコールの炭素の数と水へのとけやすさ</div>
+        <div class="slider"><span class="name">炭素の数</span><input type="range" id="nR" min="1" max="8" step="1" data-int aria-label="アルコールの炭素の数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="sol"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>官能基：有機化合物の性質を決める原子の集まり。−OH（ヒドロキシ基）、−CHO（ホルミル基）、−COOH（カルボキシ基）など。</li>
+          <li>−OH・−COOH は水となじむ（親水性）。炭化水素の部分が長くなると水にとけにくくなる。</li>
+          <li>Na と反応して H₂：−OH・−COOH。NaHCO₃ と反応して CO₂：−COOH（炭酸より強い酸）。銀鏡反応：−CHO（還元性）。ヨードホルム反応：CH₃CO− や CH₃CH(OH)−。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>芳香族化合物の反応 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>芳香族化合物の反応</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="反応の流れ図"></canvas></div>
+      <p class="stage-note">四角（化合物）や矢印（反応）を押すと、右にくわしく出ます。答えを隠しているときは、押した矢印の先の化合物が開きます。</p>
+      <div class="row"><button class="btn" type="button" id="openAllBtn">全部開く</button><button class="btn" type="button" id="closeAllBtn">全部閉じる</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>ベンゼン環は安定なので、付加反応より置換反応（H が別の原子・原子団に入れかわる）が起こりやすい。</li>
+          <li>ニトロ化（濃硝酸 ＋ 濃硫酸）、スルホン化（濃硫酸）、ハロゲン化（Cl₂ ＋ 鉄）。</li>
+          <li>フェノールはクメン法で、アニリンはニトロベンゼンの還元でつくる。アニリンからジアゾ化・カップリングでアゾ染料ができる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

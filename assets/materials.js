@@ -10616,5 +10616,74 @@
         },
       ],
     },
+    {
+      id: 'functional-groups',
+      title: '官能基と有機化合物の性質',
+      path: '/simulations/functional-groups/',
+      tag: '化学 有機化合物',
+      options: [
+        { key: 'compound', label: '化合物（0〜9 の番号）', type: 'number', default: null },
+        { key: 'lock', label: '化合物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '官能基・性質（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（試験の結果から考える）']] },
+      ],
+      samples: [
+        {
+          title: '官能基で性質が決まる',
+          steps: [
+            { title: 'エタノール', message: '4 つの試薬を加えて、反応するものを調べよう。',
+              values: { compound: 0, answer: 'hide' } },
+            { title: '酢酸', message: '酢酸ではどう変わる？　何がちがう？',
+              values: { compound: 5, answer: 'hide' } },
+            { title: 'まとめ', message: '官能基と試験の結果の関係をまとめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'elemental-analysis',
+      title: '元素分析と組成式',
+      path: '/simulations/elemental-analysis/',
+      tag: '化学 有機化合物',
+      options: [
+        { key: 'sample', label: '試料（0〜5 の番号）', type: 'number', default: null },
+        { key: 'm', label: '試料の質量（mg）', type: 'number', default: null },
+        { key: 'lock', label: '試料を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '組成式・分子式・物質名（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '燃やして組成式を求める',
+          steps: [
+            { title: '試料 A', message: '試料 23.0 mg を燃やすと、CO₂ と H₂O が何 mg ずつ吸収される？　組成式は？',
+              values: { sample: 0, m: 23, lock: true, answer: 'hide' } },
+            { title: '順番', message: '吸収管の順番を入れかえるとどうなる？',
+              values: {} },
+            { title: '分子式', message: '分子量がわかると、分子式は？　ほかの試料でも求めよう。',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'aromatic',
+      title: '芳香族化合物の反応',
+      path: '/simulations/aromatic/',
+      tag: '化学 有機化合物',
+      options: [
+        { key: 'answer', label: '生成物の名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（矢印を押して 1 つずつ開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ベンゼンから何ができる？',
+          steps: [
+            { title: '予想', message: 'ベンゼンからの矢印を押して、何ができるか予想してから開こう。',
+              values: { answer: 'hide' } },
+            { title: 'まとめ', message: 'フェノール・アニリンのつくり方をまとめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
