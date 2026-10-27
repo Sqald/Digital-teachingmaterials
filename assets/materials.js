@@ -8875,5 +8875,86 @@
         },
       ],
     },
+    {
+      id: 'kirchhoff',
+      title: 'キルヒホッフの法則',
+      path: '/simulations/kirchhoff/',
+      tag: '物理 電気回路',
+      options: [
+        { key: 'E1', label: 'E₁（V）', type: 'number', default: null },
+        { key: 'E2', label: 'E₂（V）', type: 'number', default: null },
+        { key: 'R1', label: 'R₁（Ω）', type: 'number', default: null },
+        { key: 'R2', label: 'R₂（Ω）', type: 'number', default: null },
+        { key: 'R3', label: 'R₃（Ω）', type: 'number', default: null },
+        { key: 'flip', label: 'E₂ を逆向きにする', type: 'bool', default: false },
+        { key: 'loops', label: '閉回路（ループ）を示す', type: 'bool', default: false },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '電流（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '電池が 2 つある回路',
+          steps: [
+            { title: '式をつくる', message: '分かれ目とループ①②で式をつくり、I₁・I₂・I₃ を求めよう。',
+              values: { E1: 6, E2: 3, R1: 2, R2: 4, R3: 4, flip: false, loops: true, lock: true, answer: 'hide' } },
+            { title: '確かめ', message: '答えを開いて、電流の流れ方を見よう。',
+              values: { answer: 'show' } },
+            { title: '負の電流', message: 'E₂ を逆向きにすると？　答えが負になったら、どういう意味？',
+              values: { flip: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'internal-resistance',
+      title: '電池の内部抵抗と起電力',
+      path: '/simulations/internal-resistance/',
+      tag: '物理 電気回路',
+      options: [
+        { key: 'E', label: '起電力 E（V）', type: 'number', default: null },
+        { key: 'r', label: '内部抵抗 r（Ω）', type: 'number', default: null },
+        { key: 'lock', label: 'E と r を変えられないようにする（R は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフの直線・E と r（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（測定して求める）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '電池の中の抵抗を測る',
+          steps: [
+            { title: '予想', message: '外部抵抗を小さくして電流を多く流すと、端子電圧はどうなる？　V-I グラフを予想しよう。',
+              values: { E: 1.5, r: 0.5, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '測定', message: 'R を変えて 4 つ以上記録しよう。グラフの切片と傾きから E と r を求めよう。',
+              values: { predict: 'on' } },
+            { title: '答え', message: '本当の E と r とくらべよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'wheatstone',
+      title: 'ホイートストンブリッジ',
+      path: '/simulations/wheatstone/',
+      tag: '物理 電気回路',
+      options: [
+        { key: 'mystery', label: '未知の抵抗', type: 'select', default: '', choices: [['', 'そのまま'], ['a', 'なぞの抵抗 A'], ['b', 'なぞの抵抗 B'], ['c', 'なぞの抵抗 C'], ['free', '自分で決める']] },
+        { key: 'R3', label: 'はじめの R₃（Ω）', type: 'number', default: null },
+        { key: 'lock', label: 'R₃ のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'Rx の本当の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（測って求める）']] },
+      ],
+      samples: [
+        {
+          title: '抵抗の比で測る',
+          steps: [
+            { title: 'つりあわせる', message: 'R₃ を動かして検流計の針を 0 にしよう。そのとき Rx はいくつ？',
+              values: { mystery: 'a', R3: 20, lock: true, answer: 'hide' } },
+            { title: 'ほかの抵抗', message: 'なぞの抵抗 B・C も測ろう。',
+              values: { mystery: 'b' } },
+            { title: '答え', message: '本当の値とくらべよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

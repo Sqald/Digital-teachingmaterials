@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ホイートストンブリッジ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ホイートストンブリッジ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="未知の抵抗" id="xSeg"><button type="button" data-x="a">なぞの抵抗 A</button><button type="button" data-x="b">なぞの抵抗 B</button><button type="button" data-x="c">なぞの抵抗 C</button><button type="button" data-x="free">自分で決める</button></div>
+      <div class="stage"><canvas id="plane" aria-label="ホイートストンブリッジの回路"></canvas></div>
+      <p class="stage-note">可変抵抗 R₃ を動かして、検流計 G の針が 0 になる所をさがそう。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">R₃（可変）</span><input type="range" id="r3R" min="1" max="200" step="0.1" aria-label="可変抵抗"><span class="val" id="r3V"></span></div>
+        <div class="slider"><span class="name">R₁</span><input type="range" id="r1R" min="10" max="100" step="1" data-snap="10,20,50,100" aria-label="R1"><span class="val" id="r1V"></span></div>
+        <div class="slider"><span class="name">R₂</span><input type="range" id="r2R" min="10" max="100" step="1" data-snap="10,20,50,100" aria-label="R2"><span class="val" id="r2V"></span></div>
+        <div class="slider" id="xRow"><span class="name">Rx</span><input type="range" id="xR" min="1" max="200" step="0.5" aria-label="未知の抵抗"><span class="val" id="xV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>検流計に電流が流れない（G ＝ 0）とき、G の両はしの電位が等しい。</li>
+          <li>そのとき R₁ と R₃、R₂ と Rx にかかる電圧がそれぞれ等しく、R₁ : R₂ ＝ R₃ : Rx → Rx ＝ R₂R₃ / R₁。</li>
+          <li>電池の電圧や検流計の性能に関係なく、抵抗の比だけで Rx が求まる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/circuit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

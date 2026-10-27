@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>キルヒホッフの法則 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 3em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>キルヒホッフの法則</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="電池が 2 つある回路"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="flipChk"> E₂ の向きを逆にする</label><label class="check"><input type="checkbox" id="flowChk" checked> 電流の流れ（点）</label><label class="check"><input type="checkbox" id="loopChk"> 閉回路（ループ）を示す</label></div>
+      <p class="stage-note">赤い矢印は、はじめに決めた電流の向き。計算した電流が負なら、本当は逆向きに流れています。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">E₁</span><input type="range" id="e1R" min="0" max="12" step="0.5" data-snap="6" aria-label="E1"><span class="val" id="e1V"></span></div>
+        <div class="slider"><span class="name">E₂</span><input type="range" id="e2R" min="0" max="12" step="0.5" data-snap="3" aria-label="E2"><span class="val" id="e2V"></span></div>
+        <div class="slider"><span class="name">R₁</span><input type="range" id="r1R" min="1" max="20" step="0.5" data-snap="2,4,10" aria-label="R1"><span class="val" id="r1V"></span></div>
+        <div class="slider"><span class="name">R₂</span><input type="range" id="r2R" min="1" max="20" step="0.5" data-snap="2,4,10" aria-label="R2"><span class="val" id="r2V"></span></div>
+        <div class="slider"><span class="name">R₃</span><input type="range" id="r3R" min="1" max="20" step="0.5" data-snap="2,4,10" aria-label="R3"><span class="val" id="r3V"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>第 1 法則：分かれ目に流れこむ電流の和 ＝ 流れ出る電流の和（I₁ ＋ I₂ ＝ I₃）。</li>
+          <li>第 2 法則：1 周する閉回路で、起電力の和 ＝ 電圧降下（RI）の和。</li>
+          <li>電流の向きは先に仮に決めてよい。答えが負なら逆向き。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/circuit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
