@@ -9451,5 +9451,85 @@
         },
       ],
     },
+    {
+      id: 'magnetic-field',
+      title: '電流がつくる磁場',
+      path: '/simulations/magnetic-field/',
+      tag: '物理 電流と磁場',
+      options: [
+        { key: 'shape', label: '導線の形', type: 'select', default: '', choices: [['', 'そのまま'], ['line', '直線電流'], ['loop', '円形電流'], ['sol', 'ソレノイド']] },
+        { key: 'dir', label: '電流の向き', type: 'select', default: '', choices: [['', 'そのまま'], ['out', '手前向き'], ['in', '奥向き']] },
+        { key: 'lock', label: '形と向きを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '方位磁針の向き・磁場の強さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '方位磁針はどちらを向く？',
+          steps: [
+            { title: '直線電流', message: '手前向きに電流が流れる導線のまわりで、方位磁針はどちらを向く？',
+              values: { shape: 'line', dir: 'out', lock: true, answer: 'hide' } },
+            { title: '右ねじ', message: '右ねじの法則で確かめよう。電流を逆にすると？',
+              values: { answer: 'show' } },
+            { title: 'ソレノイド', message: 'ソレノイドの内部の磁場はどうなっている？',
+              values: { shape: 'sol', lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'lorentz',
+      title: 'ローレンツ力と荷電粒子の運動',
+      path: '/simulations/lorentz/',
+      tag: '物理 電磁気',
+      options: [
+        { key: 'mode', label: '見方', type: 'select', default: '', choices: [['', 'そのまま'], ['circle', '円運動'], ['helix', 'らせん運動']] },
+        { key: 'particle', label: '粒子', type: 'select', default: '', choices: [['', 'そのまま'], ['p', '陽子'], ['e', '電子'], ['a', 'α 粒子']] },
+        { key: 'v', label: '速さ（10⁶ m/s）', type: 'number', default: null },
+        { key: 'B', label: '磁束密度（T）', type: 'number', default: null },
+        { key: 'lock', label: '速さのほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '道すじ・半径・周期（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから打ちこむ）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '磁場の中の荷電粒子',
+          steps: [
+            { title: '予想', message: '奥向きの磁場に陽子を打ちこむ。どちらに曲がる？　道すじをかこう。',
+              values: { mode: 'circle', particle: 'p', v: 2, B: 0.05, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '速さを変える', message: '速さを 2 倍にすると、半径と周期は？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '電子・らせん', message: '電子では？　斜めに入るとどうなる？',
+              values: { particle: 'e', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'mass-spectrometer',
+      title: '質量分析器とサイクロトロン',
+      path: '/simulations/mass-spectrometer/',
+      tag: '物理 電磁気',
+      options: [
+        { key: 'mode', label: '装置', type: 'select', default: '', choices: [['', 'そのまま'], ['ms', '質量分析器'], ['cyc', 'サイクロトロン']] },
+        { key: 'ion', label: 'イオン', type: 'select', default: '', choices: [['', 'そのまま'], ['ne', 'ネオン 20・22'], ['c', '炭素 12・13'], ['h', '水素・重水素'], ['cl', '塩素 35・37']] },
+        { key: 'V', label: '加速電圧（V）', type: 'number', default: null },
+        { key: 'B', label: '磁束密度（T）', type: 'number', default: null },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '着く位置・周期（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから動かす）']] },
+      ],
+      samples: [
+        {
+          title: '同位体を分ける',
+          steps: [
+            { title: '予想', message: 'ネオン 20 と 22 は、どちらが遠くに着く？　間かくは？',
+              values: { mode: 'ms', ion: 'ne', V: 1000, B: 0.2, lock: true, answer: 'hide' } },
+            { title: '確かめ', message: '動かして確かめよう。電圧や磁場を変えると？',
+              values: { answer: 'show', lock: false } },
+            { title: 'サイクロトロン', message: '速くなっても周期が変わらないのはなぜ？',
+              values: { mode: 'cyc', ion: 'h' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

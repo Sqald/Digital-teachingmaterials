@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ローレンツ力と荷電粒子の運動 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 4.8em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ローレンツ力と荷電粒子の運動</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="見方" id="modeSeg"><button type="button" data-m="circle">円運動（速度 ⊥ 磁場）</button><button type="button" data-m="helix">らせん運動（立体）</button></div>
+      <div class="stage"><canvas id="plane" aria-label="磁場の中の荷電粒子"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 打ちこむ</button><button class="btn" type="button" id="resetBtn">もどす</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 道すじを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+      <p id="note" class="stage-note">× の印：紙面の奥向きの磁場（一様）。立体の図はドラッグで回せます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="seg" role="group" aria-label="粒子" id="pSeg"><button type="button" data-p="p">陽子</button><button type="button" data-p="e">電子</button><button type="button" data-p="a">α 粒子</button></div>
+        <div class="slider"><span class="name">速さ v</span><input type="range" id="vR" min="0.1" max="5" step="0.05" data-snap="1,2" aria-label="速さ（10⁶ m/s）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">磁束密度 B</span><input type="range" id="bR" min="0.005" max="0.2" step="0.001" data-snap="0.01,0.05,0.1" aria-label="磁束密度（T）"><span class="val" id="bV"></span></div>
+        <div class="slider" id="angRow"><span class="name">B とのなす角</span><input type="range" id="aR" min="0" max="90" step="1" data-snap="30,45,60,90" aria-label="速度と磁場のなす角"><span class="val" id="aV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>ローレンツ力 f ＝ qvB（速度と磁場が垂直のとき）。向きはフレミングの左手（正の電荷）。速度にいつも垂直なので、速さは変わらない。</li>
+          <li>向心力になって等速円運動：mv²/r ＝ qvB → 半径 r ＝ mv/(qB)、周期 T ＝ 2πm/(qB)（速さによらない）。</li>
+          <li>速度に磁場と同じ向きの成分があると、その向きには力がはたらかないので、らせんをえがく。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/solid3d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

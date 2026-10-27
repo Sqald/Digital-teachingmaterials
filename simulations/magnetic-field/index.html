@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電流がつくる磁場 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電流がつくる磁場（直線・円形・ソレノイド）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="導線の形" id="shapeSeg"><button type="button" data-s="line">直線電流</button><button type="button" data-s="loop">円形電流</button><button type="button" data-s="sol">ソレノイド</button></div>
+      <div class="stage"><canvas id="plane" aria-label="磁場と方位磁針"></canvas></div>
+      <div class="row"><button class="btn" type="button" id="flipBtn">電流の向きを逆にする</button><label class="check"><input type="checkbox" id="lineChk" checked> 磁力線</label></div>
+      <p class="stage-note">導線を切った面を見ている。⊙ は手前へ向かう電流、⊗ は奥へ向かう電流。点 P（緑）はドラッグできます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">電流 I</span><input type="range" id="iR" min="0.5" max="20" step="0.1" data-snap="1,2,5,10" aria-label="電流（A）"><span class="val" id="iV"></span></div>
+        <div class="slider" id="rRow"><span class="name">半径 r</span><input type="range" id="rR" min="1" max="10" step="0.1" data-snap="2,5" aria-label="円形電流の半径（cm）"><span class="val" id="rV"></span></div>
+        <div class="slider" id="nRow"><span class="name">1 m の巻き数</span><input type="range" id="nR" min="100" max="5000" step="50" data-snap="1000,2000" aria-label="1 m あたりの巻き数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>直線電流：まわりに同心円の磁場。向きは右ねじの進む向きに電流 → ねじの回る向き。強さ H ＝ I/(2πr)、B ＝ μ₀H。</li>
+          <li>円形電流の中心：H ＝ I/(2r)。ソレノイドの内部：一様で H ＝ nI（n：1 m あたりの巻き数）。</li>
+          <li>方位磁針の N 極は、その点の磁場の向きを指す。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

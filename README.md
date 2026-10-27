@@ -373,6 +373,9 @@ simulations/
   coulomb/                  クーロンの法則（物理）
   potential/                電位と等電位線（物理）
   capacitor-parallel/       コンデンサーの電気容量と接続（物理）
+  magnetic-field/           電流がつくる磁場（物理）
+  lorentz/                  ローレンツ力と荷電粒子の運動（物理）
+  mass-spectrometer/        質量分析器とサイクロトロン（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
