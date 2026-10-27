@@ -436,6 +436,9 @@ simulations/
   cell-structure/           細胞のつくり（原核・真核）（生物基礎）
   enzyme/                   酵素の反応と温度・pH（生物基礎）
   dna-replication/          DNA の構造と複製（生物基礎）
+  transcription/            転写と翻訳（遺伝暗号）（生物基礎）
+  cell-cycle/               細胞周期と DNA 量（生物基礎）
+  blood-sugar/              血糖値の調節（生物基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

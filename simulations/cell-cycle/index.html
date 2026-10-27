@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>細胞周期と DNA 量 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 1.3 / 1; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>細胞周期と DNA 量</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">時間と細胞 1 個あたりの DNA 量</div><div class="stage"><canvas id="plane" aria-label="DNA 量のグラフ"></canvas></div></div>
+        <div><div class="label">いっせいに観察した 200 個の細胞（時期ごとの数）</div><div class="stage"><canvas id="pop" aria-label="時期ごとの細胞の数"></canvas></div></div>
+      </div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span><button class="btn" type="button" id="sampleBtn">細胞を観察しなおす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">G₁ 期</span><input type="range" id="g1R" min="1" max="20" step="0.1" data-snap="10" aria-label="G1 期の長さ（時間）"><span class="val" id="g1V"></span></div>
+        <div class="slider"><span class="name">S 期</span><input type="range" id="sR" min="1" max="12" step="0.1" data-snap="8" aria-label="S 期の長さ（時間）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">G₂ 期</span><input type="range" id="g2R" min="1" max="10" step="0.1" data-snap="4" aria-label="G2 期の長さ（時間）"><span class="val" id="g2V"></span></div>
+        <div class="slider"><span class="name">M 期</span><input type="range" id="mR" min="0.5" max="5" step="0.1" data-snap="2" aria-label="M 期（分裂期）の長さ（時間）"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="0" max="1" step="0.001" aria-label="時刻（2 周期分の割合）"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>細胞周期：間期（G₁ 期 → S 期 → G₂ 期）と分裂期（M 期）をくり返す。</li>
+          <li>S 期に DNA が複製されて 2 倍になり、分裂で 2 つの細胞に分かれて半分にもどる。</li>
+          <li>ばらばらに分裂している細胞の集団では、各時期の細胞の数の割合 ＝ その時期の長さの割合。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

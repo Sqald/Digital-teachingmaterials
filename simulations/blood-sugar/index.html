@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>血糖値の調節 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.7 / 1; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>血糖値の調節</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>体：</span><div class="seg" role="group" aria-label="体" id="bodySeg"><button type="button" data-b="normal">健康な人</button><button type="button" data-b="t1">1 型糖尿病</button><button type="button" data-b="t2">2 型糖尿病</button></div></div>
+      <div class="label">時間と血糖値（青）・インスリン（緑）・グルカゴン（赤）　ホルモンの高さは量のめやす</div>
+      <div class="stage"><canvas id="plane" aria-label="血糖値のグラフ"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 時間を進める</button><button class="btn" type="button" id="mealBtn">🍙 食事をする</button><button class="btn" type="button" id="runBtn">🏃 運動する</button><button class="btn" type="button" id="resetBtn">はじめから</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>血糖値（血液中のグルコースの濃度）は、空腹時におよそ 100 mg/100 mL に保たれている。</li>
+          <li>高いとき：すい臓のランゲルハンス島 B 細胞からインスリン → 細胞がグルコースをとりこみ、肝臓でグリコーゲンにたくわえる。</li>
+          <li>低いとき：A 細胞からグルカゴン（副腎からアドレナリンなど）→ 肝臓のグリコーゲンを分解して血液へ。</li>
+          <li>1 型糖尿病：インスリンがつくられない。2 型糖尿病：インスリンが出にくい・効きにくい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

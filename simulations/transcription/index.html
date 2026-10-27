@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>転写と翻訳（遺伝暗号） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .seqs { font-family: ui-monospace, monospace; font-size: 1.05rem; line-height: 2.1; overflow-x: auto; white-space: nowrap; padding: 6px 4px; }
+    .seqs .lab { display: inline-block; width: 8.5em; font-family: inherit; font-size: 0.85rem; color: #5b6672; }
+    .b { display: inline-block; width: 1.25em; text-align: center; cursor: pointer; border-radius: 4px; }
+    .b:hover { background: #fff3e8; }
+    .b.mut { background: rgba(208,64,43,0.2); color: #b0301e; font-weight: 700; }
+    .cod { display: inline-block; width: 3.75em; text-align: center; border-radius: 6px; margin: 0; }
+    .cod.stop { background: #1f2933; color: #fff; }
+    .cod.chg { background: rgba(208,64,43,0.18); }
+    .A { color: #2f9a4a; } .T, .U { color: #d0402b; } .G { color: #1f2933; } .C { color: #1f7ad1; }
+    .fin { width: 100%; font-size: 1rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font-family: ui-monospace, monospace; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>転写と翻訳（遺伝暗号）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">DNA（鋳型にならない方の鎖＝センス鎖）を入れる</div>
+      <input class="fin" id="seqIn" value="ATGGCTTTCGGAAAGTGGCTTTAA">
+      <div class="row"><span>突然変異：</span><div class="seg" role="group" aria-label="突然変異" id="mutSeg"><button type="button" data-m="sub">置換</button><button type="button" data-m="ins">挿入</button><button type="button" data-m="del">欠失</button></div><button class="btn" type="button" id="undoBtn">もとにもどす</button></div>
+      <p class="stage-note">下の DNA の塩基を押すと、えらんだ突然変異が起こります。</p>
+      <div class="seqs" id="seqs"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>転写：DNA の片方の鎖（鋳型鎖）を写しとって mRNA をつくる。T のかわりに U が入る。</li>
+          <li>翻訳：mRNA の塩基 3 つ（コドン）が 1 つのアミノ酸を指定する。AUG（開始）から読み始め、終止コドン（UAA・UAG・UGA）で止まる。</li>
+          <li>置換はアミノ酸 1 つが変わる（変わらないこともある）。挿入・欠失は読みわくがずれて、その後がすべて変わる（フレームシフト）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -11061,5 +11061,82 @@
         },
       ],
     },
+    {
+      id: 'transcription',
+      title: '転写と翻訳（遺伝暗号）',
+      path: '/simulations/transcription/',
+      tag: '生物基礎 遺伝子の発現',
+      options: [
+        { key: 'sequence', label: 'DNA の塩基配列（センス鎖）', type: 'text', default: '' },
+        { key: 'lock', label: '突然変異を起こせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'mRNA・アミノ酸・変化（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で求める）']] },
+      ],
+      samples: [
+        {
+          title: 'DNA からタンパク質へ',
+          steps: [
+            { title: '転写・翻訳', message: 'DNA の塩基配列から mRNA とアミノ酸の配列を求めよう。',
+              values: { sequence: 'ATGGCTTTCGGAAAGTGGCTTTAA', answer: 'hide', lock: true } },
+            { title: '置換', message: '塩基を 1 つ置きかえると、アミノ酸はどうなる？',
+              values: { answer: 'show', lock: false } },
+            { title: '挿入・欠失', message: '1 つ入れる・ぬくとどうなる？　置換とくらべよう。',
+              values: {} },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cell-cycle',
+      title: '細胞周期と DNA 量',
+      path: '/simulations/cell-cycle/',
+      tag: '生物基礎 細胞分裂',
+      options: [
+        { key: 'g1', label: 'G₁ 期（時間）', type: 'number', default: null },
+        { key: 's', label: 'S 期（時間）', type: 'number', default: null },
+        { key: 'g2', label: 'G₂ 期（時間）', type: 'number', default: null },
+        { key: 'm', label: 'M 期（時間）', type: 'number', default: null },
+        { key: 'lock', label: '時期の長さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'DNA 量・見つもり（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'DNA 量の変化',
+          steps: [
+            { title: '予想', message: '細胞周期の間、細胞 1 個の DNA 量はどう変わる？　グラフを予想しよう。',
+              values: { answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: 'DNA 量がふえるのはどの時期？　半分になるのは？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '時期の長さ', message: '200 個の細胞のうち M 期の細胞の数から、M 期の長さを求めよう。',
+              values: { answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'blood-sugar',
+      title: '血糖値の調節',
+      path: '/simulations/blood-sugar/',
+      tag: '生物基礎 体内環境',
+      options: [
+        { key: 'body', label: '体', type: 'select', default: '', choices: [['', 'そのまま'], ['normal', '健康な人'], ['t1', '1 型糖尿病'], ['t2', '2 型糖尿病']] },
+        { key: 'lock', label: '体を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ホルモンのグラフ・はたらき（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '食事のあとの血糖値',
+          steps: [
+            { title: '予想', message: '食事のあと、血糖値はどう変わる？　グラフを予想しよう。',
+              values: { body: 'normal', answer: 'hide', predict: 'start' } },
+            { title: 'ホルモン', message: 'インスリンとグルカゴンは、いつ多く出ている？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '糖尿病', message: '1 型・2 型糖尿病の人では、どうちがう？',
+              values: { body: 't2' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
