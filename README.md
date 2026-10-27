@@ -354,6 +354,9 @@ simulations/
   kirchhoff/                キルヒホッフの法則（物理）
   internal-resistance/      電池の内部抵抗と起電力（物理）
   wheatstone/               ホイートストンブリッジ（物理）
+  torque/                   力のモーメントと剛体のつり合い（物理）
+  center-of-mass/           重心と倒れる条件（物理）
+  impulse/                  力積と運動量の変化（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

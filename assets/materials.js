@@ -8956,5 +8956,91 @@
         },
       ],
     },
+    {
+      id: 'torque',
+      title: '力のモーメントと剛体のつり合い',
+      path: '/simulations/torque/',
+      tag: '物理 剛体',
+      options: [
+        { key: 'p', label: '支点の位置（0〜1 m）', type: 'number', default: null },
+        { key: 'xa', label: 'おもり A の位置（m）', type: 'number', default: null },
+        { key: 'ma', label: 'おもり A の質量（kg）', type: 'number', default: null },
+        { key: 'xb', label: 'おもり B の位置（m）', type: 'number', default: null },
+        { key: 'mb', label: 'おもり B の質量（kg）', type: 'number', default: null },
+        { key: 'mr', label: '棒の質量（kg）', type: 'number', default: null },
+        { key: 'bar', label: '棒の重さも考える', type: 'bool' },
+        { key: 'lock', label: 'おもり B のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'モーメントの和・回る向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから手をはなす）']] },
+      ],
+      samples: [
+        {
+          title: '棒をつり合わせる',
+          steps: [
+            { title: '予想', message: 'A 2 kg を支点から 30 cm の所につるした。B 1 kg をどこにつるせばつり合う？',
+              values: { p: 0.5, xa: 0.2, ma: 2, xb: 0.7, mb: 1, bar: false, lock: true, answer: 'hide' } },
+            { title: '確かめ', message: 'B を動かして、手をはなして確かめよう。',
+              values: { answer: 'show' } },
+            { title: '棒の重さ', message: '支点をずらしたとき、棒の重さ 1 kg も考えるとどうなる？',
+              values: { p: 0.3, bar: true, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'center-of-mass',
+      title: '重心と倒れる条件',
+      path: '/simulations/center-of-mass/',
+      tag: '物理 剛体',
+      options: [
+        { key: 'shape', label: '物体', type: 'select', default: '', choices: [['', 'そのまま'], ['box', '直方体'], ['tri', '三角柱'], ['ell', 'L 字形'], ['weight', '上におもりをのせた箱']] },
+        { key: 'w', label: 'はば（m）', type: 'number', default: null },
+        { key: 'h', label: '高さ（m）', type: 'number', default: null },
+        { key: 'm', label: 'おもり（箱の何倍）', type: 'number', default: null },
+        { key: 'th', label: 'はじめのかたむき（°）', type: 'number', default: null },
+        { key: 'line', label: '重心から真下への線を見せる', type: 'bool' },
+        { key: 'lock', label: '形を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '倒れる角度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから手をはなす）']] },
+      ],
+      samples: [
+        {
+          title: '何度で倒れる？',
+          steps: [
+            { title: '予想', message: 'はば 0.5 m、高さ 1 m の箱。何度までかたむけても元にもどる？',
+              values: { shape: 'box', w: 0.5, h: 1, th: 20, line: false, lock: true, answer: 'hide' } },
+            { title: '重心の線', message: '重心から真下におろした線と、支点の位置を見よう。',
+              values: { line: true, answer: 'show' } },
+            { title: 'おもり', message: '箱の上におもりをのせると、倒れやすくなる？',
+              values: { shape: 'weight', m: 1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'impulse',
+      title: '力積と運動量の変化',
+      path: '/simulations/impulse/',
+      tag: '物理 運動量',
+      options: [
+        { key: 'm', label: '質量（kg）', type: 'number', default: null },
+        { key: 'v', label: '速さ（m/s）', type: 'number', default: null },
+        { key: 'dt', label: 'ぶつかる時間（s）', type: 'number', default: null },
+        { key: 'e', label: 'はね返り係数', type: 'number', default: null },
+        { key: 'lock', label: 'ぶつかる時間のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '力の大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'クッションはなぜ痛くない？',
+          steps: [
+            { title: '予想', message: '0.15 kg の球が 20 m/s でかべに当たって止まる。ぶつかる時間を 10 倍にすると、力は？',
+              values: { m: 0.15, v: 20, dt: 0.05, e: 0, lock: true, answer: 'hide' } },
+            { title: '面積', message: 'グラフの面積（力積）はどうなっている？',
+              values: { answer: 'show' } },
+            { title: 'はね返る', message: 'はね返ると、力積は止まるときの何倍？',
+              values: { e: 1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
