@@ -400,6 +400,9 @@ simulations/
   dilution/                 溶液のうすめ方（化学基礎）
   ph-scale/                 pH と水素イオン濃度（化学基礎）
   salt-hydrolysis/          塩の水溶液の性質（化学基礎）
+  oxidation-number/         酸化数と酸化還元（化学基礎）
+  redox-titration/          酸化還元滴定（過マンガン酸カリウム）（化学基礎）
+  ionization-series/        金属のイオン化傾向（化学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

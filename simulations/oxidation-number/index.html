@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>酸化数と酸化還元 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .rx { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 18px 8px; font-size: 1.25rem; min-height: 9em; }
+    .sp { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .sp .f { font-weight: 700; white-space: nowrap; }
+    .sp .ox { display: flex; gap: 4px; font-size: 0.85rem; }
+    .sp .ox span { display: inline-block; min-width: 3.2em; text-align: center; border-radius: 6px; padding: 2px 4px; background: #f3f5f7; }
+    .sp .ox .up { background: rgba(208,64,43,0.16); color: #b0301e; font-weight: 700; }
+    .sp .ox .down { background: rgba(31,122,209,0.16); color: #1a5fa8; font-weight: 700; }
+    .op { padding-top: 2px; color: #5b6672; }
+    .calc { line-height: 1.85; }
+    .fin { width: 100%; font-size: 1.05rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }
+    .legend span { display: inline-block; padding: 1px 8px; border-radius: 6px; margin-right: 6px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>酸化数と酸化還元</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>反応：</span><select id="rxSel"></select></div>
+      <div class="rx" id="rx"></div>
+      <p class="legend"><span style="background:rgba(208,64,43,0.16)">酸化数が増えた → 酸化された</span><span style="background:rgba(31,122,209,0.16)">酸化数が減った → 還元された</span></p>
+      <div class="readout calc" id="summary"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">酸化数の計算機</div>
+        <input class="fin" id="fIn" value="KMnO4" aria-label="化学式（イオンは SO4^2- のように書く）">
+        <p class="stage-note">例：H2SO4、Cr2O7^2-、NH4+、H2O2、Fe3O4</p>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">酸化数の決め方</div>
+        <ul class="note">
+          <li>単体の原子は 0。化合物の酸化数の合計は 0、イオンではイオンの電荷。</li>
+          <li>化合物の中の H は ＋1、O は −2（過酸化水素などでは −1）。アルカリ金属は ＋1、Ca・Mg などは ＋2、F は −1。</li>
+          <li>酸化数が増えた原子は酸化され、減った原子は還元された。酸化数が変わる原子があれば酸化還元反応。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

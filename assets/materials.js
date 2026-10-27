@@ -10144,5 +10144,83 @@
         },
       ],
     },
+    {
+      id: 'oxidation-number',
+      title: '酸化数と酸化還元',
+      path: '/simulations/oxidation-number/',
+      tag: '化学基礎 酸化還元',
+      options: [
+        { key: 'reaction', label: '反応（0〜7 の番号）', type: 'number', default: null },
+        { key: 'formula', label: '計算機の化学式', type: 'text', default: '' },
+        { key: 'lock', label: '反応を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '酸化数・酸化された原子（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（求めてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '酸化数で見分ける',
+          steps: [
+            { title: '酸化銅の還元', message: 'それぞれの原子の酸化数は？　酸化されたのはどれ？',
+              values: { reaction: 1, answer: 'hide' } },
+            { title: '計算機', message: 'KMnO₄ の Mn、Cr₂O₇²⁻ の Cr の酸化数を求めよう。',
+              values: { formula: 'Cr2O7^2-', answer: 'hide' } },
+            { title: '中和とくらべる', message: '中和は酸化還元反応？',
+              values: { reaction: 7, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'redox-titration',
+      title: '酸化還元滴定（過マンガン酸カリウム）',
+      path: '/simulations/redox-titration/',
+      tag: '化学基礎 酸化還元',
+      options: [
+        { key: 'target', label: 'はかる物質', type: 'select', default: '', choices: [['', 'そのまま'], ['h2o2', '過酸化水素'], ['ox', 'シュウ酸'], ['fe', '鉄(Ⅱ)イオン']] },
+        { key: 'x', label: 'はかる物質の本当の濃度（mol/L、空なら毎回ちがう）', type: 'number', default: null },
+        { key: 'c', label: 'KMnO₄ の濃度（mol/L）', type: 'number', default: null },
+        { key: 'lock', label: 'はかる物質と KMnO₄ の濃度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '本当の濃度・終点の線（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（滴定して求める）']] },
+      ],
+      samples: [
+        {
+          title: '濃度のわからない過酸化水素水',
+          steps: [
+            { title: '滴定', message: '色が消えなくなるところまで KMnO₄ を加え、終点を記録しよう。',
+              values: { target: 'h2o2', c: 0.02, lock: true, answer: 'hide' } },
+            { title: '計算', message: '電子のやりとりの量から、過酸化水素水の濃度を求めよう。',
+              values: {} },
+            { title: '確かめ', message: '本当の濃度と比べよう。',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ionization-series',
+      title: '金属のイオン化傾向',
+      path: '/simulations/ionization-series/',
+      tag: '化学基礎 酸化還元',
+      options: [
+        { key: 'mode', label: '実験', type: 'select', default: '', choices: [['', 'そのまま'], ['water', '水・酸との反応'], ['tree', '金属樹']] },
+        { key: 'metal', label: '金属（K・Zn・Cu などの記号）', type: 'text', default: '' },
+        { key: 'reagent', label: '入れるもの（水・酸）', type: 'select', default: '', choices: [['', 'そのまま'], ['cold', '冷たい水'], ['hot', '熱い水'], ['steam', '高温の水蒸気'], ['hcl', 'うすい塩酸'], ['hno3', '硝酸'], ['aqua', '王水']] },
+        { key: 'ion', label: '水溶液（金属樹）', type: 'select', default: '', choices: [['', 'そのまま'], ['Cu', 'CuSO₄'], ['Ag', 'AgNO₃'], ['Zn', 'ZnSO₄'], ['Pb', 'Pb(NO₃)₂'], ['Fe', 'FeSO₄']] },
+        { key: 'lock', label: '実験と入れるものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから「結果を見る」）']] },
+      ],
+      samples: [
+        {
+          title: '反応する？　しない？',
+          steps: [
+            { title: '塩酸', message: 'Zn・Fe・Cu をうすい塩酸に入れると？　予想してから結果を見よう。',
+              values: { mode: 'water', metal: 'Cu', reagent: 'hcl', answer: 'hide' } },
+            { title: '金属樹', message: '亜鉛板を硫酸銅水溶液に入れると？　銅板を硫酸亜鉛水溶液に入れると？',
+              values: { mode: 'tree', metal: 'Zn', ion: 'Cu', answer: 'hide' } },
+            { title: 'まとめ', message: 'イオン化傾向の順に並べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>酸化還元滴定（過マンガン酸カリウム） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 0.6 / 1; display: block; border-radius: 10px; background: #f7f8fa; }
+    .stage { aspect-ratio: 1.2 / 1; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>酸化還元滴定（過マンガン酸カリウム）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="はかる物質" id="tgtSeg"><button type="button" data-t="h2o2">過酸化水素水</button><button type="button" data-t="ox">シュウ酸水溶液</button><button type="button" data-t="fe">硫酸鉄(Ⅱ)水溶液</button></div>
+      <div class="two">
+        <div><canvas id="scene" aria-label="ビュレットとコニカルビーカー"></canvas></div>
+        <div><div class="label">加えた KMnO₄ の体積と物質量（青：残っている還元剤　赤紫：あまった MnO₄⁻）</div><div class="stage"><canvas id="plane" aria-label="グラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="recBtn">ここを終点として記録</button><button class="btn" type="button" id="zeroBtn">はじめにもどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">加えた量</span><input type="range" id="vR" min="0" max="30" step="0.01" aria-label="加えた KMnO₄ 水溶液の体積（mL）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">KMnO₄ の濃度</span><input type="range" id="cR" min="0.005" max="0.1" step="0.001" data-snap="0.01,0.02,0.05" aria-label="KMnO₄ 水溶液の濃度（mol/L）"><span class="val" id="cV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>MnO₄⁻（赤紫）＋ 8H⁺ ＋ 5e⁻ → Mn²⁺（ほぼ無色）＋ 4H₂O。相手が残っているあいだは色が消える。</li>
+          <li>相手がなくなると MnO₄⁻ が残り、うすい赤紫色が消えなくなる → 終点（指示薬がいらない）。</li>
+          <li>終点では「酸化剤が受けとる電子の物質量 ＝ 還元剤が出す電子の物質量」。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

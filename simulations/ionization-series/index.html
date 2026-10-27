@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金属のイオン化傾向 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .calc { line-height: 1.85; }
+    .series { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+    .series button { min-width: 2.6em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>金属のイオン化傾向</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="実験" id="modeSeg"><button type="button" data-m="water">水・酸との反応</button><button type="button" data-m="tree">金属樹（金属と金属イオン）</button></div>
+      <div class="label" id="metalLabel">金属（左ほどイオン化傾向が大きい）</div>
+      <div class="series" id="metals"></div>
+      <div class="row" id="reagRow"><span id="reagLabel">入れるもの：</span><select id="reagSel"></select></div>
+      <div class="stage"><canvas id="plane" aria-label="反応のようす"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="showBtn">結果を見る</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>イオン化傾向：金属が水溶液中で電子を失って陽イオンになろうとする性質。K ＞ Ca ＞ Na ＞ Mg ＞ Al ＞ Zn ＞ Fe ＞ Ni ＞ Sn ＞ Pb ＞ (H₂) ＞ Cu ＞ Hg ＞ Ag ＞ Pt ＞ Au</li>
+          <li>水素より大きい金属は、うすい塩酸・硫酸と反応して水素を出す。Cu・Hg・Ag は酸化力のある酸（硝酸・熱濃硫酸）にとける。Pt・Au は王水だけ。</li>
+          <li>イオン化傾向の大きい金属を、小さい金属のイオンの水溶液に入れると、小さい方の金属が出てくる（金属樹）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
