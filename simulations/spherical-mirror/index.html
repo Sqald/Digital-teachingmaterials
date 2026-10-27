@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>球面鏡（凹面鏡・凸面鏡） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>球面鏡（凹面鏡・凸面鏡）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="鏡" id="mirSeg"><button type="button" data-k="concave">凹面鏡</button><button type="button" data-k="convex">凸面鏡</button></div>
+      <div class="stage"><canvas id="plane" aria-label="鏡と像の作図"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="raysChk" checked> 作図の光線</label>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 像を作図する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+      <p class="stage-note">物体（青い矢印）の先はドラッグできます。C：鏡の中心（球の中心）、F：焦点（CF の中点）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">物体の位置 a</span><input type="range" id="aR" min="2" max="40" step="0.1" aria-label="鏡から物体までの距離（cm）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">焦点距離 f</span><input type="range" id="fR" min="3" max="15" step="0.1" data-snap="5,10" aria-label="焦点距離（cm）"><span class="val" id="fV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>焦点距離 f ＝ R/2（R：鏡の半径）。式はレンズと同じ 1/a ＋ 1/b ＝ 1/f（凸面鏡は f を負に）。</li>
+          <li>b ＞ 0：鏡の前（物体と同じ側）に倒立の実像。b ＜ 0：鏡の後ろに正立の虚像。</li>
+          <li>作図：光軸に平行な光 → 焦点を通る（凸面鏡は焦点から出たように）。中心 C を通る光 → そのまま返る。焦点を通る光 → 平行に返る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>レンズの式 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>レンズの式（凸レンズ・凹レンズ）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="レンズ" id="lensSeg"><button type="button" data-k="convex">凸レンズ</button><button type="button" data-k="concave">凹レンズ</button></div>
+      <div class="stage"><canvas id="plane" aria-label="レンズと像の作図"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="raysChk" checked> 作図の光線</label>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 像を作図する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+      <p class="stage-note">物体（青い矢印）の先はドラッグできます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">物体の位置 a</span><input type="range" id="aR" min="2" max="40" step="0.1" data-snap="10,15,20,30" aria-label="レンズから物体までの距離（cm）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">焦点距離 f</span><input type="range" id="fR" min="3" max="20" step="0.1" data-snap="5,10,15" aria-label="焦点距離（cm）"><span class="val" id="fV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>レンズの式：1/a ＋ 1/b ＝ 1/f（凸レンズ f ＞ 0、凹レンズは f を負にする）。倍率 m ＝ |b/a|。</li>
+          <li>b ＞ 0：レンズの反対側に実像（さかさま）。b ＜ 0：物体と同じ側に虚像（正立）。</li>
+          <li>作図：光軸に平行な光 → 焦点を通る（凹レンズは焦点から出たように広がる）。中心を通る光 → まっすぐ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

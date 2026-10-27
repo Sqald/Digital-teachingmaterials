@@ -9287,5 +9287,87 @@
         },
       ],
     },
+    {
+      id: 'newton-rings',
+      title: 'くさび形空気層・ニュートンリング',
+      path: '/simulations/newton-rings/',
+      tag: '物理 光',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['wedge', 'くさび形空気層'], ['rings', 'ニュートンリング']] },
+        { key: 'light', label: '光', type: 'select', default: '', choices: [['', 'そのまま'], ['mono', '単色光'], ['white', '白色光']] },
+        { key: 'lam', label: '波長（nm）', type: 'number', default: null },
+        { key: 'D', label: 'はさむ物の厚さ（μm）', type: 'number', default: null },
+        { key: 'R', label: 'レンズの半径（m）', type: 'number', default: null },
+        { key: 'lock', label: '波長のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'しま・間かく（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '空気のすき間でできるしま',
+          steps: [
+            { title: 'くさび', message: '2 枚のガラスに 20 μm の紙をはさむ。589 nm の光で、しまの間かくは？',
+              values: { mode: 'wedge', light: 'mono', lam: 589, D: 20, lock: true, answer: 'hide' } },
+            { title: '波長', message: '波長を変えると、しまの間かくはどう変わる？',
+              values: { answer: 'show' } },
+            { title: 'リング', message: 'レンズとガラスの間ではどんなしまになる？　中心は明るい？暗い？',
+              values: { mode: 'rings', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'lens-formula',
+      title: 'レンズの式（凸レンズ・凹レンズ）',
+      path: '/simulations/lens-formula/',
+      tag: '物理 光',
+      options: [
+        { key: 'lens', label: 'レンズ', type: 'select', default: '', choices: [['', 'そのまま'], ['convex', '凸レンズ'], ['concave', '凹レンズ']] },
+        { key: 'a', label: '物体の位置（cm）', type: 'number', default: null },
+        { key: 'f', label: '焦点距離（cm）', type: 'number', default: null },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '像（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（作図してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'レンズの式と作図',
+          steps: [
+            { title: '作図', message: 'f ＝ 10 cm の凸レンズの前 15 cm に物体。像を作図しよう。',
+              values: { lens: 'convex', a: 15, f: 10, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '式で確かめ', message: 'レンズの式で b を計算して、作図とくらべよう。',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '凹レンズ', message: '凹レンズではどんな像ができる？',
+              values: { lens: 'concave', lock: false, answer: 'hide', predict: 'start' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'spherical-mirror',
+      title: '球面鏡（凹面鏡・凸面鏡）',
+      path: '/simulations/spherical-mirror/',
+      tag: '物理 光',
+      options: [
+        { key: 'mirror', label: '鏡', type: 'select', default: '', choices: [['', 'そのまま'], ['concave', '凹面鏡'], ['convex', '凸面鏡']] },
+        { key: 'a', label: '物体の位置（cm）', type: 'number', default: null },
+        { key: 'f', label: '焦点距離（cm）', type: 'number', default: null },
+        { key: 'lock', label: '値を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '像（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（作図してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '鏡の像',
+          steps: [
+            { title: '凹面鏡', message: 'f ＝ 10 cm の凹面鏡の前 25 cm に物体。像を作図しよう。',
+              values: { mirror: 'concave', a: 25, f: 10, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '近づける', message: '物体を焦点より近づけると？（化粧鏡）',
+              values: { a: 6, answer: 'show', predict: 'on' } },
+            { title: '凸面鏡', message: 'カーブミラー（凸面鏡）では、どんな像が見える？',
+              values: { mirror: 'convex', a: 20, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

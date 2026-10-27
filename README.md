@@ -367,6 +367,9 @@ simulations/
   huygens/                  ホイヘンスの原理（反射・屈折・回折）（物理）
   grating/                  回折格子とスペクトル（物理）
   thin-film/                薄膜の干渉（物理）
+  newton-rings/             くさび形空気層・ニュートンリング（物理）
+  lens-formula/             レンズの式（凸レンズ・凹レンズ）（物理）
+  spherical-mirror/         球面鏡（凹面鏡・凸面鏡）（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
