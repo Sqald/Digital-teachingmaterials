@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交流回路（コイル・コンデンサー・共振） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .two canvas { width: 100%; aspect-ratio: 1.3 / 1; display: block; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>交流回路（コイル・コンデンサー・共振）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="回路" id="modeSeg"><button type="button" data-m="R">抵抗だけ</button><button type="button" data-m="L">コイルだけ</button><button type="button" data-m="C">コンデンサーだけ</button><button type="button" data-m="RLC">RLC 直列</button></div>
+      <div class="two">
+        <div><div class="label">電圧 v（青）と電流 i（赤）の時間変化</div><canvas id="wave" aria-label="電圧と電流の波形"></canvas></div>
+        <div><div class="label" id="rightLabel">電流の大きさと周波数</div><canvas id="curve" aria-label="共振曲線"></canvas></div>
+      </div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 右のグラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">周波数 f</span><input type="range" id="fR" min="1" max="3" step="0.005" aria-label="周波数（10 の何乗 Hz）"><span class="val" id="fV"></span></div>
+        <div class="slider" id="rRow"><span class="name">抵抗 R</span><input type="range" id="rR" min="1" max="100" step="1" data-snap="10,50" aria-label="抵抗（Ω）"><span class="val" id="rV"></span></div>
+        <div class="slider" id="lRow"><span class="name">自己インダクタンス L</span><input type="range" id="lR" min="1" max="200" step="1" data-snap="10,100" aria-label="L（mH）"><span class="val" id="lV"></span></div>
+        <div class="slider" id="cRow"><span class="name">電気容量 C</span><input type="range" id="cR" min="1" max="200" step="1" data-snap="10,100" aria-label="C（μF）"><span class="val" id="cV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>コイルのリアクタンス X_L ＝ ωL（周波数が高いほど電流を通しにくい）。電流は電圧より 1/4 周期おくれる。</li>
+          <li>コンデンサーのリアクタンス X_C ＝ 1/(ωC)（周波数が高いほど通しやすい）。電流は電圧より 1/4 周期進む。</li>
+          <li>RLC 直列：インピーダンス Z ＝ √(R² ＋ (X_L − X_C)²)。X_L ＝ X_C の周波数 f₀ ＝ 1/(2π√(LC)) で電流が最大（共振）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

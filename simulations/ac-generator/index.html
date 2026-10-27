@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交流の発生と実効値 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .two .stage { aspect-ratio: 1 / 1; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>交流の発生と実効値</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">磁場の中で回るコイル（ドラッグで回せる）</div><div class="stage"><canvas id="coil" aria-label="回るコイル"></canvas></div></div>
+        <div><div class="label">誘導起電力 V（青）と、抵抗での電力 P（オレンジ）</div><div class="stage" style="aspect-ratio: 1.4 / 1"><canvas id="plane" aria-label="起電力と電力のグラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">❚❚ 止める</button><label class="check"><input type="checkbox" id="powChk" checked> 電力のグラフ</label>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 起電力のグラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">巻き数 N</span><input type="range" id="nR" min="10" max="500" step="10" data-snap="100,200" aria-label="巻き数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">磁束密度 B</span><input type="range" id="bR" min="0.05" max="1" step="0.01" data-snap="0.1,0.5" aria-label="磁束密度（T）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">面積 S</span><input type="range" id="sR" min="10" max="400" step="10" data-snap="100,200" aria-label="コイルの面積（cm²）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">振動数 f</span><input type="range" id="fR" min="1" max="60" step="1" data-snap="50,60,10" aria-label="1 秒に回る回数（Hz）"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">抵抗 R</span><input type="range" id="rR" min="1" max="100" step="1" data-snap="10,50" aria-label="つないだ抵抗（Ω）"><span class="val" id="rV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>コイルを貫く磁束 Φ ＝ BS cos ωt が変わるので、誘導起電力 V ＝ NBSω sin ωt（ω ＝ 2πf）が生じる（交流）。</li>
+          <li>抵抗で使われる電力 P ＝ V²/R は、いつも 0 以上で、平均は最大値の半分。</li>
+          <li>実効値 V_e ＝ V₀/√2：同じ抵抗で同じ平均電力になる直流の電圧。家庭の 100 V は実効値（最大値は約 141 V）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/solid3d.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

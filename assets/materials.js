@@ -9531,5 +9531,91 @@
         },
       ],
     },
+    {
+      id: 'ac-generator',
+      title: '交流の発生と実効値',
+      path: '/simulations/ac-generator/',
+      tag: '物理 交流',
+      options: [
+        { key: 'N', label: '巻き数', type: 'number', default: null },
+        { key: 'B', label: '磁束密度（T）', type: 'number', default: null },
+        { key: 'S', label: '面積（cm²）', type: 'number', default: null },
+        { key: 'f', label: '振動数（Hz）', type: 'number', default: null },
+        { key: 'R', label: '抵抗（Ω）', type: 'number', default: null },
+        { key: 'lock', label: '抵抗のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフの残り・最大値・実効値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '回るコイルから交流',
+          steps: [
+            { title: '予想', message: '磁場の中でコイルを回すと、起電力はどう変わる？　グラフを予想しよう。',
+              values: { lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '起電力が最大になるのは、コイルの面がどの向きのとき？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '実効値', message: '電力の平均と実効値の関係は？　家庭の 100 V の最大値は？',
+              values: { lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'rlc-circuit',
+      title: '交流回路（コイル・コンデンサー・共振）',
+      path: '/simulations/rlc-circuit/',
+      tag: '物理 交流',
+      options: [
+        { key: 'mode', label: '回路', type: 'select', default: '', choices: [['', 'そのまま'], ['R', '抵抗だけ'], ['L', 'コイルだけ'], ['C', 'コンデンサーだけ'], ['RLC', 'RLC 直列']] },
+        { key: 'R', label: 'R（Ω）', type: 'number', default: null },
+        { key: 'L', label: 'L（mH）', type: 'number', default: null },
+        { key: 'C', label: 'C（μF）', type: 'number', default: null },
+        { key: 'lock', label: '回路と素子を変えられないようにする（周波数は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '電流・位相・共振周波数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '周波数で変わる電流',
+          steps: [
+            { title: 'コイル', message: 'コイルだけの回路。周波数を高くすると電流は？　グラフを予想しよう。',
+              values: { mode: 'L', lock: true, answer: 'hide', predict: 'start' } },
+            { title: 'コンデンサー', message: 'コンデンサーだけなら？　電流と電圧のずれ方は？',
+              values: { mode: 'C', answer: 'show' } },
+            { title: '共振', message: 'RLC 直列。電流がいちばん大きくなる周波数をさがそう。',
+              values: { mode: 'RLC', R: 20, L: 100, C: 10, answer: 'hide', predict: 'start' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'transformer',
+      title: '変圧器と送電',
+      path: '/simulations/transformer/',
+      tag: '物理 交流',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['tr', '変圧器'], ['line', '送電線の損失']] },
+        { key: 'V1', label: '1 次の電圧（V）', type: 'number', default: null },
+        { key: 'N1', label: '1 次の巻き数', type: 'number', default: null },
+        { key: 'N2', label: '2 次の巻き数', type: 'number', default: null },
+        { key: 'P', label: '送る電力（kW）', type: 'number', default: null },
+        { key: 'LR', label: '送電線の抵抗（Ω）', type: 'number', default: null },
+        { key: 'lock', label: '2 次の巻き数・送電の電圧のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '電圧・電流・損失（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '電圧を上げて送る',
+          steps: [
+            { title: '変圧器', message: '100 V、1 次 500 回・2 次 100 回の変圧器。2 次の電圧と電流は？',
+              values: { mode: 'tr', V1: 100, N1: 500, N2: 100, lock: true, answer: 'hide' } },
+            { title: '送電', message: '100 kW を 1000 V で送ると、送電線（5 Ω）でどれだけ失われる？',
+              values: { mode: 'line', P: 100, LR: 5, answer: 'hide' } },
+            { title: '高い電圧', message: '電圧を上げていくと、損失はどう減る？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

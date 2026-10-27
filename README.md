@@ -376,6 +376,9 @@ simulations/
   magnetic-field/           電流がつくる磁場（物理）
   lorentz/                  ローレンツ力と荷電粒子の運動（物理）
   mass-spectrometer/        質量分析器とサイクロトロン（物理）
+  ac-generator/             交流の発生と実効値（物理）
+  rlc-circuit/              交流回路（コイル・コンデンサー・共振）（物理）
+  transformer/              変圧器と送電（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
