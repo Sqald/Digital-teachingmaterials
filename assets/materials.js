@@ -9760,5 +9760,83 @@
         },
       ],
     },
+    {
+      id: 'semiconductor',
+      title: '半導体とダイオード',
+      path: '/simulations/semiconductor/',
+      tag: '物理 半導体',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['dope', 'n 型・p 型'], ['diode', 'ダイオード'], ['led', 'LED']] },
+        { key: 'led', label: 'LED の色', type: 'select', default: '', choices: [['', 'そのまま'], ['ir', '赤外線'], ['red', '赤'], ['green', '緑'], ['blue', '青']] },
+        { key: 'lock', label: '見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '電流・グラフ・波長（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '一方向にだけ流れる',
+          steps: [
+            { title: 'n 型・p 型', message: 'ケイ素にリンを入れると？　ホウ素を入れると？',
+              values: { mode: 'dope', answer: 'hide' } },
+            { title: 'ダイオード', message: '電圧を変えると電流はどう流れる？　グラフを予想しよう。',
+              values: { mode: 'diode', answer: 'hide', predict: 'start' } },
+            { title: 'LED', message: '青い LED と赤い LED、光らせるのに高い電圧が必要なのは？',
+              values: { mode: 'led', led: 'blue', answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'gas-reaction-volume',
+      title: '気体反応の法則とアボガドロの法則',
+      path: '/simulations/gas-reaction-volume/',
+      tag: '化学基礎 物質量',
+      options: [
+        { key: 'reaction', label: '反応', type: 'select', default: '', choices: [['', 'そのまま'], ['water', '水素 ＋ 酸素'], ['hcl', '水素 ＋ 塩素'], ['nh3', '窒素 ＋ 水素']] },
+        { key: 'a', label: '1 つ目の気体（L）', type: 'number', default: null },
+        { key: 'b', label: '2 つ目の気体（L）', type: 'number', default: null },
+        { key: 'molecules', label: '分子のモデルを見せる', type: 'bool' },
+        { key: 'lock', label: '反応と体積を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '体積の比・反応後（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから反応させる）']] },
+      ],
+      samples: [
+        {
+          title: '体積は簡単な整数比',
+          steps: [
+            { title: '予想', message: '水素 4 L と酸素 3 L を反応させると、水蒸気は何 L できる？　何が余る？',
+              values: { reaction: 'water', a: 4, b: 3, molecules: false, lock: true, answer: 'hide' } },
+            { title: '分子で考える', message: '分子のモデルで考えると、なぜその体積になる？',
+              values: { molecules: true, answer: 'show' } },
+            { title: 'アンモニア', message: '窒素 2 L と水素 6 L では？',
+              values: { reaction: 'nh3', a: 2, b: 6, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'combustion-calc',
+      title: '燃焼の量的関係',
+      path: '/simulations/combustion-calc/',
+      tag: '化学基礎 化学反応式',
+      options: [
+        { key: 'fuel', label: '燃料', type: 'select', default: '', choices: [['', 'そのまま'], ['ch4', 'メタン'], ['c3h8', 'プロパン'], ['etoh', 'エタノール'], ['oct', 'オクタン'], ['c', '炭素'], ['h2', '水素']] },
+        { key: 'm', label: '燃料の質量（g）', type: 'number', default: null },
+        { key: 'lock', label: '燃料を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '酸素・生成物の量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '燃やすと何がどれだけ？',
+          steps: [
+            { title: 'メタン', message: 'メタン 16 g を完全燃焼させる。酸素は何 g 必要？　二酸化炭素と水は何 g できる？',
+              values: { fuel: 'ch4', m: 16, lock: true, answer: 'hide' } },
+            { title: '確かめ', message: '質量の合計は変わっている？　必要な空気は何 L？',
+              values: { answer: 'show' } },
+            { title: 'ほかの燃料', message: 'プロパン 44 g、エタノール 46 g ではどうなる？',
+              values: { fuel: 'c3h8', m: 44, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

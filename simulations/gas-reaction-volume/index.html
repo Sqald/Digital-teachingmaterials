@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>気体反応の法則とアボガドロの法則 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>気体反応の法則とアボガドロの法則</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="反応" id="rxSeg"><button type="button" data-r="water">水素 ＋ 酸素 → 水蒸気</button><button type="button" data-r="hcl">水素 ＋ 塩素 → 塩化水素</button><button type="button" data-r="nh3">窒素 ＋ 水素 → アンモニア</button></div>
+      <div class="stage"><canvas id="plane" aria-label="気体の体積と分子"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 反応させる</button><button class="btn" type="button" id="resetBtn">もどす</button><label class="check"><input type="checkbox" id="molChk" checked> 分子のモデル</label></div>
+      <p class="stage-note">同じ温度・圧力。1 目もり（1 マス）＝ 1 L に、分子のモデルを 2 個かいている。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="aName">水素</span><input type="range" id="aR" min="0" max="6" step="1" data-int aria-label="1 つ目の気体の体積（L）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name" id="bName">酸素</span><input type="range" id="bR" min="0" max="6" step="1" data-int aria-label="2 つ目の気体の体積（L）"><span class="val" id="bV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>気体反応の法則：気体どうしの反応では、反応する気体と生じる気体の体積が簡単な整数比になる（ゲーリュサック）。</li>
+          <li>アボガドロの法則：同じ温度・圧力・体積の気体には、種類によらず同じ数の分子がふくまれる。</li>
+          <li>水素・酸素が 2 個の原子でできた分子だと考えると、体積の比がそのまま分子の数の比（化学反応式の係数の比）になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -385,6 +385,9 @@ simulations/
   de-broglie/               物質波と電子の干渉（物理）
   nuclear-energy/           核反応と結合エネルギー（物理）
   rutherford/               ラザフォードの散乱実験（物理）
+  semiconductor/            半導体とダイオード（物理）
+  gas-reaction-volume/      気体反応の法則とアボガドロの法則（化学基礎）
+  combustion-calc/          燃焼の量的関係（化学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

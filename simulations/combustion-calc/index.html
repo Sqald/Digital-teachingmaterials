@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>燃焼の量的関係 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .tbl { border-collapse: collapse; width: 100%; font-size: 0.88rem; margin-top: 6px; }
+    .tbl td, .tbl th { border: 1px solid var(--line); padding: 3px 6px; text-align: right; }
+    .tbl th { background: #f3f5f7; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>燃焼の量的関係</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="燃料" id="fuelSeg"></div>
+      <div class="stage"><canvas id="plane" aria-label="燃焼の量の棒グラフ"></canvas></div>
+      <div id="tbl"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">燃料の質量</span><input type="range" id="mR" min="1" max="200" step="1" data-snap="16,44,46,100" aria-label="燃料の質量（g）"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>化学反応式の係数の比 ＝ 物質量（mol）の比。燃料の質量 → 物質量 → 係数の比で酸素・二酸化炭素・水の物質量 → 質量・体積、と順に求める。</li>
+          <li>気体の体積は標準状態で 1 mol ＝ 22.4 L。空気の体積は酸素の約 5 倍（酸素は空気の約 21%）。</li>
+          <li>質量保存：燃料 ＋ 酸素 ＝ 二酸化炭素 ＋ 水（質量の合計は変わらない）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
