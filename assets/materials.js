@@ -8569,5 +8569,311 @@
         },
       ],
     },
+    {
+      id: 'radiation-dose',
+      title: '放射線の単位と被ばく',
+      path: '/simulations/radiation-dose/',
+      tag: '物理基礎 放射線',
+      options: [
+        { key: 'material', label: '遮へいの材料', type: 'select', default: '', choices: [['', 'そのまま'], ['lead', '鉛'], ['concrete', 'コンクリート'], ['water', '水']] },
+        { key: 'distance', label: '距離（m）', type: 'number', default: null },
+        { key: 'thickness', label: '遮へいの厚さ（cm）', type: 'number', default: null },
+        { key: 'lock', label: '放射能と材料を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '線量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '被ばくを減らす 3 原則',
+          steps: [
+            { title: '距離', message: '線源から 1 m → 2 m にはなれると、線量は何倍になる？',
+              values: { distance: 1, thickness: 0, lock: true, answer: 'hide' } },
+            { title: '遮へい', message: '鉛を 0.7 cm 入れると？　コンクリートなら何 cm 必要？',
+              values: { material: 'lead', thickness: 0.7, answer: 'hide' } },
+            { title: '目安', message: '自然から受ける量などとくらべてみよう。',
+              values: { lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'vertical-throw',
+      title: '鉛直投げ上げと自由落下',
+      path: '/simulations/vertical-throw/',
+      tag: '物理基礎 運動',
+      options: [
+        { key: 'v0', label: '初速度（m/s、上向きが正）', type: 'number', default: null },
+        { key: 'y0', label: 'はじめの高さ（m）', type: 'number', default: null },
+        { key: 'lock', label: '初速度と高さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフの残り・最高点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '投げ上げた球の速度',
+          steps: [
+            { title: '予想', message: '14.7 m/s で真上に投げた。v-t グラフはどうなる？　最高点では？',
+              values: { v0: 14.7, y0: 0, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '投げて確かめよう。最高点の高さと時刻は？',
+              values: { answer: 'show' } },
+            { title: '自由落下', message: '高さ 44.1 m から落とすと、何秒で着く？',
+              values: { v0: 0, y0: 44.1, answer: 'hide', predict: 'off' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'air-resistance',
+      title: '空気抵抗と終端速度',
+      path: '/simulations/air-resistance/',
+      tag: '物理基礎 運動の法則',
+      options: [
+        { key: 'type', label: '抵抗の式', type: 'select', default: '', choices: [['', 'そのまま'], ['lin', 'kv'], ['quad', 'kv²']] },
+        { key: 'm', label: '質量（kg）', type: 'number', default: null },
+        { key: 'k', label: '抵抗の係数 k', type: 'number', default: null },
+        { key: 'lock', label: '条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフの残り・終端速度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '雨つぶはなぜ痛くない？',
+          steps: [
+            { title: '予想', message: '空気の抵抗があると、v-t グラフはどうなる？',
+              values: { type: 'lin', m: 0.5, k: 0.5, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '落として確かめよう。速さが一定になるのはなぜ？',
+              values: { answer: 'show' } },
+            { title: '質量', message: '質量を 2 倍にすると、終端速度は？',
+              values: { lock: false, answer: 'hide', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'action-reaction',
+      title: '作用・反作用と力のつり合い',
+      path: '/simulations/action-reaction/',
+      tag: '物理基礎 力',
+      options: [
+        { key: 'scene', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['table', '机の上の本'], ['hang', '糸でつるしたおもり'], ['push', 'かべを押す人']] },
+        { key: 'pairs', label: '作用・反作用の組を色分けする', type: 'bool', default: false },
+        { key: 'lock', label: '場面を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'すべての力（答え）', type: 'select', default: 'hide', choices: [['show', '見せる'], ['hide', '隠す（えらんで答え合わせ）']] },
+      ],
+      samples: [
+        {
+          title: 'つり合いと作用・反作用',
+          steps: [
+            { title: '本にはたらく力', message: '机の上の本にはたらく力をすべてえらんで、答え合わせしよう。',
+              values: { scene: 'table', lock: true, answer: 'hide' } },
+            { title: '組を見る', message: 'つり合いの組と、作用・反作用の組はどれ？',
+              values: { pairs: true, answer: 'show' } },
+            { title: 'かべを押す', message: 'かべを押すと、なぜ人は後ろに動くの？',
+              values: { scene: 'push', pairs: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pressure-air',
+      title: '大気圧と水圧・浮力の計算',
+      path: '/simulations/pressure-air/',
+      tag: '物理基礎 力',
+      options: [
+        { key: 'liquid', label: '液体', type: 'select', default: '', choices: [['', 'そのまま'], ['water', '水'], ['sea', '海水'], ['oil', '油'], ['hg', '水銀']] },
+        { key: 'depth', label: '深さ（m）', type: 'number', default: null },
+        { key: 'density', label: '物体の密度（kg/m³）', type: 'number', default: null },
+        { key: 'lock', label: '液体と物体を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '圧力・浮力（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'もぐると何が変わる？',
+          steps: [
+            { title: '水圧', message: '水深 10 m の圧力は何気圧？',
+              values: { liquid: 'water', depth: 10, answer: 'hide' } },
+            { title: '浮力', message: '深くすると、浮力は大きくなる？',
+              values: { depth: 30, lock: true, answer: 'hide' } },
+            { title: '浮く・しずむ', message: '物体の密度を変えて、浮くときとしずむときをくらべよう。水銀では？',
+              values: { lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'work-energy',
+      title: '仕事と運動エネルギーの関係',
+      path: '/simulations/work-energy/',
+      tag: '物理基礎 エネルギー',
+      options: [
+        { key: 'm', label: '質量（kg）', type: 'number', default: null },
+        { key: 'v0', label: 'はじめの速さ（m/s）', type: 'number', default: null },
+        { key: 'F', label: '押す力（N）', type: 'number', default: null },
+        { key: 'x', label: '距離（m）', type: 'number', default: null },
+        { key: 'mu', label: '動摩擦係数', type: 'number', default: null },
+        { key: 'lock', label: '力のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'あとの運動エネルギー・速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '仕事をすると速くなる',
+          steps: [
+            { title: '止まった台車', message: '2 kg の台車を 10 N で 4 m 押すと、速さはいくら？',
+              values: { m: 2, v0: 0, F: 10, x: 4, mu: 0, lock: true, answer: 'hide' } },
+            { title: '摩擦', message: '摩擦（μ′ ＝ 0.2）があると？',
+              values: { mu: 0.2, answer: 'hide' } },
+            { title: 'ブレーキ', message: '4 m/s で動く台車を、後ろ向きの力で止めるには？',
+              values: { v0: 4, F: -10, mu: 0, lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'spring-energy',
+      title: '弾性力による位置エネルギー',
+      path: '/simulations/spring-energy/',
+      tag: '物理基礎 エネルギー',
+      options: [
+        { key: 'k', label: 'ばね定数（N/m）', type: 'number', default: null },
+        { key: 'x', label: '縮み（m）', type: 'number', default: null },
+        { key: 'm', label: '質量（kg）', type: 'number', default: null },
+        { key: 'lock', label: '縮みのほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'エネルギー・速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ばねにたまるエネルギー',
+          steps: [
+            { title: '面積', message: 'k ＝ 100 N/m のばねを 0.2 m 縮めた。した仕事は F-x グラフのどこ？',
+              values: { k: 100, x: 0.2, m: 1, answer: 'hide' } },
+            { title: '2 倍', message: '縮みを 2 倍にすると、エネルギーと速さは何倍？',
+              values: { lock: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'power-efficiency',
+      title: '仕事率と効率',
+      path: '/simulations/power-efficiency/',
+      tag: '物理基礎 エネルギー',
+      options: [
+        { key: 'm', label: '質量（kg）', type: 'number', default: null },
+        { key: 'h', label: '高さ（m）', type: 'number', default: null },
+        { key: 't', label: '時間（s）', type: 'number', default: null },
+        { key: 'V', label: '電圧（V）', type: 'number', default: null },
+        { key: 'I', label: '電流（A）', type: 'number', default: null },
+        { key: 'lock', label: '時間のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '仕事率・効率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'モーターの効率',
+          steps: [
+            { title: '仕事率', message: '1 kg のおもりを 1 m、2 秒で持ち上げた。仕事率は？',
+              values: { m: 1, h: 1, t: 2, V: 6, I: 2, lock: true, answer: 'hide' } },
+            { title: '効率', message: 'モーターには 6 V・2 A が流れていた。効率は何％？',
+              values: { answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'heat-conduction',
+      title: '熱の伝わり方と熱平衡',
+      path: '/simulations/heat-conduction/',
+      tag: '物理基礎 熱',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['heat', '棒のはしを熱する'], ['contact', '熱い棒と冷たい棒をつなぐ']] },
+        { key: 'material', label: '材料', type: 'select', default: '', choices: [['', 'そのまま'], ['cu', '銅'], ['al', 'アルミニウム'], ['fe', '鉄'], ['glass', 'ガラス'], ['wood', '木']] },
+        { key: 'lock', label: '場面と材料を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '温度分布・最後の温度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '熱はどう伝わる？',
+          steps: [
+            { title: '予想', message: '銅の棒の左はしを熱すると、しばらくあと温度の分布はどうなる？',
+              values: { mode: 'heat', material: 'cu', lock: true, answer: 'hide', predict: 'start' } },
+            { title: '材料', message: '鉄・ガラスでは？　同じ速さでくらべよう。',
+              values: { lock: false, answer: 'show', predict: 'on' } },
+            { title: '熱平衡', message: '80℃ と 20℃ の棒をつなぐと、最後は何℃？',
+              values: { mode: 'contact', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'specific-heat-lab',
+      title: '比熱の測定（熱量計）',
+      path: '/simulations/specific-heat-lab/',
+      tag: '物理基礎 熱',
+      options: [
+        { key: 'metal', label: '金属', type: 'select', default: '', choices: [['', 'そのまま'], ['al', 'アルミニウム'], ['fe', '鉄'], ['cu', '銅'], ['pb', '鉛'], ['x', 'なぞの金属']] },
+        { key: 'lock', label: '金属と条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '比熱（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '比熱を測る',
+          steps: [
+            { title: 'アルミニウム', message: '100℃ のアルミニウム 100 g を 20℃ の水 200 g に入れた。最後の温度から比熱を求めよう。',
+              values: { metal: 'al', lock: true, answer: 'hide' } },
+            { title: 'なぞの金属', message: 'なぞの金属の比熱を測って、何の金属か考えよう。',
+              values: { metal: 'x', lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fixed-free-end',
+      title: '自由端反射と固定端反射',
+      path: '/simulations/fixed-free-end/',
+      tag: '物理基礎 波',
+      options: [
+        { key: 'end', label: 'はし', type: 'select', default: '', choices: [['', 'そのまま'], ['free', '自由端'], ['fixed', '固定端']] },
+        { key: 'shape', label: '波の形', type: 'select', default: '', choices: [['', 'そのまま'], ['tri', '三角のパルス'], ['saw', 'かたよったパルス'], ['sine', '連続する波']] },
+        { key: 't', label: '時刻', type: 'number', default: null },
+        { key: 'lock', label: 'はしと形を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '反射波・合成波（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '反射波を作図しよう',
+          steps: [
+            { title: '固定端', message: 'はしをこえた入射波（うすい点線）を使って、反射波をかいてみよう。',
+              values: { end: 'fixed', shape: 'saw', t: 8, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '反射波と合成波を出して確かめよう。',
+              values: { answer: 'show' } },
+            { title: '自由端', message: '自由端ではどうなる？',
+              values: { end: 'free', answer: 'hide', predict: 'start' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'resonance-tube',
+      title: '気柱の共鳴と開口端補正',
+      path: '/simulations/resonance-tube/',
+      tag: '物理基礎 音',
+      options: [
+        { key: 'f', label: 'おんさの振動数（Hz）', type: 'number', default: null },
+        { key: 'temp', label: '気温（℃）', type: 'number', default: null },
+        { key: 'lock', label: '水面のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '共鳴の位置・音速（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（実験して記録）']] },
+      ],
+      samples: [
+        {
+          title: '共鳴で音速を測る',
+          steps: [
+            { title: '実験', message: '水面を下げていき、大きく鳴る位置を 2 か所記録しよう。',
+              values: { f: 512, temp: 20, lock: true, answer: 'hide' } },
+            { title: '計算', message: 'L₂ − L₁ から音速を求めよう。開口端補正は？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

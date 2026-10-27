@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>気柱の共鳴と開口端補正 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 180px 1fr; gap: 8px; }
+    #tube { width: 100%; height: 100%; min-height: 360px; display: block; }
+    .stage { aspect-ratio: 1.6 / 1; }
+    .side .slider { grid-template-columns: 4.8em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>気柱の共鳴と開口端補正</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <canvas id="tube" aria-label="共鳴管"></canvas>
+        <div><div class="label">音の大きさ（横：管口から水面までの長さ L）</div><div class="stage"><canvas id="plane" aria-label="共鳴のグラフ"></canvas></div>
+          <div class="row"><button class="btn" type="button" id="markBtn">この位置を記録する</button><button class="btn" type="button" id="clearBtn">記録を消す</button></div></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">水面の位置 L</span><input type="range" id="lR" min="0.05" max="1.2" step="0.001" aria-label="管口から水面までの長さ"><span class="val" id="lV"></span></div>
+        <div class="slider"><span class="name">おんさの振動数</span><input type="range" id="fR" min="256" max="1024" step="1" data-snap="440,512" aria-label="振動数"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">気温</span><input type="range" id="tcR" min="0" max="35" step="0.5" data-snap="15,20,25" aria-label="気温"><span class="val" id="tcV"></span></div>
+        <div class="slider"><span class="name">管の半径</span><input type="range" id="rR" min="0.5" max="3" step="0.1" data-snap="1.5" aria-label="管の半径"><span class="val" id="rV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>水面は閉じたはし（定常波の節）、管口は開いたはし（腹）。腹は管口より少し外にある（開口端補正 Δ ≒ 0.6 × 半径）。</li>
+          <li>共鳴する長さ L₁, L₂, … は L ＋ Δ ＝ λ/4, 3λ/4, … → L₂ − L₁ ＝ λ/2。</li>
+          <li>音速 V ＝ fλ ＝ 2f(L₂ − L₁)。開口端補正 Δ ＝ λ/4 − L₁ ＝ (L₂ − 3L₁)/2。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

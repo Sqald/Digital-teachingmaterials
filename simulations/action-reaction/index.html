@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作用・反作用と力のつり合い | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .flist { display: grid; gap: 4px; margin: 6px 0; }
+    .flist label { display: flex; gap: 6px; align-items: center; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); }
+    .flist label.ok { background: #e6f5ec; border-color: #23885b; }
+    .flist label.ng { background: #fdeceb; border-color: #d0402b; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>作用・反作用と力のつり合い</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="場面" id="sceneSeg"><button type="button" data-s="table">机の上の本</button><button type="button" data-s="hang">糸でつるしたおもり</button><button type="button" data-s="push">かべを押す人</button></div>
+      <div class="stage"><canvas id="plane" aria-label="物体と力の矢印"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="pairChk"> 作用・反作用の組を色分け</label><label class="check"><input type="checkbox" id="balChk"> つり合いの組を示す</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label" id="qLabel"></div>
+        <div class="flist" id="flist"></div>
+        <div class="row"><button class="btn primary" type="button" id="checkBtn">答え合わせ</button></div>
+        <div class="slider"><span class="name">質量 m</span><input type="range" id="mR" min="0.1" max="5" step="0.1" data-snap="1,2" aria-label="質量"><span class="val" id="mV"></span></div>
+        <div class="slider" id="fRow"><span class="name">押す力</span><input type="range" id="fR" min="0" max="100" step="1" data-snap="50" aria-label="押す力"><span class="val" id="fV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>作用・反作用：A が B に力を加えると、B も A に同じ大きさで逆向きの力を加える。<b>はたらく物体がちがう</b>。</li>
+          <li>つり合い：<b>1 つの物体</b>にはたらく力の合力が 0。</li>
+          <li>「何が」「何に」加える力かを、いつも言えるようにする。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

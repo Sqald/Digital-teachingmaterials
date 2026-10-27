@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大気圧と水圧・浮力の計算 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>大気圧と水圧・浮力の計算</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="液体" id="liqSeg"><button type="button" data-l="water">水</button><button type="button" data-l="sea">海水</button><button type="button" data-l="oil">油</button><button type="button" data-l="hg">水銀</button></div>
+      <div class="stage"><canvas id="plane" aria-label="液体の中の物体"></canvas></div>
+      <p class="stage-note">物体の上の面・下の面を押す力の矢印。下の面のほうが深いので、押す力が大きい（その差が浮力）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">深さ h</span><input type="range" id="hR" min="0" max="50" step="0.1" data-snap="0,10,20" aria-label="深さ"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">物体の体積</span><input type="range" id="vR" min="100" max="5000" step="50" data-snap="1000" aria-label="体積"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">物体の密度</span><input type="range" id="dR" min="100" max="11000" step="10" data-snap="1000,2700,7900" aria-label="物体の密度"><span class="val" id="dV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>大気圧 p₀ ≒ 1.013 × 10⁵ Pa（1 気圧）。上にある空気の重さによる。</li>
+          <li>深さ h の圧力 p ＝ p₀ ＋ ρgh。水では 10 m もぐるごとに約 1 気圧ずつ増える。</li>
+          <li>浮力 F ＝ ρVg（おしのけた液体の重さ。アルキメデスの原理）。深さには関係しない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

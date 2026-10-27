@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>放射線の単位と被ばく | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    #scene { width: 100%; aspect-ratio: 2.6 / 1; display: block; background: #f7f8fa; border-radius: 10px; }
+    #bar { width: 100%; aspect-ratio: 4.2 / 1; display: block; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>放射線の単位と被ばく</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <canvas id="scene" aria-label="線源・遮へい・人"></canvas>
+      <div class="seg" role="group" aria-label="遮へいの材料" id="matSeg"><button type="button" data-m="lead">鉛</button><button type="button" data-m="concrete">コンクリート</button><button type="button" data-m="water">水</button></div>
+      <div class="label">受ける線量（目もりは 10 倍ずつ）と、くらべる目安</div>
+      <canvas id="bar" aria-label="線量の目安"></canvas>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">放射能</span><input type="range" id="aR" min="0" max="6" step="0.05" data-snap="0,1,2,3,4,5,6" aria-label="放射能（MBq、10 の何乗）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">距離</span><input type="range" id="rR" min="0.5" max="10" step="0.1" data-snap="1,2,4,8" aria-label="距離"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">遮へいの厚さ</span><input type="range" id="xR" min="0" max="30" step="0.5" data-snap="0,5,10" aria-label="遮へいの厚さ"><span class="val" id="xV"></span></div>
+        <div class="slider"><span class="name">いる時間</span><input type="range" id="tR" min="0.1" max="100" step="0.1" data-snap="1,8,24" aria-label="時間"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">単位</div>
+        <ul class="note">
+          <li>ベクレル（Bq）：放射性物質が 1 秒間に崩壊する数。放射線を出す強さ。</li>
+          <li>グレイ（Gy）：体 1 kg が吸収したエネルギー（J/kg）。</li>
+          <li>シーベルト（Sv）：放射線の種類や体の部分による影響のちがいを考えた量。ふつう mSv・μSv で表す。</li>
+          <li>被ばくを減らす 3 原則：距離をとる（2 倍はなれると 1/4）・遮へいする・時間を短くする。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

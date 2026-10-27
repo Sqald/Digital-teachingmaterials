@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自由端反射と固定端反射 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 2.4 / 1; }
+    .side .slider { grid-template-columns: 3.6em minmax(0, 1fr) 4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>自由端反射と固定端反射</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="はしの種類" id="endSeg"><button type="button" data-e="free">自由端（はしが自由に動く）</button><button type="button" data-e="fixed">固定端（はしが動かない）</button></div>
+      <div class="seg" role="group" aria-label="波の形" id="shapeSeg"><button type="button" data-s="tri">三角のパルス</button><button type="button" data-s="saw">形がかたよったパルス</button><button type="button" data-s="sine">連続する波</button></div>
+      <div class="stage"><canvas id="plane" aria-label="入射波・反射波・合成波"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="playBtn">▶ 動かす</button><label class="check"><input type="checkbox" id="partsChk" checked> 入射波・反射波（点線）</label>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 反射波を予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">時刻 t</span><input type="range" id="tR" min="0" max="16" step="0.05" data-snap="4,8,12" aria-label="時刻"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">反射波のかき方</div>
+        <ul class="note">
+          <li>入射波を、はしをこえてそのまま進ませる（はしの向こうの見えない波）。</li>
+          <li>自由端：その波を、はしの線で<b>折り返す</b>（上下はそのまま）。</li>
+          <li>固定端：折り返したうえで、<b>上下を逆</b>にする（位相が π ずれる）。</li>
+          <li>実際の波の形は、入射波と反射波の重ね合わせ（合成波）。固定端では、はしはいつも 0。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

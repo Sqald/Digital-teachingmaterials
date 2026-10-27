@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>空気抵抗と終端速度 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .wrap { display: grid; grid-template-columns: 140px 1fr; gap: 8px; }
+    #fall { width: 100%; height: 100%; min-height: 300px; display: block; background: linear-gradient(#dbeefe, #f7f8fa); border-radius: 10px; }
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>空気抵抗と終端速度</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="抵抗の式" id="typeSeg"><button type="button" data-k="lin">速さに比例（kv）</button><button type="button" data-k="quad">速さの 2 乗に比例（kv²）</button></div>
+      <div class="wrap">
+        <canvas id="fall" aria-label="落ちる物体"></canvas>
+        <div><div class="label">v-t グラフ（下向きを正）　灰色：空気抵抗がないとき</div><div class="stage"><canvas id="plane" aria-label="v-t グラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 落とす</button><button class="btn" type="button" id="resetBtn">もどす</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ v-t グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">質量 m</span><input type="range" id="mR" min="0.01" max="2" step="0.01" data-snap="0.1,1" aria-label="質量"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">抵抗の係数 k</span><input type="range" id="kR" min="0.01" max="2" step="0.01" data-snap="0.1,0.5,1" aria-label="抵抗の係数"><span class="val" id="kV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>運動方程式 ma ＝ mg − (抵抗力)。速くなるほど抵抗力が大きくなり、加速度が小さくなる。</li>
+          <li>重力と抵抗力がつりあうと a ＝ 0、速さが一定になる（終端速度）。kv なら v ＝ mg/k、kv² なら v ＝ √(mg/k)。</li>
+          <li>雨つぶやパラシュートは、すぐに終端速度になって一定の速さで落ちる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

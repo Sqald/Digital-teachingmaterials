@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>弾性力による位置エネルギー | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    #scene { width: 100%; aspect-ratio: 3.4 / 1; display: block; background: #f7f8fa; border-radius: 10px; }
+    .stage { aspect-ratio: 2 / 1; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>弾性力による位置エネルギー</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <canvas id="scene" aria-label="ばねと物体"></canvas>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ はなす</button><button class="btn" type="button" id="resetBtn">もどす</button></div>
+      <div class="label">F-x グラフ（ばねを縮める力と縮み）　ぬった面積 ＝ ばねにした仕事 ＝ 弾性エネルギー</div>
+      <div class="stage"><canvas id="plane" aria-label="F-x グラフ"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">ばね定数 k</span><input type="range" id="kR" min="10" max="500" step="5" data-snap="50,100,200" aria-label="ばね定数"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">縮み x</span><input type="range" id="xR" min="0" max="0.3" step="0.005" data-snap="0.1,0.2" aria-label="縮み"><span class="val" id="xV"></span></div>
+        <div class="slider"><span class="name">質量 m</span><input type="range" id="mR" min="0.1" max="5" step="0.1" data-snap="0.5,1" aria-label="物体の質量"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>ばねを x 縮めるのに必要な力 F ＝ kx は、縮めるほど大きくなる。</li>
+          <li>した仕事は F-x グラフの面積（三角形）：½ × x × kx ＝ ½kx²。これが弾性力による位置エネルギー。</li>
+          <li>摩擦がなければ、はなすと ½kx² ＝ ½mv² → v ＝ x√(k/m)。x を 2 倍にすると、エネルギーは 4 倍、速さは 2 倍。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
