@@ -9369,5 +9369,87 @@
         },
       ],
     },
+    {
+      id: 'coulomb',
+      title: 'クーロンの法則',
+      path: '/simulations/coulomb/',
+      tag: '物理 電場',
+      options: [
+        { key: 'q1', label: 'q₁（μC）', type: 'number', default: null },
+        { key: 'q2', label: 'q₂（μC）', type: 'number', default: null },
+        { key: 'r', label: '距離（m）', type: 'number', default: null },
+        { key: 'lock', label: '電荷を変えられないようにする（距離は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '力の大きさ・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '距離と静電気力',
+          steps: [
+            { title: '予想', message: '距離を 2 倍・3 倍にすると、静電気力はどう変わる？　グラフを予想しよう。',
+              values: { q1: 2, q2: -1, r: 0.3, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '距離を動かして確かめよう。',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '電荷', message: '電荷の大きさや符号を変えると？',
+              values: { lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'potential',
+      title: '電位と等電位線',
+      path: '/simulations/potential/',
+      tag: '物理 電場と電位',
+      options: [
+        { key: 'preset', label: '電荷の置き方', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '正の電荷 1 つ'], ['dipole', '正と負'], ['same', '正と正'], ['plate', '平行板']] },
+        { key: 'lock', label: '電荷を動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '等電位線・電気力線・電位の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '電位の地図',
+          steps: [
+            { title: '予想', message: '正と負の電荷のまわりの等電位線をかいてみよう。',
+              values: { preset: 'dipole', lock: true, answer: 'hide', predict: 'start' } },
+            { title: '電気力線', message: '電気力線と等電位線はどんな角度で交わる？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '仕事', message: '電荷を A から B へ運ぶ仕事は？　道すじを変えても同じ？',
+              values: { lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'capacitor-parallel',
+      title: 'コンデンサーの電気容量と接続',
+      path: '/simulations/capacitor-parallel/',
+      tag: '物理 コンデンサー',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['plate', '平行板'], ['series', '直列'], ['parallel', '並列']] },
+        { key: 'S', label: '面積（cm²）', type: 'number', default: null },
+        { key: 'd', label: '間かく（mm）', type: 'number', default: null },
+        { key: 'er', label: '比誘電率', type: 'number', default: null },
+        { key: 'C1', label: 'C₁（μF）', type: 'number', default: null },
+        { key: 'C2', label: 'C₂（μF）', type: 'number', default: null },
+        { key: 'V', label: '電圧（V）', type: 'number', default: null },
+        { key: 'lock', label: '電圧のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '電気容量・電気量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'コンデンサーの容量',
+          steps: [
+            { title: '平行板', message: '間かくを半分にすると、電気容量は何倍？',
+              values: { mode: 'plate', S: 100, d: 2, er: 1, V: 12, lock: true, answer: 'hide' } },
+            { title: '誘電体', message: '誘電体（εr ＝ 5）を入れると？',
+              values: { er: 5, answer: 'show' } },
+            { title: '接続', message: '2 μF と 3 μF を直列にすると、合成容量とそれぞれの電圧は？',
+              values: { mode: 'series', C1: 2, C2: 3, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

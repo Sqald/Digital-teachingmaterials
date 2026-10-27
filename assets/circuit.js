@@ -6,6 +6,7 @@
  *   Circuit.wire(c, [[x, y], [x, y], ...]);     // 導線（折れ線）
  *   Circuit.resistor(c, [x1, y1], [x2, y2], 'R₁ 10 Ω');   // 2 点の間に抵抗（まん中にジグザグ、両はしは導線）
  *   Circuit.battery(c, [x1, y1], [x2, y2], 'E₁', { plus: 'a' | 'b' });   // 電池（長い線が＋極）
+ *   Circuit.capacitor(c, [x1, y1], [x2, y2], 'C₁');     // コンデンサー（2 本の平行な線）
  *   Circuit.meter(c, [x, y], 'G', needle);     // 円の計器（needle：−1〜1 の針のふれ）
  *   Circuit.flow(c, path, I, t, { color, scale });   // 導線にそって電流の点を流す（I の符号で向き、大きさで速さ）
  *   Circuit.arrowOn(c, [x1, y1], [x2, y2], I, label);  // 電流の向きの矢印（I が負なら逆向き）
@@ -51,6 +52,15 @@
     label(c, '＋', pLong[0] - f.ux * 9 + f.nx * 20 * side, pLong[1] - f.uy * 9 + f.ny * 20 * side, { size: 11, color: '#d0402b' });
     label(c, text, m[0] + f.nx * (opts.offset || 34) * side, m[1] + f.ny * (opts.offset || 34) * side, { color: opts.labelColor, size: opts.size });
   }
+  function capacitor(c, a, b, text, opts = {}) {
+    const { ctx } = c, f = frame(a, b), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], g = 6, w = opts.plate || 16;
+    const p1 = [m[0] - f.ux * g, m[1] - f.uy * g], p2 = [m[0] + f.ux * g, m[1] + f.uy * g];
+    wire(c, [a, p1]); wire(c, [p2, b]);
+    ctx.strokeStyle = opts.color || INK; ctx.lineWidth = 3;
+    for (const p of [p1, p2]) { ctx.beginPath(); ctx.moveTo(p[0] + f.nx * w, p[1] + f.ny * w); ctx.lineTo(p[0] - f.nx * w, p[1] - f.ny * w); ctx.stroke(); }
+    const side = opts.side || 1;
+    label(c, text, m[0] + f.nx * (opts.offset || 32) * side, m[1] + f.ny * (opts.offset || 32) * side, { color: opts.labelColor, size: opts.size });
+  }
   function meter(c, p, letter, needle = 0, opts = {}) {
     const { ctx } = c, r = opts.r || 16;
     ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill(); ctx.stroke();
@@ -75,5 +85,5 @@
     label(c, text, m[0] + fa.nx * 16 * side, m[1] + fa.ny * 16 * side, { color: opts.color || '#d0402b', size: 12, align: opts.align });
     void q;
   }
-  window.Circuit = { begin, wire, resistor, battery, meter, flow, arrowOn, label };
+  window.Circuit = { begin, wire, resistor, battery, capacitor, meter, flow, arrowOn, label };
 })();

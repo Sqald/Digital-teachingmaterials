@@ -370,6 +370,9 @@ simulations/
   newton-rings/             くさび形空気層・ニュートンリング（物理）
   lens-formula/             レンズの式（凸レンズ・凹レンズ）（物理）
   spherical-mirror/         球面鏡（凹面鏡・凸面鏡）（物理）
+  coulomb/                  クーロンの法則（物理）
+  potential/                電位と等電位線（物理）
+  capacitor-parallel/       コンデンサーの電気容量と接続（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

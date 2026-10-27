@@ -365,6 +365,33 @@
       ctx.restore();
     }
 
+    // 等高線（マーチング・スクエア）。fn(x, y) の値が levels のそれぞれに等しい線をかく
+    //   opts：nx・ny（格子の数）、color（文字列か (level, i) => 色）、width、dash、labels（数をかくなら書式の関数）
+    contour(fn, levels, opts = {}) {
+      const { ctx } = this, r = this.r, nx = opts.nx || 120, ny = opts.ny || Math.round((nx * this.h) / Math.max(1, this.w)) || 80;
+      const X = (i) => r.xmin + ((r.xmax - r.xmin) * i) / nx, Y = (j) => r.ymax - ((r.ymax - r.ymin) * j) / ny;
+      const v = new Float64Array((nx + 1) * (ny + 1));
+      for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) v[j * (nx + 1) + i] = fn(X(i), Y(j));
+      ctx.save(); this.clipPlot && this.clipPlot();
+      levels.forEach((L, li) => {
+        ctx.beginPath(); ctx.strokeStyle = typeof opts.color === 'function' ? opts.color(L, li) : opts.color || COLORS.main; ctx.lineWidth = opts.width || 1.5; ctx.setLineDash(opts.dash || []);
+        let label = null;
+        for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+          const a = v[j * (nx + 1) + i] - L, b = v[j * (nx + 1) + i + 1] - L, c = v[(j + 1) * (nx + 1) + i + 1] - L, d = v[(j + 1) * (nx + 1) + i] - L;
+          if (![a, b, c, d].every(Number.isFinite)) continue;
+          const pts = [];
+          if ((a > 0) !== (b > 0)) pts.push([i + a / (a - b), j]);
+          if ((b > 0) !== (c > 0)) pts.push([i + 1, j + b / (b - c)]);
+          if ((c > 0) !== (d > 0)) pts.push([i + 1 - c / (c - d), j + 1]);
+          if ((d > 0) !== (a > 0)) pts.push([i, j + 1 - d / (d - a)]);
+          for (let k = 0; k + 1 < pts.length; k += 2) { ctx.moveTo(this.X(X(pts[k][0])), this.Y(Y(pts[k][1]))); ctx.lineTo(this.X(X(pts[k + 1][0])), this.Y(Y(pts[k + 1][1]))); if (!label && i > nx * 0.1 && i < nx * 0.9 && j > ny * 0.1 && j < ny * 0.9) label = [X(pts[k][0]), Y(pts[k][1])]; }
+        }
+        ctx.stroke();
+        if (opts.labels && label) { ctx.save(); ctx.setLineDash([]); this.text(opts.labels(L), label[0], label[1], { size: 10, color: ctx.strokeStyle }); ctx.restore(); }
+      });
+      ctx.restore();
+    }
+
     // 円（半径は座標の長さ。px: true ならピクセル）。from・to（ラジアン、x 軸から左回り）をつけると円弧だけ
     circle(x, y, r, opts = {}) {
       const { ctx } = this;
