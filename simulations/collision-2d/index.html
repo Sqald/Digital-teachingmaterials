@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>平面内の衝突 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>平面内の衝突（ビリヤード）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="2 つの球の斜め衝突"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 打つ</button><button class="btn" type="button" id="resetBtn">もどす</button><label class="check"><input type="checkbox" id="vecChk" checked> 運動量のベクトル図</label>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 衝突後の進み方を予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">ずれ b</span><input type="range" id="bR" min="0" max="0.99" step="0.01" data-snap="0,0.5,0.71" aria-label="中心のずれ（直径に対する割合）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">質量 m₁（白）</span><input type="range" id="m1R" min="0.5" max="3" step="0.1" data-snap="1" aria-label="m1"><span class="val" id="m1V"></span></div>
+        <div class="slider"><span class="name">質量 m₂（赤）</span><input type="range" id="m2R" min="0.5" max="3" step="0.1" data-snap="1" aria-label="m2"><span class="val" id="m2V"></span></div>
+        <div class="slider"><span class="name">はね返り e</span><input type="range" id="eR" min="0" max="1" step="0.05" data-snap="0.5,1" aria-label="はね返り係数"><span class="val" id="eV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>平面内の衝突でも、運動量の和（ベクトルの和）は変わらない：m₁v₁ ＝ m₁v₁′ ＋ m₂v₂′。</li>
+          <li>力は 2 球の中心を結ぶ向きにはたらく。赤い球はその向きに飛び出す。</li>
+          <li>同じ質量で e ＝ 1 なら、2 球は直角（90°）の向きに分かれる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

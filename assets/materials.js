@@ -9042,5 +9042,89 @@
         },
       ],
     },
+    {
+      id: 'restitution',
+      title: 'はね返り係数',
+      path: '/simulations/restitution/',
+      tag: '物理 運動量',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['drop', '床ではね返る'], ['pair', '2 つの球の衝突']] },
+        { key: 'e', label: 'はね返り係数', type: 'number', default: null },
+        { key: 'h', label: 'はじめの高さ（m）', type: 'number', default: null },
+        { key: 'm1', label: 'm₁（kg）', type: 'number', default: null },
+        { key: 'v1', label: 'v₁（m/s）', type: 'number', default: null },
+        { key: 'm2', label: 'm₂（kg）', type: 'number', default: null },
+        { key: 'v2', label: 'v₂（m/s）', type: 'number', default: null },
+        { key: 'lock', label: 'e のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'はね返る高さ・衝突後の速度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どこまではね上がる？',
+          steps: [
+            { title: '予想', message: 'e ＝ 0.8 のボールを 1 m から落とす。1 回目は何 m まではね上がる？',
+              values: { mode: 'drop', e: 0.8, h: 1, lock: true, answer: 'hide' } },
+            { title: 'e² 倍', message: '2 回目・3 回目は？　高さが e² 倍になるわけは？',
+              values: { answer: 'show' } },
+            { title: '2 球の衝突', message: '同じ質量で e ＝ 1 のとき、止まっている球に当てるとどうなる？',
+              values: { mode: 'pair', e: 1, m1: 1, v1: 2, m2: 1, v2: 0, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'collision-2d',
+      title: '平面内の衝突（ビリヤード）',
+      path: '/simulations/collision-2d/',
+      tag: '物理 運動量',
+      options: [
+        { key: 'b', label: '中心のずれ（直径に対する割合）', type: 'number', default: null },
+        { key: 'm1', label: 'm₁（kg）', type: 'number', default: null },
+        { key: 'm2', label: 'm₂（kg）', type: 'number', default: null },
+        { key: 'e', label: 'はね返り係数', type: 'number', default: null },
+        { key: 'lock', label: 'ずれのほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '衝突後の進み方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから打つ）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'ビリヤードの球はどこへ？',
+          steps: [
+            { title: '予想', message: '白球を赤球のはしに当てる。2 つの球はどちらへ進む？　線をかこう。',
+              values: { b: 0.5, m1: 1, m2: 1, e: 1, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '直角', message: 'ずれを変えても、2 球の分かれる角度は？　ベクトル図で運動量を確かめよう。',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '質量・e', message: '質量や e を変えると、角度は 90° のまま？',
+              values: { lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'inertial-force',
+      title: '慣性力（電車・エレベーター）',
+      path: '/simulations/inertial-force/',
+      tag: '物理 運動の法則',
+      options: [
+        { key: 'scene', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['train', '電車'], ['elev', 'エレベーター']] },
+        { key: 'view', label: '見る人', type: 'select', default: '', choices: [['', 'そのまま'], ['out', '外から見る'], ['in', '中から見る']] },
+        { key: 'a', label: '加速度（m/s²）', type: 'number', default: null },
+        { key: 'lock', label: '場面と加速度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'かたむき・体重計の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'だれから見るか',
+          steps: [
+            { title: '予想', message: '電車が発車するとき、つり革はどちらにかたむく？　床の球は？',
+              values: { scene: 'train', view: 'in', a: 2, lock: true, answer: 'hide' } },
+            { title: '外と中', message: '外から見るときと中から見るときで、力の説明はどうちがう？',
+              values: { answer: 'show' } },
+            { title: 'エレベーター', message: '上向きに加速するエレベーターで、体重計の値は？　自由落下したら？',
+              values: { scene: 'elev', a: 2, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

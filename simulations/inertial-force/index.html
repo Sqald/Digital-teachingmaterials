@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>慣性力（電車・エレベーター） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>慣性力（電車・エレベーター）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="場面" id="sceneSeg"><button type="button" data-s="train">電車</button><button type="button" data-s="elev">エレベーター</button></div>
+      <div class="seg" role="group" aria-label="見る人" id="viewSeg"><button type="button" data-v="out">外（地面）から見る</button><button type="button" data-v="in">中（乗っている人）から見る</button></div>
+      <div class="stage"><canvas id="plane" aria-label="電車・エレベーターの中"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 動かす</button><button class="btn" type="button" id="resetBtn">もどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">加速度 a</span><input type="range" id="aR" min="-5" max="5" step="0.1" data-snap="0,2,-2,4.9,-4.9" aria-label="加速度"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">質量 m</span><input type="range" id="mR" min="10" max="80" step="1" data-snap="50" aria-label="人の質量"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>外（地面）から見ると、物体は「はたらく力の合力 ＝ ma」で運動している。</li>
+          <li>加速度 a で動く乗り物の中から見ると、加速度と逆向きに大きさ ma の力（慣性力）がはたらいているように見え、それを入れると力がつりあう。</li>
+          <li>電車のつり革：tan θ ＝ a/g。エレベーターの体重計：m(g ＋ a)（上向きに加速すると重く、下向きだと軽く）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

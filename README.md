@@ -357,6 +357,9 @@ simulations/
   torque/                   力のモーメントと剛体のつり合い（物理）
   center-of-mass/           重心と倒れる条件（物理）
   impulse/                  力積と運動量の変化（物理）
+  restitution/              はね返り係数（物理）
+  collision-2d/             平面内の衝突（物理）
+  inertial-force/           慣性力（電車・エレベーター）（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
