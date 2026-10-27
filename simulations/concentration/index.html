@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>溶液の濃度（質量パーセント・モル濃度） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .proc { margin: 6px 0 0; padding-left: 1.4em; font-size: 0.9rem; line-height: 1.7; }
+    .proc li.on { font-weight: 700; color: var(--accent, #1f7ad1); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>溶液の濃度（質量パーセント・モル濃度）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="濃度" id="modeSeg"><button type="button" data-m="pct">質量パーセント濃度</button><button type="button" data-m="mol">モル濃度</button></div>
+      <div class="row"><span>溶質：</span><select id="solSel"></select></div>
+      <div class="stage"><canvas id="plane" aria-label="溶液の図"></canvas></div>
+      <div id="procBox" hidden>
+        <div class="row"><button class="btn" type="button" id="prevBtn">◀ 前の手順</button><button class="btn primary" type="button" id="nextBtn">次の手順 ▶</button></div>
+        <ol class="proc" id="proc"></ol>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">溶質の質量</span><input type="range" id="sR" min="0" max="100" step="0.1" data-snap="5.85,10,20,58.5" aria-label="溶質の質量（g）"><span class="val" id="sV"></span></div>
+        <div class="slider" id="wRow"><span class="name">水の質量</span><input type="range" id="wR" min="10" max="500" step="1" data-snap="90,100,200" aria-label="水の質量（g）"><span class="val" id="wV"></span></div>
+        <div class="slider" id="vRow"><span class="name">溶液の体積</span><input type="range" id="vR" min="50" max="1000" step="1" data-snap="100,250,500,1000" aria-label="溶液の体積（mL）"><span class="val" id="vV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>質量パーセント濃度〔%〕＝ 溶質の質量 ÷ 溶液の質量（溶質 ＋ 溶媒）× 100</li>
+          <li>モル濃度〔mol/L〕＝ 溶質の物質量〔mol〕÷ 溶液の体積〔L〕。水の体積ではなく、できた溶液の体積。</li>
+          <li>換算には溶液の密度を使う：溶液 1 L の質量 ＝ 1000 × 密度〔g/cm³〕。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

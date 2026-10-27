@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>イオン化エネルギーと電子親和力 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>イオン化エネルギーと電子親和力</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="グラフ" id="kindSeg"><button type="button" data-k="ie">イオン化エネルギー</button><button type="button" data-k="ea">電子親和力</button></div>
+      <div class="stage"><canvas id="plane" aria-label="原子番号とエネルギーのグラフ"></canvas></div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+      <p class="stage-note">グラフの点をクリックすると、その原子をえらべます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">原子番号</span><input type="range" id="zR" min="1" max="36" step="1" data-int aria-label="原子番号"><span class="val" id="zV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>イオン化エネルギー：原子から電子を 1 個とって 1 価の陽イオンにするのに必要なエネルギー。小さいほど陽イオンになりやすい。</li>
+          <li>同じ周期では右へいくほど大きく（原子核の正電荷が増える）、貴ガスで最大、次のアルカリ金属で急に小さくなる（外側の新しい殻に電子が入る）。</li>
+          <li>電子親和力：原子が電子を 1 個受けとって 1 価の陰イオンになるときに出すエネルギー。ハロゲンで大きい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

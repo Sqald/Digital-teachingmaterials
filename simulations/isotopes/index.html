@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同位体と原子量 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5.2em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>同位体と原子量</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="元素" id="elSeg"></div>
+      <div class="stage"><canvas id="plane" aria-label="同位体の原子 100 個とてんびん"></canvas></div>
+      <p class="stage-note">左：原子 100 個のうち、それぞれの同位体の数。右：質量のてんびん（支点の位置が平均＝原子量）。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="pName"></span><input type="range" id="pR" min="0" max="100" step="0.1" aria-label="軽い方の同位体の存在比（％）"><span class="val" id="pV"></span></div>
+        <div class="row"><button class="btn" type="button" id="natBtn">天然の存在比にもどす</button></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>同位体：陽子の数（原子番号）が同じで、中性子の数がちがう原子。化学的な性質はほぼ同じ。</li>
+          <li>相対質量：¹²C ＝ 12 を基準にした原子 1 個の質量。質量数とほぼ同じ。</li>
+          <li>原子量 ＝ 同位体の相対質量 × 存在比 の和（重みつきの平均）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

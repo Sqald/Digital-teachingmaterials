@@ -9984,5 +9984,85 @@
         },
       ],
     },
+    {
+      id: 'isotopes',
+      title: '同位体と原子量',
+      path: '/simulations/isotopes/',
+      tag: '化学基礎 原子の構造',
+      options: [
+        { key: 'element', label: '元素', type: 'select', default: '', choices: [['', 'そのまま'], ['cl', '塩素'], ['cu', '銅'], ['b', 'ホウ素'], ['br', '臭素'], ['h', '水素']] },
+        { key: 'p', label: '軽い方の存在比（％）', type: 'number', default: null },
+        { key: 'lock', label: '元素を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '原子量・支点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '原子量は重みつきの平均',
+          steps: [
+            { title: '50% ずつなら', message: '臭素の同位体 ⁷⁹Br と ⁸¹Br が半分ずつなら、原子量はいくつ？',
+              values: { element: 'br', p: 50, lock: true, answer: 'hide' } },
+            { title: '塩素', message: '³⁵Cl が 75.8%、³⁷Cl が 24.2%。原子量は 36 より大きい？小さい？',
+              values: { element: 'cl', answer: 'hide' } },
+            { title: '確かめ', message: '支点の位置と計算で確かめよう。',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ionization-energy',
+      title: 'イオン化エネルギーと電子親和力',
+      path: '/simulations/ionization-energy/',
+      tag: '化学基礎 周期表',
+      options: [
+        { key: 'kind', label: 'グラフ', type: 'select', default: '', choices: [['', 'そのまま'], ['ie', 'イオン化エネルギー'], ['ea', '電子親和力']] },
+        { key: 'Z', label: 'えらぶ原子番号', type: 'number', default: null },
+        { key: 'lock', label: 'グラフを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '周期表の傾向',
+          steps: [
+            { title: '予想', message: '原子番号 1〜36 のイオン化エネルギーのグラフを予想しよう。いちばん大きいのは？',
+              values: { kind: 'ie', lock: true, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '貴ガスとアルカリ金属はどこ？　なぜそうなる？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '電子親和力', message: '電子親和力が大きいのは何族？',
+              values: { kind: 'ea', Z: 17, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'concentration',
+      title: '溶液の濃度（質量パーセント・モル濃度）',
+      path: '/simulations/concentration/',
+      tag: '化学基礎 物質量',
+      options: [
+        { key: 'mode', label: '濃度', type: 'select', default: '', choices: [['', 'そのまま'], ['pct', '質量パーセント濃度'], ['mol', 'モル濃度']] },
+        { key: 'solute', label: '溶質', type: 'select', default: '', choices: [['', 'そのまま'], ['nacl', 'NaCl'], ['naoh', 'NaOH'], ['glc', 'グルコース'], ['suc', 'スクロース']] },
+        { key: 's', label: '溶質の質量（g）', type: 'number', default: null },
+        { key: 'w', label: '水の質量（g）', type: 'number', default: null },
+        { key: 'V', label: '溶液の体積（mL）', type: 'number', default: null },
+        { key: 'procedure', label: '調製の手順をはじめから見せる', type: 'bool', default: false },
+        { key: 'lock', label: '濃度の種類と溶質を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '濃度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '2 つの濃度',
+          steps: [
+            { title: '質量パーセント', message: '食塩 10 g を水 90 g にとかすと何 %？',
+              values: { mode: 'pct', solute: 'nacl', s: 10, w: 90, lock: true, answer: 'hide' } },
+            { title: 'モル濃度のつくり方', message: '0.20 mol/L の NaCl 水溶液 500 mL をつくるには？　手順を追おう。',
+              values: { mode: 'mol', s: 5.85, V: 500, procedure: true, answer: 'hide' } },
+            { title: '換算', message: 'モル濃度と質量パーセント濃度を密度で換算しよう。',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

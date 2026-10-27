@@ -394,6 +394,9 @@ simulations/
   soap/                     セッケンと合成洗剤（ミセル）（化学）
   hydrate/                  水和水と結晶（硫酸銅五水和物）（化学基礎）
   separation/               物質の分離（ろ過・蒸留・クロマトグラフィー）（化学基礎）
+  isotopes/                 同位体と原子量（化学基礎）
+  ionization-energy/        イオン化エネルギーと電子親和力（化学基礎）
+  concentration/            溶液の濃度（質量パーセント・モル濃度）（化学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
