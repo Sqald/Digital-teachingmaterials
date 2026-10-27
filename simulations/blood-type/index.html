@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>血液型の遺伝 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .calc { line-height: 1.85; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 3.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>血液型の遺伝</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>父：</span><select id="fSel"></select><span>母：</span><select id="mSel"></select></div>
+      <div class="two">
+        <div><div class="label">遺伝子の組み合わせ（かけ合わせの表）</div><div class="stage"><canvas id="grid" aria-label="かけ合わせの表"></canvas></div></div>
+        <div><div class="label">子の血液型の割合　棒：理論　点：生まれた子の数の割合</div><div class="stage"><canvas id="bars" aria-label="割合"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="birthBtn">子を 1 人</button><button class="btn" type="button" id="birth100Btn">子を 100 人</button><button class="btn" type="button" id="clearBtn">数をリセット</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>ABO 式血液型は、A・B・O の 3 つの対立遺伝子（複対立遺伝子）で決まる。A と B は O に対して顕性、A と B の間には顕性・潜性がない。</li>
+          <li>遺伝子型 AA・AO → A 型、BB・BO → B 型、AB → AB 型、OO → O 型。</li>
+          <li>親は 2 つの遺伝子のうち 1 つを子に伝える（分離の法則）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

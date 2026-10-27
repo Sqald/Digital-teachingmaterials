@@ -10833,5 +10833,80 @@
         },
       ],
     },
+    {
+      id: 'chemical-equation-balance',
+      title: '化学反応式の係数合わせ',
+      path: '/simulations/chemical-equation-balance/',
+      tag: '化学基礎 化学反応式',
+      options: [
+        { key: 'reaction', label: '反応（0〜8 の番号）', type: 'number', default: null },
+        { key: 'equation', label: '式を直接入れる（例：C2H6 + O2 -> CO2 + H2O）', type: 'text', default: '' },
+        { key: 'lock', label: '反応を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '正しい係数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で合わせる）']] },
+      ],
+      samples: [
+        {
+          title: '原子の数をそろえる',
+          steps: [
+            { title: 'メタンの燃焼', message: '係数を変えて、両辺の原子の数をそろえよう。',
+              values: { reaction: 1, lock: true, answer: 'hide' } },
+            { title: 'プロパン', message: 'プロパンの燃焼ではどうなる？',
+              values: { reaction: 2 } },
+            { title: '未定係数法', message: '銅と硝酸の反応は、未定係数法で解いてみよう。',
+              values: { reaction: 7, answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'blood-type',
+      title: '血液型の遺伝',
+      path: '/simulations/blood-type/',
+      tag: '生物 遺伝',
+      options: [
+        { key: 'father', label: '父の遺伝子型（AA・AO・BB・BO・AB・OO）', type: 'text', default: '' },
+        { key: 'mother', label: '母の遺伝子型', type: 'text', default: '' },
+        { key: 'lock', label: '遺伝子型を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '表・割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'A 型と B 型の親から',
+          steps: [
+            { title: '予想', message: '父 AO（A 型）・母 BO（B 型）。子の血液型は何型がありうる？　割合は？',
+              values: { father: 'AO', mother: 'BO', lock: true, answer: 'hide' } },
+            { title: '確かめ', message: 'かけ合わせの表で確かめよう。子を 100 人生まれさせると？',
+              values: { answer: 'show' } },
+            { title: 'ほかの組み合わせ', message: 'AB 型どうしの親から O 型の子は生まれる？',
+              values: { father: 'AB', mother: 'AB', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sex-linked',
+      title: '伴性遺伝（赤緑色覚）',
+      path: '/simulations/sex-linked/',
+      tag: '生物 遺伝',
+      options: [
+        { key: 'mother', label: '母（AA・Aa・aa）', type: 'select', default: '', choices: [['', 'そのまま'], ['AA', 'XᴬXᴬ'], ['Aa', 'XᴬXᵃ'], ['aa', 'XᵃXᵃ']] },
+        { key: 'father', label: '父（A・a）', type: 'select', default: '', choices: [['', 'そのまま'], ['A', 'XᴬY'], ['a', 'XᵃY']] },
+        { key: 'lock', label: '両親を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '表・割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'なぜ男性に多い？',
+          steps: [
+            { title: '予想', message: '母 XᴬXᵃ（保因者）・父 XᴬY。娘と息子で、特徴が現れる割合は？',
+              values: { mother: 'Aa', father: 'A', lock: true, answer: 'hide' } },
+            { title: '確かめ', message: '表で確かめよう。なぜ息子にだけ現れる？',
+              values: { answer: 'show' } },
+            { title: 'ほかの組み合わせ', message: '娘に現れるのはどんな両親のとき？',
+              values: { lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

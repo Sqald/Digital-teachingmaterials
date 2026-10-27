@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>伴性遺伝（赤緑色覚） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>伴性遺伝（赤緑色覚）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>母：</span><select id="mSel"></select><span>父：</span><select id="fSel"></select></div>
+      <div class="two">
+        <div><div class="label">かけ合わせの表（X・Y は性染色体）</div><div class="stage"><canvas id="grid" aria-label="かけ合わせの表"></canvas></div></div>
+        <div><div class="label">子に「赤緑色覚の特徴」が現れる割合</div><div class="stage"><canvas id="bars" aria-label="割合"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="birthBtn">子を 100 人</button><button class="btn" type="button" id="clearBtn">数をリセット</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>色覚にかかわる遺伝子の一部は X 染色体の上にある。特徴が現れる遺伝子 a は、ふつうの遺伝子 A に対して潜性。</li>
+          <li>女性（XX）は a を 2 つもつときだけ現れる。男性（XY）は X が 1 本なので、a を 1 つもつと現れる → 男性に多い。</li>
+          <li>男性の X 染色体は母から受けつぐ。性によって現れ方がちがう遺伝を伴性遺伝という。</li>
+          <li>色覚の特徴は「病気」ではなく、見え方の多様性の 1 つ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -427,6 +427,9 @@ simulations/
   chromatography/           クロマトグラフィー（化学基礎）
   heating-curve/            加熱曲線と状態変化のエネルギー（化学基礎）
   metallic-crystal/         金属結合と合金（化学基礎）
+  chemical-equation-balance/ 化学反応式の係数合わせ（化学基礎）
+  blood-type/               血液型の遺伝（生物）
+  sex-linked/               伴性遺伝（赤緑色覚）（生物）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
