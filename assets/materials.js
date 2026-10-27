@@ -10685,5 +10685,78 @@
         },
       ],
     },
+    {
+      id: 'polymers',
+      title: '高分子の合成（付加重合・縮合重合）',
+      path: '/simulations/polymers/',
+      tag: '化学 高分子',
+      options: [
+        { key: 'polymer', label: '高分子（0〜5 の番号）', type: 'number', default: null },
+        { key: 'n', label: '重合度', type: 'number', default: null },
+        { key: 'lock', label: '高分子を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'くり返し単位・分子量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '2 つの重合',
+          steps: [
+            { title: '付加重合', message: 'エチレンがつながるとき、二重結合はどうなる？　重合度 1000 の分子量は？',
+              values: { polymer: 0, n: 1000, answer: 'hide' } },
+            { title: '縮合重合', message: 'ナイロン 66 ができるとき、何がとれる？',
+              values: { polymer: 4, answer: 'hide' } },
+            { title: 'くらべる', message: '2 つの重合のちがいをまとめよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'amino-acids',
+      title: 'アミノ酸とタンパク質（等電点・電気泳動）',
+      path: '/simulations/amino-acids/',
+      tag: '化学 高分子',
+      options: [
+        { key: 'pH', label: '緩衝液の pH', type: 'number', default: null },
+        { key: 'answer', label: '電荷のグラフ・動く向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから電圧をかける）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'どちらへ動く？',
+          steps: [
+            { title: 'pH 6', message: 'pH 6 の緩衝液で電気泳動すると、4 つのアミノ酸はどちらへ動く？',
+              values: { pH: 6, answer: 'hide' } },
+            { title: 'グラフ', message: 'pH と電荷のグラフを予想しよう。電荷が 0 になる pH は？',
+              values: { predict: 'start' } },
+            { title: '確かめ', message: '等電点と動く向きの関係をまとめよう。',
+              values: { answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'saccharides',
+      title: '糖類の構造と反応',
+      path: '/simulations/saccharides/',
+      tag: '化学 高分子',
+      options: [
+        { key: 'sugar', label: '糖', type: 'select', default: '', choices: [['', 'そのまま'], ['glc', 'グルコース'], ['fru', 'フルクトース'], ['mal', 'マルトース'], ['suc', 'スクロース'], ['lac', 'ラクトース'], ['sta', 'デンプン'], ['cel', 'セルロース']] },
+        { key: 'lock', label: '糖を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '還元性・加水分解の生成物（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（試験してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '還元性はある？',
+          steps: [
+            { title: 'スクロース', message: 'スクロースにフェーリング液を加えて温めると？',
+              values: { sugar: 'suc', answer: 'hide' } },
+            { title: '加水分解', message: '加水分解してからもう一度調べると？',
+              values: {} },
+            { title: 'デンプン', message: 'デンプンをヨウ素液・フェーリング液で調べよう。',
+              values: { sugar: 'sta', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

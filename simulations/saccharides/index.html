@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>糖類の構造と反応 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .calc { line-height: 1.85; }
+    .tests { display: flex; flex-wrap: wrap; gap: 4px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>糖類の構造と反応</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>糖：</span><select id="sSel"></select></div>
+      <div class="tests"><button class="btn" type="button" id="fehBtn">フェーリング液を加えて温める</button><button class="btn" type="button" id="iodBtn">ヨウ素液を加える</button><button class="btn" type="button" id="hydBtn">加水分解する（酸・酵素）</button><button class="btn" type="button" id="resetBtn">もどす</button></div>
+      <div class="stage"><canvas id="plane" aria-label="糖の構造と試験管"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>単糖（グルコース・フルクトース・ガラクトース）C₆H₁₂O₆、二糖（マルトース・スクロース・ラクトース）C₁₂H₂₂O₁₁、多糖（デンプン・セルロース）(C₆H₁₀O₅)ₙ。</li>
+          <li>水溶液中で鎖状の形になって −CHO などをもつ糖は還元性がある → フェーリング液を還元して赤い Cu₂O ができる。</li>
+          <li>スクロースは、還元性を示す部分どうしで結合しているので還元性がない。加水分解すると（転化糖）還元性を示す。デンプンはヨウ素液で青紫色。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

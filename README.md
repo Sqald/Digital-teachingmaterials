@@ -421,6 +421,9 @@ simulations/
   functional-groups/        官能基と有機化合物の性質（化学）
   elemental-analysis/       元素分析と組成式（化学）
   aromatic/                 芳香族化合物の反応（化学）
+  polymers/                 高分子の合成（付加重合・縮合重合）（化学）
+  amino-acids/              アミノ酸とタンパク質（等電点・電気泳動）（化学）
+  saccharides/              糖類の構造と反応（化学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

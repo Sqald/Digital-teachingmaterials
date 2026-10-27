@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高分子の合成（付加重合・縮合重合） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>高分子の合成（付加重合・縮合重合）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>高分子：</span><select id="pSel"></select></div>
+      <div class="stage"><canvas id="plane" aria-label="モノマーがつながるようす"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 重合させる</button><button class="btn" type="button" id="resetBtn">もどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">重合度 n</span><input type="range" id="nR" min="1" max="5" step="0.01" data-snap="2,3,4" aria-label="重合度（10 の何乗）"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>付加重合：二重結合が開いて、モノマーがつぎつぎにつながる（ポリエチレン・ポリ塩化ビニルなど）。</li>
+          <li>縮合重合：2 つの官能基の間から水などの小さい分子がとれてつながる（ナイロン 66・PET など）。</li>
+          <li>分子量 ＝ くり返し単位の式量 × 重合度 n。合成高分子は n がそろっていないので、分子量は平均の値。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
