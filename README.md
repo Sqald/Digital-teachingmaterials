@@ -391,6 +391,9 @@ simulations/
   electrorefining/          銅の電解精錬と溶融塩電解（化学）
   reaction-order/           反応速度式と反応の次数（化学）
   fractional-distillation/  石油の分留（化学）
+  soap/                     セッケンと合成洗剤（ミセル）（化学）
+  hydrate/                  水和水と結晶（硫酸銅五水和物）（化学基礎）
+  separation/               物質の分離（ろ過・蒸留・クロマトグラフィー）（化学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

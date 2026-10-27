@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物質の分離（ろ過・蒸留・クロマトグラフィー） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .methods { display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>物質の分離（ろ過・蒸留・クロマトグラフィー）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>混合物：</span><select id="mixSel"></select></div>
+      <div class="label">分離の方法をえらぼう</div>
+      <div class="methods" id="methods"></div>
+      <div class="stage"><canvas id="plane" aria-label="分離のようす"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="tRow"><span class="name">時間</span><input type="range" id="tR" min="0" max="1" step="0.01" aria-label="展開の時間"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>ろ過：液体にとけない固体を分ける。蒸発（再結晶）：とけている固体を取り出す。蒸留：沸点のちがいで液体を取り出す。</li>
+          <li>昇華法：ヨウ素のように固体から直接気体になる物を分ける。抽出・分液：溶けやすさのちがいで分ける（分液ろうと）。</li>
+          <li>ペーパークロマトグラフィー：紙への吸着のしやすさのちがいで、成分が別の速さで上がる。Rf 値 ＝ 成分の移動距離 ÷ 溶媒の移動距離。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

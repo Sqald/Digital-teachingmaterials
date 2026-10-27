@@ -9909,5 +9909,80 @@
         },
       ],
     },
+    {
+      id: 'soap',
+      title: 'セッケンと合成洗剤（ミセル）',
+      path: '/simulations/soap/',
+      tag: '化学 有機化合物',
+      options: [
+        { key: 'detergent', label: '洗剤', type: 'select', default: '', choices: [['', 'そのまま'], ['soap', 'セッケン'], ['syn', '合成洗剤']] },
+        { key: 'water', label: '水', type: 'select', default: '', choices: [['', 'そのまま'], ['soft', '軟水'], ['hard', '硬水']] },
+        { key: 'c', label: '洗剤の量（0〜1）', type: 'number', default: null },
+        { key: 'lock', label: '洗剤と水を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '分子の集まり方・結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '油よごれが落ちるわけ',
+          steps: [
+            { title: '予想', message: 'セッケンを多めに入れた水の中で、分子はどう集まる？　油よごれはどうなる？',
+              values: { detergent: 'soap', water: 'soft', c: 0.6, lock: true, answer: 'hide' } },
+            { title: 'ミセル', message: 'ゆすいで確かめよう。疎水基はどちらを向いている？',
+              values: { answer: 'show' } },
+            { title: '硬水', message: '硬水でセッケンを使うと？　合成洗剤なら？',
+              values: { water: 'hard', lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hydrate',
+      title: '水和水と結晶（硫酸銅五水和物）',
+      path: '/simulations/hydrate/',
+      tag: '化学基礎 物質量',
+      options: [
+        { key: 'T', label: 'はじめの温度（℃）', type: 'number', default: null },
+        { key: 'lock', label: 'はじめの質量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・水和水の数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '結晶の中の水',
+          steps: [
+            { title: '予想', message: '青い結晶 2.50 g を加熱していくと、質量はどう減る？　グラフを予想しよう。',
+              values: { T: 20, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '記録', message: '温度を上げて質量を記録しよう。色はどう変わる？',
+              values: { predict: 'on' } },
+            { title: '計算', message: '最後に残った白い粉の質量から、水和水の数を求めよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'separation',
+      title: '物質の分離（ろ過・蒸留・クロマトグラフィー）',
+      path: '/simulations/separation/',
+      tag: '化学基礎 物質の分離',
+      options: [
+        { key: 'mix', label: '混合物（0〜5 の番号）', type: 'number', default: null },
+        { key: 'lock', label: '混合物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '合う方法・○×（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（えらんでから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どの方法で分ける？',
+          steps: [
+            { title: '砂と食塩水', message: '砂がまじった食塩水。どの方法で砂を分ける？',
+              values: { mix: 0, answer: 'hide' } },
+            { title: '海水', message: '海水から真水を取り出すには？',
+              values: { mix: 2, answer: 'hide' } },
+            { title: 'インク', message: '水性ペンのインクにまざった色を調べるには？　Rf 値は？',
+              values: { mix: 5, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

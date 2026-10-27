@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>セッケンと合成洗剤（ミセル） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>セッケンと合成洗剤（ミセル）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="洗剤" id="detSeg"><button type="button" data-d="soap">セッケン</button><button type="button" data-d="syn">合成洗剤</button></div>
+      <div class="seg" role="group" aria-label="水" id="waterSeg"><button type="button" data-w="soft">ふつうの水（軟水）</button><button type="button" data-w="hard">硬水（Ca²⁺・Mg²⁺ が多い）</button></div>
+      <div class="stage"><canvas id="plane" aria-label="水の中の洗剤の分子"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="oilChk" checked> 布に油よごれ</label><button class="btn primary" type="button" id="goBtn">▶ ゆすぐ</button><button class="btn" type="button" id="resetBtn">もどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">洗剤の量</span><input type="range" id="cR" min="0" max="1" step="0.01" data-snap="0.3" aria-label="洗剤の濃さ"><span class="val" id="cV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>洗剤の分子は、水になじむ部分（親水基）と油になじむ部分（疎水基）をもつ。</li>
+          <li>少ないときは水面にならび、多くなると疎水基を内側にして集まる（ミセル）。油よごれは疎水基に包まれて水の中に取り出される（乳化）。</li>
+          <li>セッケン（脂肪酸のナトリウム塩）は硬水の Ca²⁺・Mg²⁺ と結びついて水にとけない塩になり、泡立たない。合成洗剤は硬水でも使える。セッケンの水溶液は弱い塩基性。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

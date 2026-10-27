@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水和水と結晶（硫酸銅五水和物） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 0.8fr 1.4fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 0.8 / 1; display: block; border-radius: 10px; background: #f7f8fa; }
+    .stage { aspect-ratio: 1.4 / 1; }
+    .side .slider { grid-template-columns: 4.8em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>水和水と結晶（硫酸銅五水和物）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><canvas id="scene" aria-label="加熱している結晶"></canvas></div>
+        <div><div class="label">加熱した温度と残った固体の質量</div><div class="stage"><canvas id="plane" aria-label="質量のグラフ"></canvas></div></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="recBtn">この温度で質量を記録</button><button class="btn" type="button" id="clearBtn">記録を消す</button>
+        <span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ グラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">加熱の温度</span><input type="range" id="tR" min="20" max="300" step="1" data-snap="100,150,250" aria-label="温度（℃）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">はじめの質量</span><input type="range" id="mR" min="1" max="5" step="0.01" data-snap="2.5" aria-label="はじめの質量（g）"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>硫酸銅(Ⅱ)五水和物 CuSO₄・5H₂O の結晶には、決まった数の水分子（水和水）がふくまれる。青い。</li>
+          <li>加熱すると段階的に水を失い、約 250℃ で白い無水物 CuSO₄ になる。</li>
+          <li>減った質量 ＝ 水の質量。CuSO₄ と H₂O の物質量の比から、水和水の数がわかる（CuSO₄ ＝ 160、H₂O ＝ 18）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
