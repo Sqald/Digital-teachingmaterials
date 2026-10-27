@@ -433,6 +433,9 @@ simulations/
   gene-regulation/          遺伝子の発現調節（ラクトースオペロン）（生物）
   auxin/                    植物ホルモン（オーキシンと屈性）（生物）
   eye-vision/               目のしくみと盲斑（生物）
+  cell-structure/           細胞のつくり（原核・真核）（生物基礎）
+  enzyme/                   酵素の反応と温度・pH（生物基礎）
+  dna-replication/          DNA の構造と複製（生物基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

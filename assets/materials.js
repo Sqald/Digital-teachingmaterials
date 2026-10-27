@@ -10985,5 +10985,81 @@
         },
       ],
     },
+    {
+      id: 'cell-structure',
+      title: '細胞のつくり（原核・真核）',
+      path: '/simulations/cell-structure/',
+      tag: '生物基礎 細胞',
+      options: [
+        { key: 'cell', label: '細胞', type: 'select', default: '', choices: [['', 'そのまま'], ['animal', '動物細胞'], ['plant', '植物細胞'], ['bact', '原核細胞'], ['size', '大きさくらべ']] },
+        { key: 'lock', label: '細胞を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '部分の名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（名前を当てる）']] },
+      ],
+      samples: [
+        {
+          title: '細胞をくらべる',
+          steps: [
+            { title: '動物細胞', message: '部分を押して、名前とはたらきを確かめよう。',
+              values: { cell: 'animal', answer: 'show' } },
+            { title: '植物細胞', message: '動物細胞にはなくて、植物細胞にあるものは？',
+              values: { cell: 'plant', answer: 'hide' } },
+            { title: '原核細胞・大きさ', message: '細菌の細胞は何がちがう？　大きさもくらべよう。',
+              values: { cell: 'bact' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'enzyme',
+      title: '酵素の反応と温度・pH',
+      path: '/simulations/enzyme/',
+      tag: '生物基礎 代謝',
+      options: [
+        { key: 'graph', label: '横軸', type: 'select', default: '', choices: [['', 'そのまま'], ['T', '温度'], ['pH', 'pH'], ['S', '基質の濃度']] },
+        { key: 'enzyme', label: '酵素', type: 'select', default: '', choices: [['', 'そのまま'], ['amy', 'アミラーゼ'], ['pep', 'ペプシン'], ['try', 'トリプシン']] },
+        { key: 'lock', label: '横軸と酵素を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '最適温度・最適 pH',
+          steps: [
+            { title: '温度', message: '温度を上げていくと、反応速度はどうなる？　グラフを予想しよう。',
+              values: { graph: 'T', enzyme: 'amy', answer: 'hide', predict: 'start' } },
+            { title: 'pH', message: 'ペプシンとトリプシンで、最適 pH はどうちがう？',
+              values: { graph: 'pH', enzyme: 'pep', answer: 'show', predict: 'on' } },
+            { title: '基質の濃度', message: '基質をふやし続けると？　酵素の量を 2 倍にすると？',
+              values: { graph: 'S' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'dna-replication',
+      title: 'DNA の構造と複製',
+      path: '/simulations/dna-replication/',
+      tag: '生物基礎 遺伝子',
+      options: [
+        { key: 'hypothesis', label: '仮説', type: 'select', default: '', choices: [['', 'そのまま'], ['semi', '半保存的'], ['cons', '保存的'], ['disp', '分散的']] },
+        { key: 'g', label: '分裂の回数（0〜4）', type: 'number', default: null },
+        { key: 'sequence', label: '塩基配列（計算機）', type: 'text', default: '' },
+        { key: 'lock', label: '仮説を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '遠心分離の結果・相補鎖（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'メセルソンとスタールの実験',
+          steps: [
+            { title: '予想', message: '半保存的複製なら、1 回・2 回分裂したあと、帯はどこにできる？',
+              values: { hypothesis: 'semi', g: 1, answer: 'hide' } },
+            { title: 'くらべる', message: 'ほかの仮説ならどうなる？　実験結果と合うのは？',
+              values: { answer: 'show' } },
+            { title: '相補性', message: '塩基配列を入れて、相手の鎖を求めよう。',
+              values: { sequence: 'ATGCCGTA' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
