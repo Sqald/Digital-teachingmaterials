@@ -11608,5 +11608,80 @@
         },
       ],
     },
+    {
+      id: 'electrophoresis',
+      title: 'DNA の電気泳動',
+      path: '/simulations/electrophoresis/',
+      tag: '生物 遺伝子を扱う技術',
+      options: [
+        { key: 'culprit', label: '現場の DNA と同じ人（空なら毎回ちがう）', type: 'select', default: '', choices: [['', 'ランダム'], ['A', 'A さん'], ['B', 'B さん'], ['C', 'C さん']] },
+        { key: 't', label: 'はじめの泳動の時間（0〜1）', type: 'number', default: null },
+        { key: 'answer', label: '同じ人・本当の長さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（帯をくらべて考える）']] },
+      ],
+      samples: [
+        {
+          title: 'DNA 鑑定',
+          steps: [
+            { title: '予想', message: '電圧をかけると、DNA はどちらの極へ動く？　長い断片と短い断片はどちらが速い？',
+              values: { t: 0, answer: 'hide' } },
+            { title: '鑑定', message: '現場の DNA と同じ帯をもつのはだれ？',
+              values: {} },
+            { title: '長さ', message: 'マーカーとくらべて、帯の長さを見つもろう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'osmosis-cell',
+      title: '浸透と細胞（原形質分離）',
+      path: '/simulations/osmosis-cell/',
+      tag: '生物 細胞',
+      options: [
+        { key: 'cell', label: '細胞', type: 'select', default: '', choices: [['', 'そのまま'], ['plant', '植物細胞'], ['rbc', '赤血球']] },
+        { key: 'c', label: '外の液の濃度（NaCl ％）', type: 'number', default: null },
+        { key: 'lock', label: '細胞を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '細胞のようす・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '植物細胞と赤血球',
+          steps: [
+            { title: '高張液', message: 'タマネギの表皮細胞を 2％ の食塩水に入れると？',
+              values: { cell: 'plant', c: 2, answer: 'hide' } },
+            { title: 'グラフ', message: '外の液の濃度と細胞の体積のグラフを予想しよう。',
+              values: { predict: 'start' } },
+            { title: '赤血球', message: '赤血球を水（0％）に近い液に入れると？　植物細胞とのちがいは？',
+              values: { cell: 'rbc', c: 0.3, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'muscle',
+      title: '筋肉の収縮',
+      path: '/simulations/muscle/',
+      tag: '生物 動物の反応',
+      options: [
+        { key: 'k', label: '縮み具合（0〜1）', type: 'number', default: null },
+        { key: 'f', label: '1 秒あたりの刺激の回数', type: 'number', default: null },
+        { key: 'answer', label: '帯の長さ・張力のグラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '滑り説と強縮',
+          steps: [
+            { title: '滑り説', message: '筋肉が縮むと、どの帯が短くなる？　変わらないのは？',
+              values: { k: 0, answer: 'hide' } },
+            { title: '単収縮', message: '1 秒に 1 回刺激すると、張力はどう変わる？',
+              values: { k: 0.6, f: 1, answer: 'show' } },
+            { title: '強縮', message: '刺激の回数をふやすと？　グラフを予想しよう。',
+              values: { f: 30, answer: 'hide', predict: 'start' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

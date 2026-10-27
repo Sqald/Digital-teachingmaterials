@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNA の電気泳動 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>DNA の電気泳動</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="ゲルと DNA の帯"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 電圧をかける</button><button class="btn" type="button" id="resetBtn">はじめから</button></div>
+      <p class="stage-note">帯を押すと、マーカーとくらべて長さを見つもります。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">時間</span><input type="range" id="tR" min="0" max="1" step="0.001" aria-label="泳動した時間"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>DNA はリン酸の部分が負の電気を帯びているので、電圧をかけるとゲルの中を ＋ 極の方へ動く。</li>
+          <li>ゲルの網目のため、短い DNA ほど速く遠くまで進む。移動距離は長さ（塩基対数）の対数にほぼ比例して小さくなる。</li>
+          <li>制限酵素で切った DNA の断片の長さは人によってちがう部分がある。帯の位置をくらべて個人を見分ける（DNA 鑑定）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -457,6 +457,9 @@ simulations/
   cellular-respiration/     呼吸と ATP（生物）
   carbon-cycle/             炭素の循環と地球温暖化（生物基礎）
   pcr/                      PCR 法と DNA の増幅（生物）
+  electrophoresis/          DNA の電気泳動（生物）
+  osmosis-cell/             浸透と細胞（原形質分離）（生物）
+  muscle/                   筋肉の収縮（生物）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
