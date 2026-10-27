@@ -19,6 +19,7 @@ assets/solid3d.js          立体をかく（ドラッグで回す・見えな�
 assets/classify.js         検索表で分類する（はい／いいえの図とページ全体）
 assets/geom.js             図形の教材で共通の計算と描画（交点・外心などの点・角のしるし・頂点の名前・等しい辺のしるし）
 assets/wave2d.js           波が面として広がるようすを計算してかく（波の方程式・場所ごとの速さ・屈折・全反射・音の伝わり方）
+assets/color.js            光の波長の色と、スペクトルから見える色を計算する
 assets/circuit.js          回路図をかく（導線・抵抗・電池・計器・電流の点の流れ・電流の矢印）
 assets/notes.js            先生向け：教材ごとの「ねらい」と「工夫」（教材ページの下の折りたたみと teacher/notes/ に出る）
 assets/catalog.js          トップページの検索と絞り込み（教科・学年・分野。カードの札と見出しから自動で読みとる。条件は URL に残る）
@@ -363,6 +364,9 @@ simulations/
   conical-pendulum/         円すい振り子（物理）
   vertical-circle/          鉛直面内の円運動（物理）
   satellite/                人工衛星と宇宙速度（物理）
+  huygens/                  ホイヘンスの原理（反射・屈折・回折）（物理）
+  grating/                  回折格子とスペクトル（物理）
+  thin-film/                薄膜の干渉（物理）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

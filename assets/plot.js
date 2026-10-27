@@ -365,12 +365,13 @@
       ctx.restore();
     }
 
-    // 円（半径は座標の長さ。px: true ならピクセル）
+    // 円（半径は座標の長さ。px: true ならピクセル）。from・to（ラジアン、x 軸から左回り）をつけると円弧だけ
     circle(x, y, r, opts = {}) {
       const { ctx } = this;
       ctx.save();
       ctx.beginPath();
-      ctx.arc(this.X(x), this.Y(y), Math.max(0, opts.px ? r : r * this.sx), 0, Math.PI * 2);
+      const hasArc = opts.from !== undefined && opts.to !== undefined;
+      ctx.arc(this.X(x), this.Y(y), Math.max(0, opts.px ? r : r * this.sx), hasArc ? -opts.to : 0, hasArc ? -opts.from : Math.PI * 2);
       if (opts.fill) { ctx.fillStyle = opts.fill; ctx.fill(); }
       if (opts.color) {
         ctx.strokeStyle = opts.color;

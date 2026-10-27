@@ -9206,5 +9206,86 @@
         },
       ],
     },
+    {
+      id: 'huygens',
+      title: 'ホイヘンスの原理（反射・屈折・回折）',
+      path: '/simulations/huygens/',
+      tag: '物理 波',
+      options: [
+        { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['reflect', '反射'], ['refract', '屈折'], ['diffract', 'すき間での回折']] },
+        { key: 't', label: '時間（0〜1）', type: 'number', default: null },
+        { key: 'angle', label: '入射角（°）', type: 'number', default: null },
+        { key: 'ratio', label: 'v₂ / v₁', type: 'number', default: null },
+        { key: 'width', label: 'すき間 ÷ 波長', type: 'number', default: null },
+        { key: 'lock', label: '場面と値を変えられないようにする（時間は動かせる）', type: 'bool', default: false },
+        { key: 'answer', label: '新しい波面（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（素元波から作図）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '素元波で波面をつくる',
+          steps: [
+            { title: '反射', message: '素元波（オレンジの円）に共通に接する線をかこう。それが反射した波面。',
+              values: { mode: 'reflect', angle: 40, t: 0.6, lock: true, answer: 'hide', predict: 'start' } },
+            { title: '屈折', message: '下の物質では波が遅い。素元波から屈折した波面をかこう。',
+              values: { mode: 'refract', ratio: 0.7, answer: 'hide', predict: 'start' } },
+            { title: '回折', message: 'すき間をせまくすると、波はどう広がる？',
+              values: { mode: 'diffract', width: 1, lock: false, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'grating',
+      title: '回折格子とスペクトル',
+      path: '/simulations/grating/',
+      tag: '物理 光',
+      options: [
+        { key: 'light', label: '光', type: 'select', default: '', choices: [['', 'そのまま'], ['mono', '単色光'], ['two', '2 色'], ['white', '白色光']] },
+        { key: 'd', label: '格子定数（μm）', type: 'number', default: null },
+        { key: 'lam', label: '波長（nm）', type: 'number', default: null },
+        { key: 'N', label: 'スリットの数', type: 'number', default: null },
+        { key: 'lock', label: 'スリットの数のほかを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '明線の位置（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '光を色に分ける',
+          steps: [
+            { title: '計算', message: '1 mm に 500 本の格子に 550 nm の光。1 次の明線は何度の向き？',
+              values: { light: 'mono', d: 2, lam: 550, N: 10, lock: true, answer: 'hide' } },
+            { title: 'スリットの数', message: 'スリットの数を増やすと、明線はどう変わる？',
+              values: { answer: 'show' } },
+            { title: '白色光', message: '白色光では？　どの色がいちばん大きく曲がる？',
+              values: { light: 'white', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'thin-film',
+      title: '薄膜の干渉',
+      path: '/simulations/thin-film/',
+      tag: '物理 光',
+      options: [
+        { key: 'mode', label: '膜', type: 'select', default: '', choices: [['', 'そのまま'], ['soap', 'シャボン膜'], ['oil', '水の上の油膜']] },
+        { key: 'd', label: '膜の厚さ（nm）', type: 'number', default: null },
+        { key: 'lock', label: '膜の種類と屈折率を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '色・強め合う波長（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'シャボン玉の色',
+          steps: [
+            { title: '予想', message: '厚さ 300 nm のシャボン膜。強め合う波長は？　何色に見える？',
+              values: { mode: 'soap', d: 300, lock: true, answer: 'hide' } },
+            { title: '厚さを変える', message: '厚さを変えると色はどう変わる？　とても薄いと？',
+              values: { answer: 'show' } },
+            { title: '油膜', message: '水の上の油膜では、強め合う条件はどうちがう？',
+              values: { mode: 'oil', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();
