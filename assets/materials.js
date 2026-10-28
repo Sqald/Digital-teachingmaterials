@@ -12333,5 +12333,83 @@
         },
       ],
     },
+    {
+      id: 'ten-frame',
+      title: '10 のまとまりとくり上がり',
+      path: '/simulations/ten-frame/',
+      tag: '小1 たし算・ひき算',
+      options: [
+        { key: 'op', label: 'けいさん', type: 'select', default: '', choices: [['', 'そのまま'], ['add', 'たしざん'], ['sub', 'ひきざん']] },
+        { key: 'a', label: 'はじめのかず', type: 'number', default: null },
+        { key: 'b', label: 'たす・ひくかず', type: 'number', default: null },
+        { key: 'lock', label: 'かずを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'こたえ・かんがえかた（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（うごかすまで）']] },
+      ],
+      samples: [
+        {
+          title: '10 をつくってけいさん',
+          steps: [
+            { title: '8 ＋ 5', message: '8 ＋ 5 は いくつ？　10 のわくを いっぱいにして かんがえよう。',
+              values: { op: 'add', a: 8, b: 5, lock: true, answer: 'hide' } },
+            { title: 'ほかの数', message: '9 ＋ 4、7 ＋ 6 でも やってみよう。',
+              values: { a: 9, b: 4, lock: false } },
+            { title: '13 − 8', message: '13 − 8 は？　10 から ひいて かんがえよう。',
+              values: { op: 'sub', a: 13, b: 8, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'clock-time',
+      title: '時計と時刻・時間',
+      path: '/simulations/clock-time/',
+      tag: '小2〜小3 時こくと時間',
+      options: [
+        { key: 'time', label: 'はじめの時刻（0 時から何分。8 時なら 480）', type: 'number', default: null },
+        { key: 'after', label: '何分後', type: 'number', default: null },
+        { key: 'lock', label: 'はりを動かせないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '時刻（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（よんでから開く）']] },
+      ],
+      samples: [
+        {
+          title: '時計をよむ',
+          steps: [
+            { title: 'よむ', message: 'いまは なんじ なんぷん？',
+              values: { time: 495, after: 30, lock: true, answer: 'hide' } },
+            { title: '何分後', message: '30 分あとは なんじ なんぷん？　時間をすすめて たしかめよう。',
+              values: { answer: 'hide' } },
+            { title: 'じぶんで', message: 'ながいはりを うごかして、いろいろな時刻を つくろう。',
+              values: { lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'multiplication-array',
+      title: 'かけ算とアレイ図',
+      path: '/simulations/multiplication-array/',
+      tag: '小2〜小3 かけ算',
+      options: [
+        { key: 'a', label: '1 れつの数', type: 'number', default: null },
+        { key: 'b', label: 'れつの数', type: 'number', default: null },
+        { key: 'c', label: 'わける場所', type: 'number', default: null },
+        { key: 'cut', label: '線でわける', type: 'bool' },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ぜんぶの数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（もとめてから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ならびでかけ算',
+          steps: [
+            { title: 'ぜんぶで', message: 'ドットは ぜんぶで なんこ？　かけ算の しきに しよう。',
+              values: { a: 4, b: 3, cut: false, answer: 'hide' } },
+            { title: 'まわす', message: '90° まわすと しきは どうなる？　こたえは？',
+              values: { answer: 'show' } },
+            { title: 'わける', message: '7 × 6 を、しっている九九に わけて もとめよう。',
+              values: { a: 7, b: 6, c: 5, cut: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

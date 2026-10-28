@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時計と時刻・時間 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-width: 460px; margin: 0 auto; }
+    .side .slider { grid-template-columns: 4.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>時計と時刻・時間</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="時計"></canvas></div>
+      <p class="stage-note">長いはりをドラッグすると、時計が動きます（5 分ごとにピタッと止まります）。</p>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 時間をすすめる</button><button class="btn" type="button" id="backBtn">もどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="0" max="1439" step="1" data-snap="420,480,720,900" aria-label="時刻（0 時から何分）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">何分後</span><input type="range" id="dR" min="0" max="300" step="1" data-snap="15,30,45,60,90,120" aria-label="何分後"><span class="val" id="dV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>みじかいはりが「時」、ながいはりが「分」をさす。ながいはりが 1 しゅうすると 60 分 ＝ 1 時間。</li>
+          <li>ながいはりの 1 目もりが 1 分。数字から数字までは 5 分。</li>
+          <li>1 日は 24 時間。ひるの 12 時より前が「午前」、あとが「午後」。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

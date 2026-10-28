@@ -487,6 +487,9 @@ simulations/
   retrograde/               惑星の視運動（順行・逆行）（地学）
   synodic-period/           会合周期（地学）
   greenhouse-gases/         温室効果ガスと気候変動（地学基礎）
+  ten-frame/                10 のまとまりとくり上がり（小1）
+  clock-time/               時計と時刻・時間（小2〜小3）
+  multiplication-array/     かけ算とアレイ図（小2〜小3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
