@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海流と深層循環 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 1.1 / 1; display: block; border-radius: 10px; }
+    .stage { aspect-ratio: 1 / 1; }
+    .side .slider { grid-template-columns: 3.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>海流と深層循環</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">北太平洋の表層の海流（風がつくる）</div><canvas id="scene" aria-label="北太平洋の海流"></canvas></div>
+        <div><div class="label">水温・塩分と海水の密度（線：同じ密度）</div><div class="stage"><canvas id="plane" aria-label="水温と塩分の図"></canvas></div></div>
+      </div>
+      <div class="row"><label class="check"><input type="checkbox" id="windChk" checked> 風をかく</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">水温</span><input type="range" id="tR" min="-2" max="30" step="0.1" data-snap="2,15,25" aria-label="水温（℃）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">塩分</span><input type="range" id="sR" min="32" max="37" step="0.01" data-snap="34.9,35" aria-label="塩分（‰）"><span class="val" id="sV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>表層の海流は主に風によって起こる。貿易風と偏西風、転向力によって、北半球の大洋では時計回りの大きな流れ（環流）ができる。黒潮はその西側の速く強い流れ。</li>
+          <li>深層の流れは、水温と塩分による密度のちがいで起こる（熱塩循環）。北大西洋や南極のまわりで冷やされ、氷ができて塩分がこくなった重い水が沈みこみ、深層を 1000〜2000 年かけてめぐる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

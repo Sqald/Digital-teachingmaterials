@@ -11971,5 +11971,79 @@
         },
       ],
     },
+    {
+      id: 'coriolis',
+      title: '転向力（コリオリの力）',
+      path: '/simulations/coriolis/',
+      tag: '地学基礎 大気の運動',
+      options: [
+        { key: 'view', label: '見る人', type: 'select', default: '', choices: [['', 'そのまま'], ['rot', '円盤の上'], ['in', '外（宇宙）']] },
+        { key: 'lat', label: '緯度', type: 'number', default: null },
+        { key: 'lock', label: '緯度を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '曲がり方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから転がす）']] },
+      ],
+      samples: [
+        {
+          title: '右へ曲がって見える',
+          steps: [
+            { title: '予想', message: '北半球で北へボールを転がすと、どう曲がって見える？',
+              values: { view: 'rot', lat: 35, answer: 'hide' } },
+            { title: '外から見ると', message: '宇宙から見ると、ボールはどう動いている？',
+              values: { view: 'in', answer: 'show' } },
+            { title: '緯度', message: '赤道や南半球ではどうなる？',
+              values: { view: 'rot', lat: -35 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'general-circulation',
+      title: '大気の大循環',
+      path: '/simulations/general-circulation/',
+      tag: '地学基礎 大気の大循環',
+      options: [
+        { key: 'rotation', label: '地球が自転している', type: 'bool' },
+        { key: 'lat', label: '緯度', type: 'number', default: null },
+        { key: 'lock', label: '自転を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '風向・エネルギーのグラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '熱を運ぶ大気',
+          steps: [
+            { title: 'エネルギー', message: '低緯度と高緯度で、受けとるエネルギーと出すエネルギーはどうちがう？',
+              values: { rotation: true, answer: 'hide', lat: 0 } },
+            { title: '自転がないと', message: '地球が自転していなかったら、大気はどう動く？',
+              values: { rotation: false, answer: 'show' } },
+            { title: '3 つの循環', message: '自転があると、貿易風・偏西風・極偏東風はどうできる？',
+              values: { rotation: true, lat: 35 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ocean-circulation',
+      title: '海流と深層循環',
+      path: '/simulations/ocean-circulation/',
+      tag: '地学基礎 海洋',
+      options: [
+        { key: 'T', label: '水温（℃）', type: 'number', default: null },
+        { key: 'S', label: '塩分（‰）', type: 'number', default: null },
+        { key: 'answer', label: '海流の名前・密度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '表層の流れと深層の流れ',
+          steps: [
+            { title: '表層', message: '北太平洋の海流はどちら回り？　何がつくる？',
+              values: { answer: 'hide' } },
+            { title: '密度', message: '水温を下げる・塩分をこくすると、密度はどう変わる？',
+              values: { T: 25, S: 35, answer: 'show' } },
+            { title: '沈みこみ', message: '北大西洋の冷たく塩分のこい水は、なぜ沈みこむ？',
+              values: { T: 2, S: 35 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

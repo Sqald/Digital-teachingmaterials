@@ -472,6 +472,9 @@ simulations/
   rock-cycle/               岩石の循環（地学基礎）
   atmosphere-layers/        大気の層構造（地学基礎）
   radiation-balance/        地球のエネルギー収支と温室効果（地学基礎）
+  coriolis/                 転向力（コリオリの力）（地学基礎）
+  general-circulation/      大気の大循環（地学基礎）
+  ocean-circulation/        海流と深層循環（地学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

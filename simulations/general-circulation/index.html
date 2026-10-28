@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大気の大循環 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 10px; background: #0f1a2e; }
+    .stage { aspect-ratio: 1 / 1; }
+    .side .slider { grid-template-columns: 3em minmax(0, 1fr) 4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>大気の大循環</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><label class="check"><input type="checkbox" id="rotChk" checked> 地球が自転している</label><label class="check"><input type="checkbox" id="cellChk" checked> 循環（縦の流れ）をかく</label></div>
+      <div class="two">
+        <div><canvas id="scene" aria-label="地球と地表の風"></canvas></div>
+        <div><div class="label">緯度ごとのエネルギー（赤：吸収する太陽放射　青：出す地球放射）</div><div class="stage"><canvas id="plane" aria-label="エネルギーの過不足"></canvas></div></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">緯度</span><input type="range" id="latR" min="-90" max="90" step="0.5" data-snap="0,30,60,-30,-60" aria-label="緯度"><span class="val" id="latV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>低緯度は太陽のエネルギーを多く受けとり、出すより多い（あまる）。高緯度は足りない。大気と海がこの熱を高緯度へ運ぶ。</li>
+          <li>赤道で温められた空気は上昇し、緯度 30° ぐらいで下降して赤道へもどる（ハドレー循環）。地表では転向力で曲げられ、北東（南東）からの貿易風になる。</li>
+          <li>中緯度の上空には西から東へ強い偏西風がふく。高緯度の地表では東寄りの極偏東風。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
