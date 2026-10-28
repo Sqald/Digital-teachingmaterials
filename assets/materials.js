@@ -12893,5 +12893,86 @@
         },
       ],
     },
+    {
+      id: 'speed-elementary',
+      title: '速さ（道のり・時間）',
+      path: '/simulations/speed-elementary/',
+      tag: '小5 速さ',
+      options: [
+        { key: 'mode', label: '求めるもの', type: 'select', default: '', choices: [['', 'そのまま'], ['d', '道のり'], ['v', '速さ'], ['t', '時間']] },
+        { key: 'v', label: '分速（m）', type: 'number', default: null },
+        { key: 't', label: '時間（分）', type: 'number', default: null },
+        { key: 'd', label: '道のり（m）', type: 'number', default: null },
+        { key: 'lock', label: '求めるものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（歩き終わると出る）']] },
+      ],
+      samples: [
+        {
+          title: '速さ・道のり・時間',
+          steps: [
+            { title: '道のり', message: '分速 80 m で 15 分歩くと、何 m 進む？　数直線図にかこう。',
+              values: { mode: 'd', v: 80, t: 15, lock: true, answer: 'hide' } },
+            { title: '速さ', message: '1200 m を 20 分で歩いた。分速は？',
+              values: { mode: 'v', d: 1200, t: 20, answer: 'hide' } },
+            { title: '時間', message: '2400 m を分速 80 m で歩くと何分？',
+              values: { mode: 't', d: 2400, v: 80, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'percent',
+      title: '割合と百分率',
+      path: '/simulations/percent/',
+      tag: '小5 割合',
+      options: [
+        { key: 'mode', label: '求めるもの', type: 'select', default: '', choices: [['', 'そのまま'], ['cmp', '比べる量'], ['rate', '割合'], ['base', 'もとにする量'], ['off', '○% 引きのねだん']] },
+        { key: 'b', label: 'もとにする量（ねだん）', type: 'number', default: null },
+        { key: 'p', label: '割合（%）', type: 'number', default: null },
+        { key: 'c', label: '比べる量', type: 'number', default: null },
+        { key: 'lock', label: '求めるものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '割合の 3 つの問題',
+          steps: [
+            { title: '割合', message: '定員 40 人のバスに 30 人。こみぐあいは何%？',
+              values: { mode: 'rate', b: 40, c: 30, lock: true, answer: 'hide' } },
+            { title: '比べる量', message: '800 円の 30% は何円？',
+              values: { mode: 'cmp', b: 800, p: 30, answer: 'hide' } },
+            { title: '○% 引き', message: '2000 円の服が 20% 引き。いくらになる？',
+              values: { mode: 'off', b: 2000, p: 20, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ratio',
+      title: '比と比の値',
+      path: '/simulations/ratio/',
+      tag: '小6 比',
+      options: [
+        { key: 'a', label: '① ジュース', type: 'number', default: null },
+        { key: 'b', label: '① 牛乳', type: 'number', default: null },
+        { key: 'c', label: '② ジュース', type: 'number', default: null },
+        { key: 'd', label: '② 牛乳', type: 'number', default: null },
+        { key: 'lock', label: '① を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '比の値・同じ味か（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '同じ味になる比',
+          steps: [
+            { title: '予想', message: '① 2：3 と ② 4：6 は同じ味？',
+              values: { a: 2, b: 3, c: 4, d: 6, lock: true, answer: 'hide' } },
+            { title: 'つくる', message: '② の牛乳を 9 カップにすると、ジュースは何カップで同じ味？',
+              values: { c: 3, d: 9, answer: 'hide' } },
+            { title: '比の値', message: '比の値をくらべて、等しい比の見つけ方をまとめよう。',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

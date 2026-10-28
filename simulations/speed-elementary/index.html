@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>速さ（道のり・時間） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 6.6em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>速さ（道のり・時間）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="速さ（道のり・時間）"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="求めるもの"><option value="d">道のりを求める</option><option value="v">速さを求める</option><option value="t">時間を求める</option></select><button class="btn primary" type="button" id="goBtn">▶ 歩く</button><button class="btn" type="button" id="resetBtn">もどす</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="vRow"><span class="name">速さ（分速）</span><input type="range" id="vR" min="10" max="300" step="1" data-snap="50,60,80,100,150,200,250" aria-label="分速（m）"><span class="val" id="vV"></span></div>
+        <div class="slider" id="tRow"><span class="name">時間（分）</span><input type="range" id="tR" min="1" max="30" step="0.1" data-snap="1,2,3,4,5,10,15,20,25,30" aria-label="時間（分）"><span class="val" id="tV"></span></div>
+        <div class="slider" id="dRow"><span class="name">道のり（m）</span><input type="range" id="dR" min="100" max="3000" step="10" data-snap="500,1000,1200,1500,2000,2400,3000" aria-label="道のり（m）"><span class="val" id="dV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>速さは「1 分間あたりに進む道のり」のように、単位時間あたりの道のりで表す（分速 80 m）。</li>
+          <li>道のり ＝ 速さ × 時間、速さ ＝ 道のり ÷ 時間、時間 ＝ 道のり ÷ 速さ。</li>
+          <li>数直線図で、時間 1 分と道のり（速さ）の目もりをそろえると、どの式になるか考えやすい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

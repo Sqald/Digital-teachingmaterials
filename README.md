@@ -508,6 +508,9 @@ simulations/
   symmetry/                 線対称と点対称（小6）
   scale-drawing/            拡大図と縮図・縮尺（小6）
   per-unit/                 単位量あたりの大きさ（こみぐあい）（小5）
+  speed-elementary/         速さ（道のり・時間）（小5）
+  percent/                  割合と百分率（小5）
+  ratio/                    比と比の値（小6）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
