@@ -12809,5 +12809,89 @@
         },
       ],
     },
+    {
+      id: 'symmetry',
+      title: '線対称と点対称',
+      path: '/simulations/symmetry/',
+      tag: '小6 対称な図形',
+      options: [
+        { key: 'shape', label: '図形', type: 'select', default: '', choices: [['', 'そのまま'], ['iso', '二等辺三角形'], ['rect', '長方形'], ['sq', '正方形'], ['rhom', 'ひし形'], ['para', '平行四辺形'], ['trap', '等脚台形'], ['pent', '正五角形'], ['hex', '正六角形']] },
+        { key: 'mode', label: '対称の種類', type: 'select', default: '', choices: [['', 'そのまま'], ['line', '線対称（折る）'], ['point', '点対称（180° 回す）']] },
+        { key: 'axis', label: '折り目の向き（度）', type: 'number', default: null },
+        { key: 'pair', label: '対応する点を結ぶ', type: 'bool' },
+        { key: 'lock', label: '図形を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '線対称・点対称か（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '折る・回す',
+          steps: [
+            { title: '線対称', message: '二等辺三角形はどこで折るとぴったり重なる？',
+              values: { shape: 'iso', mode: 'line', axis: 0, pair: false, lock: true, answer: 'hide' } },
+            { title: '平行四辺形', message: '平行四辺形は折って重なる？　180° 回すと？',
+              values: { shape: 'para', mode: 'line', axis: 90, answer: 'hide' } },
+            { title: '対応する点', message: '対応する点を結んだ線と、対称の軸・中心の関係を調べよう。',
+              values: { shape: 'hex', mode: 'point', pair: true, lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'scale-drawing',
+      title: '拡大図と縮図・縮尺',
+      path: '/simulations/scale-drawing/',
+      tag: '小6 拡大図と縮図',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['fig', '拡大図・縮図'], ['map', '地図の縮尺']] },
+        { key: 'k', label: '倍率', type: 'number', default: null },
+        { key: 'center', label: '1 つの点を中心にしてかく', type: 'bool' },
+        { key: 'n', label: '縮尺の分母（1：n）', type: 'number', default: null },
+        { key: 'm', label: '地図の上の長さ（cm）', type: 'number', default: null },
+        { key: 'lock', label: '倍率・縮尺を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '長さ・角（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '形を変えずに大きく',
+          steps: [
+            { title: '2 倍の拡大図', message: '辺の長さと角の大きさは、もとの図とくらべてどうなっている？',
+              values: { mode: 'fig', k: 2, center: false, lock: true, answer: 'hide' } },
+            { title: '中心 O', message: '点 O から頂点までの長さを 2 倍にすると？',
+              values: { center: true, answer: 'show' } },
+            { title: '縮尺', message: '1：25000 の地図で 4 cm は、実際は何 m？',
+              values: { mode: 'map', n: 25000, m: 4, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'per-unit',
+      title: '単位量あたりの大きさ（こみぐあい）',
+      path: '/simulations/per-unit/',
+      tag: '小5 単位量あたり',
+      options: [
+        { key: 'aa', label: 'A の面積（m²）', type: 'number', default: null },
+        { key: 'pa', label: 'A の人数', type: 'number', default: null },
+        { key: 'ab', label: 'B の面積（m²）', type: 'number', default: null },
+        { key: 'pb', label: 'B の人数', type: 'number', default: null },
+        { key: 'unit', label: 'くらべ方', type: 'select', default: '', choices: [['', 'そのまま'], ['pp', '1 m² あたりの人数'], ['ap', '1 人あたりの面積']] },
+        { key: 'grid', label: '1 m² のます目', type: 'bool' },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'こみぐあい（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（判断してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どちらがこんでいる？',
+          steps: [
+            { title: '予想', message: 'A（10 m²・15 人）と B（12 m²・16 人）、どちらがこんでいる？',
+              values: { aa: 10, pa: 15, ab: 12, pb: 16, unit: 'pp', grid: false, lock: true, answer: 'hide' } },
+            { title: '1 m² あたり', message: '1 m² のます目で考えよう。1 m² あたり何人？',
+              values: { grid: true, answer: 'show' } },
+            { title: '1 人あたり', message: '1 人あたりの面積でもくらべられる？',
+              values: { unit: 'ap', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

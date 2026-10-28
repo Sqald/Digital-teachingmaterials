@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>単位量あたりの大きさ（こみぐあい） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>単位量あたりの大きさ（こみぐあい）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="単位量あたりの大きさ（こみぐあい）"></canvas></div>
+      <div class="row"><select id="unitSel" aria-label="くらべ方"><option value="pp">1 m² あたりの人数でくらべる</option><option value="ap">1 人あたりの面積でくらべる</option></select><label class="check"><input type="checkbox" id="gridChk"> 1 m² のます目</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">A の面積</span><input type="range" id="aaR" min="4" max="40" step="1" data-int aria-label="部屋 A の面積（m²）"><span class="val" id="aaV"></span></div>
+        <div class="slider"><span class="name">A の人数</span><input type="range" id="paR" min="1" max="60" step="1" data-int aria-label="部屋 A の人数"><span class="val" id="paV"></span></div>
+        <div class="slider"><span class="name">B の面積</span><input type="range" id="abR" min="4" max="40" step="1" data-int aria-label="部屋 B の面積（m²）"><span class="val" id="abV"></span></div>
+        <div class="slider"><span class="name">B の人数</span><input type="range" id="pbR" min="1" max="60" step="1" data-int aria-label="部屋 B の人数"><span class="val" id="pbV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>面積も人数もちがうときは、どちらかを「1 あたり」にそろえてくらべる。</li>
+          <li>1 m² あたりの人数 ＝ 人数 ÷ 面積。大きい方がこんでいる。1 人あたりの面積 ＝ 面積 ÷ 人数。小さい方がこんでいる。</li>
+          <li>同じ考え方で、人口密度（1 km² あたりの人口）、1 L あたりのねだん、1 時間あたりの道のり（速さ）などもくらべられる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>線対称と点対称 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+    .panel > .slider { grid-template-columns: 6em minmax(0, 1fr) 3.6em; }
+    .panel > .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>線対称と点対称</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="線対称と点対称"></canvas></div>
+      <div class="row"><select id="shapeSel" aria-label="図形"><option value="iso">二等辺三角形</option><option value="rect">長方形</option><option value="sq">正方形</option><option value="rhom">ひし形</option><option value="para">平行四辺形</option><option value="trap">等脚台形</option><option value="pent">正五角形</option><option value="hex">正六角形</option></select><select id="modeSel" aria-label="対称の種類"><option value="line">線対称（折る）</option><option value="point">点対称（180° 回す）</option></select><button class="btn primary" type="button" id="goBtn">▶ 折る</button><label class="check"><input type="checkbox" id="pairChk"> 対応する点を結ぶ</label></div>
+      <div class="slider" id="axRow"><span class="name">折り目の向き</span><input type="range" id="axR" min="0" max="180" step="0.5" data-snap="0,18,30,45,54,60,90,120,126,135,150,162,180" aria-label="折り目の向き（度）"><span class="val" id="axV"></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout" id="judge"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>線対称：1 本の直線（対称の軸）で折ると、ぴったり重なる図形。対応する点を結ぶ線は、対称の軸と垂直に交わり、軸で 2 等分される。</li>
+          <li>点対称：ある点（対称の中心）のまわりに 180° 回すと、もとの形にぴったり重なる図形。対応する点を結ぶ線は、対称の中心を通り、そこで 2 等分される。</li>
+          <li>正多角形は線対称で、軸の数は辺の数と同じ。辺の数が偶数なら点対称でもある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

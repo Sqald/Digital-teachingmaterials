@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拡大図と縮図・縮尺 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>拡大図と縮図・縮尺</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="拡大図と縮図・縮尺"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="見るもの"><option value="fig">拡大図・縮図</option><option value="map">地図の縮尺</option></select><label class="check" id="oLbl"><input type="checkbox" id="oChk"> 1 つの点を中心にしてかく</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="kRow"><span class="name">倍率</span><input type="range" id="kR" min="0.25" max="3" step="0.01" data-snap="0.25,0.5,1,1.5,2,2.5,3" aria-label="倍率"><span class="val" id="kV"></span></div>
+        <div class="slider" id="nRow"><span class="name">縮尺 1：</span><input type="range" id="nR" min="1000" max="100000" step="100" data-snap="2500,5000,10000,25000,50000" aria-label="縮尺の分母"><span class="val" id="nV"></span></div>
+        <div class="slider" id="mRow"><span class="name">地図の長さ</span><input type="range" id="mR" min="0.5" max="10" step="0.1" data-snap="1,2,3,4,5" aria-label="地図の上の長さ（cm）"><span class="val" id="mV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>形を変えずに大きくした図が拡大図、小さくした図が縮図。対応する辺の長さの比はすべて同じ（倍率）、対応する角の大きさは等しい。</li>
+          <li>1 つの点 O から各頂点までの長さを 2 倍にすると、2 倍の拡大図がかける。</li>
+          <li>縮尺 1：25000 は、実際の長さを 1/25000 に縮めた地図。地図の 1 cm は実際の 25000 cm ＝ 250 m。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

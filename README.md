@@ -505,6 +505,9 @@ simulations/
   circle-area/              円の面積（小6）
   circumference/            円周と円周率（小5）
   volume-cuboid/            直方体・立方体の体積（小5）
+  symmetry/                 線対称と点対称（小6）
+  scale-drawing/            拡大図と縮図・縮尺（小6）
+  per-unit/                 単位量あたりの大きさ（こみぐあい）（小5）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
