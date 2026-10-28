@@ -12484,5 +12484,85 @@
         },
       ],
     },
+    {
+      id: 'angle-protractor',
+      title: '角の大きさと分度器',
+      path: '/simulations/angle-protractor/',
+      tag: '小4 角の大きさ',
+      options: [
+        { key: 'angle', label: '角の大きさ（°）', type: 'number', default: null },
+        { key: 'base', label: 'もとの辺の向き（right・left）', type: 'text', default: '' },
+        { key: 'prot', label: '分度器をおく', type: 'bool' },
+        { key: 'lock', label: '角を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '角の大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（分度器で読んでから開く）']] },
+      ],
+      samples: [
+        {
+          title: '分度器で角を測る',
+          steps: [
+            { title: '読む', message: '分度器で角の大きさを読もう。外側と内側、どちらの目もり？',
+              values: { angle: 50, base: 'right', prot: true, lock: true, answer: 'hide' } },
+            { title: '向きが反対', message: 'もとの辺が左向きのときは、どちらの目もりを読む？',
+              values: { angle: 130, base: 'left' } },
+            { title: '180° より大きい角', message: '210° の角はどう測る？',
+              values: { angle: 210, base: 'right', lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'decimal-structure',
+      title: '小数のしくみ',
+      path: '/simulations/decimal-structure/',
+      tag: '小3〜小4 小数',
+      options: [
+        { key: 'x', label: '赤の数', type: 'number', default: null },
+        { key: 'y', label: '青の数', type: 'number', default: null },
+        { key: 'zoom', label: '拡大（0：はば 10、1：はば 1、2：はば 0.1）', type: 'number', default: null },
+        { key: 'cmp', label: '青の数とくらべる', type: 'bool' },
+        { key: 'lock', label: '赤の数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '数・大小（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（読んでから開く）']] },
+      ],
+      samples: [
+        {
+          title: '数直線を拡大して小数を読む',
+          steps: [
+            { title: '0.1 の目もり', message: '赤い矢じるしの数を読もう。1 目もりはいくつ？',
+              values: { x: 2.3, zoom: 1, cmp: false, lock: true, answer: 'hide' } },
+            { title: '拡大', message: '2.37 はどこ？　さらに拡大して読もう。',
+              values: { x: 2.37, zoom: 1 } },
+            { title: 'くらべる', message: '2.37 と 2.4 はどちらが大きい？',
+              values: { x: 2.37, y: 2.4, zoom: 0, cmp: true, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fraction-bar',
+      title: '分数の大きさ（テープ図）',
+      path: '/simulations/fraction-bar/',
+      tag: '小3〜小4 分数',
+      options: [
+        { key: 'd', label: '分母', type: 'number', default: null },
+        { key: 'n', label: '分子', type: 'number', default: null },
+        { key: 'eq', label: '同じ大きさの分数をならべる', type: 'bool' },
+        { key: 'k', label: '下のテープは何倍に細かく分けるか', type: 'number', default: null },
+        { key: 'lock', label: '分母を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '分数の大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'テープ図で分数',
+          steps: [
+            { title: '何 m？', message: 'ぬった長さは何 m？',
+              values: { d: 4, n: 3, eq: false, lock: true, answer: 'hide' } },
+            { title: '1 より大きい', message: '1/4 m の 7 こ分は？　帯分数でも表そう。',
+              values: { n: 7, answer: 'hide' } },
+            { title: '同じ大きさ', message: '3/4 と同じ大きさの分数を見つけよう。',
+              values: { n: 3, eq: true, k: 2, lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

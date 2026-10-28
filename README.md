@@ -493,6 +493,9 @@ simulations/
   long-division/            わり算の筆算（小3〜小4）
   place-value/              大きな数と位取り（小4）
   rounding/                 がい数と四捨五入（小4）
+  angle-protractor/         角の大きさと分度器（小4）
+  decimal-structure/        小数のしくみ（小3〜小4）
+  fraction-bar/             分数の大きさ（テープ図）（小3〜小4）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

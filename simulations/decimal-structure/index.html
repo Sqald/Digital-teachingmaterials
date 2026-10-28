@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小数のしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>小数のしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="小数のしくみ"></canvas></div>
+      <div class="row"><button class="btn" type="button" id="zoomOut">－ ちぢめる</button><button class="btn primary" type="button" id="zoomIn">＋ 拡大する</button><span id="zoomLbl"></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">赤の数</span><input type="range" id="xR" min="0" max="10" step="0.001" data-snap="0.5,1,1.5,2,2.5" aria-label="赤の数"><span class="val" id="xV"></span></div>
+        <div class="slider"><span class="name">青の数</span><input type="range" id="yR" min="0" max="10" step="0.001" aria-label="青の数"><span class="val" id="yV"></span></div>
+        <label class="check"><input type="checkbox" id="cmpChk"> 青の数とくらべる</label>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 を 10 等分した 1 こ分が 0.1、0.1 を 10 等分した 1 こ分が 0.01。</li>
+          <li>数直線を拡大すると、目もりの間にさらに細かい目もりが見えてくる。</li>
+          <li>小数の大きさは、上の位（一の位 → 1/10 の位 → 1/100 の位）から順にくらべる。けた数が多い方が大きいとはかぎらない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
