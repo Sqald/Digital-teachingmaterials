@@ -12118,5 +12118,76 @@
         },
       ],
     },
+    {
+      id: 'typhoon',
+      title: '台風の構造と風',
+      path: '/simulations/typhoon/',
+      tag: '地学基礎 気象災害',
+      options: [
+        { key: 'pressure', label: '中心気圧（hPa）', type: 'number', default: null },
+        { key: 'speed', label: '進む速さ（m/s）', type: 'number', default: null },
+        { key: 'answer', label: '風速・危険半円（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '右側が危ない',
+          steps: [
+            { title: '風の向き', message: '台風の中心のまわりで、風はどちら回りにふく？',
+              values: { pressure: 950, speed: 0, answer: 'show' } },
+            { title: '予想', message: '台風が北へ進むと、右側と左側でどちらの風が強い？',
+              values: { speed: 10, answer: 'hide' } },
+            { title: '中心気圧', message: '中心気圧が 900 hPa だと最大風速は？',
+              values: { pressure: 900, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hr-diagram',
+      title: 'HR 図と恒星の分類',
+      path: '/simulations/hr-diagram/',
+      tag: '地学 恒星',
+      options: [
+        { key: 'star', label: 'はじめにえらぶ星（太陽・シリウス A など）', type: 'text', default: '' },
+        { key: 'answer', label: '分類・半径・領域の名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '星をならべると',
+          steps: [
+            { title: '予想', message: '星を温度と光度でならべると、どんなならび方になる？',
+              values: { answer: 'hide' } },
+            { title: '3 つのグループ', message: '主系列星・巨星・白色わい星はどこにある？',
+              values: { answer: 'show', star: 'ベテルギウス' } },
+            { title: '半径', message: 'シリウス B は温度が高いのに暗い。半径はどれくらい？',
+              values: { star: 'シリウス B' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'stellar-evolution',
+      title: '恒星の一生',
+      path: '/simulations/stellar-evolution/',
+      tag: '地学 恒星の進化',
+      options: [
+        { key: 'mass', label: '質量（太陽を 1）', type: 'number', default: null },
+        { key: 'lock', label: '質量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '寿命・最後のすがた（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから見る）']] },
+      ],
+      samples: [
+        {
+          title: '重い星ほど短い一生',
+          steps: [
+            { title: '太陽', message: '太陽はどんな一生をおくる？　寿命は？',
+              values: { mass: 1, answer: 'show' } },
+            { title: '予想', message: '太陽の 10 倍の質量の星は、寿命は長い？短い？　最後はどうなる？',
+              values: { mass: 10, answer: 'hide' } },
+            { title: 'もっと重い星', message: '30 倍の星では？',
+              values: { mass: 30, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -478,6 +478,9 @@ simulations/
   el-nino/                  エルニーニョ現象（地学基礎）
   tides/                    潮の満ち干（地学）
   foehn/                    フェーン現象（地学基礎）
+  typhoon/                  台風の構造と風（地学基礎）
+  hr-diagram/               HR 図と恒星の分類（地学）
+  stellar-evolution/        恒星の一生（地学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

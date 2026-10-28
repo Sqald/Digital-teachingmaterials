@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台風の構造と風 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 10px; }
+    .stage { aspect-ratio: 1 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>台風の構造と風</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">上から見た台風（北へ進む）　図をクリックするとその場所の風</div><canvas id="scene" aria-label="台風の風"></canvas></div>
+        <div><div class="label">中心からのきょりと気圧（青）・風速（赤）</div><div class="stage"><canvas id="plane" aria-label="気圧と風速のグラフ"></canvas></div></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">中心気圧</span><input type="range" id="pR" min="880" max="1000" step="1" data-snap="900,950,980" aria-label="中心気圧（hPa）"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">進む速さ</span><input type="range" id="vR" min="0" max="25" step="0.1" data-snap="5,10" aria-label="台風の進む速さ（m/s）"><span class="val" id="vV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>台風は熱帯の海上で発達した低気圧。中心に向かって反時計回りに風がふきこみ、中心（目）のまわりに強い上昇気流と雨雲（壁雲）がある。</li>
+          <li>中心気圧が低いほど、まわりとの気圧の差が大きく、風が強い。</li>
+          <li>進む向きの右側では、台風のうずの風と台風を動かす風の向きが同じになるので、風が強い（危険半円）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

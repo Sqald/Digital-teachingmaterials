@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>恒星の一生 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 5.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>恒星の一生</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="恒星の一生"></canvas></div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 一生を見る</button><button class="btn" type="button" id="resetBtn">はじめから</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">質量</span><input type="range" id="mR" min="-1" max="1.7" step="0.001" data-snap="0,0.903,1.301" aria-label="質量（10 の何乗、太陽を 1）"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">時間</span><input type="range" id="tR" min="0" max="1" step="0.001" aria-label="一生の中の時間"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>恒星は星間ガスが集まって生まれ（原始星）、中心で水素がヘリウムになる核融合で長く光る（主系列星）。</li>
+          <li>重い星ほど明るく燃料を早く使うので寿命が短い（寿命 ∝ 質量の約 −2.5 乗）。太陽の寿命は約 100 億年。</li>
+          <li>最後：太陽ぐらい → 赤色巨星 → 惑星状星雲を出して白色わい星。約 8 倍以上 → 超新星爆発 → 中性子星、約 25 倍以上 → ブラックホール。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
