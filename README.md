@@ -514,6 +514,9 @@ simulations/
   band-pie-graph/           帯グラフと円グラフ（小5）
   line-graph-elem/          折れ線グラフ（小4）
   average-elem/             平均（ならす）（小5）
+  arrangements/             並べ方と組み合わせ方（小6）
+  dot-plot/                 ドットプロットと代表値（小6）
+  proportion-elem/          比例と反比例（表とグラフ）（小6）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

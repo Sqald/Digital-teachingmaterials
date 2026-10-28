@@ -13049,5 +13049,82 @@
         },
       ],
     },
+    {
+      id: 'arrangements',
+      title: '並べ方と組み合わせ方',
+      path: '/simulations/arrangements/',
+      tag: '小6 並べ方と組み合わせ方',
+      options: [
+        { key: 'mode', label: '数え方', type: 'select', default: '', choices: [['', 'そのまま'], ['perm', '並べ方'], ['comb', '組み合わせ方']] },
+        { key: 'item', label: 'もの', type: 'select', default: '', choices: [['', 'そのまま'], ['card', 'カード'], ['team', 'チーム'], ['fruit', 'くだもの']] },
+        { key: 'n', label: 'ものの数', type: 'number', default: null },
+        { key: 'k', label: 'えらぶ数', type: 'number', default: null },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（数えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '落ちや重なりなく数える',
+          steps: [
+            { title: '並べ方', message: '1・2・3 のカードで 3 けたの数は何通りできる？　樹形図で数えよう。',
+              values: { mode: 'perm', item: 'card', n: 3, k: 3, lock: true, answer: 'hide' } },
+            { title: '対戦', message: 'A〜D の 4 チームが、どのチームとも 1 回ずつ試合をする。何試合？',
+              values: { mode: 'comb', item: 'team', n: 4, k: 2, answer: 'hide' } },
+            { title: '3 つえらぶ', message: '5 つのくだものから 3 つえらぶ組み合わせは？',
+              values: { mode: 'comb', item: 'fruit', n: 5, k: 3, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'dot-plot',
+      title: 'ドットプロットと代表値',
+      path: '/simulations/dot-plot/',
+      tag: '小6 データの調べ方',
+      options: [
+        { key: 'set', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['ball', 'ソフトボール投げ'], ['jump', '反復横とび'], ['skew', '家での読書時間（かたよりあり）']] },
+        { key: 'lock', label: 'データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '代表値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（求めてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '代表値をくらべる',
+          steps: [
+            { title: 'ちらばり', message: 'ドットプロットから、どんなことがわかる？　いちばん多いのは？',
+              values: { set: 'ball', lock: true, answer: 'hide' } },
+            { title: '代表値', message: '平均値・中央値・最頻値を求めよう。',
+              values: { answer: 'show' } },
+            { title: 'かたより', message: '読書時間のデータ。平均値と中央値はどちらがデータを代表している？',
+              values: { set: 'skew', lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'proportion-elem',
+      title: '比例と反比例（表とグラフ）',
+      path: '/simulations/proportion-elem/',
+      tag: '小6 比例と反比例',
+      options: [
+        { key: 'mode', label: '関係', type: 'select', default: '', choices: [['', 'そのまま'], ['dir', '比例'], ['inv', '反比例']] },
+        { key: 'a', label: 'きまった数', type: 'number', default: null },
+        { key: 'x', label: 'x の値', type: 'number', default: null },
+        { key: 'lock', label: '関係・きまった数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '表の y・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '表とグラフで比べる',
+          steps: [
+            { title: '比例', message: '1 分に 3 cm ずつ水が入る。x 分後の深さ y cm の表をうめよう。',
+              values: { mode: 'dir', a: 3, x: 2, lock: true, answer: 'hide' } },
+            { title: 'グラフ', message: '比例のグラフはどんな形？　0 の点を通る？',
+              values: { answer: 'show' } },
+            { title: '反比例', message: '面積 12 cm² の長方形。よこ x とたて y の関係は？',
+              values: { mode: 'inv', a: 12, x: 3, answer: 'hide', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

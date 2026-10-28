@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>比例と反比例（表とグラフ） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>比例と反比例（表とグラフ）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="比例と反比例（表とグラフ）"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="関係"><option value="dir">比例（y ＝ きまった数 × x）</option><option value="inv">反比例（y ＝ きまった数 ÷ x）</option></select><select id="ctxSel" aria-label="場面"><option value="water">水そうに水を入れる</option><option value="rect">面積が同じ長方形</option></select></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">きまった数</span><input type="range" id="aR" min="0.5" max="24" step="0.1" data-snap="1,2,3,4,5,6,8,10,12,18,24" aria-label="きまった数"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">x の値</span><input type="range" id="xR" min="0.5" max="10" step="0.1" data-snap="1,2,3,4,5,6,7,8,9,10" aria-label="x の値"><span class="val" id="xV"></span></div>
+        <table class="note" id="tbl" style="width:100%;border-collapse:collapse;text-align:center"></table>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>比例：x が 2 倍、3 倍…になると、y も 2 倍、3 倍…になる。y ÷ x はいつも同じ（きまった数）。グラフは 0 の点を通る直線。</li>
+          <li>反比例：x が 2 倍、3 倍…になると、y は 1/2、1/3…になる。x × y はいつも同じ。グラフはなめらかな曲線になる。</li>
+          <li>式：比例 y ＝ きまった数 × x、反比例 y ＝ きまった数 ÷ x。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

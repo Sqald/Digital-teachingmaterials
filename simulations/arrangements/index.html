@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>並べ方と組み合わせ方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>並べ方と組み合わせ方</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="並べ方と組み合わせ方"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="数え方"><option value="perm">並べ方（順番がある）</option><option value="comb">組み合わせ方（順番がない）</option></select><select id="itemSel" aria-label="もの"><option value="card">カード</option><option value="team">チーム</option><option value="fruit">くだもの</option></select></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">ものの数</span><input type="range" id="nR" min="2" max="5" step="1" data-int aria-label="全部のものの数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">えらぶ数</span><input type="range" id="kR" min="1" max="5" step="1" data-int aria-label="えらぶ数"><span class="val" id="kV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>並べ方は、樹形図（えだ分かれの図）に順にかくと、落ちや重なりなく数えられる。1 番目が 4 通り、それぞれ 2 番目が 3 通り…なので 4 × 3 × 2 × 1。</li>
+          <li>組み合わせ方は順番を考えないので、A と B、B と A は同じ 1 通り。並べ方から重なりを消して数える。</li>
+          <li>2 つえらぶ組み合わせは、対戦表（リーグ表）の半分を数えるとよい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
