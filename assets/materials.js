@@ -12261,5 +12261,77 @@
         },
       ],
     },
+    {
+      id: 'retrograde',
+      title: '惑星の視運動（順行・逆行）',
+      path: '/simulations/retrograde/',
+      tag: '地学 惑星の運動',
+      options: [
+        { key: 'day', label: 'はじめの日数', type: 'number', default: null },
+        { key: 'answer', label: '順行・逆行（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '火星が逆もどり',
+          steps: [
+            { title: '予想', message: '星座の中の火星は、いつも同じ向きに動く？',
+              values: { day: 0, answer: 'hide' } },
+            { title: '逆行', message: '時間を進めて、火星が逆もどりするときの地球と火星の位置を調べよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'synodic-period',
+      title: '会合周期',
+      path: '/simulations/synodic-period/',
+      tag: '地学 惑星の運動',
+      options: [
+        { key: 'planet', label: '惑星（水星・金星・火星・木星・土星）', type: 'text', default: '' },
+        { key: 'P', label: '公転周期（年）', type: 'number', default: null },
+        { key: 'lock', label: '惑星を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '会合周期（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '次に一直線になるのは？',
+          steps: [
+            { title: '火星', message: '太陽・地球・火星が一直線にならんだ。次に一直線になるのは何年後？',
+              values: { planet: '火星', answer: 'hide' } },
+            { title: '確かめ', message: '時間を進めて確かめよう。',
+              values: { answer: 'show' } },
+            { title: '内惑星', message: '金星の会合周期は？　式はどう変わる？',
+              values: { planet: '金星', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'greenhouse-gases',
+      title: '温室効果ガスと気候変動',
+      path: '/simulations/greenhouse-gases/',
+      tag: '地学基礎 地球環境',
+      options: [
+        { key: 'scenario', label: 'これからの排出', type: 'select', default: '', choices: [['', 'そのまま'], ['low', '大きく減らす'], ['mid', '少し減らす'], ['high', 'ふやし続ける']] },
+        { key: 'S', label: '気候感度（℃）', type: 'number', default: null },
+        { key: 'lock', label: 'シナリオを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'これからの CO₂・気温（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: 'これからの気温',
+          steps: [
+            { title: 'これまで', message: 'CO₂ 濃度のグラフのぎざぎざは何？　ふえ方はどう変わってきた？',
+              values: { answer: 'show' } },
+            { title: '予想', message: 'このままふやし続けると、2100 年の気温は？　グラフを予想しよう。',
+              values: { scenario: 'high', answer: 'hide', predict: 'start' } },
+            { title: 'くらべる', message: '排出を大きく減らすと？　1.5℃ 以内におさまる？',
+              values: { scenario: 'low', answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

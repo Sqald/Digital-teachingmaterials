@@ -484,6 +484,9 @@ simulations/
   parallax/                 年周視差と恒星までの距離（地学）
   magnitude/                恒星の等級と明るさ（地学）
   hubble/                   ハッブルの法則と宇宙の膨張（地学）
+  retrograde/               惑星の視運動（順行・逆行）（地学）
+  synodic-period/           会合周期（地学）
+  greenhouse-gases/         温室効果ガスと気候変動（地学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

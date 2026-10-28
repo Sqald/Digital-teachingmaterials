@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>温室効果ガスと気候変動 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 1.1 / 1; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>温室効果ガスと気候変動</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>これからの排出：</span><div class="seg" role="group" aria-label="シナリオ" id="scSeg"><button type="button" data-s="low">大きく減らす</button><button type="button" data-s="mid">少し減らす</button><button type="button" data-s="high">ふやし続ける</button></div></div>
+      <div class="two">
+        <div><div class="label">大気中の CO₂ 濃度（ppm）　ぎざぎざは季節による変化</div><div class="stage"><canvas id="co2" aria-label="CO₂ 濃度"></canvas></div></div>
+        <div><div class="label">世界の平均気温の上昇（産業革命前から、℃）</div><div class="stage"><canvas id="plane" aria-label="気温の上昇"></canvas></div></div>
+      </div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 気温のグラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">気候感度</span><input type="range" id="sR" min="1.5" max="4.5" step="0.01" data-snap="3" aria-label="CO₂ が 2 倍になったときの最終的な気温上昇（℃）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">年</span><input type="range" id="yR" min="1960" max="2100" step="1" data-snap="2025,2050" aria-label="年"><span class="val" id="yV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>ハワイのマウナロア山などで測った CO₂ 濃度は、植物の光合成による季節の変化をくり返しながらふえ続けている。</li>
+          <li>温室効果ガス：CO₂・メタン（CH₄）・一酸化二窒素（N₂O）など。CO₂ の量がいちばん大きい。</li>
+          <li>気候感度：CO₂ が 2 倍になったときの最終的な気温の上昇（約 2.5〜4℃）。これからの排出のしかたで、2100 年の気温が大きく変わる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

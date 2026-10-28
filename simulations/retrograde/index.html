@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>惑星の視運動（順行・逆行） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    #scene { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 10px; background: #0a1020; }
+    #sky { width: 100%; aspect-ratio: 1 / 1; display: block; border-radius: 10px; background: #0f1a2e; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 5em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>惑星の視運動（順行・逆行）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">太陽系を上から見た図</div><canvas id="scene" aria-label="地球と火星の公転"></canvas></div>
+        <div><div class="label">地球から見た星座の中の火星（東は左）</div><canvas id="sky" aria-label="星座の中の火星の動き"></canvas></div>
+      </div>
+      <div class="row"><button class="btn primary" type="button" id="goBtn">▶ 時間を進める</button><button class="btn" type="button" id="resetBtn">はじめから</button><label class="check"><input type="checkbox" id="lineChk" checked> 見る方向の線</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">日数</span><input type="range" id="tR" min="0" max="800" step="1" data-snap="390" aria-label="はじめからの日数"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>惑星はふだん星座の中を西から東へ動く（順行）。しばらく止まって東から西へ動く（逆行）ことがある。</li>
+          <li>地球は火星より内側を速く回るので、火星を追いぬくとき、地球から見た火星の方向が逆にもどるように見える。</li>
+          <li>逆行は、火星が地球をはさんで太陽の反対側にあるとき（衝）のころに起こる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
