@@ -490,6 +490,9 @@ simulations/
   ten-frame/                10 のまとまりとくり上がり（小1）
   clock-time/               時計と時刻・時間（小2〜小3）
   multiplication-array/     かけ算とアレイ図（小2〜小3）
+  long-division/            わり算の筆算（小3〜小4）
+  place-value/              大きな数と位取り（小4）
+  rounding/                 がい数と四捨五入（小4）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

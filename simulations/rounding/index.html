@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>がい数と四捨五入 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>がい数と四捨五入</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span>がい数にする：</span><select id="placeSel"><option value="10">十の位まで（一の位で四捨五入）</option><option value="100" selected>百の位まで（十の位で四捨五入）</option><option value="1000">千の位まで（百の位で四捨五入）</option><option value="10000">一万の位まで</option><option value="top1">上から 1 けた</option><option value="top2">上から 2 けた</option></select></div>
+      <div class="stage"><canvas id="plane" aria-label="数直線"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">数</span><input type="range" id="nR" min="0" max="99999" step="1" data-int data-snap="3450,3550" aria-label="もとの数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>四捨五入：すぐ下の位の数字が 0〜4 なら切りすて、5〜9 なら切り上げる。</li>
+          <li>数直線で、どちらのきりのよい数に近いかを考えるのと同じ（ちょうどまん中は切り上げ）。</li>
+          <li>四捨五入して 3500 になる整数のはんい：3450 以上 3550 未満（3549 まで）。「以上」はその数をふくむ、「未満」はふくまない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

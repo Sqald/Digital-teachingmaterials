@@ -12411,5 +12411,78 @@
         },
       ],
     },
+    {
+      id: 'long-division',
+      title: 'わり算の筆算',
+      path: '/simulations/long-division/',
+      tag: '小3〜小4 わり算',
+      options: [
+        { key: 'a', label: 'わられる数', type: 'number', default: null },
+        { key: 'b', label: 'わる数', type: 'number', default: null },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'こたえ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（さいごまで進めると出る）']] },
+      ],
+      samples: [
+        {
+          title: 'たてる・かける・ひく・おろす',
+          steps: [
+            { title: '756 ÷ 3', message: '「つぎへ」をおして、1 つずつ筆算をすすめよう。',
+              values: { a: 756, b: 3, lock: true, answer: 'hide' } },
+            { title: 'あまりのある', message: '857 ÷ 4 は？　あまりはいくつ？',
+              values: { a: 857, b: 4 } },
+            { title: '2 けたでわる', message: '943 ÷ 23 にちょうせんしよう。',
+              values: { a: 943, b: 23, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'place-value',
+      title: '大きな数と位取り',
+      path: '/simulations/place-value/',
+      tag: '小4 大きな数',
+      options: [
+        { key: 'number', label: 'はじめの数', type: 'text', default: '' },
+        { key: 'answer', label: '読み方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（読んでから開く）']] },
+      ],
+      samples: [
+        {
+          title: '10 倍・1/10 で位がずれる',
+          steps: [
+            { title: '読む', message: 'この数を読もう。',
+              values: { number: '320000000', answer: 'hide' } },
+            { title: '10 倍', message: '10 倍すると、数字はどの位に動く？',
+              values: { answer: 'show' } },
+            { title: '1/10', message: '23.5 を 1/10、100 倍にすると？',
+              values: { number: '23.5' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'rounding',
+      title: 'がい数と四捨五入',
+      path: '/simulations/rounding/',
+      tag: '小4 がい数',
+      options: [
+        { key: 'n', label: 'もとの数', type: 'number', default: null },
+        { key: 'place', label: 'がい数にする位（10・100・1000・10000・top1・top2）', type: 'text', default: '' },
+        { key: 'lock', label: '位を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'がい数・はんい（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どちらに近い？',
+          steps: [
+            { title: '四捨五入', message: '3482 を百の位までのがい数にすると？',
+              values: { n: 3482, place: '100', answer: 'hide' } },
+            { title: 'はんい', message: '四捨五入して 3500 になる整数のはんいは？',
+              values: { n: 3500, answer: 'hide' } },
+            { title: '上から 2 けた', message: '上から 2 けたのがい数にすると？',
+              values: { n: 48650, place: 'top2', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
