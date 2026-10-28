@@ -463,6 +463,9 @@ simulations/
   phylogeny/                系統樹と分子進化（生物）
   tsunami/                  津波の速さ（地学基礎）
   solar-spectrum/           太陽のスペクトルと元素（地学）
+  liquefaction/             液状化と地盤（地学基礎）
+  earth-size/               エラトステネスの地球の大きさ（地学基礎）
+  earth-interior/           地球の内部構造と地震波（地学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

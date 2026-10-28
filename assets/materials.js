@@ -11754,5 +11754,80 @@
         },
       ],
     },
+    {
+      id: 'liquefaction',
+      title: '液状化と地盤',
+      path: '/simulations/liquefaction/',
+      tag: '地学基礎 自然災害',
+      options: [
+        { key: 'soil', label: '地盤', type: 'select', default: '', choices: [['', 'そのまま'], ['loose', 'ゆるい砂'], ['dense', 'かたい砂']] },
+        { key: 'water', label: '地下水の深さ（0〜1）', type: 'number', default: null },
+        { key: 'shake', label: 'ゆれの強さ（0〜1）', type: 'number', default: null },
+        { key: 'lock', label: '地盤を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果・わけ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してからゆらす）']] },
+      ],
+      samples: [
+        {
+          title: 'うめ立て地の液状化',
+          steps: [
+            { title: '予想', message: '地下水面が浅いゆるい砂の地盤を強くゆらすと、建物とマンホールはどうなる？',
+              values: { soil: 'loose', water: 0.2, shake: 0.7, answer: 'hide' } },
+            { title: '条件', message: 'かたい砂だったら？　地下水面が深かったら？',
+              values: { answer: 'show' } },
+            { title: '対策', message: '液状化を防ぐにはどうすればよい？',
+              values: { soil: 'dense' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'earth-size',
+      title: 'エラトステネスの地球の大きさ',
+      path: '/simulations/earth-size/',
+      tag: '地学基礎 地球の形',
+      options: [
+        { key: 'case', label: '場面（0 エラトステネス、1 日本、2 自由）', type: 'number', default: null },
+        { key: 'lock', label: '場面を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '周の長さ・角度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '影の長さで地球をはかる',
+          steps: [
+            { title: 'エラトステネス', message: '2 地点の太陽の角度の差が 7.2°、きょりが 925 km。地球の周は？',
+              values: { case: 0, answer: 'hide' } },
+            { title: 'なぜ？', message: '太陽の角度の差が、地球の中心から見た角度と同じなのはなぜ？',
+              values: { answer: 'show' } },
+            { title: '日本で', message: '鹿児島と札幌で同じことをすると？',
+              values: { case: 1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'earth-interior',
+      title: '地球の内部構造と地震波',
+      path: '/simulations/earth-interior/',
+      tag: '地学基礎 地球の内部',
+      options: [
+        { key: 'wave', label: '波', type: 'select', default: '', choices: [['', 'そのまま'], ['P', 'P 波'], ['S', 'S 波']] },
+        { key: 'core', label: '核がある', type: 'bool' },
+        { key: 'lock', label: '波を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'かげの範囲・とどく角度（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'かげから内部を知る',
+          steps: [
+            { title: '核がないと', message: '地球に核がなかったら、地震波はどこにでもとどく？',
+              values: { wave: 'P', core: false, answer: 'show' } },
+            { title: 'P 波のかげ', message: '核があると、P 波がとどかない場所はどこ？',
+              values: { core: true, answer: 'hide' } },
+            { title: 'S 波', message: 'S 波はなぜ約 103° より先にとどかない？',
+              values: { wave: 'S', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
