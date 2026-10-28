@@ -475,6 +475,9 @@ simulations/
   coriolis/                 転向力（コリオリの力）（地学基礎）
   general-circulation/      大気の大循環（地学基礎）
   ocean-circulation/        海流と深層循環（地学基礎）
+  el-nino/                  エルニーニョ現象（地学基礎）
+  tides/                    潮の満ち干（地学）
+  foehn/                    フェーン現象（地学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -12045,5 +12045,78 @@
         },
       ],
     },
+    {
+      id: 'el-nino',
+      title: 'エルニーニョ現象',
+      path: '/simulations/el-nino/',
+      tag: '地学基礎 大気と海洋',
+      options: [
+        { key: 'wind', label: '貿易風の強さ（ふだん 1）', type: 'number', default: null },
+        { key: 'lock', label: '貿易風を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '水温の色・状態（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '貿易風が弱まると',
+          steps: [
+            { title: 'ふだん', message: 'ふだんの太平洋では、温かい水はどちらに集まっている？',
+              values: { wind: 1, answer: 'show' } },
+            { title: '予想', message: '貿易風が弱まると、ペルー沖の水温と雨の降る場所はどうなる？',
+              values: { wind: 0.3, answer: 'hide' } },
+            { title: 'ラニーニャ', message: '貿易風が強まると？',
+              values: { wind: 1.7, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tides',
+      title: '潮の満ち干',
+      path: '/simulations/tides/',
+      tag: '地学 潮汐',
+      options: [
+        { key: 'age', label: '月齢（日）', type: 'number', default: null },
+        { key: 'answer', label: 'ふくらみ・グラフ・満潮の時刻（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '1 日 2 回の満潮',
+          steps: [
+            { title: '予想', message: '1 日のうちに満潮は何回？　海面の高さのグラフを予想しよう。',
+              values: { age: 0, answer: 'hide', predict: 'start' } },
+            { title: 'ふくらみ', message: '海水がふくらんでいるのは、月の側だけ？',
+              values: { answer: 'show', predict: 'on' } },
+            { title: '大潮・小潮', message: '上弦のころ（月齢 7.4）は、潮の差はどうなる？',
+              values: { age: 7.4 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'foehn',
+      title: 'フェーン現象',
+      path: '/simulations/foehn/',
+      tag: '地学基礎 大気',
+      options: [
+        { key: 'T', label: 'ふもとの気温（℃）', type: 'number', default: null },
+        { key: 'dew', label: '露点（℃）', type: 'number', default: null },
+        { key: 'h', label: '山の高さ（m）', type: 'number', default: null },
+        { key: 'answer', label: '山頂・風下の気温（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '山をこえると暑くなる',
+          steps: [
+            { title: '計算', message: '気温 25℃、露点 17℃ の空気が 2500 m の山をこえる。風下のふもとは何℃？',
+              values: { T: 25, dew: 17, h: 2500, answer: 'hide' } },
+            { title: '確かめ', message: '空気を動かして、温度の変わり方を確かめよう。',
+              values: { answer: 'show' } },
+            { title: '雲ができないと', message: '乾いた空気（露点が低い）だと、風下は何℃？',
+              values: { dew: 0 } },
+          ],
+        },
+      ],
+    },
   ];
 })();
