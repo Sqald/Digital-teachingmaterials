@@ -12732,5 +12732,82 @@
         },
       ],
     },
+    {
+      id: 'circle-area',
+      title: '円の面積',
+      path: '/simulations/circle-area/',
+      tag: '小6 円の面積',
+      options: [
+        { key: 'r', label: '半径（cm）', type: 'number', default: null },
+        { key: 'n', label: 'おうぎ形に分ける数', type: 'number', default: null },
+        { key: 'lock', label: '半径を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'たて・よこ・面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '切ってならべると',
+          steps: [
+            { title: '8 こ', message: '円を 8 このおうぎ形に切ってならべた。どんな形に近い？',
+              values: { r: 5, n: 8, lock: true, answer: 'hide' } },
+            { title: 'もっと細かく', message: '64 こに分けると？　たてとよこは円のどこの長さ？',
+              values: { n: 64, answer: 'hide' } },
+            { title: '公式', message: '円の面積の公式をまとめよう。',
+              values: { answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'circumference',
+      title: '円周と円周率',
+      path: '/simulations/circumference/',
+      tag: '小5 円周',
+      options: [
+        { key: 'd', label: '直径（cm）', type: 'number', default: null },
+        { key: 'poly', label: '内と外の正多角形', type: 'bool' },
+        { key: 'lock', label: '直径を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '円周・円周率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '円周は直径の何倍？',
+          steps: [
+            { title: '予想', message: '円周は直径のおよそ何倍？　正六角形と正方形のまわりとくらべて予想しよう。',
+              values: { d: 4, poly: true, lock: true, answer: 'hide' } },
+            { title: 'ころがす', message: '円をころがして、円周の長さをたしかめよう。',
+              values: { poly: false } },
+            { title: 'いろいろな円', message: '直径を変えて表に記録しよう。円周 ÷ 直径 はどうなる？',
+              values: { lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'volume-cuboid',
+      title: '直方体・立方体の体積',
+      path: '/simulations/volume-cuboid/',
+      tag: '小5 体積',
+      options: [
+        { key: 'a', label: 'たて（cm）', type: 'number', default: null },
+        { key: 'b', label: 'よこ（cm）', type: 'number', default: null },
+        { key: 'c', label: '高さ（cm）', type: 'number', default: null },
+        { key: 'empty', label: 'からの状態から始める', type: 'bool', default: false },
+        { key: 'lock', label: '大きさを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '体積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '積み木で体積',
+          steps: [
+            { title: '何こ？', message: '1 cm³ の積み木は何こ入る？　1 段目には何こ？',
+              values: { a: 3, b: 4, c: 5, empty: true, lock: true, answer: 'hide' } },
+            { title: '公式', message: '体積を求める式をつくろう。',
+              values: { answer: 'show' } },
+            { title: '1 L', message: '1 辺 10 cm の立方体の体積は？',
+              values: { a: 10, b: 10, c: 10, empty: false, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

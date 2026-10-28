@@ -502,6 +502,9 @@ simulations/
   lcm-gcd/                  公倍数と公約数（小5）
   area-rectangle/           長方形・正方形の面積（小4）
   area-quadrilateral/       平行四辺形・三角形・台形・ひし形の面積（小5）
+  circle-area/              円の面積（小6）
+  circumference/            円周と円周率（小5）
+  volume-cuboid/            直方体・立方体の体積（小5）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
