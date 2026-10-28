@@ -481,6 +481,9 @@ simulations/
   typhoon/                  台風の構造と風（地学基礎）
   hr-diagram/               HR 図と恒星の分類（地学）
   stellar-evolution/        恒星の一生（地学）
+  parallax/                 年周視差と恒星までの距離（地学）
+  magnitude/                恒星の等級と明るさ（地学）
+  hubble/                   ハッブルの法則と宇宙の膨張（地学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

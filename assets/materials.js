@@ -12189,5 +12189,77 @@
         },
       ],
     },
+    {
+      id: 'parallax',
+      title: '年周視差と恒星までの距離',
+      path: '/simulations/parallax/',
+      tag: '地学 恒星',
+      options: [
+        { key: 'p', label: '年周視差（秒角）', type: 'number', default: null },
+        { key: 'lock', label: '年周視差を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '距離（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '星までの距離をはかる',
+          steps: [
+            { title: '視差', message: '1 年すすめると、近くの星は空でどう動いて見える？',
+              values: { p: 0.768, answer: 'show' } },
+            { title: '計算', message: '年周視差 0.1 秒の星までの距離は何パーセク？　何光年？',
+              values: { p: 0.1, answer: 'hide' } },
+            { title: '遠い星', message: '年周視差が小さくなると？　はかれる距離の限界は？',
+              values: { p: 0.01, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'magnitude',
+      title: '恒星の等級と明るさ',
+      path: '/simulations/magnitude/',
+      tag: '地学 恒星',
+      options: [
+        { key: 'a', label: '星 A の等級', type: 'number', default: null },
+        { key: 'b', label: '星 B の等級', type: 'number', default: null },
+        { key: 'star', label: '星 A にする星（シリウス・ベガ・デネブ・北極星・ベテルギウス・太陽）', type: 'text', default: '' },
+        { key: 'answer', label: '明るさの比・絶対等級（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '5 等級で 100 倍',
+          steps: [
+            { title: '1 等と 6 等', message: '1 等星は 6 等星の何倍明るい？　1 等級の差では？',
+              values: { a: 1, b: 6, answer: 'hide' } },
+            { title: '絶対等級', message: 'デネブとシリウス、本当に明るいのはどちら？',
+              values: { star: 'デネブ', answer: 'hide' } },
+            { title: '太陽', message: '太陽の絶対等級は？',
+              values: { star: '太陽', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hubble',
+      title: 'ハッブルの法則と宇宙の膨張',
+      path: '/simulations/hubble/',
+      tag: '地学 宇宙',
+      options: [
+        { key: 'H', label: 'はじめの直線の傾き（km/s/Mpc）', type: 'number', default: null },
+        { key: 'answer', label: 'いちばん合う H₀・年齢（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（直線を合わせてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '宇宙の年齢を見つもる',
+          steps: [
+            { title: '直線を引く', message: '観測の点に合うように直線の傾きを変えよう。',
+              values: { H: 40, answer: 'hide' } },
+            { title: 'ふくらむ宇宙', message: '風船をふくらませると、遠い銀河ほど速く遠ざかる？　ほかの銀河から見ても同じ？',
+              values: {} },
+            { title: '年齢', message: '1 ÷ H₀ から宇宙の年齢を見つもろう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
