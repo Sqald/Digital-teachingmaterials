@@ -499,6 +499,9 @@ simulations/
   fraction-add/             分数のたし算・ひき算（通分）（小5）
   fraction-multiply/        分数のかけ算・わり算（面積図）（小6）
   decimal-multiply/         小数のかけ算・わり算（数直線図）（小5）
+  lcm-gcd/                  公倍数と公約数（小5）
+  area-rectangle/           長方形・正方形の面積（小4）
+  area-quadrilateral/       平行四辺形・三角形・台形・ひし形の面積（小5）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

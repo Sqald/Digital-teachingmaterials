@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>平行四辺形・三角形・台形・ひし形の面積 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+    .panel > .slider { grid-template-columns: 4em minmax(0, 1fr) 3.4em; }
+    .panel > .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>平行四辺形・三角形・台形・ひし形の面積</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="平行四辺形・三角形・台形・ひし形の面積"></canvas></div>
+      <div class="row"><select id="shapeSel" aria-label="形"><option value="para">平行四辺形</option><option value="tri">三角形</option><option value="trap">台形</option><option value="rhom">ひし形</option></select><button class="btn primary" type="button" id="goBtn">▶ 切って動かす</button></div>
+      <div class="slider"><span class="name">動かす</span><input type="range" id="tR" min="0" max="1" step="0.01" data-snap="0,1" aria-label="動かすぐあい"><span class="val" id="tV"></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="bName">底辺</span><input type="range" id="bR" min="1" max="10" step="0.1" data-snap="1,2,3,4,5,6,7,8,9,10" aria-label="底辺（cm）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name" id="hName">高さ</span><input type="range" id="hR" min="1" max="8" step="0.1" data-snap="1,2,3,4,5,6,7,8" aria-label="高さ（cm）"><span class="val" id="hV"></span></div>
+        <div class="slider" id="aRow"><span class="name">上底</span><input type="range" id="aR" min="0.5" max="10" step="0.1" data-snap="1,2,3,4,5,6,7,8,9,10" aria-label="上底（cm）"><span class="val" id="aV"></span></div>
+        <div class="slider" id="sRow"><span class="name">かたむき</span><input type="range" id="sR" min="0" max="10" step="0.1" aria-label="上の頂点のずれ（cm）"><span class="val" id="sV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>平行四辺形：片はしの三角形を切って反対側に動かすと長方形になる。面積 ＝ 底辺 × 高さ。</li>
+          <li>三角形・台形：同じ形をもう 1 つ回してくっつけると平行四辺形になる。だから ÷ 2。三角形 ＝ 底辺 × 高さ ÷ 2、台形 ＝ （上底 ＋ 下底）× 高さ ÷ 2。</li>
+          <li>ひし形：まわりの長方形の半分。面積 ＝ 対角線 × 対角線 ÷ 2。高さは底辺に垂直にはかる（かたむきを変えても高さが同じなら面積は同じ）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

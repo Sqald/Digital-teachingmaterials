@@ -12647,5 +12647,90 @@
         },
       ],
     },
+    {
+      id: 'lcm-gcd',
+      title: '公倍数と公約数',
+      path: '/simulations/lcm-gcd/',
+      tag: '小5 倍数と約数',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['mul', '倍数をならべる（公倍数）'], ['div', '正方形でしきつめる（公約数）']] },
+        { key: 'a', label: '数 A', type: 'number', default: null },
+        { key: 'b', label: '数 B', type: 'number', default: null },
+        { key: 's', label: '正方形の 1 辺', type: 'number', default: null },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '公倍数・公約数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（見つけてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '倍数と約数を図で',
+          steps: [
+            { title: '公倍数', message: '6 の倍数と 8 の倍数で、共通な数を見つけよう。いちばん小さいのは？',
+              values: { mode: 'mul', a: 6, b: 8, lock: true, answer: 'hide' } },
+            { title: 'しきつめ', message: 'たて 12 cm、よこ 18 cm の長方形を、同じ正方形でしきつめよう。1 辺は何 cm にできる？',
+              values: { mode: 'div', a: 12, b: 18, s: 1, answer: 'hide' } },
+            { title: 'いちばん大きい', message: 'いちばん大きい正方形は？　それが最大公約数。',
+              values: { s: 6, answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'area-rectangle',
+      title: '長方形・正方形の面積',
+      path: '/simulations/area-rectangle/',
+      tag: '小4 面積',
+      options: [
+        { key: 'shape', label: '形（rect・L）', type: 'select', default: '', choices: [['', 'そのまま'], ['rect', '長方形'], ['L', 'L 字の形']] },
+        { key: 'how', label: 'L 字の求め方', type: 'select', default: '', choices: [['', 'そのまま'], ['v', 'たてに分ける'], ['h', 'よこに分ける'], ['sub', '大きい長方形からひく']] },
+        { key: 'w', label: 'よこ（cm）', type: 'number', default: null },
+        { key: 'h', label: 'たて（cm）', type: 'number', default: null },
+        { key: 'cw', label: 'かけた部分のよこ', type: 'number', default: null },
+        { key: 'ch', label: 'かけた部分のたて', type: 'number', default: null },
+        { key: 'tile', label: '1 cm² のタイル', type: 'bool' },
+        { key: 'lock', label: '形・大きさを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'タイルで面積',
+          steps: [
+            { title: 'タイルは何こ？', message: '1 cm² のタイルが何こならぶ？　計算で求めるには？',
+              values: { shape: 'rect', w: 6, h: 4, tile: true, lock: true, answer: 'hide' } },
+            { title: 'L 字', message: 'この形の面積を、いろいろな方法で求めよう。',
+              values: { shape: 'L', w: 8, h: 6, cw: 3, ch: 2, how: 'v', answer: 'hide' } },
+            { title: 'ひく方法', message: '大きい長方形からひく方法でも同じになる？',
+              values: { how: 'sub', answer: 'show', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'area-quadrilateral',
+      title: '平行四辺形・三角形・台形・ひし形の面積',
+      path: '/simulations/area-quadrilateral/',
+      tag: '小5 図形の面積',
+      options: [
+        { key: 'shape', label: '形', type: 'select', default: '', choices: [['', 'そのまま'], ['para', '平行四辺形'], ['tri', '三角形'], ['trap', '台形'], ['rhom', 'ひし形']] },
+        { key: 'b', label: '底辺・下底・対角線（cm）', type: 'number', default: null },
+        { key: 'h', label: '高さ・対角線（cm）', type: 'number', default: null },
+        { key: 'a', label: '上底（cm）', type: 'number', default: null },
+        { key: 's', label: 'かたむき（cm）', type: 'number', default: null },
+        { key: 'lock', label: '形を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '求め方・面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '知っている形にする',
+          steps: [
+            { title: '平行四辺形', message: 'どこを切って動かすと長方形になる？',
+              values: { shape: 'para', b: 6, h: 4, s: 2, lock: true, answer: 'hide' } },
+            { title: '三角形', message: '三角形の面積は？　同じ三角形をもう 1 つ使うと？',
+              values: { shape: 'tri', b: 6, h: 4, s: 2, answer: 'hide' } },
+            { title: '台形', message: '台形の面積の公式をつくろう。',
+              values: { shape: 'trap', b: 7, h: 4, a: 3, s: 1, answer: 'hide', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

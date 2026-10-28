@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>長方形・正方形の面積 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>長方形・正方形の面積</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="長方形・正方形の面積"></canvas></div>
+      <div class="row"><select id="shapeSel" aria-label="形"><option value="rect">長方形</option><option value="L">L 字の形</option></select><select id="howSel" aria-label="求め方"><option value="v">たてに分ける</option><option value="h">よこに分ける</option><option value="sub">大きい長方形からひく</option></select><label class="check"><input type="checkbox" id="tileChk" checked> 1 cm² のタイル</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">よこ（cm）</span><input type="range" id="wR" min="1" max="12" step="0.1" data-snap="1,2,3,4,5,6,7,8,9,10,11,12" aria-label="よこ（cm）"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">たて（cm）</span><input type="range" id="hR" min="1" max="10" step="0.1" data-snap="1,2,3,4,5,6,7,8,9,10" aria-label="たて（cm）"><span class="val" id="hV"></span></div>
+        <div class="slider" id="cwRow"><span class="name">かけたよこ</span><input type="range" id="cwR" min="1" max="11" step="1" data-int aria-label="かけた部分のよこ"><span class="val" id="cwV"></span></div>
+        <div class="slider" id="chRow"><span class="name">かけたたて</span><input type="range" id="chR" min="1" max="9" step="1" data-int aria-label="かけた部分のたて"><span class="val" id="chV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 辺 1 cm の正方形の面積が 1 cm²。長方形の中に 1 cm² のタイルが何こならぶかが面積。</li>
+          <li>長方形の面積 ＝ たて × よこ、正方形の面積 ＝ 1 辺 × 1 辺。</li>
+          <li>L 字の形は、2 つの長方形に分けてたすか、大きい長方形からかけた部分をひいて求める。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

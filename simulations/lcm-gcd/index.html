@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公倍数と公約数 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>公倍数と公約数</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="公倍数と公約数"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="見るもの"><option value="mul">倍数をならべる（公倍数）</option><option value="div">正方形でしきつめる（公約数）</option></select></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">数 A</span><input type="range" id="aR" min="1" max="30" step="1" data-int aria-label="数 A"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">数 B</span><input type="range" id="bR" min="1" max="30" step="1" data-int aria-label="数 B"><span class="val" id="bV"></span></div>
+        <div class="slider" id="sRow"><span class="name">正方形の 1 辺</span><input type="range" id="sR" min="1" max="30" step="1" data-int aria-label="正方形の1辺"><span class="val" id="sV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>A の倍数と B の倍数に共通な数が公倍数。いちばん小さいものが最小公倍数。公倍数は最小公倍数の倍数になっている。</li>
+          <li>たて A cm、よこ B cm の長方形を、同じ大きさの正方形ですきまなくしきつめられるとき、正方形の 1 辺は A と B の公約数。</li>
+          <li>しきつめられるいちばん大きい正方形の 1 辺が最大公約数。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
