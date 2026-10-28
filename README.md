@@ -460,6 +460,9 @@ simulations/
   electrophoresis/          DNA の電気泳動（生物）
   osmosis-cell/             浸透と細胞（原形質分離）（生物）
   muscle/                   筋肉の収縮（生物）
+  phylogeny/                系統樹と分子進化（生物）
+  tsunami/                  津波の速さ（地学基礎）
+  solar-spectrum/           太陽のスペクトルと元素（地学）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

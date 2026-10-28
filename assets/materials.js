@@ -11683,5 +11683,76 @@
         },
       ],
     },
+    {
+      id: 'phylogeny',
+      title: '系統樹と分子進化',
+      path: '/simulations/phylogeny/',
+      tag: '生物 系統',
+      options: [
+        { key: 'step', label: 'まとめた回数（0〜6）', type: 'number', default: null },
+        { key: 'lock', label: '基準の年代を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '年代の見つもり（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ちがいの数から系統樹',
+          steps: [
+            { title: '予想', message: '表のちがいの数を見て、いちばん近い 2 つの生物は？　系統樹の形を予想しよう。',
+              values: { step: 0, answer: 'hide' } },
+            { title: 'まとめる', message: 'いちばん近い 2 つから順にまとめていこう。',
+              values: { step: 3 } },
+            { title: '分子時計', message: 'ヒトとウマが 9000 万年前に分かれたとすると、ヒトと酵母が分かれたのは？',
+              values: { step: 6, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tsunami',
+      title: '津波の速さ',
+      path: '/simulations/tsunami/',
+      tag: '地学基礎 自然災害',
+      options: [
+        { key: 'h', label: '海の深さ（m）', type: 'number', default: null },
+        { key: 'd', label: '伝わるきょり（km）', type: 'number', default: null },
+        { key: 'answer', label: '速さ・時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ジェット機なみの速さ',
+          steps: [
+            { title: '深い海', message: '深さ 4000 m の海で、津波の速さは時速何 km？',
+              values: { h: 4000, d: 17000, answer: 'hide' } },
+            { title: 'チリ地震', message: 'チリから日本まで約 17000 km。何時間で届く？',
+              values: { answer: 'show' } },
+            { title: '浅い海', message: '海岸に近づくと速さと高さはどうなる？　津波を起こして確かめよう。',
+              values: { h: 10, d: 10 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'solar-spectrum',
+      title: '太陽のスペクトルと元素',
+      path: '/simulations/solar-spectrum/',
+      tag: '地学 恒星',
+      options: [
+        { key: 'elements', label: 'くらべる元素（H,Na,Ca,Mg,Fe,Hg,Ne,Li をカンマで）', type: 'text', default: '' },
+        { key: 'answer', label: '一致の判定・線の元素（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（くらべてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '太陽にある元素',
+          steps: [
+            { title: '吸収線', message: '太陽のスペクトルの暗い線は何？',
+              values: { elements: 'H', answer: 'hide' } },
+            { title: 'くらべる', message: 'ナトリウム・水銀・ネオンの輝線とくらべよう。太陽にあるのは？',
+              values: { elements: 'Na,Hg,Ne', answer: 'hide' } },
+            { title: 'まとめ', message: 'ほかの元素もくらべて、太陽にある元素を見つけよう。',
+              values: { elements: 'H,Na,Ca,Mg,Fe', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
