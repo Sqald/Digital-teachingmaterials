@@ -511,6 +511,9 @@ simulations/
   speed-elementary/         速さ（道のり・時間）（小5）
   percent/                  割合と百分率（小5）
   ratio/                    比と比の値（小6）
+  band-pie-graph/           帯グラフと円グラフ（小5）
+  line-graph-elem/          折れ線グラフ（小4）
+  average-elem/             平均（ならす）（小5）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

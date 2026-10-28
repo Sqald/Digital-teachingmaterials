@@ -12974,5 +12974,80 @@
         },
       ],
     },
+    {
+      id: 'band-pie-graph',
+      title: '帯グラフと円グラフ',
+      path: '/simulations/band-pie-graph/',
+      tag: '小5 帯グラフと円グラフ',
+      options: [
+        { key: 'set', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['lunch', 'すきな給食'], ['land', '土地の使われ方'], ['time', '1 日の時間']] },
+        { key: 'lock', label: '表を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '百分率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '割合をグラフに',
+          steps: [
+            { title: '百分率', message: 'それぞれの項目は全体の何%？　計算しよう。',
+              values: { set: 'lunch', lock: true, answer: 'hide' } },
+            { title: 'グラフ', message: '帯グラフと円グラフで、割合を見くらべよう。',
+              values: { answer: 'show' } },
+            { title: 'じぶんで', message: 'クラスで調べたことを表に入れて、グラフにしよう。',
+              values: { lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'line-graph-elem',
+      title: '折れ線グラフ',
+      path: '/simulations/line-graph-elem/',
+      tag: '小4 折れ線グラフ',
+      options: [
+        { key: 'set', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['day', '1 日の気温'], ['year', '1 年の気温'], ['plant', 'ヘチマの長さ'], ['body', '体温']] },
+        { key: 'zero', label: '0 から目もりをとる', type: 'bool' },
+        { key: 'unit', label: '1 目もり（0.1・0.5・1・2・5）', type: 'number', default: null },
+        { key: 'lock', label: 'データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '折れ線・変わり方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（表から予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '変わり方を読む',
+          steps: [
+            { title: '予想', message: '表を見て、どんな折れ線になるか予想しよう。',
+              values: { set: 'day', lock: true, answer: 'hide' } },
+            { title: '読む', message: '気温がいちばん上がったのは何時から何時？',
+              values: { answer: 'show' } },
+            { title: '目もり', message: '体温のグラフ。0 から目もりをとると、変わり方は見える？　波線で省くと？',
+              values: { set: 'body', zero: true, unit: 2, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'average-elem',
+      title: '平均（ならす）',
+      path: '/simulations/average-elem/',
+      tag: '小5 平均',
+      options: [
+        { key: 'set', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['juice', 'オレンジのジュース'], ['egg', 'にわとりの卵（0 をふくむ）'], ['read', '読んだ本']] },
+        { key: 'data', label: 'データ（「,」で区切る）', type: 'text', default: '' },
+        { key: 'lock', label: 'データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '平均（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（ならすと出る）']] },
+      ],
+      samples: [
+        {
+          title: 'ならして平均',
+          steps: [
+            { title: 'ならす', message: 'ブロックを動かして、高さをそろえよう。何こずつになる？',
+              values: { data: '3, 7, 5, 4, 6', lock: true, answer: 'hide' } },
+            { title: '0 のデータ', message: '1 週間の卵の数。0 の日も数に入れる？',
+              values: { set: 'egg', data: '', answer: 'hide' } },
+            { title: 'じぶんで', message: 'ブロックを動かして、平均が 5 になるデータをつくろう。',
+              values: { lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

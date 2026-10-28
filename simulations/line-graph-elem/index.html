@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>折れ線グラフ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>折れ線グラフ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="折れ線グラフ"></canvas></div>
+      <div class="row"><select id="setSel" aria-label="データ"><option value="day">1 日の気温</option><option value="year">1 年の気温（東京）</option><option value="plant">ヘチマの長さ</option><option value="body">体温</option></select><label class="check"><input type="checkbox" id="zeroChk" checked> 0 から目もりをとる</label><label class="check"><input type="checkbox" id="barChk"> ぼうグラフもかく</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">1 目もり</span><input type="range" id="uR" min="0" max="4" step="1" data-discrete aria-label="たての 1 目もりの大きさ"><span class="val" id="uV"></span></div>
+        <table class="note" id="tbl" style="width:100%;border-collapse:collapse;text-align:center"></table>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>折れ線グラフは、気温のように時間とともに変わっていくようすを表すのに使う。</li>
+          <li>線のかたむきが急なほど、変わり方が大きい。右上がりは増える、右下がりはへる。</li>
+          <li>変わり方が小さいときは、波線（〰）で目もりのとちゅうを省くと、変わり方がわかりやすくなる。目もりのとり方で、グラフの見え方が変わることに注意。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
