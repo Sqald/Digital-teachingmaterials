@@ -11829,5 +11829,78 @@
         },
       ],
     },
+    {
+      id: 'isostasy',
+      title: 'アイソスタシー',
+      path: '/simulations/isostasy/',
+      tag: '地学基礎 地球の内部',
+      options: [
+        { key: 'crust', label: '大陸地殻の厚さ（km）', type: 'number', default: null },
+        { key: 'ice', label: '氷床の厚さ（km）', type: 'number', default: null },
+        { key: 'density', label: '地殻の密度（g/cm³）', type: 'number', default: null },
+        { key: 'answer', label: 'しずむ深さ・浮き上がる高さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '浮かぶ地殻',
+          steps: [
+            { title: '山の根', message: '地殻を厚くすると、地表の高さと根の深さはどうなる？',
+              values: { crust: 35, ice: 0, answer: 'hide' } },
+            { title: '氷床', message: '厚さ 3 km の氷床がのると、地殻はどれだけしずむ？',
+              values: { ice: 3, answer: 'hide' } },
+            { title: 'とけると', message: '氷床がとけると、土地はどうなる？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'epicenter',
+      title: '震源の決定（大森公式）',
+      path: '/simulations/epicenter/',
+      tag: '地学基礎 地震',
+      options: [
+        { key: 'k', label: '大森係数 k（km/s）', type: 'number', default: null },
+        { key: 'circles', label: '震源きょりの円をかく', type: 'bool' },
+        { key: 'chords', label: '共通弦をかく', type: 'bool' },
+        { key: 'answer', label: '本当の震央・深さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（作図してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '3 つの観測点から震央を決める',
+          steps: [
+            { title: '震源きょり', message: 'PS 時間から、それぞれの観測点の震源きょりを求めよう。',
+              values: { circles: false, chords: false, answer: 'hide' } },
+            { title: '作図', message: '3 つの円をかき、共通弦の交点から震央を求めよう。',
+              values: { circles: true, chords: true } },
+            { title: '確かめ', message: '本当の震央と深さをくらべよう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'geologic-time',
+      title: '地質時代と生物の変遷',
+      path: '/simulations/geologic-time/',
+      tag: '地学基礎 地球の歴史',
+      options: [
+        { key: 't', label: 'はじめの位置（0 地球の誕生〜1 今）', type: 'number', default: null },
+        { key: 'answer', label: '時代・できごとの年代（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '46 億年を 1 年に',
+          steps: [
+            { title: '予想', message: '地球の誕生を 1 月 1 日とすると、恐竜が現れたのは何月何日？　ヒトは？',
+              values: { t: 0, answer: 'hide' } },
+            { title: '確かめ', message: 'できごとを押して確かめよう。',
+              values: { answer: 'show' } },
+            { title: '大量絶滅', message: '5 回の大量絶滅のあと、どんな生物が栄えた？',
+              values: { t: 0.85 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

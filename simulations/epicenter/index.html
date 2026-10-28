@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>震源の決定（大森公式） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 1.2 / 1; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .checks { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>震源の決定（大森公式）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="checks"><label class="check"><input type="checkbox" id="circChk" checked> 震源きょりの円をかく</label><label class="check"><input type="checkbox" id="chordChk"> 円の交わる点を結ぶ（共通弦）</label></div>
+      <div class="stage"><canvas id="plane" aria-label="観測点と円"></canvas></div>
+      <div class="row"><button class="btn" type="button" id="newBtn">新しい地震</button></div>
+      <p class="stage-note">地図の上をクリックすると、そこを震央と予想した点（×）を置けます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">大森係数 k</span><input type="range" id="kR" min="5" max="10" step="0.01" data-snap="7,8" aria-label="大森係数（km/s）"><span class="val" id="kV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>P 波が先にとどき（初期微動）、おくれて S 波がとどく（主要動）。その差が初期微動継続時間（PS 時間）。</li>
+          <li>大森公式：震源きょり D ＝ k × PS 時間（k は約 6〜8 km/s）。</li>
+          <li>3 つの観測点を中心に、半径 D の円をかく。3 本の共通弦が交わる点が震央。震央から円の交わる点までのきょりを使って震源の深さも求められる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

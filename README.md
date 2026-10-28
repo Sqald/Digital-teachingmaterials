@@ -466,6 +466,9 @@ simulations/
   liquefaction/             液状化と地盤（地学基礎）
   earth-size/               エラトステネスの地球の大きさ（地学基礎）
   earth-interior/           地球の内部構造と地震波（地学基礎）
+  isostasy/                 アイソスタシー（地学基礎）
+  epicenter/                震源の決定（大森公式）（地学基礎）
+  geologic-time/            地質時代と生物の変遷（地学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
