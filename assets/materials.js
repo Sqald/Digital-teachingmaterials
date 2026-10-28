@@ -11902,5 +11902,74 @@
         },
       ],
     },
+    {
+      id: 'rock-cycle',
+      title: '岩石の循環',
+      path: '/simulations/rock-cycle/',
+      tag: '地学基礎 岩石',
+      options: [
+        { key: 'answer', label: 'はたらきの名前・行き先（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '岩石はめぐる',
+          steps: [
+            { title: '予想', message: 'マグマが冷え固まった岩石は、そのあとどうなる？　矢印を押して予想しよう。',
+              values: { answer: 'hide' } },
+            { title: '粒の旅', message: '「粒の旅」で、1 つの粒がどうめぐるかたどろう。',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'atmosphere-layers',
+      title: '大気の層構造',
+      path: '/simulations/atmosphere-layers/',
+      tag: '地学基礎 大気',
+      options: [
+        { key: 'h', label: '高さ（km）', type: 'number', default: null },
+        { key: 'answer', label: 'グラフ・層・気温（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '上へ行くと寒い？',
+          steps: [
+            { title: '予想', message: '地上から 120 km まで、気温はどう変わる？　グラフを予想しよう。',
+              values: { h: 0, answer: 'hide', predict: 'start' } },
+            { title: '確かめ', message: '気温が上がる層はどこ？　なぜ？',
+              values: { answer: 'show', predict: 'on', h: 30 } },
+            { title: '気圧', message: '高さ 5.5 km、11 km で気圧は地上の何分の 1？',
+              values: { h: 5.5 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'radiation-balance',
+      title: '地球のエネルギー収支と温室効果',
+      path: '/simulations/radiation-balance/',
+      tag: '地学基礎 エネルギー収支',
+      options: [
+        { key: 'greenhouse', label: '温室効果ガス（0〜1）', type: 'number', default: null },
+        { key: 'albedo', label: 'アルベド（0〜0.8）', type: 'number', default: null },
+        { key: 'answer', label: '温度・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+      ],
+      samples: [
+        {
+          title: '温室効果がないと',
+          steps: [
+            { title: '大気がないと', message: '温室効果ガスが 0 なら、地表の温度は？',
+              values: { greenhouse: 0, albedo: 0.3, answer: 'hide' } },
+            { title: '予想', message: '温室効果ガスをふやすと温度はどう変わる？　グラフを予想しよう。',
+              values: { predict: 'start' } },
+            { title: '確かめ', message: '今の地球（0.78）と、ふえたとき・氷が減ってアルベドが下がったときをくらべよう。',
+              values: { greenhouse: 0.78, answer: 'show', predict: 'on' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

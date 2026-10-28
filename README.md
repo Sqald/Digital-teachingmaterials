@@ -469,6 +469,9 @@ simulations/
   isostasy/                 アイソスタシー（地学基礎）
   epicenter/                震源の決定（大森公式）（地学基礎）
   geologic-time/            地質時代と生物の変遷（地学基礎）
+  rock-cycle/               岩石の循環（地学基礎）
+  atmosphere-layers/        大気の層構造（地学基礎）
+  radiation-balance/        地球のエネルギー収支と温室効果（地学基礎）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

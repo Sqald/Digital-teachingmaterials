@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大気の層構造 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 0.85 / 1; }
+    .side .slider { grid-template-columns: 3.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.85rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>大気の層構造</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">高さと気温</div><div class="stage"><canvas id="plane" aria-label="気温のグラフ"></canvas></div></div>
+        <div><div class="label">高さと気圧（横軸は 10 倍ずつの目もり）</div><div class="stage"><canvas id="pres" aria-label="気圧のグラフ"></canvas></div></div>
+      </div>
+      <div class="row"><span id="predictTools" class="row"><button class="btn" id="predictBtn" type="button" aria-pressed="false">✏ 気温のグラフを予想する</button><button class="btn" id="clearPredictBtn" type="button">予想を消す</button></span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">高さ</span><input type="range" id="hR" min="0" max="120" step="0.1" data-snap="11,50,80" aria-label="高さ（km）"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">考え方</div>
+        <ul class="note">
+          <li>大気は気温の変わり方で、対流圏・成層圏・中間圏・熱圏に分けられる。</li>
+          <li>対流圏：地面が温められ、上ほど低温（100 m で約 0.65℃）。雲や雨などの天気の変化が起こる。成層圏：オゾンが紫外線を吸収して上ほど高温。</li>
+          <li>中間圏は上ほど低温。熱圏は太陽からの X 線・紫外線を吸収して高温。オーロラや流れ星が見られる。気圧は約 5.5 km 上がるごとに半分になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
