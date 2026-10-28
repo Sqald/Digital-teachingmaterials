@@ -12564,5 +12564,88 @@
         },
       ],
     },
+    {
+      id: 'fraction-add',
+      title: '分数のたし算・ひき算（通分）',
+      path: '/simulations/fraction-add/',
+      tag: '小5 分数のたし算・ひき算',
+      options: [
+        { key: 'op', label: 'けいさん（add・sub）', type: 'select', default: '', choices: [['', 'そのまま'], ['add', 'たし算'], ['sub', 'ひき算']] },
+        { key: 'a', label: '左の分子', type: 'number', default: null },
+        { key: 'b', label: '左の分母', type: 'number', default: null },
+        { key: 'c', label: '右の分子', type: 'number', default: null },
+        { key: 'd', label: '右の分母', type: 'number', default: null },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '通分・答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（「つぎへ」で順に出る）']] },
+      ],
+      samples: [
+        {
+          title: '面積図で通分',
+          steps: [
+            { title: 'たせる？', message: '1/2 ＋ 1/3 は、そのまま分子をたしてよい？',
+              values: { op: 'add', a: 1, b: 2, c: 1, d: 3, lock: true, answer: 'hide' } },
+            { title: '約分も', message: '1/6 ＋ 1/2 を計算しよう。約分できる？',
+              values: { a: 1, b: 6, c: 1, d: 2 } },
+            { title: 'ひき算', message: '3/4 − 1/6 を計算しよう。',
+              values: { op: 'sub', a: 3, b: 4, c: 1, d: 6, lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fraction-multiply',
+      title: '分数のかけ算・わり算（面積図）',
+      path: '/simulations/fraction-multiply/',
+      tag: '小6 分数のかけ算・わり算',
+      options: [
+        { key: 'op', label: 'けいさん', type: 'select', default: '', choices: [['', 'そのまま'], ['mul', 'かけ算'], ['div', 'わり算']] },
+        { key: 'a', label: 'かけられる数・わられる数の分子', type: 'number', default: null },
+        { key: 'b', label: 'かけられる数・わられる数の分母', type: 'number', default: null },
+        { key: 'c', label: 'かける数・わる数の分子', type: 'number', default: null },
+        { key: 'd', label: 'かける数・わる数の分母', type: 'number', default: null },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '面積図で分数×分数',
+          steps: [
+            { title: '面積は？', message: 'よこ 2/3 m、たて 4/5 m の長方形の面積は？　1 マスは何 m²？',
+              values: { op: 'mul', a: 2, b: 3, c: 4, d: 5, lock: true, answer: 'hide' } },
+            { title: 'きまり', message: '分母どうし・分子どうしをかけると、マスの数と同じになる？',
+              values: { answer: 'show' } },
+            { title: 'わり算', message: '2/3 ÷ 4/5 は？　面積 2/3 m²、たて 4/5 m の長方形のよこの長さとして考えよう。',
+              values: { op: 'div', answer: 'hide', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'decimal-multiply',
+      title: '小数のかけ算・わり算（数直線図）',
+      path: '/simulations/decimal-multiply/',
+      tag: '小5 小数のかけ算・わり算',
+      options: [
+        { key: 'op', label: 'けいさん', type: 'select', default: '', choices: [['', 'そのまま'], ['mul', 'かけ算'], ['div', 'わり算']] },
+        { key: 'price', label: '1 m のねだん（円、かけ算）', type: 'number', default: null },
+        { key: 'total', label: '代金（円、わり算）', type: 'number', default: null },
+        { key: 'x', label: '長さ（m）', type: 'number', default: null },
+        { key: 'lock', label: '長さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '× 小数・÷ 小数',
+          steps: [
+            { title: '2.3 m', message: '1 m 80 円のリボン 2.3 m の代金は？　数直線図に表そう。',
+              values: { op: 'mul', price: 80, x: 2.3, lock: true, answer: 'hide' } },
+            { title: '0.6 m', message: '0.6 m の代金は 80 円より高い？安い？',
+              values: { x: 0.6, answer: 'hide' } },
+            { title: 'わり算', message: '0.8 m で 120 円のリボン。1 m のねだんは？',
+              values: { op: 'div', total: 120, x: 0.8, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

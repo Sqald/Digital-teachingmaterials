@@ -496,6 +496,9 @@ simulations/
   angle-protractor/         角の大きさと分度器（小4）
   decimal-structure/        小数のしくみ（小3〜小4）
   fraction-bar/             分数の大きさ（テープ図）（小3〜小4）
+  fraction-add/             分数のたし算・ひき算（通分）（小5）
+  fraction-multiply/        分数のかけ算・わり算（面積図）（小6）
+  decimal-multiply/         小数のかけ算・わり算（数直線図）（小5）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
