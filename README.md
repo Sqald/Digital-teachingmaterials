@@ -538,6 +538,9 @@ simulations/
   packet-routing/           パケット交換とルーティング（情報Ⅰ）
   protocol-layers/          プロトコルの階層とカプセル化（情報Ⅰ）
   error-detection/          誤り検出・訂正（パリティ）（情報Ⅰ）
+  caesar-cipher/            暗号（シーザー暗号と頻度分析）（情報Ⅰ）
+  public-key/               公開鍵暗号のしくみ（小さな RSA）（情報Ⅰ）
+  hash-function/            ハッシュ関数と改ざん検出（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

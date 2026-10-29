@@ -13662,5 +13662,87 @@
         },
       ],
     },
+    {
+      id: 'caesar-cipher',
+      title: '暗号（シーザー暗号と頻度分析）',
+      path: '/simulations/caesar-cipher/',
+      tag: '情報Ⅰ 情報セキュリティ',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['enc', '暗号をつくる'], ['crack', '暗号を解読する']] },
+        { key: 'alpha', label: '文字（en・jp）', type: 'text', default: '' },
+        { key: 'text', label: '平文（暗号をつくるとき）', type: 'text', default: '' },
+        { key: 'key', label: '鍵（ずらす数）', type: 'number', default: null },
+        { key: 'secret', label: '解読パズルのかくれた鍵（空ならランダム）', type: 'number', default: null },
+        { key: 'freq', label: '文字の出てくる回数を表示', type: 'bool' },
+        { key: 'lock', label: 'あそびかたを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '鍵（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（解読してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ずらす暗号と解読',
+          steps: [
+            { title: 'つくる', message: '鍵 3 で「HELLO」を暗号にしよう。受け取った人はどうもどす？',
+              values: { mode: 'enc', alpha: 'en', text: 'HELLO', key: 3, freq: false, answer: 'show' } },
+            { title: '解読', message: '鍵がわからない暗号文。円盤を回して読める文にしよう。何通りためせばよい？',
+              values: { mode: 'crack', lock: true, answer: 'hide' } },
+            { title: '頻度分析', message: 'いちばん多い文字は E だと考えると、鍵はいくつ？',
+              values: { mode: 'crack', freq: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'public-key',
+      title: '公開鍵暗号のしくみ（小さな RSA）',
+      path: '/simulations/public-key/',
+      tag: '情報Ⅰ 情報セキュリティ',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['lock', '南京錠のたとえ'], ['rsa', '小さな数で RSA'], ['sign', '電子署名'], ['attack', '鍵をやぶるには']] },
+        { key: 'p', label: '素数 p', type: 'number', default: null },
+        { key: 'q', label: '素数 q', type: 'number', default: null },
+        { key: 'm', label: '送る数 m', type: 'number', default: null },
+        { key: 'lock', label: '見るもの・素数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '暗号文・計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '鍵をわたさずに秘密を送る',
+          steps: [
+            { title: '南京錠', message: '鍵を前もってわたさずに、秘密の手紙を送るには？',
+              values: { mode: 'lock' } },
+            { title: 'RSA', message: 'p ＝ 5、q ＝ 11 で、m ＝ 7 を暗号にしてもどそう。',
+              values: { mode: 'rsa', p: 5, q: 11, m: 7, lock: true, answer: 'hide' } },
+            { title: 'やぶる', message: 'C さんは n ＝ 3233 を知っている。d を知るには？　p をさがしてみよう。',
+              values: { mode: 'attack', p: 53, q: 61, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'hash-function',
+      title: 'ハッシュ関数と改ざん検出',
+      path: '/simulations/hash-function/',
+      tag: '情報Ⅰ 情報セキュリティ',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['aval', '1 文字かえると'], ['pass', 'パスワードの保存'], ['tamper', '改ざんを見つける']] },
+        { key: 'a', label: '文 A（登録パスワード・はじめの文書）', type: 'text', default: '' },
+        { key: 'b', label: '文 B（入力・いまの文書）', type: 'text', default: '' },
+        { key: 'lock', label: '見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ちがうビットの数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '指紋のような値',
+          steps: [
+            { title: '1 文字', message: '「こんにちは」と「こんにちわ」。ハッシュ値はどれくらいちがう？',
+              values: { mode: 'aval', lock: true, answer: 'hide' } },
+            { title: 'パスワード', message: 'サーバはパスワードを保存していない。それでもログインできるのはなぜ？',
+              values: { mode: 'pass', answer: 'show' } },
+            { title: '改ざん', message: '文書の金額を 1 けたかえると？',
+              values: { mode: 'tamper', lock: false } },
+          ],
+        },
+      ],
+    },
   ];
 })();

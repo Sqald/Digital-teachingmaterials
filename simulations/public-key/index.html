@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公開鍵暗号のしくみ（小さな RSA） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 7em minmax(0, 1fr) 3.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>公開鍵暗号のしくみ（小さな RSA）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="公開鍵暗号のしくみ（小さな RSA）"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="見るもの"><option value="lock">南京錠のたとえ</option><option value="rsa">小さな数で RSA 暗号</option><option value="sign">電子署名</option><option value="attack">鍵をやぶるには（素因数分解）</option></select><button class="btn" type="button" id="prevBtn">◀</button><button class="btn primary" type="button" id="nextBtn">つぎへ ▶</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div id="rsaBox">
+        <div class="row"><span>素数 p</span><select id="pSel" aria-label="素数 p"></select><span>素数 q</span><select id="qSel" aria-label="素数 q"></select></div>
+        <div class="slider"><span class="name">送る数 m</span><input type="range" id="mR" min="0" max="100" step="1" data-int aria-label="送る数 m"><span class="val" id="mV"></span></div>
+        <div class="row" id="atkRow"><span>n ＝ p × q の p を当てる：</span><input id="pIn" type="number" min="2" inputmode="numeric" aria-label="p の予想" style="width:6em;font-size:1rem;padding:4px 6px;border:1px solid var(--line);border-radius:8px"><button class="btn" type="button" id="pBtn">ためす</button></div>
+        <label class="check" id="tamperLbl"><input type="checkbox" id="tamperChk"> とちゅうで文を書きかえる</label>
+        </div>
+        <div class="readout" id="judge"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>公開鍵暗号では、暗号にする鍵（公開鍵）と元にもどす鍵（秘密鍵）がちがう。公開鍵はだれに見せてもよく、秘密鍵は受け取る人だけが持つ。だから鍵を前もってこっそりわたさなくてよい。</li>
+          <li>RSA 暗号：大きな素数 p・q をかけた n と e が公開鍵、d が秘密鍵。暗号文 c ＝ mᵉ を n でわったあまり、もどすときは cᵈ を n でわったあまり。</li>
+          <li>n から p・q を見つける（素因数分解）のは、数がとても大きいと、コンピュータでも何年もかかる。これが安全さのもと。電子署名は、秘密鍵で「かぎをかけ」、公開鍵で本人が送ったことを確かめる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
