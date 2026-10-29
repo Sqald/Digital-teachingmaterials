@@ -13439,5 +13439,80 @@
         },
       ],
     },
+    {
+      id: 'sorting',
+      title: '整列のアルゴリズム',
+      path: '/simulations/sorting/',
+      tag: '情報Ⅰ アルゴリズム',
+      options: [
+        { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['hand', '手で並べかえる'], ['bubble', 'バブルソート'], ['select', '選択ソート'], ['insert', '挿入ソート'], ['quick', 'クイックソート']] },
+        { key: 'n', label: 'データの数（ランダム）', type: 'number', default: null },
+        { key: 'data', label: 'データ（「,」で区切る）', type: 'text', default: '' },
+        { key: 'lock', label: '方法・データを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '並べかえの手順と回数',
+          steps: [
+            { title: '手で', message: 'となりどうしの交換だけで、小さい順に並べよう。何回交換した？',
+              values: { alg: 'hand', data: '5, 2, 4, 1, 3', lock: true, answer: 'hide' } },
+            { title: 'バブル', message: 'バブルソートで同じデータを並べると、交換は何回？　くらべるのは何回？',
+              values: { alg: 'bubble', answer: 'hide' } },
+            { title: 'くらべる', message: 'データを 20 こにして、4 つの方法のくらべる回数を予想しよう。',
+              values: { alg: 'quick', data: '', n: 20, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'searching',
+      title: '探索のアルゴリズム（線形・二分）',
+      path: '/simulations/searching/',
+      tag: '情報Ⅰ アルゴリズム',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['game', '数当てゲーム'], ['linear', '線形探索'], ['binary', '二分探索']] },
+        { key: 'n', label: 'データの数', type: 'number', default: null },
+        { key: 'lock', label: 'あそびかたを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '少ない回数でさがす',
+          steps: [
+            { title: '数当て', message: '1〜100 の数を当てよう。いちばん少ない回数で当てるには、どの数から言う？',
+              values: { mode: 'game', lock: true, answer: 'hide' } },
+            { title: '二分探索', message: '16 この中から、まん中をしらべて半分ずつにしていこう。',
+              values: { mode: 'binary', n: 16, answer: 'hide' } },
+            { title: 'くらべる', message: '線形探索とくらべると？　100 万こなら何回？',
+              values: { mode: 'linear', n: 64, lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'program-trace',
+      title: 'プログラムのトレース（変数・条件・くり返し）',
+      path: '/simulations/program-trace/',
+      tag: '情報Ⅰ プログラミング',
+      options: [
+        { key: 'prog', label: 'プログラム', type: 'select', default: '', choices: [['', 'そのまま'], ['swap', '変数の入れかえ'], ['sum', '1 から 5 までの合計'], ['max', '最大値をさがす'], ['dbl', '2 倍していく（while）'], ['fizz', 'FizzBuzz']] },
+        { key: 'lock', label: 'プログラムを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '変数の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（1 行ごとに予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '1 行ずつ予想して確かめる',
+          steps: [
+            { title: '入れかえ', message: 'a と b を入れかえるのに、なぜ t が必要？　1 行ずつ予想しよう。',
+              values: { prog: 'swap', lock: true, answer: 'hide' } },
+            { title: 'くり返し', message: 's = s + i を実行するたびに、s はどう変わる？',
+              values: { prog: 'sum', answer: 'hide' } },
+            { title: '条件', message: '最大値をさがすプログラム。m が変わるのはいつ？',
+              values: { prog: 'max', lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

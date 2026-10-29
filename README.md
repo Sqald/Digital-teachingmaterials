@@ -529,6 +529,9 @@ simulations/
   logic-gates/              論理回路（AND・OR・NOT）（情報Ⅰ）
   cpu-sim/                  コンピュータが命令を実行するしくみ（情報Ⅰ）
   float-error/              小数の 2 進数と誤差（情報Ⅰ）
+  sorting/                  整列のアルゴリズム（情報Ⅰ）
+  searching/                探索のアルゴリズム（線形・二分）（情報Ⅰ）
+  program-trace/            プログラムのトレース（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

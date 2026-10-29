@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プログラムのトレース（変数・条件・くり返し） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>プログラムのトレース（変数・条件・くり返し）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="プログラムのトレース（変数・条件・くり返し）"></canvas></div>
+      <div class="row"><select id="progSel" aria-label="プログラム"><option value="swap">変数の入れかえ</option><option value="sum">1 から 5 までの合計（for）</option><option value="max">最大値をさがす（配列と if）</option><option value="dbl">2 倍していく（while）</option><option value="fizz">FizzBuzz（if・elif・else）</option></select><button class="btn" type="button" id="resetBtn">↺ はじめから</button><button class="btn primary" type="button" id="stepBtn">1 行すすめる ▶</button><button class="btn" type="button" id="allBtn">さいごまで</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">変数の表（トレース表）</div>
+        <div id="tblWrap" style="max-height:340px;overflow:auto"><table class="note" id="tbl" style="width:100%;border-collapse:collapse;text-align:center"></table></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>プログラムは上から 1 行ずつ実行される。= は「右の値を左の変数に入れる（代入）」という意味で、「等しい」ではない。</li>
+          <li>for・while の中の行は、条件が成り立つ間くり返す。if は条件が成り立つときだけ実行する。</li>
+          <li>トレース表に、行を実行するたびに変数の値を書いていくと、プログラムの動きを確かめられる（予想してから 1 行ずつ進めよう）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
