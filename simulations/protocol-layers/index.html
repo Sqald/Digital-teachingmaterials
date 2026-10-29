@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プロトコルの階層とカプセル化 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>プロトコルの階層とカプセル化</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="プロトコルの階層とカプセル化"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="あそびかた"><option value="watch">順に見る</option><option value="quiz">つぎにつく（はずす）ヘッダをあてる</option></select><button class="btn" type="button" id="prevBtn">◀ もどる</button><button class="btn primary" type="button" id="nextBtn">つぎへ ▶</button></div>
+      <div class="row" id="quizRow"></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout" id="judge"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>通信の決まり（プロトコル）は、役わりごとに 4 つの層に分かれている：アプリケーション層（HTTP など）・トランスポート層（TCP）・インターネット層（IP）・ネットワークインタフェース層（イーサネットなど）。</li>
+          <li>送る側では、上の層から順に「ヘッダ」（あて先や番号を書いた荷札）をつけて封筒に入れていく（カプセル化）。受ける側では、下の層から順にヘッダを読んではずしていく。</li>
+          <li>それぞれの層は自分のヘッダだけを見て仕事をする。だから、ほかの層のしくみが変わっても困らない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

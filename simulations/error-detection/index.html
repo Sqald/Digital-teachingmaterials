@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>誤り検出・訂正（パリティ） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 7em minmax(0, 1fr) 3.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>誤り検出・訂正（パリティ）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="誤り検出・訂正（パリティ）"></canvas></div>
+      <p class="stage-note">マスをクリックすると 0 と 1 が入れかわります。</p>
+      <div class="row"><select id="modeSel" aria-label="あそびかた"><option value="puzzle">まちがえたビットをさがすパズル</option><option value="row">1 行のパリティ（検出）</option><option value="free">自由にためす</option></select><button class="btn primary" type="button" id="noiseBtn">⚡ 雑音を入れる</button><button class="btn" type="button" id="newBtn">🔀 新しいデータ</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="nRow"><span class="name">データの大きさ</span><input type="range" id="nR" min="3" max="7" step="1" data-int aria-label="1 辺のデータのビット数"><span class="val" id="nV"></span></div>
+        <div class="readout" id="judge"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>パリティビット：データの 1 の数が偶数になるように、0 か 1 をつけたして送る（偶数パリティ）。受けとったとき 1 の数が奇数なら、どこかがまちがっているとわかる。</li>
+          <li>1 行だけのパリティでは「まちがいがある」ことはわかるが、どこかはわからない。2 か所まちがえると気づけない。</li>
+          <li>たて・よこの両方にパリティをつけると、おかしい行と列が交わるところがまちがえたビットだとわかり、直すこともできる（誤り訂正）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

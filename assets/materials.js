@@ -13587,5 +13587,80 @@
         },
       ],
     },
+    {
+      id: 'packet-routing',
+      title: 'パケット交換とルーティング',
+      path: '/simulations/packet-routing/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'msg', label: '送るメッセージ', type: 'text', default: '' },
+        { key: 'size', label: '1 パケットの文字数', type: 'number', default: null },
+        { key: 'cut', label: 'はじめから切っておく線の番号（0〜14、「,」区切り）', type: 'text', default: '' },
+        { key: 'lock', label: 'メッセージ・線を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '届き方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから送る）']] },
+      ],
+      samples: [
+        {
+          title: '小分けにして送る',
+          steps: [
+            { title: '予想', message: 'パケットは同じ道を通る？　着く順番は送った順？',
+              values: { size: 3, answer: 'hide' } },
+            { title: '線を切る', message: 'とちゅうの線を切ってから送ると、どうなる？',
+              values: { cut: '7, 8', answer: 'show' } },
+            { title: '大きさ', message: '1 パケットの文字数を変えると、パケットの数はどうなる？',
+              values: { cut: '', size: 1 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'protocol-layers',
+      title: 'プロトコルの階層とカプセル化',
+      path: '/simulations/protocol-layers/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['watch', '順に見る'], ['quiz', 'つぎのヘッダをあてる']] },
+        { key: 'lock', label: 'あそびかたを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ヘッダの中身', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（クイズのとき）']] },
+      ],
+      samples: [
+        {
+          title: '封筒に入れて送る',
+          steps: [
+            { title: '見る', message: '送る側でヘッダがどの順につくか見よう。',
+              values: { mode: 'watch' } },
+            { title: 'クイズ', message: 'つぎにつく（はずす）ヘッダはどれ？',
+              values: { mode: 'quiz', lock: true, answer: 'hide' } },
+            { title: 'まとめ', message: 'なぜ層に分けると便利なのか、話しあおう。',
+              values: { mode: 'watch', lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'error-detection',
+      title: '誤り検出・訂正（パリティ）',
+      path: '/simulations/error-detection/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['puzzle', 'まちがえたビットをさがす'], ['row', '1 行のパリティ'], ['free', '自由にためす']] },
+        { key: 'n', label: 'データの大きさ（3〜7）', type: 'number', default: null },
+        { key: 'lock', label: 'あそびかたを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'まちがえた場所（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（さがしてから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'まちがいに気づく・直す',
+          steps: [
+            { title: '1 行', message: '1 の数が偶数になるようにパリティをつけた。雑音で 1 ビット変わると気づける？　2 ビットでは？',
+              values: { mode: 'row', answer: 'hide' } },
+            { title: 'パズル', message: 'たて・よこのパリティから、まちがえたビットを当てよう。',
+              values: { mode: 'puzzle', n: 5, lock: true, answer: 'hide' } },
+            { title: 'じぶんで', message: '自由モードで、パリティのつけ方を確かめよう。',
+              values: { mode: 'free', lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

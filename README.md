@@ -535,6 +535,9 @@ simulations/
   dijkstra/                 最短経路（ダイクストラ法）（情報Ⅰ）
   monte-carlo/              モンテカルロ法で円周率（情報Ⅰ）
   queue/                    待ち行列のシミュレーション（情報Ⅰ）
+  packet-routing/           パケット交換とルーティング（情報Ⅰ）
+  protocol-layers/          プロトコルの階層とカプセル化（情報Ⅰ）
+  error-detection/          誤り検出・訂正（パリティ）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
