@@ -13514,5 +13514,78 @@
         },
       ],
     },
+    {
+      id: 'dijkstra',
+      title: '最短経路（ダイクストラ法）',
+      path: '/simulations/dijkstra/',
+      tag: '情報Ⅰ アルゴリズム',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['puzzle', 'いちばん短い道をさがすパズル'], ['dijk', 'ダイクストラ法の手順']] },
+        { key: 'lock', label: 'あそびかたを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '最短の道のり（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（さがしてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '最短の道をさがす',
+          steps: [
+            { title: 'パズル', message: 'S から G まで、いちばん短い道をさがそう。',
+              values: { mode: 'puzzle', lock: true, answer: 'hide' } },
+            { title: '手順', message: '地点が多くなると、全部の道をためすのはたいへん。ダイクストラ法の手順を見よう。',
+              values: { mode: 'dijk', answer: 'hide' } },
+            { title: 'じぶんで', message: '道のりを変えて、手順を表に書きながら最短経路を求めよう。',
+              values: { lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'monte-carlo',
+      title: 'モンテカルロ法で円周率',
+      path: '/simulations/monte-carlo/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'start', label: 'はじめに打っておく点の数', type: 'number', default: null },
+        { key: 'answer', label: '本当の π との比較', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '乱数で π を求める',
+          steps: [
+            { title: '10 こ', message: '10 こ点を打つと、π の見つもりはいくつ？',
+              values: { start: 0, answer: 'hide' } },
+            { title: 'どんどん', message: '点をふやしていくと、見つもりはどうなる？',
+              values: { answer: 'hide' } },
+            { title: 'くらべる', message: '本当の π とくらべよう。何こ打てば小数第 2 位まで合う？',
+              values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'queue',
+      title: '待ち行列のシミュレーション',
+      path: '/simulations/queue/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'k', label: 'レジの数', type: 'number', default: null },
+        { key: 'a', label: '客が来る平均の間かく（秒）', type: 'number', default: null },
+        { key: 's', label: '1 人のレジ時間の平均（秒）', type: 'number', default: null },
+        { key: 'lock', label: '間かく・レジ時間を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '待ち時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（1 時間終わると出る）']] },
+      ],
+      samples: [
+        {
+          title: 'レジは何台いる？',
+          steps: [
+            { title: '1 台', message: '平均 60 秒ごとに客が来て、レジは平均 50 秒。1 台で待ち時間はどれくらい？',
+              values: { k: 1, a: 60, s: 50, lock: true, answer: 'hide' } },
+            { title: 'こんだ日', message: '客が平均 45 秒ごとに来ると？　予想してから開店しよう。',
+              values: { a: 45, answer: 'hide' } },
+            { title: 'レジをふやす', message: 'レジを 2 台にすると、待ち時間はどれだけへる？',
+              values: { k: 2, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

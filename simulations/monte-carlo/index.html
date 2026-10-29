@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>モンテカルロ法で円周率 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>モンテカルロ法で円周率</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="モンテカルロ法で円周率"></canvas></div>
+      <div class="row"><button class="btn" type="button" id="b1">＋1 こ</button><button class="btn" type="button" id="b10">＋10 こ</button><button class="btn" type="button" id="b100">＋100 こ</button><button class="btn primary" type="button" id="runBtn">▶ どんどん打つ</button><button class="btn" type="button" id="clrBtn">↺ 消す</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="readout calc" id="cnt"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 辺 1 の正方形の中に、でたらめに（乱数で）点を打つ。半径 1 の 4 分の 1 の円の中に入る割合は、面積の比 π/4 に近づく。</li>
+          <li>だから π ≒ 4 × （円の中の点の数）÷（全部の点の数）。点の数をふやすほど、π（3.14159…）に近づいていく。</li>
+          <li>乱数を使って、たくさんくり返して答えを見つもる方法をモンテカルロ法という。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
