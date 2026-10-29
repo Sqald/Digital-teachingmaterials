@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ハフマン符号 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ハフマン符号</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="ハフマン符号"></canvas></div>
+      <div class="row"><button class="btn" type="button" id="prevBtn">◀ もどる</button><button class="btn primary" type="button" id="nextBtn">つぎへ ▶（小さい 2 つを合わせる）</button><button class="btn" type="button" id="allBtn">さいごまで</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">符号にする文</div>
+        <input id="txtIn" value="ABRACADABRA" maxlength="40" aria-label="符号にする文" style="width:100%;font-size:1.1rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px">
+        <div class="row"><select id="setSel" aria-label="例"><option value="">例をえらぶ</option><option value="たけやぶやけた">たけやぶやけた</option><option value="ABRACADABRA">ABRACADABRA</option><option value="AAAAAAAABBBCD">AAAAAAAABBBCD</option><option value="ABCDEFGH">ABCDEFGH</option></select></div>
+        <table class="note" id="tbl" style="width:100%;border-collapse:collapse;text-align:center"></table>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>よく出てくる文字には短い符号、あまり出てこない文字には長い符号をわりあてると、全体のビット数が少なくなる。</li>
+          <li>作り方：出てくる回数の少ない 2 つを合わせて 1 つにする（回数はたす）ことをくり返して木をつくる。左のえだを 0、右のえだを 1 とすると、根から文字までの道が符号になる。</li>
+          <li>どの符号も、ほかの符号のはじめの部分になっていないので、区切りがなくても読みまちがえない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

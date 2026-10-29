@@ -13284,5 +13284,81 @@
         },
       ],
     },
+    {
+      id: 'image-digital',
+      title: '画像のデジタル化（画素と階調）',
+      path: '/simulations/image-digital/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['photo', '風景の絵をデジタル化'], ['dot', 'ドット絵（8×8）']] },
+        { key: 'col', label: '色', type: 'select', default: '', choices: [['', 'そのまま'], ['gray', 'グレー'], ['rgb', 'カラー（RGB）']] },
+        { key: 'res', label: '解像度（1 辺の画素数）', type: 'number', default: null },
+        { key: 'bits', label: '階調（ビット）', type: 'number', default: null },
+        { key: 'lock', label: '解像度・階調を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'データ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '画素と階調',
+          steps: [
+            { title: '解像度', message: '1 辺の画素数を 8 → 16 → 64 と変えると、見え方とデータ量はどうなる？',
+              values: { mode: 'photo', col: 'gray', res: 8, bits: 8, answer: 'hide' } },
+            { title: '階調', message: '階調を 1 ビット（2 段階）にすると？　何ビットあれば自然に見える？',
+              values: { res: 64, bits: 1, answer: 'hide' } },
+            { title: 'ドット絵', message: '8×8 のドット絵をかいて、0 と 1 の列で表そう。',
+              values: { mode: 'dot', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'compression',
+      title: 'データの圧縮（ランレングス）',
+      path: '/simulations/compression/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['enc', '絵をかいて圧縮する'], ['dec', '符号から絵をもどす（パズル）']] },
+        { key: 'pic', label: '絵', type: 'select', default: '', choices: [['', 'そのまま'], ['heart', 'ハート'], ['stripe', 'しま'], ['check', '市松もよう'], ['blank', 'まっ白']] },
+        { key: 'lock', label: 'あそびかたを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '符号・圧縮率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+      ],
+      samples: [
+        {
+          title: '同じ色が続く数を記録',
+          steps: [
+            { title: 'もどす', message: '符号のとおりにマスをぬって、絵をもとにもどそう。',
+              values: { mode: 'dec', pic: 'heart', lock: true, answer: 'hide' } },
+            { title: '圧縮', message: 'ハートの絵は、何ビットに縮んだ？',
+              values: { mode: 'enc', pic: 'heart', answer: 'show' } },
+            { title: '苦手な絵', message: '市松もようを圧縮すると？　なぜ大きくなる？',
+              values: { pic: 'check', answer: 'hide', lock: false } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'huffman',
+      title: 'ハフマン符号',
+      path: '/simulations/huffman/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'text', label: '符号にする文', type: 'text', default: '' },
+        { key: 'lock', label: '文を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '符号・ビット数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（木ができると出る）']] },
+      ],
+      samples: [
+        {
+          title: '木をつくって符号を決める',
+          steps: [
+            { title: '回数', message: '「ABRACADABRA」で、いちばん多く出てくる文字は？　何回？',
+              values: { text: 'ABRACADABRA', lock: true, answer: 'hide' } },
+            { title: '木', message: '回数の少ない 2 つを合わせていこう。符号は何ビットずつになる？',
+              values: { answer: 'hide' } },
+            { title: 'かたより', message: 'AAAAAAAABBBCD と ABCDEFGH（どれも 1 回）で、ハフマン符号の効果をくらべよう。',
+              values: { text: 'AAAAAAAABBBCD', lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -523,6 +523,9 @@ simulations/
   binary/                   2 進数と情報量（情報Ⅰ）
   twos-complement/          負の数の表し方（2 の補数）とあふれ（情報Ⅰ）
   char-code/                文字コードと文字化け（情報Ⅰ）
+  image-digital/            画像のデジタル化（画素と階調）（情報Ⅰ）
+  compression/              データの圧縮（ランレングス）（情報Ⅰ）
+  huffman/                  ハフマン符号（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

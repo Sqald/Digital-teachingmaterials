@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画像のデジタル化（画素と階調） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 7em minmax(0, 1fr) 3.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>画像のデジタル化（画素と階調）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="画像のデジタル化（画素と階調）"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="見るもの"><option value="photo">風景の絵をデジタル化</option><option value="dot">ドット絵をかく（白黒 8×8）</option></select><select id="colSel" aria-label="色"><option value="gray">グレー（明るさだけ）</option><option value="rgb">カラー（RGB）</option></select><label class="check"><input type="checkbox" id="gridChk"> 画素の線</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="resRow"><span class="name">解像度（1 辺）</span><input type="range" id="resR" min="4" max="128" step="1" data-int data-snap="8,16,32,64,128" aria-label="1 辺の画素数"><span class="val" id="resV"></span></div>
+        <div class="slider" id="bitRow"><span class="name">階調（ビット）</span><input type="range" id="bitR" min="1" max="8" step="1" data-int aria-label="1 画素（1 色）あたりのビット数"><span class="val" id="bitV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>画像は小さな点（画素）の集まり。1 辺の画素数が多い（解像度が高い）ほど、なめらかに見える。</li>
+          <li>1 画素の明るさを何段階で表すかが階調。b ビットなら 2ᵇ 段階。カラーは赤・緑・青（RGB）それぞれに b ビット使う。</li>
+          <li>データ量 ＝ 画素の数 × 1 画素のビット数。8 ビット ＝ 1 バイト。解像度を 2 倍にするとデータ量は 4 倍になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
