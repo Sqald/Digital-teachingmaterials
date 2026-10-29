@@ -13126,5 +13126,82 @@
         },
       ],
     },
+    {
+      id: 'tessellation',
+      title: '図形のしきつめ',
+      path: '/simulations/tessellation/',
+      tag: '小2〜小5 図形のしきつめ',
+      options: [
+        { key: 'shape', label: '図形', type: 'select', default: '', choices: [['', 'そのまま'], ['tri', '三角形（どんな形でも）'], ['quad', '四角形（どんな形でも）'], ['eqt', '正三角形'], ['sq', '正方形'], ['hex', '正六角形'], ['pent', '正五角形']] },
+        { key: 'ang', label: '角に色をつける', type: 'bool' },
+        { key: 'lock', label: '図形を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '角の集まり方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'すきまなくしきつめる',
+          steps: [
+            { title: '三角形', message: 'どんな三角形でもしきつめられる？　1 つの点のまわりに、どの角が集まっている？',
+              values: { shape: 'tri', ang: true, answer: 'hide' } },
+            { title: '四角形', message: 'へこみのある四角形でもしきつめられる？',
+              values: { shape: 'quad', answer: 'hide' } },
+            { title: '正五角形', message: '正五角形はしきつめられる？　角の大きさで考えよう。',
+              values: { shape: 'pent', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'units-measure',
+      title: '長さ・かさ・重さの単位',
+      path: '/simulations/units-measure/',
+      tag: '小2〜小3 長さ・かさ・重さ',
+      options: [
+        { key: 'kind', label: 'はかるもの', type: 'select', default: '', choices: [['', 'そのまま'], ['len', '長さ（ものさし）'], ['vol', 'かさ（ます）'], ['wt', '重さ（はかり）']] },
+        { key: 'value', label: '量（長さは mm、かさは mL、重さは g）', type: 'number', default: null },
+        { key: 'scale', label: 'はかり（1 または 4 kg）', type: 'number', default: null },
+        { key: 'lock', label: '量を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '読み（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（読んでから開く）']] },
+      ],
+      samples: [
+        {
+          title: '目もりを読む',
+          steps: [
+            { title: 'ものさし', message: 'えんぴつの長さは何 cm 何 mm？',
+              values: { kind: 'len', value: 87, lock: true, answer: 'hide' } },
+            { title: 'ます', message: '水のかさは何 L 何 dL？　何 dL？',
+              values: { kind: 'vol', value: 1300, answer: 'hide' } },
+            { title: 'はかり', message: '1 目もりは何 g？　重さを読もう。',
+              values: { kind: 'wt', value: 1460, scale: 4, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'multi-digit-mult',
+      title: 'かけ算の筆算と面積図',
+      path: '/simulations/multi-digit-mult/',
+      tag: '小3〜小4 かけ算の筆算',
+      options: [
+        { key: 'a', label: 'かけられる数', type: 'number', default: null },
+        { key: 'b', label: 'かける数', type: 'number', default: null },
+        { key: 'grid', label: '1 マスずつの目もり', type: 'bool' },
+        { key: 'lock', label: '数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '部分の積・答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '面積図で筆算のしくみ',
+          steps: [
+            { title: '4 つに分ける', message: '23 × 14 を 4 つの長方形に分けた。それぞれの面積は？',
+              values: { a: 23, b: 14, grid: false, lock: true, answer: 'hide' } },
+            { title: '筆算と見くらべる', message: '筆算の 1 段目・2 段目は、図のどこ？',
+              values: { answer: 'show' } },
+            { title: 'じぶんで', message: '36 × 27 でもたしかめよう。',
+              values: { a: 36, b: 27, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

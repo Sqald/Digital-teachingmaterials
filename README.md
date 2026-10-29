@@ -517,6 +517,9 @@ simulations/
   arrangements/             並べ方と組み合わせ方（小6）
   dot-plot/                 ドットプロットと代表値（小6）
   proportion-elem/          比例と反比例（表とグラフ）（小6）
+  tessellation/             図形のしきつめ（小2〜小5）
+  units-measure/            長さ・かさ・重さの単位（小2〜小3）
+  multi-digit-mult/         かけ算の筆算と面積図（小3〜小4）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

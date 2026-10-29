@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>かけ算の筆算と面積図 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+    .side .slider { grid-template-columns: 6.6em minmax(0, 1fr) 3em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>かけ算の筆算と面積図</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="かけ算の筆算と面積図"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="gridChk"> 1 マスずつの目もり</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">かけられる数</span><input type="range" id="aR" min="10" max="99" step="1" data-int aria-label="かけられる数"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">かける数</span><input type="range" id="bR" min="2" max="99" step="1" data-int aria-label="かける数"><span class="val" id="bV"></span></div>
+        <canvas id="hissan" style="width:100%;height:190px" aria-label="筆算"></canvas>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>23 × 14 は、面積図で たて 23・よこ 14 の長方形の面積。十の位と一の位で分けると 4 つの長方形になる。</li>
+          <li>20 × 10、20 × 4、3 × 10、3 × 4 をたすと全体。筆算の 1 段目（23 × 4）と 2 段目（23 × 10）は、図のどこにあたるかな。</li>
+          <li>筆算の 2 段目は「23 × 1」を 1 けた左にずらして書く。これは 23 × 10 のこと。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

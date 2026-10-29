@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>図形のしきつめ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 6.6em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>図形のしきつめ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="図形のしきつめ"></canvas></div>
+      <div class="row"><select id="shapeSel" aria-label="図形"><option value="tri">三角形（どんな形でも）</option><option value="quad">四角形（どんな形でも）</option><option value="eqt">正三角形</option><option value="sq">正方形</option><option value="hex">正六角形</option><option value="pent">正五角形</option></select><label class="check"><input type="checkbox" id="angChk" checked> 角に色をつける</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="pxRow"><span class="name">頂点の左右</span><input type="range" id="pxR" min="-1" max="1" step="0.01" aria-label="動かす頂点の左右の位置"><span class="val" id="pxV"></span></div>
+        <div class="slider" id="pyRow"><span class="name">頂点の上下</span><input type="range" id="pyR" min="-1" max="1" step="0.01" aria-label="動かす頂点の上下の位置"><span class="val" id="pyV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>三角形は 180° 回したものを組み合わせると平行四辺形になり、すきまなくしきつめられる。1 つの点のまわりに 3 つの角が 2 こずつ集まる：180° × 2 ＝ 360°。</li>
+          <li>四角形（へこみのある形も）もしきつめられる。1 つの点のまわりに 4 つの角が 1 こずつ集まる：四角形の角の和 360°。</li>
+          <li>正多角形では、正三角形・正方形・正六角形だけがしきつめられる。正五角形は 1 つの角が 108° で、3 つで 324°、すきまができる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
