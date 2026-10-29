@@ -13203,5 +13203,86 @@
         },
       ],
     },
+    {
+      id: 'binary',
+      title: '2 進数と情報量',
+      path: '/simulations/binary/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['free', '自由にためす'], ['puzzle', 'お題の数をつくる']] },
+        { key: 'bits', label: 'ビット数', type: 'number', default: null },
+        { key: 'goal', label: 'お題の数（空ならランダム）', type: 'number', default: null },
+        { key: 'lock', label: 'ビット数を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '10 進数・16 進数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'カードで 2 進数',
+          steps: [
+            { title: '何の数？', message: 'カードのドットはどんなきまりでふえている？　表のカードの合計は？',
+              values: { mode: 'free', bits: 5, lock: true, answer: 'hide' } },
+            { title: 'お題', message: 'お題の数を、カードを裏返してつくろう。',
+              values: { mode: 'puzzle', goal: 19, answer: 'show' } },
+            { title: '情報量', message: '8 ビットでは何通りの数を表せる？　1 ビットふえると？',
+              values: { mode: 'free', bits: 8, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'twos-complement',
+      title: '負の数の表し方（2 の補数）とあふれ',
+      path: '/simulations/twos-complement/',
+      tag: '情報Ⅰ コンピュータのしくみ',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['add', '足し算・引き算'], ['comp', '補数のつくり方']] },
+        { key: 'bits', label: 'ビット数（3〜5）', type: 'number', default: null },
+        { key: 'signed', label: '符号つきで読む', type: 'bool' },
+        { key: 'a', label: 'A', type: 'number', default: null },
+        { key: 'b', label: 'B（たす数）', type: 'number', default: null },
+        { key: 'lock', label: 'ビット数・見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（動かすと出る）']] },
+      ],
+      samples: [
+        {
+          title: '輪で考える負の数',
+          steps: [
+            { title: 'あふれ（符号なし）', message: '4 ビットで 13 ＋ 5 は？　輪の上を進んで確かめよう。',
+              values: { mode: 'add', bits: 4, signed: false, a: 13, b: 5, lock: true, answer: 'hide' } },
+            { title: '補数', message: '−5 は 4 ビットでどう表す？　反転して 1 をたそう。',
+              values: { mode: 'comp', signed: true, a: 5, answer: 'hide' } },
+            { title: '引き算', message: '5 − 3 を 5 ＋（−3）で計算しよう。6 ＋ 3 はどうなる？',
+              values: { mode: 'add', signed: true, a: 5, b: -3, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'char-code',
+      title: '文字コードと文字化け',
+      path: '/simulations/char-code/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'text', label: '送る文字', type: 'text', default: '' },
+        { key: 'enc', label: '送る側（utf-8・shift_jis・ascii）', type: 'text', default: '' },
+        { key: 'dec', label: '読む側（utf-8・shift_jis・ascii）', type: 'text', default: '' },
+        { key: 'bits', label: '0 と 1 で見る', type: 'bool' },
+        { key: 'lock', label: '文字・送る側を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '読みとった文字（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '文字は番号で送られる',
+          steps: [
+            { title: '番号', message: '「A」「あ」「漢」は、それぞれ何バイト？',
+              values: { text: 'Aあ漢', enc: 'utf-8', dec: 'utf-8', bits: false, answer: 'show' } },
+            { title: '文字化け', message: 'UTF-8 で送った文字を Shift_JIS で読むとどうなる？',
+              values: { dec: 'shift_jis', lock: true, answer: 'hide' } },
+            { title: 'ASCII', message: 'ASCII で日本語を送ると？　ASCII は何ビットの決まり？',
+              values: { text: 'Hi!あ', enc: 'ascii', dec: 'ascii', bits: true, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -520,6 +520,9 @@ simulations/
   tessellation/             図形のしきつめ（小2〜小5）
   units-measure/            長さ・かさ・重さの単位（小2〜小3）
   multi-digit-mult/         かけ算の筆算と面積図（小3〜小4）
+  binary/                   2 進数と情報量（情報Ⅰ）
+  twos-complement/          負の数の表し方（2 の補数）とあふれ（情報Ⅰ）
+  char-code/                文字コードと文字化け（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

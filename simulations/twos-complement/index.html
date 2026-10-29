@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>負の数の表し方（2 の補数）とあふれ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>負の数の表し方（2 の補数）とあふれ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="負の数の表し方（2 の補数）とあふれ"></canvas></div>
+      <div class="row"><select id="modeSel" aria-label="見るもの"><option value="add">足し算・引き算（輪の上を進む）</option><option value="comp">補数のつくり方</option></select><button class="btn primary" type="button" id="goBtn">▶ 計算する</button><label class="check"><input type="checkbox" id="signChk" checked> 符号つき（負の数あり）で読む</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">ビット数</span><input type="range" id="nR" min="3" max="5" step="1" data-int aria-label="ビット数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">A</span><input type="range" id="aR" min="-8" max="7" step="1" data-int aria-label="A"><span class="val" id="aV"></span></div>
+        <div class="slider" id="bRow"><span class="name">B（たす数）</span><input type="range" id="bR" min="-8" max="7" step="1" data-int aria-label="B"><span class="val" id="bV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>n ビットの数は、0 から 2ⁿ − 1 まで進むと 0 にもどる「輪」になっている。いちばん上のビットが 1 の半分を負の数とみるのが 2 の補数。</li>
+          <li>−A のビット列は「A のビットをすべて反転して 1 をたす」。こうすると A ＋（−A）がちょうど 2ⁿ になり、あふれた 1 を捨てると 0 になる。</li>
+          <li>だから引き算は「補数をたす」で計算できる。答えが表せる範囲（4 ビットなら −8〜7）をこえると、輪の反対側に出てしまう（オーバーフロー）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
