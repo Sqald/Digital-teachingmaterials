@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コンピュータが命令を実行するしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>コンピュータが命令を実行するしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="コンピュータが命令を実行するしくみ"></canvas></div>
+      <div class="row"><select id="progSel" aria-label="プログラム"><option value="add">2 つの数をたす</option><option value="sum">1 から N までの合計（くり返し）</option><option value="mul">かけ算をたし算のくり返しで</option></select><button class="btn" type="button" id="resetBtn">↺ はじめから</button><button class="btn primary" type="button" id="stepBtn">1 段階すすめる</button><button class="btn" type="button" id="runBtn">▶ 自動</button></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="xName">データ X</span><input type="range" id="xR" min="0" max="9" step="1" data-int aria-label="データ X"><span class="val" id="xV"></span></div>
+        <div class="slider"><span class="name" id="yName">データ Y</span><input type="range" id="yR" min="1" max="9" step="1" data-int aria-label="データ Y"><span class="val" id="yV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>CPU は「① 取り出し（メモリの PC 番地から命令を読む）→ ② 解読（何をするか調べる）→ ③ 実行」をくり返す。プログラムもデータも、メモリに数として入っている。</li>
+          <li>PC（プログラムカウンタ）はつぎに読む命令の番地。ふつうは 1 ずつふえるが、JUMP（ジャンプ）命令で別の番地に変えると、くり返しや分岐ができる。</li>
+          <li>ACC（アキュムレータ）は計算のとちゅうの値を入れておくレジスタ。LOAD で読みこみ、ADD・SUB で計算し、STORE でメモリにもどす。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

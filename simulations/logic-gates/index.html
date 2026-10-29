@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>論理回路（AND・OR・NOT） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 2; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>論理回路（AND・OR・NOT）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="plane" aria-label="論理回路（AND・OR・NOT）"></canvas></div>
+      <p class="stage-note">入力 A・B のスイッチをクリックすると 0・1 が切りかわります。</p>
+      <div class="row"><select id="modeSel" aria-label="あそびかた"><option value="basic">1 つのゲートを調べる</option><option value="puzzle">ゲートを組み合わせるパズル</option><option value="adder">半加算器（1 けたの 2 進数のたし算）</option></select><select id="gSel" aria-label="ゲート"></select><select id="qSel" aria-label="お題"></select></div>
+      <div class="row" id="pzRow"><span>ゲート①</span><select id="g1Sel" aria-label="ゲート1"></select><span>ゲート②</span><select id="g2Sel" aria-label="ゲート2"></select><span>ゲート③</span><select id="g3Sel" aria-label="ゲート3"></select></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">真理値表</div>
+        <table class="note" id="tbl" style="width:100%;border-collapse:collapse;text-align:center"></table>
+        <div class="readout" id="judge"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>AND（論理積）：A と B がどちらも 1 のときだけ 1。OR（論理和）：どちらかが 1 なら 1。NOT（否定）：0 と 1 を反対にする。</li>
+          <li>NAND・NOR は AND・OR の出力を反対にしたもの。XOR（排他的論理和）は A と B がちがうときだけ 1。</li>
+          <li>半加算器：1 けたの 2 進数 A ＋ B は、けた上がり C ＝ A AND B、その位 S ＝ A XOR B。コンピュータの計算はこうした回路の組み合わせでできている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

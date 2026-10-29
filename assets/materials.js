@@ -13360,5 +13360,84 @@
         },
       ],
     },
+    {
+      id: 'logic-gates',
+      title: '論理回路（AND・OR・NOT）',
+      path: '/simulations/logic-gates/',
+      tag: '情報Ⅰ コンピュータのしくみ',
+      options: [
+        { key: 'mode', label: 'あそびかた', type: 'select', default: '', choices: [['', 'そのまま'], ['basic', '1 つのゲート'], ['puzzle', '組み合わせるパズル'], ['adder', '半加算器']] },
+        { key: 'gate', label: 'ゲート（AND・OR・NOT・NAND・NOR・XOR）', type: 'text', default: '' },
+        { key: 'quest', label: 'パズルのお題（XOR・XNOR・NOR）', type: 'text', default: '' },
+        { key: 'lock', label: 'あそびかた・お題を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '出力・答えの例', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ゲートを組み合わせて計算',
+          steps: [
+            { title: 'AND・OR・NOT', message: 'スイッチを切りかえて、真理値表をうめよう。',
+              values: { mode: 'basic', gate: 'AND', answer: 'hide' } },
+            { title: 'パズル', message: 'AND・OR・NAND・NOR を組み合わせて、XOR（ちがうときだけ 1）をつくろう。',
+              values: { mode: 'puzzle', quest: 'XOR', lock: true, answer: 'hide' } },
+            { title: '半加算器', message: '1 ＋ 1 は 2 進数で？　XOR と AND で 1 けたのたし算ができる。',
+              values: { mode: 'adder', lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cpu-sim',
+      title: 'コンピュータが命令を実行するしくみ',
+      path: '/simulations/cpu-sim/',
+      tag: '情報Ⅰ コンピュータのしくみ',
+      options: [
+        { key: 'prog', label: 'プログラム', type: 'select', default: '', choices: [['', 'そのまま'], ['add', '2 つの数をたす'], ['sum', '1 から N までの合計'], ['mul', 'かけ算をたし算のくり返しで']] },
+        { key: 'x', label: 'データ X', type: 'number', default: null },
+        { key: 'y', label: 'データ Y（N）', type: 'number', default: null },
+        { key: 'lock', label: 'プログラムを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（とまると出る）']] },
+      ],
+      samples: [
+        {
+          title: '取り出し・解読・実行',
+          steps: [
+            { title: 'たし算', message: '1 段階ずつ進めて、PC・IR・ACC の変わり方を見よう。',
+              values: { prog: 'add', lock: true, answer: 'hide' } },
+            { title: 'くり返し', message: 'JZ と JUMP で、同じ命令を何回もくり返す。合計はいくつになる？',
+              values: { prog: 'sum', y: 4, answer: 'hide' } },
+            { title: 'かけ算', message: '3 × 4 を、たし算のくり返しで計算するプログラムを読もう。',
+              values: { prog: 'mul', x: 3, y: 4, lock: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'float-error',
+      title: '小数の 2 進数と誤差',
+      path: '/simulations/float-error/',
+      tag: '情報Ⅰ コンピュータのしくみ',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['conv', '小数を 2 進数に'], ['sum', '0.1 ＋ 0.2'], ['loop', '0.1 を何回もたす']] },
+        { key: 'x', label: '10 進数の小数', type: 'number', default: null },
+        { key: 'bits', label: '小数部のビット数', type: 'number', default: null },
+        { key: 'n', label: 'たす回数', type: 'number', default: null },
+        { key: 'lock', label: 'ビット数・見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '2 進数・誤差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '0.1 は 2 進数でちょうど表せない',
+          steps: [
+            { title: '0.5・0.25', message: '0.75 を 2 進数になおそう。2 倍して 1 の位を取り出す。',
+              values: { mode: 'conv', x: 0.75, bits: 8, answer: 'hide' } },
+            { title: '0.1', message: '0.1 を 2 進数になおすと？　どこで終わる？',
+              values: { x: 0.1, answer: 'hide' } },
+            { title: '0.1 ＋ 0.2', message: '0.1 ＋ 0.2 は 0.3 と同じになる？　ビット数を変えてみよう。',
+              values: { mode: 'sum', bits: 10, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
