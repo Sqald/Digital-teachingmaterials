@@ -99,6 +99,6 @@ window.Steps.init('lever', (v, { entered }) => {
   }
   lesson.lock = !!v.lock;
   lesson.answer = v.answer;
-  ['p1R', 'w1R', 'p2R', 'w2R'].forEach((id) => { $(id).disabled = !!v.lock; });
+  ['p1R', 'w1R'].forEach((id) => { $(id).disabled = !!v.lock; });
   update();
 });

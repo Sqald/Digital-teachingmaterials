@@ -565,6 +565,9 @@ simulations/
   ecosystem-elem/           生物と環境（食べる・食べられる）（小6）
   land-formation/           土地のつくりと変化（小6）
   electricity-use/          電気の利用（発電と蓄電）（小6）
+  plant-water/              植物の体と水の通り道（小6）
+  sound-digital/            音のデジタル化（標本化・量子化）（情報Ⅰ）
+  spreadsheet-model/        表計算でモデル化（人口・預金）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
