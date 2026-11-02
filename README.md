@@ -544,6 +544,9 @@ simulations/
   shadow-sun/               太陽とかげの動き（小3）
   magnet/                   じしゃくの性質（小3）
   bulb-circuit/             豆電球に明かりをつける（小3）
+  light-sunlight/           光の性質（日光を集める）（小3）
+  sound-vibration/          音のふるえ（小3）
+  wind-rubber/              風とゴムの力のはたらき（小3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>風とゴムの力のはたらき | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    .side .slider { grid-template-columns: 6.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    table.rec { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    table.rec th, table.rec td { border: 1px solid var(--line); padding: 3px 6px; text-align: right; }
+    table.rec th { background: var(--bg); text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>風とゴムの力のはたらき</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="力" id="modeSeg">
+        <button type="button" data-m="rubber">ゴムの力</button>
+        <button type="button" data-m="wind">風の力</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="車が進むようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="runBtn">▶ 車を走らせる</button>
+        <button class="btn" type="button" id="flagBtn" aria-pressed="false">🚩 止まる所を予想する</button>
+        <button class="btn" type="button" id="clearBtn">記録を消す</button>
+      </div>
+      <p class="stage-note">予想するときは、ボタンを押してからコースの上を押すと旗が立ちます。</p>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider" id="xRow"><span class="name">ゴムを引く長さ</span><input type="range" id="xR" min="0" max="15" step="1" data-snap="5,10" aria-label="ゴムを引く長さ（cm）"><span class="val" id="xV"></span></div>
+        <div class="slider" id="wRow"><span class="name">風の強さ</span><input type="range" id="wR" min="0" max="10" step="1" data-snap="3,6" aria-label="風の強さ（送風機の目もり）"><span class="val" id="wV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">記録</div>
+        <table class="rec"><thead><tr><th>力</th><th>大きさ</th><th>予想</th><th>進んだきょり</th></tr></thead><tbody id="rec"></tbody></table>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ゴムを長く引くほど、もとにもどろうとする力が大きくなり、車は遠くまで進む。</li>
+          <li>風が強いほど、物を動かすはたらきが大きくなり、車は遠くまで進む。</li>
+          <li>くらべるときは、調べる条件（引く長さ・風の強さ）だけを変え、ほかの条件（車・コース）は同じにする。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

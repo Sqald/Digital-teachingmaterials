@@ -13824,5 +13824,88 @@
         },
       ],
     },
+    {
+      id: 'light-sunlight',
+      title: '光の性質（日光を集める）',
+      path: '/simulations/light-sunlight/',
+      tag: '小3 光の性質',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['mirror', '鏡ではね返す'], ['lens', '虫めがねで集める']] },
+        { key: 'n', label: '鏡の数', type: 'number', default: null },
+        { key: 'overlap', label: '光を 1 か所に重ねる', type: 'bool' },
+        { key: 'dist', label: '虫めがねから紙までのきょり（cm）', type: 'number', default: null },
+        { key: 'lock', label: '内容を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '温度・明るさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '日光を集めると',
+          steps: [
+            { title: '1 枚と 3 枚', message: '鏡 3 枚の光を重ねた所の温度は、1 枚の所とくらべてどうなる？',
+              values: { mode: 'mirror', n: 3, overlap: true, answer: 'hide' } },
+            { title: '虫めがね', message: '虫めがねを動かして、明るい所を小さくすると？',
+              values: { mode: 'lens', dist: 5, answer: 'hide' } },
+            { title: 'いちばん小さく', message: '明るい所がいちばん小さくなるのは、紙までのきょりが何 cm のとき？',
+              values: { mode: 'lens', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sound-vibration',
+      title: '音のふるえ',
+      path: '/simulations/sound-vibration/',
+      tag: '小3 音の性質',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['strike', 'たたいて音を出す'], ['phone', '糸電話']] },
+        { key: 'inst', label: '楽器', type: 'select', default: '', choices: [['', 'そのまま'], ['drum', 'たいこ'], ['tri', 'トライアングル'], ['band', '輪ゴム']] },
+        { key: 'strength', label: 'たたく強さ（0〜10）', type: 'number', default: null },
+        { key: 'string', label: '糸電話の糸', type: 'select', default: '', choices: [['', 'そのまま'], ['taut', 'ぴんとはる'], ['slack', 'たるませる']] },
+        { key: 'pinch', label: '糸をつまむ', type: 'bool' },
+        { key: 'lock', label: '内容を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '音の大きさ・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '音が出るとき',
+          steps: [
+            { title: 'たいこ', message: 'たいこをたたくと、上のビーズはどうなる？　強くたたくと？',
+              values: { mode: 'strike', inst: 'drum', strength: 3, answer: 'hide' } },
+            { title: 'おさえる', message: 'トライアングルをたたいてから手でおさえると、音はどうなる？',
+              values: { mode: 'strike', inst: 'tri', answer: 'show' } },
+            { title: '糸電話', message: '糸のとちゅうをつまむと、声は聞こえる？',
+              values: { mode: 'phone', string: 'taut', pinch: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'wind-rubber',
+      title: '風とゴムの力のはたらき',
+      path: '/simulations/wind-rubber/',
+      tag: '小3 風とゴムの力',
+      options: [
+        { key: 'mode', label: '力', type: 'select', default: '', choices: [['', 'そのまま'], ['rubber', 'ゴムの力'], ['wind', '風の力']] },
+        { key: 'pull', label: 'ゴムを引く長さ（cm）', type: 'number', default: null },
+        { key: 'wind', label: '風の強さ（0〜10）', type: 'number', default: null },
+        { key: 'reset', label: '記録を消して始める', type: 'bool', default: false },
+        { key: 'predict', label: '止まる所の予想', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をおく状態で始める']] },
+        { key: 'lock', label: '力・大きさを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '進むきょり（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（走らせると見える）']] },
+      ],
+      samples: [
+        {
+          title: 'ゴムを長く引くと',
+          steps: [
+            { title: '5 cm', message: 'ゴムを 5 cm 引いて走らせよう。',
+              values: { mode: 'rubber', pull: 5, reset: true, answer: 'hide' } },
+            { title: '10 cm', message: '10 cm 引くと、どこまで進む？　旗で予想してから走らせよう。',
+              values: { mode: 'rubber', pull: 10, lock: true, predict: 'start', answer: 'hide' } },
+            { title: '風', message: '風を強くすると？　ゴムのときと同じように調べよう。',
+              values: { mode: 'wind', wind: 3, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
