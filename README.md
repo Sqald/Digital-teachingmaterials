@@ -553,6 +553,9 @@ simulations/
   heat-transfer/            物のあたたまり方（小4）
   water-states-elem/        水のすがたと温度（小4）
   moon-stars-elem/          月と星の動き（小4）
+  pendulum/                 ふりこの1往復する時間（小5）
+  electromagnet/            電磁石の強さ（小5）
+  flowing-water/            流れる水のはたらき（小5）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

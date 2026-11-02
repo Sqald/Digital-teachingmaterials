@@ -14069,5 +14069,87 @@
         },
       ],
     },
+    {
+      id: 'pendulum',
+      title: 'ふりこの1往復する時間',
+      path: '/simulations/pendulum/',
+      tag: '小5 振り子の運動',
+      options: [
+        { key: 'L', label: 'ふりこの長さ（cm）', type: 'number', default: null },
+        { key: 'm', label: 'おもりの重さ（g）', type: 'number', default: null },
+        { key: 'amp', label: 'ふれはば（°）', type: 'number', default: null },
+        { key: 'reset', label: '記録を消して始める', type: 'bool', default: false },
+        { key: 'lockL', label: '長さを変えられないようにする', type: 'bool', default: false },
+        { key: 'lockM', label: '重さを変えられないようにする', type: 'bool', default: false },
+        { key: 'lockA', label: 'ふれはばを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '1 往復の時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（はかると見える）']] },
+      ],
+      samples: [
+        {
+          title: '何で決まる？',
+          steps: [
+            { title: '重さ', message: 'おもりの重さだけを変えると、1 往復の時間は？　10 往復をはかってくらべよう。',
+              values: { L: 50, m: 20, amp: 20, reset: true, lockL: true, lockA: true, answer: 'hide' } },
+            { title: 'ふれはば', message: '今度はふれはばだけを変えよう。',
+              values: { lockL: true, lockM: true, answer: 'hide' } },
+            { title: '長さ', message: 'ふりこの長さを変えると？　長さが 4 倍になると時間は？',
+              values: { lockM: true, lockA: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'electromagnet',
+      title: '電磁石の強さ',
+      path: '/simulations/electromagnet/',
+      tag: '小5 電流がつくる磁力',
+      options: [
+        { key: 'I', label: '電流（A）', type: 'number', default: null },
+        { key: 'N', label: '巻き数（回）', type: 'number', default: null },
+        { key: 'core', label: '鉄しんを入れる', type: 'bool' },
+        { key: 'reset', label: '記録を消して始める', type: 'bool', default: false },
+        { key: 'lock', label: '電流・巻き数・鉄しんを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'クリップの数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想を入れると見える）']] },
+      ],
+      samples: [
+        {
+          title: '強くするには',
+          steps: [
+            { title: 'つくる', message: 'スイッチを入れるとクリップは何こつく？　切ると？',
+              values: { I: 1, N: 100, core: true, reset: true, answer: 'hide' } },
+            { title: '電流', message: '電流だけを 2 倍にすると、何こつく？',
+              values: { answer: 'hide' } },
+            { title: '巻き数', message: '巻き数を変えるとき、ほかの条件はどうする？',
+              values: { answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowing-water',
+      title: '流れる水のはたらき',
+      path: '/simulations/flowing-water/',
+      tag: '小5 流れる水の働き',
+      options: [
+        { key: 'Q', label: '水の量（1〜10）', type: 'number', default: null },
+        { key: 'S', label: 'かたむき（1〜10）', type: 'number', default: null },
+        { key: 'reset', label: 'もとの地面から始める', type: 'bool', default: false },
+        { key: 'lock', label: '水の量・かたむきを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '速さ・けずられる所（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '曲がった所の外側と内側',
+          steps: [
+            { title: '予想', message: '曲がっている所の外側と内側、けずられるのはどちら？',
+              values: { Q: 5, S: 5, reset: true, answer: 'hide' } },
+            { title: '流す', message: '水を流して、岸の形と断面の変わり方を見よう。',
+              values: { answer: 'show' } },
+            { title: '大雨', message: '水の量をふやすと（大雨のとき）、どうなる？',
+              values: { Q: 10, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

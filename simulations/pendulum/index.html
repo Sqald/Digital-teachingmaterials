@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ふりこの1往復する時間 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    table.rec { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+    table.rec th, table.rec td { border: 1px solid var(--line); padding: 3px 5px; text-align: right; }
+    table.rec th { background: var(--bg); text-align: center; }
+    table.rec td.diff { background: #fdeee6; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ふりこの1往復する時間</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="scene" aria-label="ふりこ"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="measureBtn">⏱ 10 往復の時間をはかる</button>
+        <button class="btn" type="button" id="clearBtn">記録を消す</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">ふりこの長さ</span><input type="range" id="LR" min="10" max="200" step="5" data-snap="25,50,100" aria-label="ふりこの長さ（cm）"><span class="val" id="LV"></span></div>
+        <div class="slider"><span class="name">おもりの重さ</span><input type="range" id="mR" min="10" max="100" step="10" data-snap="50" aria-label="おもりの重さ（g）"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">ふれはば</span><input type="range" id="aR" min="5" max="45" step="5" data-snap="10,20,30" aria-label="ふれはば（°）"><span class="val" id="aV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：前の記録とくらべて、1 往復の時間は？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="long">長くなる</button><button class="btn" type="button" data-g="same">変わらない</button><button class="btn" type="button" data-g="short">短くなる</button><span class="result" id="guessRes"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">記録（前とちがう条件に色）</div>
+        <table class="rec"><thead><tr><th>長さ</th><th>重さ</th><th>ふれはば</th><th>10 往復</th><th>1 往復</th></tr></thead><tbody id="rec"></tbody></table>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ふりこが 1 往復する時間は、ふりこの長さによって変わる。長いほど 1 往復の時間は長い。</li>
+          <li>おもりの重さやふれはばを変えても、1 往復の時間はほとんど変わらない。</li>
+          <li>1 回だけだとはかりまちがいが大きいので、10 往復の時間をはかって 10 でわる。調べる条件だけを変え、ほかの条件は同じにする。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
