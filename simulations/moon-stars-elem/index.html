@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>月と星の動き | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 3.6em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>月と星の動き</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <div class="seg" role="group" aria-label="見るもの" id="objSeg"><button type="button" data-o="moon">月</button><button type="button" data-o="star">星（星座）</button></div>
+        <div class="seg" role="group" aria-label="見る方位" id="dirSeg"><button type="button" data-d="90">東</button><button type="button" data-d="180">南</button><button type="button" data-d="270">西</button><button type="button" data-d="0">北</button></div>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="夜空"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="playBtn">▶ 時間を進める</button>
+        <button class="btn" type="button" id="markBtn" aria-pressed="false">✕ 予想の印をつける</button>
+        <button class="btn" type="button" id="clearBtn">印を消す</button>
+        <button class="btn" type="button" id="revealBtn">今の位置を見る</button>
+        <label class="check"><input type="checkbox" id="trailChk">1 時間ごとの位置</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="15" max="30" step="0.25" data-snap="18,21,24,27" aria-label="時刻（時）"><span class="val" id="tV"></span></div>
+        <select id="moonSel" aria-label="月の形"><option value="crescent">三日月</option><option value="first">半月（上弦の月）</option><option value="full">満月</option><option value="last">半月（下弦の月）</option></select>
+        <select id="starSel" aria-label="星座"><option value="summer">夏の大三角（8 月なかごろ）</option><option value="orion">オリオン座（1 月なかごろ）</option><option value="north">北の空（北斗七星・カシオペヤ座、10 月なかごろ）</option></select>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>月も星も、東の空からのぼり、南の空を通って、西の空にしずむ（太陽と同じ）。</li>
+          <li>月の形によって、見える時刻がちがう。満月は夕方に東からのぼり、真夜中に南の空に見える。</li>
+          <li>星の集まり（星座）は、時間がたつと位置は変わるが、ならび方は変わらない。北の空の星は、北極星を中心に反時計回りに回る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

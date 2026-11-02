@@ -13985,5 +13985,89 @@
         },
       ],
     },
+    {
+      id: 'heat-transfer',
+      title: '物のあたたまり方',
+      path: '/simulations/heat-transfer/',
+      tag: '小4 金属・水・空気と温度',
+      options: [
+        { key: 'mat', label: '調べる物', type: 'select', default: '', choices: [['', 'そのまま'], ['metal', '金属'], ['water', '水'], ['air', '空気']] },
+        { key: 'shape', label: '金属の形', type: 'select', default: '', choices: [['', 'そのまま'], ['square', '正方形の板'], ['u', 'コの字形の板'], ['rod', '棒（ななめ）']] },
+        { key: 'heat', label: '熱する場所', type: 'select', default: '', choices: [['', 'そのまま'], ['corner', '金属：左下のかど'], ['center', '金属：真ん中'], ['edge', '金属：下のはし'], ['side', '水・空気：底のはし'], ['mid', '水・空気：底の真ん中'], ['top', '水・空気：上の方']] },
+        { key: 'ink', label: '示温インク（40℃ で色が変わる）', type: 'bool' },
+        { key: 'lock', label: '調べる物・熱する場所を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '温度・あたたまった順（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: 'あたたまる順番',
+          steps: [
+            { title: '金属', message: '金属の板のかどを熱すると、ア・イ・ウはどの順にあたたまる？',
+              values: { mat: 'metal', shape: 'square', heat: 'corner', ink: true, answer: 'hide' } },
+            { title: 'コの字', message: 'コの字形の板だと？　熱はどこを通って伝わる？',
+              values: { mat: 'metal', shape: 'u', heat: 'corner', ink: true, answer: 'hide' } },
+            { title: '水', message: 'ビーカーの水の底のはしを熱すると、どこから先にあたたまる？',
+              values: { mat: 'water', heat: 'side', ink: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'water-states-elem',
+      title: '水のすがたと温度',
+      path: '/simulations/water-states-elem/',
+      tag: '小4 水のすがた',
+      options: [
+        { key: 'mode', label: '実験', type: 'select', default: '', choices: [['', 'そのまま'], ['heat', '水を熱する'], ['cool', '水を冷やす']] },
+        { key: 'time', label: '時間（分）', type: 'number', default: null },
+        { key: 'graph', label: 'グラフ', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+        { key: 'predict', label: '予想のかきこみ', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '予想をかく状態で始める'], ['off', '使えない']] },
+        { key: 'lock', label: '実験を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '温度・すがた（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ふっとうとこおる',
+          steps: [
+            { title: '予想', message: '水を熱し続けると、温度はどう変わる？　グラフを予想しよう。',
+              values: { mode: 'heat', time: 0, graph: 'hide', predict: 'start', answer: 'hide' } },
+            { title: '実験', message: '実験を進めよう。ふっとうしている間の温度は？',
+              values: { graph: 'show', predict: 'on', answer: 'show' } },
+            { title: '冷やす', message: '水を冷やすと？　0℃ になったあと、温度と体積はどうなる？',
+              values: { mode: 'cool', time: 0, graph: 'show', predict: 'start', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'moon-stars-elem',
+      title: '月と星の動き',
+      path: '/simulations/moon-stars-elem/',
+      tag: '小4 月と星',
+      options: [
+        { key: 'obj', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['moon', '月'], ['star', '星（星座）']] },
+        { key: 'moon', label: '月の形', type: 'select', default: '', choices: [['', 'そのまま'], ['crescent', '三日月'], ['first', '半月（上弦）'], ['full', '満月'], ['last', '半月（下弦）']] },
+        { key: 'set', label: '星座', type: 'select', default: '', choices: [['', 'そのまま'], ['summer', '夏の大三角'], ['orion', 'オリオン座'], ['north', '北の空']] },
+        { key: 'dir', label: '見る方位', type: 'select', default: '', choices: [['', 'そのまま'], ['east', '東'], ['south', '南'], ['west', '西'], ['north', '北']] },
+        { key: 'time', label: '時刻（時、15〜30。27 は翌 3 時）', type: 'number', default: null },
+        { key: 'trail', label: '1 時間ごとの位置', type: 'bool' },
+        { key: 'mark', label: '予想の印', type: 'select', default: 'on', choices: [['on', '使える'], ['start', '印をつける状態で始める']] },
+        { key: 'lock', label: '見るもの・形・星座を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '今の位置（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（はじめの位置だけ見せる）']] },
+      ],
+      samples: [
+        {
+          title: '月の動き',
+          steps: [
+            { title: '満月', message: '午後 6 時、満月は東の空。3 時間後はどこ？　印をつけて予想しよう。',
+              values: { obj: 'moon', moon: 'full', dir: 'east', time: 18, trail: false, mark: 'start', answer: 'hide' } },
+            { title: '南の空', message: '南を向いて、真夜中の満月の位置を見よう。月はどう動いた？',
+              values: { obj: 'moon', moon: 'full', dir: 'south', time: 24, trail: true, answer: 'show' } },
+            { title: '星座', message: '夏の大三角は、時間がたつと位置とならび方はどうなる？',
+              values: { obj: 'star', set: 'summer', dir: 'east', time: 19, trail: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

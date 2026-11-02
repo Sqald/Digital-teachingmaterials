@@ -550,6 +550,9 @@ simulations/
   batteries/                乾電池のつなぎ方（小4）
   compressed-air/           閉じこめた空気と水（小4）
   thermal-expansion/        温度と物の体積（小4）
+  heat-transfer/            物のあたたまり方（小4）
+  water-states-elem/        水のすがたと温度（小4）
+  moon-stars-elem/          月と星の動き（小4）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
