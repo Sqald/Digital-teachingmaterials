@@ -559,6 +559,9 @@ simulations/
   weather-elem/             天気の変化と雲（小5）
   germination/              発芽と成長の条件（小5）
   combustion/               物の燃え方と空気（小6）
+  aqueous-elem/             水溶液の性質（小6）
+  lever/                    てこのはたらきとつり合い（小6）
+  human-body-elem/          人の体のつくりとはたらき（小6）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

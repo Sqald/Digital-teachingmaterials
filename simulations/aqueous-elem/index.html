@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水溶液の性質 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 4.6em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>水溶液の性質</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="調べ方" id="modeSeg">
+        <button type="button" data-m="litmus">リトマス紙</button>
+        <button type="button" data-m="evap">蒸発させる</button>
+        <button type="button" data-m="metal">金属を入れる</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="水溶液の実験"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="doBtn">調べる</button>
+        <button class="btn" type="button" id="resetBtn">↺ やり直す</button>
+        <button class="btn" type="button" id="evapMetalBtn">とけた液を蒸発させる</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">水溶液</div>
+        <select id="solSel" aria-label="水溶液"></select>
+        <div id="metalCtl">
+          <div class="label">入れる金属</div>
+          <div class="seg" role="group" aria-label="金属" id="metalSeg"><button type="button" data-k="al">アルミニウム</button><button type="button" data-k="fe">鉄（スチールウール）</button></div>
+          <div class="slider"><span class="name">こさ</span><input type="range" id="cR" min="0" max="10" step="1" data-snap="3" aria-label="水溶液のこさ（%）"><span class="val" id="cV"></span></div>
+        </div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label" id="guessLabel">予想</div>
+        <div class="guess" id="guess"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>青色リトマス紙を赤くするのは酸性、赤色リトマス紙を青くするのはアルカリ性、どちらも変えないのは中性。</li>
+          <li>水溶液には、固体がとけたもの（食塩水・石灰水など）と、気体がとけたもの（炭酸水・塩酸・アンモニア水）がある。気体がとけたものは蒸発させると何も残らない。</li>
+          <li>塩酸は金属をとかす。とけた液を蒸発させて出てきた物は、もとの金属とはちがう物になっている。</li>
+          <li>においは手であおいでかぐ。保護めがねをつけ、液がついたら水で洗う。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

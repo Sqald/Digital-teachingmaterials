@@ -14229,5 +14229,90 @@
         },
       ],
     },
+    {
+      id: 'aqueous-elem',
+      title: '水溶液の性質',
+      path: '/simulations/aqueous-elem/',
+      tag: '小6 水溶液の性質',
+      options: [
+        { key: 'mode', label: '調べ方', type: 'select', default: '', choices: [['', 'そのまま'], ['litmus', 'リトマス紙'], ['evap', '蒸発させる'], ['metal', '金属を入れる']] },
+        { key: 'sol', label: '水溶液', type: 'select', default: '', choices: [['', 'そのまま'], ['salt', '食塩水'], ['soda', '炭酸水'], ['hcl', 'うすい塩酸'], ['nh3', 'アンモニア水'], ['lime', '石灰水'], ['naoh', '水酸化ナトリウム水溶液'], ['baking', '重そう水'], ['vinegar', '酢'], ['water', '水']] },
+        { key: 'metal', label: '金属', type: 'select', default: '', choices: [['', 'そのまま'], ['al', 'アルミニウム'], ['fe', '鉄']] },
+        { key: 'conc', label: 'こさ（%）', type: 'number', default: null },
+        { key: 'lock', label: '調べ方・水溶液を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '水溶液のなかま分け',
+          steps: [
+            { title: 'リトマス紙', message: '炭酸水はリトマス紙の色をどう変える？',
+              values: { mode: 'litmus', sol: 'soda', answer: 'hide' } },
+            { title: '蒸発', message: '塩酸を蒸発させると、何か残る？　食塩水とくらべよう。',
+              values: { mode: 'evap', sol: 'hcl', answer: 'hide' } },
+            { title: '金属', message: 'アルミニウムを塩酸に入れると？　とけた液を蒸発させると何が出てくる？',
+              values: { mode: 'metal', sol: 'hcl', metal: 'al', conc: 5, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'lever',
+      title: 'てこのはたらきとつり合い',
+      path: '/simulations/lever/',
+      tag: '小6 てこの規則性',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['lab', '実験用てこ'], ['bar', '棒で持ち上げる']] },
+        { key: 'p1', label: '左のおもりの位置（1〜6）', type: 'number', default: null },
+        { key: 'w1', label: '左のおもりの重さ（g）', type: 'number', default: null },
+        { key: 'p2', label: '右のおもり 1 の位置', type: 'number', default: null },
+        { key: 'w2', label: '右のおもり 1 の重さ（g）', type: 'number', default: null },
+        { key: 'p3', label: '右のおもり 2 の位置', type: 'number', default: null },
+        { key: 'w3', label: '右のおもり 2 の重さ（g、0 でなし）', type: 'number', default: null },
+        { key: 'f', label: '棒：支点の位置（cm）', type: 'number', default: null },
+        { key: 'lock', label: '内容と左・右 1 のおもりを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'かたむき・計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると手をはなす）']] },
+      ],
+      samples: [
+        {
+          title: 'つり合いのきまり',
+          steps: [
+            { title: '予想', message: '左 4 の目もりに 30 g、右 6 の目もりに 20 g。てこはどうなる？',
+              values: { mode: 'lab', p1: 4, w1: 30, p2: 6, w2: 20, w3: 0, answer: 'hide' } },
+            { title: 'きまり', message: '右のおもりの位置と重さを変えて、つり合うものをさがそう。どんなきまりがある？',
+              values: { mode: 'lab', p1: 4, w1: 30, lock: true, answer: 'show' } },
+            { title: '身のまわり', message: '棒で重い物を持ち上げる。支点をどこにすると楽？',
+              values: { mode: 'bar', f: 50, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'human-body-elem',
+      title: '人の体のつくりとはたらき',
+      path: '/simulations/human-body-elem/',
+      tag: '小6 人の体のつくりと働き',
+      options: [
+        { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['digest', '消化'], ['breath', '呼吸'], ['blood', '血液のじゅんかん']] },
+        { key: 'time', label: '食べてからの時間（時間）', type: 'number', default: null },
+        { key: 'exercise', label: '運動の強さ（0〜10）', type: 'number', default: null },
+        { key: 'names', label: '名前を出す', type: 'bool' },
+        { key: 'lock', label: '見るものを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '道すじ・説明（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（クイズに答えると見える）']] },
+      ],
+      samples: [
+        {
+          title: '体の中の通り道',
+          steps: [
+            { title: '消化', message: '食べ物はどこを通る？　通る順に体の部分をおそう。',
+              values: { mode: 'digest', time: 0, names: true, answer: 'hide' } },
+            { title: '呼吸', message: '吸った空気はどこへ行く？　はく息は吸う空気と何がちがう？',
+              values: { mode: 'breath', exercise: 0, answer: 'hide' } },
+            { title: 'じゅんかん', message: '運動すると脈はくはどうなる？　血液はどう流れている？',
+              values: { mode: 'blood', exercise: 8, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

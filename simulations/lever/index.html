@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>てこのはたらきとつり合い | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 6em minmax(0, 1fr) 4em; }
+    .side .slider .name { font-style: normal; font-size: 0.88rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>てこのはたらきとつり合い</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="内容" id="modeSeg"><button type="button" data-m="lab">実験用てこ</button><button type="button" data-m="bar">棒で持ち上げる</button></div>
+      <div class="stage"><canvas id="scene" aria-label="てこ"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="labCtl">
+        <div class="label">左のうで</div>
+        <div class="slider"><span class="name">位置</span><input type="range" id="p1R" min="1" max="6" step="1" data-int aria-label="左のおもりの位置"><span class="val" id="p1V"></span></div>
+        <div class="slider"><span class="name">重さ</span><input type="range" id="w1R" min="0" max="60" step="10" aria-label="左のおもりの重さ（g）"><span class="val" id="w1V"></span></div>
+        <div class="label">右のうで（2 か所につるせる）</div>
+        <div class="slider"><span class="name">位置 1</span><input type="range" id="p2R" min="1" max="6" step="1" data-int aria-label="右のおもり 1 の位置"><span class="val" id="p2V"></span></div>
+        <div class="slider"><span class="name">重さ 1</span><input type="range" id="w2R" min="0" max="60" step="10" aria-label="右のおもり 1 の重さ（g）"><span class="val" id="w2V"></span></div>
+        <div class="slider"><span class="name">位置 2</span><input type="range" id="p3R" min="1" max="6" step="1" data-int aria-label="右のおもり 2 の位置"><span class="val" id="p3V"></span></div>
+        <div class="slider"><span class="name">重さ 2</span><input type="range" id="w3R" min="0" max="60" step="10" aria-label="右のおもり 2 の重さ（g）"><span class="val" id="w3V"></span></div>
+      </div>
+      <div class="panel" id="barCtl">
+        <div class="slider"><span class="name">持ち上げる物</span><input type="range" id="LR" min="1" max="20" step="1" data-snap="10" aria-label="持ち上げる物の重さ（kg）"><span class="val" id="LV"></span></div>
+        <div class="slider"><span class="name">支点の位置</span><input type="range" id="fR" min="10" max="90" step="5" data-snap="50" aria-label="作用点から支点までのきょり（cm）"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">力点の位置</span><input type="range" id="eR" min="20" max="100" step="5" data-snap="100" aria-label="作用点から力点までのきょり（cm）"><span class="val" id="eV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+        <div class="label" id="guessLabel">予想：てこはどうなる？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="L">左にかたむく</button><button class="btn" type="button" data-g="eq">つり合う</button><button class="btn" type="button" data-g="R">右にかたむく</button><span class="result" id="guessRes"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>てこをかたむけるはたらき ＝ おもりの重さ × 支点からのきょり。</li>
+          <li>左右のかたむけるはたらきが等しいとき、てこは水平につり合う。</li>
+          <li>棒で物を持ち上げるとき、支点を作用点に近づけるほど、力点を支点から遠ざけるほど、小さい力で持ち上げられる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
