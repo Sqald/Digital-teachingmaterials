@@ -13907,5 +13907,83 @@
         },
       ],
     },
+    {
+      id: 'batteries',
+      title: '乾電池のつなぎ方',
+      path: '/simulations/batteries/',
+      tag: '小4 電流の働き',
+      options: [
+        { key: 'conn', label: 'つなぎ方', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '1 個'], ['series', '直列つなぎ'], ['parallel', 'へい列つなぎ']] },
+        { key: 'n', label: '電池の数（2〜3）', type: 'number', default: null },
+        { key: 'load', label: 'つなぐ物', type: 'select', default: '', choices: [['', 'そのまま'], ['motor', 'モーター'], ['bulb', '豆電球']] },
+        { key: 'rev', label: '1 個だけ向きを逆にする', type: 'bool' },
+        { key: 'lock', label: 'つなぎ方を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '電流・速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '直列とへい列',
+          steps: [
+            { title: '1 個', message: '乾電池 1 個でモーターを回そう。検流計の針はどこ？',
+              values: { conn: 'one', load: 'motor', rev: false, answer: 'show' } },
+            { title: '直列', message: '2 個を直列つなぎにすると、モーターの速さは？',
+              values: { conn: 'series', n: 2, answer: 'hide' } },
+            { title: 'へい列', message: 'へい列つなぎにすると？　1 個のときとくらべよう。',
+              values: { conn: 'parallel', n: 2, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'compressed-air',
+      title: '閉じこめた空気と水',
+      path: '/simulations/compressed-air/',
+      tag: '小4 空気と水の性質',
+      options: [
+        { key: 'fill', label: '中に入れる物', type: 'select', default: '', choices: [['', 'そのまま'], ['air', '空気'], ['water', '水'], ['both', '空気と水']] },
+        { key: 'force', label: '押す力（N）', type: 'number', default: null },
+        { key: 'grain', label: 'つぶで表す', type: 'bool' },
+        { key: 'lock', label: '中に入れる物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'ピストンの動き・体積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると動く）']] },
+      ],
+      samples: [
+        {
+          title: '押すとどうなる？',
+          steps: [
+            { title: '空気', message: '閉じこめた空気を押すと、ピストンはどうなる？　手ごたえは？',
+              values: { fill: 'air', force: 40, answer: 'hide' } },
+            { title: '水', message: '水だったら？',
+              values: { fill: 'water', force: 40, answer: 'hide' } },
+            { title: '半分ずつ', message: '空気と水を半分ずつ入れて押すと、どこが縮む？',
+              values: { fill: 'both', force: 60, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'thermal-expansion',
+      title: '温度と物の体積',
+      path: '/simulations/thermal-expansion/',
+      tag: '小4 金属・水・空気と温度',
+      options: [
+        { key: 'mat', label: '調べる物', type: 'select', default: '', choices: [['', 'そのまま'], ['air', '空気'], ['water', '水'], ['metal', '金属']] },
+        { key: 'temp', label: '温度（℃）', type: 'number', default: null },
+        { key: 'lock', label: '調べる物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '体積の変化（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: 'あたためると、冷やすと',
+          steps: [
+            { title: '空気', message: 'フラスコを湯につけると、石けんの膜はどうなる？　氷水では？',
+              values: { mat: 'air', temp: 60, answer: 'hide' } },
+            { title: '水', message: '水だとどうなる？　空気とくらべて変わり方は？',
+              values: { mat: 'water', temp: 60, answer: 'hide' } },
+            { title: '金属', message: '金属の玉をあたためると、輪を通りぬける？',
+              values: { mat: 'metal', temp: 90, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

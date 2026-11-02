@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>閉じこめた空気と水 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 5em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>閉じこめた空気と水</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="中に入れる物" id="fillSeg">
+        <button type="button" data-f="air">空気</button>
+        <button type="button" data-f="water">水</button>
+        <button type="button" data-f="both">空気と水（半分ずつ）</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="注射器のピストンを押すようす"></canvas></div>
+      <div class="row"><button class="btn" type="button" id="releaseBtn">手をはなす</button><label class="check"><input type="checkbox" id="grainChk" checked>つぶで表す</label></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">押す力</span><input type="range" id="fR" min="0" max="100" step="5" data-snap="50" aria-label="ピストンを押す力（N）"><span class="val" id="fV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：ピストンを押すと？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="down">下がる（体積が小さくなる）</button><button class="btn" type="button" data-g="stay">下がらない</button><span class="result" id="guessRes"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>閉じこめた空気を押すと、体積は小さくなる。小さくなるほど、押し返す力（手ごたえ）は大きくなる。</li>
+          <li>手をはなすと、空気はもとの体積にもどる。</li>
+          <li>閉じこめた水は、押しても体積が変わらない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

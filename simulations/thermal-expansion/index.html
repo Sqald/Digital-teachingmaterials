@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>温度と物の体積 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 4em minmax(0, 1fr) 3.8em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>温度と物の体積</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="調べる物" id="matSeg">
+        <button type="button" data-m="air">空気</button>
+        <button type="button" data-m="water">水</button>
+        <button type="button" data-m="metal">金属</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="あたためたり冷やしたりしたときの体積"></canvas></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">温度</span><input type="range" id="tR" min="0" max="100" step="1" data-snap="20" aria-label="温度（℃）"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label" id="guessLabel">予想：20℃ からこの温度にすると、体積は？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="big">大きくなる</button><button class="btn" type="button" data-g="same">変わらない</button><button class="btn" type="button" data-g="small">小さくなる</button><span class="result" id="guessRes"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">くらべる：20℃ から 60℃ にしたときの体積のふえ方</div>
+        <div class="readout" id="cmp"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>空気・水・金属は、あたためると体積が大きくなり、冷やすと小さくなる。</li>
+          <li>体積の変わり方は 空気 ＞ 水 ＞ 金属。金属の変わり方はとても小さい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

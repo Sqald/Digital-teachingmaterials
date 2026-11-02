@@ -547,6 +547,9 @@ simulations/
   light-sunlight/           光の性質（日光を集める）（小3）
   sound-vibration/          音のふるえ（小3）
   wind-rubber/              風とゴムの力のはたらき（小3）
+  batteries/                乾電池のつなぎ方（小4）
+  compressed-air/           閉じこめた空気と水（小4）
+  thermal-expansion/        温度と物の体積（小4）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
