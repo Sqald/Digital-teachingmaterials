@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物の燃え方と空気 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+    .side .seg button { padding: 6px 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>物の燃え方と空気</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="scene" aria-label="集気びんの中でろうそくが燃えるようす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" type="button" id="fireBtn">🔥 火をつけてびんをかぶせる</button>
+        <button class="btn" type="button" id="limeBtn">石灰水を入れてふる</button>
+        <label class="check"><input type="checkbox" id="smokeChk" checked>線香のけむり</label>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="label">すき間</div>
+        <div class="seg" role="group" aria-label="すき間" id="gapSeg"><button type="button" data-g="none">なし</button><button type="button" data-g="top">上だけ</button><button type="button" data-g="bottom">下だけ</button><button type="button" data-g="both">上と下</button></div>
+        <div class="label">びんの中の気体</div>
+        <select id="gasSel" aria-label="びんの中の気体"><option value="air">空気</option><option value="o2">酸素</option><option value="n2">ちっ素</option><option value="co2">二酸化炭素</option><option value="mix">酸素の割合を決める</option></select>
+        <div class="slider" id="mixRow"><span class="name">酸素の割合</span><input type="range" id="xR" min="0" max="100" step="1" data-snap="21,50" aria-label="酸素の割合（%）"><span class="val" id="xV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：ろうそくは燃え続ける？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="keep">燃え続ける</button><button class="btn" type="button" data-g="out">消える</button><span class="result" id="guessRes"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>空気は、ちっ素（約 78%）、酸素（約 21%）、二酸化炭素など（約 1%）がまじったもの。</li>
+          <li>物が燃えるには酸素が必要。物が燃えると、酸素の一部が使われ、二酸化炭素ができる（石灰水が白くにごる）。</li>
+          <li>上と下にすき間があると、下から新しい空気が入り、上から燃えたあとの空気が出ていくので燃え続ける。</li>
+          <li>酸素の中では激しく燃える。ちっ素や二酸化炭素には、物を燃やすはたらきがない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

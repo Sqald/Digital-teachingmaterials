@@ -14151,5 +14151,83 @@
         },
       ],
     },
+    {
+      id: 'weather-elem',
+      title: '天気の変化と雲',
+      path: '/simulations/weather-elem/',
+      tag: '小5 天気の変化',
+      options: [
+        { key: 'scene', label: '雲のようす', type: 'select', default: '', choices: [['', 'そのまま'], ['front', '西から雲の帯がやってくる'], ['patch', 'ちぎれた雲がならぶ'], ['high', '晴れの日が続く']] },
+        { key: 'day', label: '時間（日、0〜4）', type: 'number', default: null },
+        { key: 'view', label: '表示', type: 'select', default: '', choices: [['', 'そのまま'], ['cloud', '雲画像'], ['rain', '雨のふっている所']] },
+        { key: 'lock', label: '時間・雲のようすを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '1 日後の東京の天気（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '天気は西から',
+          steps: [
+            { title: '雲の動き', message: '時間を進めて、雲がどちらからどちらへ動くか見よう。',
+              values: { scene: 'front', day: 0, view: 'cloud', answer: 'show' } },
+            { title: '予想', message: '今、福岡は雨。1 日後の東京の天気は？',
+              values: { scene: 'front', day: 1, lock: true, answer: 'hide' } },
+            { title: 'たしかめる', message: '時間を進めてたしかめよう。雨のふっている所も見よう。',
+              values: { view: 'rain', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'germination',
+      title: '発芽と成長の条件',
+      path: '/simulations/germination/',
+      tag: '小5 植物の発芽と成長',
+      options: [
+        { key: 'compare', label: 'くらべる条件（A と B）', type: 'select', default: '', choices: [['', 'そのまま'], ['water', '発芽：水あり・なし'], ['air', '発芽：空気あり・なし'], ['temp', '発芽：温度（22℃・5℃）'], ['light', '発芽：日光あり・なし'], ['growLight', '成長：日光あり・なし'], ['growFert', '成長：肥料あり・なし']] },
+        { key: 'mode', label: '調べること', type: 'select', default: '', choices: [['', 'そのまま'], ['germ', '発芽の条件'], ['grow', '成長の条件']] },
+        { key: 'day', label: '日にち（0〜14）', type: 'number', default: null },
+        { key: 'lock', label: '条件を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '発芽に必要なもの',
+          steps: [
+            { title: '水', message: 'A は水あり、B は水なし。発芽するのは？',
+              values: { compare: 'water', day: 7, lock: true, answer: 'hide' } },
+            { title: '日光', message: '日光は発芽に必要？　箱をかぶせた B とくらべよう。',
+              values: { compare: 'light', day: 7, lock: true, answer: 'hide' } },
+            { title: '成長', message: '発芽したあと、よく育つには何が必要？　肥料でくらべよう。',
+              values: { compare: 'growFert', day: 14, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'combustion',
+      title: '物の燃え方と空気',
+      path: '/simulations/combustion/',
+      tag: '小6 燃焼の仕組み',
+      options: [
+        { key: 'gap', label: 'すき間', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'なし'], ['top', '上だけ'], ['bottom', '下だけ'], ['both', '上と下']] },
+        { key: 'gas', label: 'びんの中の気体', type: 'select', default: '', choices: [['', 'そのまま'], ['air', '空気'], ['o2', '酸素'], ['n2', 'ちっ素'], ['co2', '二酸化炭素']] },
+        { key: 'o2', label: '酸素の割合（%）を決める', type: 'number', default: null },
+        { key: 'lock', label: 'すき間・気体を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '燃え方・気体の割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '燃え続けるには',
+          steps: [
+            { title: 'ふたをする', message: 'すき間がないびんの中で、ろうそくは燃え続ける？',
+              values: { gap: 'none', gas: 'air', answer: 'hide' } },
+            { title: 'すき間', message: '上と下にすき間があると？　けむりの動きも見よう。',
+              values: { gap: 'both', gas: 'air', answer: 'hide' } },
+            { title: '気体', message: '酸素・ちっ素・二酸化炭素の中では、どう燃える？',
+              values: { gap: 'none', gas: 'o2', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

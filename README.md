@@ -556,6 +556,9 @@ simulations/
   pendulum/                 ふりこの1往復する時間（小5）
   electromagnet/            電磁石の強さ（小5）
   flowing-water/            流れる水のはたらき（小5）
+  weather-elem/             天気の変化と雲（小5）
+  germination/              発芽と成長の条件（小5）
+  combustion/               物の燃え方と空気（小6）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
