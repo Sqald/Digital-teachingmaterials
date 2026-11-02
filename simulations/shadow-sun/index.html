@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>太陽とかげの動き | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 1 / 1; }
+    .side .slider { grid-template-columns: 5.6em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>太陽とかげの動き</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="two">
+        <div><div class="label">空（南を向いて見る）</div><div class="stage"><canvas id="sky" aria-label="太陽の位置"></canvas></div></div>
+        <div><div class="label">地面（上から見る。上が北）</div><div class="stage"><canvas id="ground" aria-label="棒のかげ"></canvas></div></div>
+      </div>
+      <div class="row">
+        <select id="seasonSel" aria-label="季節"><option value="eq">春・秋（春分・秋分のころ）</option><option value="sum">夏（夏至のころ）</option><option value="win">冬（冬至のころ）</option></select>
+        <label class="check"><input type="checkbox" id="trailChk">1 時間ごとのかげの記録</label>
+        <button class="btn" type="button" id="playBtn">▶ 時間を進める</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="6" max="18" step="0.25" data-snap="9,12,15" aria-label="時刻（時）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">棒の高さ</span><input type="range" id="hR" min="10" max="200" step="10" data-snap="100" aria-label="棒の高さ（cm）"><span class="val" id="hV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：かげはどちらにできる？</div>
+        <div class="guess" id="guess"><button class="btn" type="button" data-g="W">西のほう</button><button class="btn" type="button" data-g="N">北</button><button class="btn" type="button" data-g="E">東のほう</button><button class="btn" type="button" data-g="S">南</button><span class="result" id="guessRes"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>かげは、太陽と反対側にできる。</li>
+          <li>太陽は 東 → 南 → 西 と動くので、かげは 西 → 北 → 東 と動く。</li>
+          <li>太陽が高いほどかげは短い。正午ごろ（真南）に太陽がいちばん高く、かげがいちばん短い。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

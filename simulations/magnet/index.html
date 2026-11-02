@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>じしゃくの性質 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .side .slider { grid-template-columns: 6.2em minmax(0, 1fr) 4.2em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.8; }
+    .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .items .btn { font-size: 0.88rem; padding: 6px 8px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>じしゃくの性質</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="内容" id="modeSeg">
+        <button type="button" data-m="items">つく物・つかない物</button>
+        <button type="button" data-m="poles">N 極と S 極</button>
+        <button type="button" data-m="compass">方位磁針</button>
+      </div>
+      <div class="stage"><canvas id="scene" aria-label="じしゃくの実験"></canvas></div>
+      <div class="row" id="compassRow"><label class="check"><input type="checkbox" id="fieldChk">砂鉄のもよう</label><span class="note">方位磁針はドラッグして動かせます。</span></div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="itemsCtl">
+        <div class="label">じしゃくに近づける物</div>
+        <div class="items" id="items"></div>
+      </div>
+      <div class="panel" id="polesCtl">
+        <div class="row"><span>右のじしゃくの向き：</span><button class="btn" type="button" id="flipBtn">⇄ 向きを変える</button></div>
+      </div>
+      <div class="panel" id="distCtl">
+        <div class="slider"><span class="name">きょり</span><input type="range" id="dR" min="0" max="10" step="0.5" data-snap="1,5" aria-label="じしゃくとのきょり（cm）"><span class="val" id="dV"></span></div>
+      </div>
+      <div class="panel" id="guessPanel">
+        <div class="label" id="guessLabel">予想</div>
+        <div class="guess" id="guess"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>じしゃくに引きつけられるのは鉄。アルミニウムや銅（10 円玉）、ガラス・プラスチック・木はつかない。</li>
+          <li>じしゃくの両はしを極という（N 極と S 極）。ちがう極どうしは引き合い、同じ極どうしはしりぞけ合う。</li>
+          <li>じしゃくの力は、はなれていてもはたらき、近いほど強い。</li>
+          <li>方位磁針の N 極は北をさす（地球が大きなじしゃくになっているから）。じしゃくの近くでは、じしゃくの極の方を向く。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

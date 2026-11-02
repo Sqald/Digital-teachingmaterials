@@ -13744,5 +13744,85 @@
         },
       ],
     },
+    {
+      id: 'shadow-sun',
+      title: '太陽とかげの動き',
+      path: '/simulations/shadow-sun/',
+      tag: '小3 太陽と地面の様子',
+      options: [
+        { key: 'time', label: '時刻（時、6〜18）', type: 'number', default: null },
+        { key: 'season', label: '季節', type: 'select', default: '', choices: [['', 'そのまま'], ['eq', '春・秋'], ['sum', '夏'], ['win', '冬']] },
+        { key: 'trail', label: '1 時間ごとのかげの記録', type: 'bool' },
+        { key: 'lock', label: '時刻・季節を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'かげ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: 'かげの向きと太陽',
+          steps: [
+            { title: '朝', message: '朝 9 時、太陽は東の空。棒のかげはどちらにできる？',
+              values: { time: 9, season: 'eq', trail: false, lock: true, answer: 'hide' } },
+            { title: '昼と夕方', message: '正午と午後 3 時は？　かげの向きと長さはどう変わる？',
+              values: { time: 12, answer: 'hide' } },
+            { title: '1 日の記録', message: 'かげは 西 → 北 → 東 と動く。太陽はどう動いている？',
+              values: { trail: true, lock: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'magnet',
+      title: 'じしゃくの性質',
+      path: '/simulations/magnet/',
+      tag: '小3 磁石の性質',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['items', 'つく物・つかない物'], ['poles', 'N 極と S 極'], ['compass', '方位磁針']] },
+        { key: 'item', label: '近づける物', type: 'select', default: '', choices: [['', 'そのまま'], ['clip', '鉄のクリップ'], ['nail', '鉄のくぎ'], ['steel', 'スチールかん'], ['alcan', 'アルミかん'], ['yen10', '10 円玉'], ['yen1', '1 円玉'], ['glass', 'ガラスのコップ'], ['eraser', '消しゴム'], ['wood', 'わりばし'], ['scissors', 'はさみの刃']] },
+        { key: 'dist', label: 'きょり（cm）', type: 'number', default: null },
+        { key: 'field', label: '砂鉄のもよう', type: 'bool' },
+        { key: 'lock', label: '内容を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'つくか・力の向き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: 'じしゃくにつく物',
+          steps: [
+            { title: '金属ならつく？', message: 'アルミかんはじしゃくにつく？　予想してからたしかめよう。',
+              values: { mode: 'items', item: 'alcan', dist: 0, answer: 'hide' } },
+            { title: '極どうし', message: '同じ極どうし、ちがう極どうしを近づけるとどうなる？',
+              values: { mode: 'poles', dist: 2, answer: 'hide' } },
+            { title: '方位磁針', message: '方位磁針をじしゃくのまわりで動かそう。N 極はどちらを向く？',
+              values: { mode: 'compass', field: false, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'bulb-circuit',
+      title: '豆電球に明かりをつける',
+      path: '/simulations/bulb-circuit/',
+      tag: '小3 電気の通り道',
+      options: [
+        { key: 'left', label: '左の導線', type: 'select', default: '', choices: [['', 'そのまま'], ['plus', '＋極'], ['minus', '−極'], ['free', 'はなす']] },
+        { key: 'right', label: '右の導線', type: 'select', default: '', choices: [['', 'そのまま'], ['plus', '＋極'], ['minus', '−極'], ['free', 'はなす']] },
+        { key: 'item', label: 'とちゅうにはさむ物', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'なし'], ['nail', '鉄のくぎ'], ['copper', '銅線'], ['foil', 'アルミはく'], ['yen10', '10 円玉'], ['can', '空きかん（表面のまま）'], ['canScraped', '空きかん（けずった所）'], ['paper', '紙'], ['ruler', 'プラスチックのじょうぎ'], ['glass', 'ガラス'], ['wood', 'わりばし'], ['rubber', '輪ゴム']] },
+        { key: 'flow', label: '電気の流れを見せる', type: 'bool' },
+        { key: 'lock', label: 'つなぎ方・物を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'つくか（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '回路と電気を通す物',
+          steps: [
+            { title: 'つなぎ方', message: '2 本とも＋極につなぐと明かりはつく？',
+              values: { left: 'plus', right: 'plus', item: 'none', flow: false, answer: 'hide' } },
+            { title: '回路', message: '＋極と−極につなぐと？　電気の通り道を指でなぞろう。',
+              values: { left: 'minus', right: 'plus', item: 'none', flow: true, answer: 'show' } },
+            { title: '電気を通す物', message: 'とちゅうに空きかんをはさむと？　けずったらどうなる？',
+              values: { item: 'can', flow: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -541,6 +541,9 @@ simulations/
   caesar-cipher/            暗号（シーザー暗号と頻度分析）（情報Ⅰ）
   public-key/               公開鍵暗号のしくみ（小さな RSA）（情報Ⅰ）
   hash-function/            ハッシュ関数と改ざん検出（情報Ⅰ）
+  shadow-sun/               太陽とかげの動き（小3）
+  magnet/                   じしゃくの性質（小3）
+  bulb-circuit/             豆電球に明かりをつける（小3）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
