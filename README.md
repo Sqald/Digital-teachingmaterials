@@ -562,6 +562,9 @@ simulations/
   aqueous-elem/             水溶液の性質（小6）
   lever/                    てこのはたらきとつり合い（小6）
   human-body-elem/          人の体のつくりとはたらき（小6）
+  ecosystem-elem/           生物と環境（食べる・食べられる）（小6）
+  land-formation/           土地のつくりと変化（小6）
+  electricity-use/          電気の利用（発電と蓄電）（小6）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

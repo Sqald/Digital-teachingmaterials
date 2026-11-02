@@ -14314,5 +14314,90 @@
         },
       ],
     },
+    {
+      id: 'ecosystem-elem',
+      title: '生物と環境（食べる・食べられる）',
+      path: '/simulations/ecosystem-elem/',
+      tag: '小6 生物と環境',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['chain', '食べる・食べられる'], ['air', '空気を通したつながり']] },
+        { key: 'event', label: 'できごと', type: 'select', default: '', choices: [['', 'そのまま'], ['frog', 'カエルが半分にへる'], ['bug', 'バッタが半分にへる'], ['grass', '草が半分にへる'], ['frogAdd', 'カエルが 2 倍にふえる']] },
+        { key: 'reset', label: 'つり合いの数から始める', type: 'bool', default: false },
+        { key: 'light', label: '日光の強さ（0〜10）', type: 'number', default: null },
+        { key: 'hours', label: '時間（時間）', type: 'number', default: null },
+        { key: 'animal', label: '動物もいっしょに入れる', type: 'bool' },
+        { key: 'lock', label: '内容・できごとを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフ・気体の割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: 'つながりあう生物',
+          steps: [
+            { title: 'つり合い', message: '草・バッタ・カエルの数はどんな関係？　時間を進めても変わらない？',
+              values: { mode: 'chain', reset: true, answer: 'show' } },
+            { title: 'カエルがへると', message: 'カエルが半分にへると、バッタの数はまずどうなる？　そのあとは？',
+              values: { mode: 'chain', event: 'frog', reset: true, answer: 'hide' } },
+            { title: '空気', message: '息をふきこんだふくろの植物に日光を当てると、二酸化炭素はどうなる？',
+              values: { mode: 'air', light: 10, hours: 1, animal: false, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'land-formation',
+      title: '土地のつくりと変化',
+      path: '/simulations/land-formation/',
+      tag: '小6 土地のつくりと変化',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['tank', '地層のでき方'], ['boring', 'ボーリング調査']] },
+        { key: 'flow', label: '流れの強さ（1〜10）', type: 'number', default: null },
+        { key: 'clear', label: '水そうを空にして始める', type: 'bool', default: false },
+        { key: 'x', label: 'ボーリング：調べる地点（m）', type: 'number', default: null },
+        { key: 'tilt', label: 'ボーリング：地層のかたむき（−10〜10）', type: 'number', default: null },
+        { key: 'lock', label: '内容・かたむきを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '層の名前・断面（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: '地層のでき方と広がり',
+          steps: [
+            { title: '流しこむ', message: '土砂を水で流しこむと、どのように積もる？',
+              values: { mode: 'tank', flow: 7, clear: true, answer: 'hide' } },
+            { title: 'くり返す', message: '何回か流しこんだり火山灰をふらせたりして、地層をつくろう。',
+              values: { mode: 'tank', answer: 'show' } },
+            { title: 'ボーリング', message: 'A 地点の柱状図から、B・C 地点の火山灰の層の深さを予想しよう。',
+              values: { mode: 'boring', x: 80, tilt: 4, lock: true, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'electricity-use',
+      title: '電気の利用（発電と蓄電）',
+      path: '/simulations/electricity-use/',
+      tag: '小6 電気の利用',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['direct', '発電してすぐ使う'], ['store', 'ためて使う']] },
+        { key: 'load', label: 'つなぐ物', type: 'select', default: '', choices: [['', 'そのまま'], ['bulb', '豆電球'], ['led', '発光ダイオード'], ['motor', 'モーター（すぐ使うときだけ）']] },
+        { key: 'speed', label: '回す速さ（回/秒）', type: 'number', default: null },
+        { key: 'time', label: '回す時間（秒）', type: 'number', default: null },
+        { key: 'rev', label: '回す向きを逆にする', type: 'bool' },
+        { key: 'lock', label: '内容を変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想すると見える）']] },
+      ],
+      samples: [
+        {
+          title: 'つくる・ためる・使う',
+          steps: [
+            { title: '発電', message: 'ハンドルを速く回すと、豆電球の明るさは？　逆に回すとモーターは？',
+              values: { mode: 'direct', load: 'bulb', speed: 2, rev: false, answer: 'show' } },
+            { title: 'LED の向き', message: '発光ダイオードは、逆向きに回しても光る？',
+              values: { mode: 'direct', load: 'led', speed: 2, rev: true, answer: 'hide' } },
+            { title: 'ためて使う', message: '同じだけ電気をためたとき、長く光るのは豆電球？　発光ダイオード？',
+              values: { mode: 'store', speed: 2, time: 30, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

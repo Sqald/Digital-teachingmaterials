@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生物と環境（食べる・食べられる） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .two { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; }
+    @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+    .stage { aspect-ratio: 4 / 5; }
+    #graphStage { aspect-ratio: 6 / 5; }
+    .side .slider { grid-template-columns: 4.4em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>生物と環境（食べる・食べられる）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="内容" id="modeSeg"><button type="button" data-m="chain">食べる・食べられる</button><button type="button" data-m="air">空気を通したつながり</button></div>
+      <div class="two">
+        <div class="stage"><canvas id="scene" aria-label="生物のつながり"></canvas></div>
+        <div><div class="label" id="graphLabel">数の変わり方</div><div class="stage" id="graphStage"><canvas id="plane" aria-label="グラフ"></canvas></div></div>
+      </div>
+      <div class="row" id="chainRow">
+        <button class="btn primary" type="button" id="playBtn">▶ 時間を進める</button>
+        <select id="evSel" aria-label="できごと"><option value="frog">カエルが半分にへる</option><option value="bug">バッタが半分にへる</option><option value="grass">草が半分にへる</option><option value="frogAdd">カエルが 2 倍にふえる</option></select>
+        <button class="btn" type="button" id="evBtn">できごとを起こす</button>
+        <button class="btn" type="button" id="resetBtn">↺ はじめから</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="airCtl">
+        <div class="slider"><span class="name">日光</span><input type="range" id="lR" min="0" max="10" step="1" data-snap="0,10" aria-label="日光の強さ"><span class="val" id="lV"></span></div>
+        <div class="slider"><span class="name">時間</span><input type="range" id="hR" min="0" max="3" step="0.25" data-snap="1" aria-label="時間（時間）"><span class="val" id="hV"></span></div>
+        <label class="check"><input type="checkbox" id="animalChk">動物（小さな虫）もいっしょに入れる</label>
+      </div>
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+        <div class="label" id="guessLabel">予想</div>
+        <div class="guess" id="guess"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>生物は「食べる・食べられる」の関係でつながっている（食物連鎖）。もとをたどると、日光を受けて養分をつくる植物に行きつく。</li>
+          <li>ある生物の数が変わると、それを食べる生物・それに食べられる生物の数も変わり、やがてもとのつり合いにもどっていく。</li>
+          <li>植物は日光が当たると二酸化炭素を取り入れて酸素を出す。動物も植物も呼吸で酸素を取り入れ、二酸化炭素を出す。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電気の利用（発電と蓄電） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .side .slider { grid-template-columns: 5.4em minmax(0, 1fr) 4.4em; }
+    .side .slider .name { font-style: normal; font-size: 0.9rem; font-family: inherit; }
+    .calc { line-height: 1.85; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電気の利用（発電と蓄電）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="seg" role="group" aria-label="内容" id="modeSeg"><button type="button" data-m="direct">発電してすぐ使う</button><button type="button" data-m="store">ためて使う（コンデンサー）</button></div>
+      <div class="stage"><canvas id="scene" aria-label="手回し発電機の回路"></canvas></div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="つなぐ物" id="loadSeg"><button type="button" data-l="bulb">豆電球</button><button type="button" data-l="led">発光ダイオード</button><button type="button" data-l="motor">モーター</button></div>
+        <button class="btn" type="button" id="dirBtn">⇄ 回す向きを変える</button>
+        <button class="btn primary" type="button" id="useBtn">ためた電気でつける</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">回す速さ</span><input type="range" id="sR" min="0" max="4" step="0.5" data-snap="1,2" aria-label="ハンドルを回す速さ（回/秒）"><span class="val" id="sV"></span></div>
+        <div class="slider" id="tRow"><span class="name">回す時間</span><input type="range" id="tR" min="0" max="60" step="5" data-snap="10,30" aria-label="ハンドルを回す時間（秒）"><span class="val" id="tV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label" id="guessLabel">予想</div>
+        <div class="guess" id="guess"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>手回し発電機は、回す（動き）ことで電気をつくる。速く回すほど電圧が大きく、豆電球は明るく、モーターは速く回る。</li>
+          <li>回す向きを逆にすると電流の向きが逆になる。モーターは逆に回り、発光ダイオードは向きが合わないと光らない。</li>
+          <li>コンデンサーに電気をためて使える。同じ量の電気でも、発光ダイオードは豆電球より長い時間光る（電気を光に変えるむだが少ない）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
