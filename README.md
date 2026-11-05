@@ -651,6 +651,9 @@ simulations/
   lan-builder/              LAN を組み立てて通信する（情報Ⅰ）
   tcp-retransmit/           データが欠けても届くわけ（TCP）（情報Ⅰ）
   web-api-json/             Web API と JSON（情報Ⅰ）
+  phishing-url/             あやしい URL を見分ける（情報Ⅰ）
+  k-anonymity/              名前を消しても個人がわかる（匿名化）（情報Ⅰ）
+  copyright-check/          著作権とクリエイティブ・コモンズ（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

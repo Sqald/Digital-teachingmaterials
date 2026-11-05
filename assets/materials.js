@@ -16334,5 +16334,70 @@
         },
       ],
     },
+    {
+      id: 'phishing-url',
+      title: 'あやしい URL を見分ける',
+      path: '/simulations/phishing-url/',
+      tag: '情報Ⅰ 情報セキュリティ',
+      options: [
+        { key: 'reset', label: 'このステップでゲームをはじめからにする', type: 'bool', default: false },
+        { key: 'seed', label: '問題の順番の種', type: 'number', default: null },
+        { key: 'url', label: '分解する URL', type: 'text', default: '' },
+      ],
+      samples: [
+        {
+          title: 'URL の読み方',
+          steps: [
+            { title: '分解', message: 'URL を入れて分解してみよう。持ち主を決めるのはどこ？', values: { url: 'https://www.sakura-bank.example.login-check.xyz/' } },
+            { title: 'ゲーム', message: '本物とあやしいものを見分けよう。何問正解できる？', values: { reset: true } },
+            { title: '話し合う', message: 'もしまちがえて入力してしまったら、どうする？', values: {} },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'k-anonymity',
+      title: '名前を消しても個人がわかる（匿名化）',
+      path: '/simulations/k-anonymity/',
+      tag: '情報Ⅰ 情報社会',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['attack', '特定してみる'], ['protect', '守ってみる']] },
+        { key: 'clear', label: 'このステップでチェックを消す', type: 'bool', default: false },
+        { key: 'goal', label: '目標 k', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '匿名のはずが',
+          steps: [
+            { title: '名前がない', message: '名前を消した通院の記録。公開しても大丈夫？', values: { mode: 'attack', clear: true } },
+            { title: '組み合わせる', message: '友だちのことで知っていることを 1 つずつチェックしよう。何人になる？', values: { mode: 'attack', clear: true } },
+            { title: '守る', message: '郵便番号を短く、年齢を幅で。全部の組を 3 人以上にしよう。', values: { mode: 'protect', goal: 3 } },
+            { title: '考える', message: 'SNS に投稿すると、どんな組み合わせで特定される？', values: { mode: 'protect' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'copyright-check',
+      title: '著作権とクリエイティブ・コモンズ',
+      path: '/simulations/copyright-check/',
+      tag: '情報Ⅰ 情報社会',
+      options: [
+        { key: 'q', label: '場面の番号（1〜12）', type: 'number', default: null },
+        { key: 'mod', label: 'CC の改変の条件', type: 'select', default: '', choices: [['', 'そのまま'], ['any', '改変 OK'], ['sa', 'SA'], ['nd', 'ND']] },
+        { key: 'nc', label: 'CC に NC をつける', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: '使っていい？',
+          steps: [
+            { title: '自分のため', message: 'CD をスマホに入れるのは？ 理由も考えよう。', values: { q: 1 } },
+            { title: '文化祭', message: '文化祭の演奏は？ 動画にして公開すると？', values: { q: 7 } },
+            { title: 'レポート', message: '引用になるのは、どんな条件のとき？', values: { q: 5 } },
+            { title: 'CC', message: '右の組み合わせを変えて、自分の作品にはどれをつけたいか考えよう。', values: { mod: 'sa', nc: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>あやしい URL を見分ける | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 3; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>あやしい URL を見分ける</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="pill" id="prog"></span><span class="pill ok" id="score"></span><button class="btn" id="restart">はじめから</button></div>
+      <div id="card" class="play" style="min-height:200px"></div>
+      <div class="guess"><button class="btn" id="real" style="font-size:1.05rem">本物だと思う</button><button class="btn" id="fake" style="font-size:1.05rem">あやしい</button><button class="btn primary" id="next" hidden>次へ</button></div>
+      <div class="readout" id="explain" hidden></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">URL を分解する（自由に入れて試せます）</div>
+        <input class="text mono" id="url" aria-label="URL" value="https://www.sakura-bank.example/login?id=1">
+        <div class="dt-wrap"><table class="dt" id="parts"></table></div>
+        <div class="readout" id="owner"></div>
+      </div>
+      <div class="panel"><div class="label">見分け方</div>
+        <ul class="note">
+          <li>持ち主を決めるのは、<b>最初の / の直前</b>から左へ読んだ「ドメイン名」。左側の部分はその持ち主が自由につけられる。</li>
+          <li>「login」「bank」などの文字が左や後ろにあっても、持ち主とは関係ない。</li>
+          <li>よく似た文字（l と 1、rn と m）、短縮 URL にも注意。鍵マーク（HTTPS）があっても偽物はある。</li>
+          <li>「今すぐ」「停止します」とあせらせるメールは、リンクを押さず、公式アプリやブックマークから確かめる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

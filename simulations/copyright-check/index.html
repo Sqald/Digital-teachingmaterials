@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>著作権とクリエイティブ・コモンズ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>著作権とクリエイティブ・コモンズ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="pill" id="prog"></span><span class="pill ok" id="score"></span><button class="btn" id="restart">はじめから</button></div>
+      <div class="readout" id="scene" style="font-size:1.1rem;min-height:5em"></div>
+      <div class="guess"><button class="btn" data-a="ok">たいてい問題ない</button><button class="btn" data-a="cond">条件を守れば OK</button><button class="btn" data-a="ng">許可が必要・だめ</button><button class="btn primary" id="next" hidden>次へ</button></div>
+      <div class="readout calc" id="why" hidden></div>
+      <div class="label">どんな権利があった？</div>
+      <div id="rights" class="row"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">クリエイティブ・コモンズ（CC）：作者が先に「こう使っていいよ」と示す</div>
+        <div class="row"><label class="check"><input type="checkbox" id="by" checked disabled>BY（名前を書く）</label><label class="check"><input type="checkbox" id="nc">NC（営利はだめ）</label></div>
+        <div class="row"><span class="seg" id="modSeg"><button data-v="any" class="active">改変 OK</button><button data-v="sa">SA（同じ条件で公開）</button><button data-v="nd">ND（改変だめ）</button></span></div>
+        <div class="readout" id="ccName" style="font-size:1.2rem;font-weight:700;text-align:center"></div>
+        <div class="dt-wrap"><table class="dt" id="ccTbl"></table></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>著作権は、作ったときに自動で発生する（申請はいらない）。ふつう作者の死後 70 年まで。</li>
+          <li>事実やアイデアそのものは保護されない。表現が保護される。</li>
+          <li>例外（私的使用・授業・引用など）もあるが、条件がある。</li>
+          <li>引用の条件：自分の文が主で引用が従、「」などで区別する、出所を書く、必要な範囲にする。</li>
+        </ul>
+        <div class="note">※考え方を学ぶためのものです。実際に迷ったときは、先生や権利者に確かめましょう。</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
