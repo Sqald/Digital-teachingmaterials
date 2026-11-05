@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR コードと誤り訂正 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .stage { max-width: 560px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>QR コードと誤り訂正</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="QR コード。押すと汚れをつける"></canvas></div>
+      <div class="row" style="justify-content:center">
+        <span class="seg" id="penSeg"><button data-v="black" class="active">黒く汚す</button><button data-v="white">白く汚す</button><button data-v="erase">元にもどす</button></span>
+        <button class="btn" id="stainBtn">コーヒーをこぼす</button>
+        <button class="btn" id="randBtn">ランダムに 5 マス</button>
+        <button class="btn" id="cleanBtn">きれいにする</button>
+      </div>
+      <div class="note" style="text-align:center">カメラでこの画面を読むと、本物の QR コードとして読めます。指やマウスでなぞると汚れます。</div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">入れる文字（英数字なら 32 字まで）</div>
+        <input class="text" id="txt" aria-label="入れる文字">
+        <div class="label">誤り訂正のレベル</div>
+        <span class="seg" id="lvSeg"><button data-v="L">L</button><button data-v="M" class="active">M</button><button data-v="Q">Q</button><button data-v="H">H</button></span>
+        <div class="readout" id="decoded" style="font-size:1.05rem"></div>
+        <div class="stats">
+          <div class="stat"><span class="k">まちがったブロック</span><span class="v" id="bad"></span></div>
+          <div class="stat"><span class="k">直せる上限</span><span class="v" id="cap"></span></div>
+          <div class="stat"><span class="k">入る文字（バイト）</span><span class="v" id="room"></span></div>
+        </div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>文字をビットにして、白黒のマスに並べる。8 マスで 1 バイト（ブロック）。</li>
+          <li>データのあとに誤り訂正のブロックを足してある（リード・ソロモン符号）。足した数の半分までなら、まちがいの場所も値も計算で直せる。</li>
+          <li>レベルを上げると汚れに強くなるが、入る文字が減る（強さとデータ量の交換）。</li>
+          <li>四すみの大きな四角は位置を知るための目印。ここが読めないと、カメラは QR コードを見つけられない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

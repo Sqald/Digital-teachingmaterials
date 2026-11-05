@@ -14703,5 +14703,73 @@
         },
       ],
     },
+    {
+      id: 'dictionary-compression',
+      title: '辞書式圧縮（くり返しを短く）',
+      path: '/simulations/dictionary-compression/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'ex', label: 'はじめの文章', type: 'select', default: '', choices: [['', 'そのまま'], ['rep', 'くり返しの多い文'], ['poem', '歌詞のような文'], ['rand', 'でたらめな文字'], ['same', '同じ文字だけ']] },
+        { key: 'win', label: 'さかのぼる長さ', type: 'number', default: null },
+        { key: 'min', label: '最小の一致', type: 'number', default: null },
+        { key: 'answer', label: '圧縮後の大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '最後まで進むまで隠す']] },
+      ],
+      samples: [
+        {
+          title: 'くり返しを見つける',
+          steps: [
+            { title: '1 手ずつ', message: '1 手ずつ進めよう。「となりの客」の 2 回目はどう書かれる？', values: { ex: 'rep', win: 64, min: 3, answer: 'hide' } },
+            { title: 'どの文が縮む？', message: 'でたらめな文字はどれだけ縮む？　予想してから確かめよう。', values: { ex: 'rand', answer: 'hide' } },
+            { title: '自分の文', message: '自分で文章を書いて、できるだけ小さくなる文を作ろう。', values: { win: 256, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'qr-code',
+      title: 'QR コードと誤り訂正',
+      path: '/simulations/qr-code/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'text', label: '入れる文字', type: 'text', default: '' },
+        { key: 'lv', label: '誤り訂正のレベル', type: 'select', default: '', choices: [['', 'そのまま'], ['L', 'L'], ['M', 'M'], ['Q', 'Q'], ['H', 'H']] },
+        { key: 'pen', label: 'はじめのペン', type: 'select', default: '', choices: [['', 'そのまま'], ['black', '黒く汚す'], ['white', '白く汚す']] },
+        { key: 'answer', label: '読めたかどうか（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（押すと開く）']] },
+      ],
+      samples: [
+        {
+          title: '汚しても読める？',
+          steps: [
+            { title: 'スマホで読む', message: '自分の名前を入れた QR コードを作って、カメラで読んでみよう。', values: { text: 'hello', lv: 'M', answer: 'show' } },
+            { title: '汚す', message: 'どのくらい汚すと読めなくなる？　予想してからなぞろう。カメラでも確かめよう。', values: { lv: 'M', answer: 'hide' } },
+            { title: 'レベル', message: 'L と H で、汚れへの強さと入る文字の数はどう変わる？', values: { lv: 'H', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'graph-choice',
+      title: '目的に合ったグラフと誤解をまねくグラフ',
+      path: '/simulations/graph-choice/',
+      tag: '情報Ⅰ 情報デザイン',
+      options: [
+        { key: 'ds', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['time', '時間の変化'], ['cat', 'くらべる'], ['part', '内訳'], ['pair', '2 つの関係']] },
+        { key: 'type', label: 'グラフ', type: 'select', default: '', choices: [['', 'そのまま'], ['bar', '棒'], ['line', '折れ線'], ['pie', '円'], ['band', '帯'], ['scatter', '散布図']] },
+        { key: 'start', label: '軸の始まり（%）', type: 'number', default: null },
+        { key: 'stretch', label: 'たての引きのばし（%）', type: 'number', default: null },
+        { key: 'pie3d', label: '円グラフを 3D で傾ける', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: 'グラフで印象は変わる',
+          steps: [
+            { title: 'どのグラフ？', message: '月ごとの来場者。どのグラフがよい？', values: { ds: 'time', type: 'pie', start: 0, stretch: 100 } },
+            { title: '軸を切る', message: '4 つのクラスの得点はほとんど同じ。差を大きく見せるには？', values: { ds: 'cat', type: 'bar', start: 0 } },
+            { title: '見破る', message: '軸を 95% 切ると、見た目は何倍？　本当の倍率とくらべよう。', values: { ds: 'cat', type: 'bar', start: 95 } },
+            { title: '3D', message: '同じ割合でも 3D で傾けると印象はどう変わる？', values: { ds: 'part', type: 'pie', pie3d: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();

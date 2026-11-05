@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>辞書式圧縮（くり返しを短く） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>辞書式圧縮（くり返しを短く）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel play">
+      <div class="label">圧縮する文章（自由に書きかえられます）</div>
+      <textarea class="text" id="src" rows="3" aria-label="圧縮する文章"></textarea>
+      <div class="row">
+        <button class="btn primary" id="stepBtn">1 手進む</button>
+        <button class="btn" id="allBtn">最後まで</button>
+        <button class="btn" id="resetBtn">はじめから</button>
+        <select id="exSel" aria-label="例"><option value="">例を入れる…</option><option value="rep">くり返しの多い文</option><option value="poem">歌詞のような文</option><option value="rand">でたらめな文字</option><option value="same">同じ文字だけ</option></select>
+      </div>
+      <div class="label">もとの文章（<span style="color:#1f7ad1">青</span>＝いま処理している所、<span style="color:#e2703a">橙</span>＝前に出てきた同じ文字列）</div>
+      <div class="readout mono" id="view" style="font-size:1.1rem;line-height:1.9;word-break:break-all;min-height:4em"></div>
+      <div class="label">圧縮した結果（文字そのまま、または「◀何文字前,何文字」）</div>
+      <div class="readout mono" id="tokens" style="line-height:2;word-break:break-all;min-height:3em"></div>
+      <div class="readout" id="explain"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">さかのぼる長さ</span><input type="range" id="winR" min="4" max="512" step="4" data-int data-snap="16,64,256" aria-label="さかのぼる長さ"><span class="val" id="winV"></span></div>
+        <div class="slider"><span class="name">最小の一致</span><input type="range" id="minR" min="2" max="8" step="1" data-int aria-label="最小の一致"><span class="val" id="minV"></span></div>
+        <div class="stats">
+          <div class="stat"><span class="k">もと</span><span class="v" id="before"></span></div>
+          <div class="stat"><span class="k">圧縮後</span><span class="v" id="after"></span></div>
+          <div class="stat"><span class="k">圧縮率</span><span class="v" id="ratio"></span></div>
+        </div>
+        <div class="readout calc" id="calc"></div>
+        <div class="readout calc" id="restore"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>同じ文字列が 2 回目に出たら、「○文字前から○文字」と書くだけですむ。辞書を送らなくても、読む側も順に復元できる。</li>
+          <li>くり返しが多いほど小さくなる。でたらめな文字はほとんど縮まない（むしろふえることも）。</li>
+          <li>ZIP や PNG も、この方法（LZ77）とハフマン符号を組み合わせている。可逆なので完全にもとにもどる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -579,6 +579,9 @@ simulations/
   vector-raster/            ベクタ画像とラスタ画像（情報Ⅰ）
   video-digital/            動画のデジタル化とデータ量（情報Ⅰ）
   lossy-compression/        非可逆圧縮（画質とデータ量）（情報Ⅰ）
+  dictionary-compression/   辞書式圧縮（くり返しを短く）（情報Ⅰ）
+  qr-code/                  QR コードと誤り訂正（情報Ⅰ）
+  graph-choice/             目的に合ったグラフと誤解をまねくグラフ（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
