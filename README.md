@@ -609,6 +609,9 @@ simulations/
   db-normalization/         データベースの正規化（情報Ⅰ）
   scale-level/              データの種類と尺度水準（情報Ⅰ）
   data-cleaning/            データクリーニング（欠損値・外れ値・表記ゆれ）（情報Ⅰ）
+  cross-tab/                クロス集計と質的データ（情報Ⅰ）
+  spurious-correlation/     相関と因果（見かけの相関）（情報Ⅰ）
+  text-mining/              テキストマイニング（言葉を数える）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

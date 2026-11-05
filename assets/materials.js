@@ -15391,5 +15391,76 @@
         },
       ],
     },
+    {
+      id: 'cross-tab',
+      title: 'クロス集計と質的データ',
+      path: '/simulations/cross-tab/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'ds', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['survey', '学校のアンケート'], ['simpson', '2 つの学部の合格']] },
+        { key: 'pct', label: '表の中身', type: 'select', default: '', choices: [['', 'そのまま'], ['n', '人数'], ['row', '行の割合'], ['col', '列の割合'], ['all', '全体の割合']] },
+        { key: 'dept', label: '学部（2 つの学部の例）', type: 'select', default: '', choices: [['', 'そのまま'], ['all', '全体'], ['工学部', '工学部'], ['文学部', '文学部']] },
+        { key: 'answer', label: '割合とグラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '割合で見ると変わる',
+          steps: [
+            { title: '人数', message: 'スマホの時間と寝不足。人数で見ると、どこがいちばん多い？', values: { ds: 'survey', pct: 'n', answer: 'show' } },
+            { title: '行の割合', message: '3 時間以上の人は、ほかより寝不足の割合が高い？ 予想しよう。', values: { pct: 'row', answer: 'hide' } },
+            { title: '全体と部分', message: '全体では A 高校が高い。学部ごとに分けると？', values: { ds: 'simpson', pct: 'row', dept: 'all', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'spurious-correlation',
+      title: '相関と因果（見かけの相関）',
+      path: '/simulations/spurious-correlation/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'ex', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['ice', 'アイスと水の事故'], ['shoe', '靴のサイズと漢字'], ['fire', '消防車と被害'], ['study', '勉強時間と点数']] },
+        { key: 'layer', label: '層に分ける', type: 'bool', default: false },
+        { key: 'a', label: 'z が x に効く強さ（0〜1）', type: 'number', default: null },
+        { key: 'b', label: 'z が y に効く強さ（0〜1）', type: 'number', default: null },
+        { key: 'c', label: 'x が y に効く強さ（0〜1）', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種', type: 'number', default: null },
+        { key: 'answer', label: '相関係数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'アイスを禁止すると事故は減る？',
+          steps: [
+            { title: '相関', message: 'アイスの売上と水の事故に関係はある？ アイスを売らなければ事故は減る？', values: { ex: 'ice', layer: false, answer: 'hide' } },
+            { title: '層に分ける', message: '気温が同じくらいの日だけで見ると？', values: { ex: 'ice', layer: true, answer: 'show' } },
+            { title: '第 3 の変数', message: '靴が大きいと漢字が得意？ 消防車が多いと被害が大きい？ 第 3 の変数は？', values: { ex: 'shoe', layer: true } },
+            { title: '本当の関係', message: '勉強時間の例はどう？ 層に分けても関係が残る？', values: { ex: 'study', layer: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'text-mining',
+      title: 'テキストマイニング（言葉を数える）',
+      path: '/simulations/text-mining/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'ex', label: '文章', type: 'select', default: '', choices: [['', 'そのまま'], ['a', '授業の感想（情報）'], ['b', '授業の感想（体育）'], ['c', '町の紹介']] },
+        { key: 'view', label: '図', type: 'select', default: '', choices: [['', 'そのまま'], ['cloud', 'ワードクラウド'], ['bar', '出現回数'], ['net', '共起ネットワーク']] },
+        { key: 'stop', label: 'ひらがなだけの語', type: 'select', default: 'on', choices: [['on', '除く'], ['off', '除かない']] },
+        { key: 'answer', label: 'よく出る語（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '文章を数えて読む',
+          steps: [
+            { title: '予想', message: '授業の感想でいちばん多い語は？ 予想しよう。', values: { ex: 'a', view: 'bar', stop: 'off', answer: 'hide' } },
+            { title: 'じゃまな語', message: '「の」「が」ばかりになった。どうすれば話題が見える？', values: { ex: 'a', view: 'bar', stop: 'off', answer: 'show' } },
+            { title: 'くらべる', message: '情報と体育の感想を、ワードクラウドでくらべよう。', values: { ex: 'b', view: 'cloud', stop: 'on' } },
+            { title: '自分の文章', message: '共起ネットワークで、どんなまとまりが見える？ 自分の文章もはりつけよう。', values: { ex: 'c', view: 'net', stop: 'on' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
