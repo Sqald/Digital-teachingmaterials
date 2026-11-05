@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>データクリーニング（欠損値・外れ値・表記ゆれ） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>データクリーニング（欠損値・外れ値・表記ゆれ）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="dt-wrap" style="max-height:310px"><table class="dt" id="tbl"></table></div>
+      <div class="row">
+        <button class="btn" id="zen">全角を半角に</button>
+        <button class="btn" id="yure">部活の表記ゆれを統一</button>
+        <button class="btn" id="dropNa">身長が空の行を消す</button>
+        <button class="btn" id="fillNa">身長の空に平均を入れる</button>
+        <button class="btn" id="outlier">身長の外れ値を消す</button>
+        <button class="btn" id="dupBtn">同じ人の重複を消す</button>
+        <button class="btn" id="resetBtn">もとにもどす</button>
+      </div>
+      <div class="note">マスを押すと、1 つずつ手で直せます。赤いマスはあやしい所。</div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="stats">
+          <div class="stat"><span class="k">行の数</span><span class="v" id="n"></span></div>
+          <div class="stat"><span class="k">身長の平均</span><span class="v" id="mean"></span></div>
+          <div class="stat"><span class="k">身長の中央値</span><span class="v" id="med"></span></div>
+          <div class="stat"><span class="k">あやしいマス</span><span class="v" id="bad"></span></div>
+        </div>
+        <div class="stage" style="aspect-ratio:16/9"><canvas id="h1" aria-label="身長のヒストグラム"></canvas></div>
+        <div class="stage" style="aspect-ratio:16/8"><canvas id="h2" aria-label="部活ごとの人数"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="label">自分のデータをはりつける（名前,身長,部活 の順）</div>
+        <textarea class="editor" id="csv" rows="4" aria-label="CSV"></textarea>
+        <button class="btn" id="loadBtn">読みこむ</button>
+        <ul class="note">
+          <li>データ分析の時間の多くは、こうした準備に使われる。</li>
+          <li>欠損を平均でうめると、データの数はふえるが、ばらつきは小さくなる。どちらがよいかは目的で決める。</li>
+          <li>外れ値をいつも消してよいとは限らない。入力ミスか本当の値か、もとを確かめる。</li>
+          <li>何を直したかの記録を残そう（勝手に直すと改ざんになる）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -606,6 +606,9 @@ simulations/
   authentication/           認証のしくみ（多要素認証と生体認証）（情報Ⅰ）
   certificate-https/        HTTPS と電子証明書（情報Ⅰ）
   relational-db/            関係データベース（選択・射影・結合）（情報Ⅰ）
+  db-normalization/         データベースの正規化（情報Ⅰ）
+  scale-level/              データの種類と尺度水準（情報Ⅰ）
+  data-cleaning/            データクリーニング（欠損値・外れ値・表記ゆれ）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

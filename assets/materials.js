@@ -15329,5 +15329,67 @@
         },
       ],
     },
+    {
+      id: 'db-normalization',
+      title: 'データベースの正規化',
+      path: '/simulations/db-normalization/',
+      tag: '情報Ⅰ データベース',
+      options: [
+        { key: 'mode', label: '表の分け方', type: 'select', default: '', choices: [['', 'そのまま'], ['flat', '1 枚'], ['two', '2 枚'], ['three', '3 枚']] },
+        { key: 'reset', label: 'このステップでもとにもどす', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: '分けると何がうれしい？',
+          steps: [
+            { title: '更新', message: '吹奏楽部の顧問が田中先生に。1 か所直すと何がおきる？', values: { mode: 'flat', reset: true } },
+            { title: '削除', message: '「だいち」さんが退部して行を消すと、何が消える？', values: { mode: 'flat', reset: true } },
+            { title: '分ける', message: '3 枚に分けて同じ操作を試そう。', values: { mode: 'three', reset: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'scale-level',
+      title: 'データの種類と尺度水準',
+      path: '/simulations/scale-level/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'col', label: '計算するデータ', type: 'select', default: '', choices: [['', 'そのまま'], ['blood', '血液型'], ['rank', '順位'], ['temp', '気温'], ['height', '身長']] },
+        { key: 'a', label: 'A の気温（℃）', type: 'number', default: null },
+        { key: 'b', label: 'B の気温（℃）', type: 'number', default: null },
+        { key: 'clear', label: 'このステップで分類をやり直す', type: 'bool', default: false },
+        { key: 'answer', label: '判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '数字でも計算できないものがある',
+          steps: [
+            { title: '分類', message: 'カードを 4 つの箱に分けてみよう。', values: { clear: true, answer: 'show' } },
+            { title: '血液型の平均', message: '血液型を A＝1 … と入力して平均を出した。この数字に意味はある？', values: { col: 'blood', answer: 'hide' } },
+            { title: '気温', message: '20℃ は 10℃ の 2 倍暑い？ 華氏で考えると？', values: { col: 'temp', a: 20, b: 10, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'data-cleaning',
+      title: 'データクリーニング（欠損値・外れ値・表記ゆれ）',
+      path: '/simulations/data-cleaning/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'reset', label: 'このステップでもとのデータにもどす', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: 'データを信じる前に',
+          steps: [
+            { title: '平均', message: '身長の平均は 200 を超えている？ どの行があやしい？', values: { reset: true } },
+            { title: '直す', message: 'ボタンや手で直して、平均がどう変わるか見よう。「0」や「17.1」はどうする？', values: {} },
+            { title: '欠損の扱い', message: '空の行を消すのと、平均でうめるのとで、結果はどうちがう？', values: { reset: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();
