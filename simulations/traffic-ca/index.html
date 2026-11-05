@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>渋滞のシミュレーション（セルオートマトン） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>渋滞のシミュレーション（セルオートマトン）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="道路と時空図"></canvas></div>
+      <div class="row">
+        <button class="btn primary" id="playBtn">▶ 動かす</button>
+        <button class="btn" id="stepBtn">1 歩</button>
+        <button class="btn" id="resetBtn">はじめから</button>
+        <button class="btn" id="sweepBtn">台数を変えて流量をはかる</button>
+        <span class="note">上の道路の車を押すと、その車が急ブレーキをかけます。</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">平均の速さ</span><span class="v" id="avg"></span></div>
+        <div class="stat"><span class="k">流量（1 歩に通る台数）</span><span class="v" id="flow"></span></div>
+        <div class="stat"><span class="k">止まっている車</span><span class="v" id="stop"></span></div>
+        <div class="stat"><span class="k">密度</span><span class="v" id="dens"></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">車の台数</span><input type="range" id="nR" min="1" max="100" step="1" data-int data-snap="10,20,30,50" aria-label="車の台数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">最高速度</span><input type="range" id="vR" min="1" max="10" step="1" data-int data-snap="5" aria-label="最高速度"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">ぼんやりブレーキ</span><input type="range" id="pR" min="0" max="60" step="1" data-snap="0,10,30" aria-label="ぼんやりブレーキの確率"><span class="val" id="pV"></span></div>
+        <div class="label">各車のルール（全部の車が同時に）</div>
+        <div class="code" id="prog"></div>
+        <ul class="note">
+          <li>道路をマスに分け、1 歩ごとにルールで動かす。これをセルオートマトンという。</li>
+          <li>下の図は時間とともに下へ進む。赤い帯は止まっている車で、渋滞は車とは<b>逆向き</b>に進む。</li>
+          <li>台数がある数をこえると、流量はかえって減る。実際の高速道路にも「臨界密度」がある。</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="label">台数と流量のグラフ</div><div class="stage" style="aspect-ratio:4/3"><canvas id="fd" aria-label="密度と流量のグラフ"></canvas></div></div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

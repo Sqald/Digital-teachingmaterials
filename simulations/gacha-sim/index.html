@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>くじ（ガチャ）を何回引けば当たる？ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>くじ（ガチャ）を何回引けば当たる？</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">自分で引いてみる</div>
+      <div class="row">
+        <button class="btn primary" id="p1">1 回引く</button>
+        <button class="btn" id="p10">10 回</button>
+        <button class="btn" id="p100">100 回</button>
+        <button class="btn" id="resetBtn">やり直す</button>
+        <span class="pill" id="me"></span>
+      </div>
+      <div id="strip" style="display:flex;flex-wrap:wrap;gap:2px;min-height:32px"></div>
+      <div class="label">たくさんの人で試す：当たるまでに何回引いたか</div>
+      <div class="row">
+        <div class="slider" style="flex:1;min-width:15em;grid-template-columns:5em 1fr 5em"><span class="name" style="font-style:normal;font-size:.88rem;font-family:inherit">人数</span><input type="range" id="peopleR" min="10" max="100000" step="10" data-snap="100,1000,10000" aria-label="人数"><span class="val" id="peopleV"></span></div>
+        <button class="btn" id="simBtn">シミュレーション</button>
+        <button class="btn" id="seedBtn">種を変える</button>
+      </div>
+      <div class="stage"><canvas id="cv" aria-label="当たるまでの回数の分布"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">当たる確率</span><input type="range" id="pR" min="0.1" max="50" step="0.1" data-snap="0.5,1,3,5,10" aria-label="当たる確率"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">引く回数</span><input type="range" id="nR" min="1" max="1000" step="1" data-int data-snap="10,100,300,500" aria-label="引く回数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">1 回の値段</span><input type="range" id="yR" min="0" max="500" step="10" data-snap="100,300" aria-label="1 回の値段"><span class="val" id="yV"></span></div>
+        <div class="slider"><span class="name">天井（0＝なし）</span><input type="range" id="cR" min="0" max="500" step="10" data-int data-snap="0,100,200,300" aria-label="天井"><span class="val" id="cV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="stats">
+          <div class="stat"><span class="k">シミュレーションで 1 度も当たらない割合</span><span class="v" id="simNo"></span></div>
+          <div class="stat"><span class="k">計算の値</span><span class="v" id="thNo"></span></div>
+          <div class="stat"><span class="k">当たるまでの平均</span><span class="v" id="avg"></span></div>
+          <div class="stat"><span class="k">半分の人が当たる回数</span><span class="v" id="med"></span></div>
+        </div>
+        <ul class="note">
+          <li>1 回も当たらない確率 ＝（はずれの確率）を n 回かけたもの。1% を 100 回引いても約 37% の人は当たらない。</li>
+          <li>何回はずれても次に当たる確率は同じ（前の結果を覚えていない）。「そろそろ当たる」は思いちがい。</li>
+          <li>確率の表示を見て、いくらまで使うか決めておこう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -594,6 +594,9 @@ simulations/
   algorithm-cost/           計算量の比較（データが多くなると）（情報Ⅰ）
   euler-sim/                プログラムで動きをシミュレーション（刻み幅と誤差）（情報Ⅰ）
   epidemic-sir/             感染症の広がり（SIR モデル）（情報Ⅰ）
+  inventory-sim/            在庫管理のシミュレーション（情報Ⅰ）
+  gacha-sim/                くじ（ガチャ）を何回引けば当たる？（情報Ⅰ）
+  traffic-ca/               渋滞のシミュレーション（セルオートマトン）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

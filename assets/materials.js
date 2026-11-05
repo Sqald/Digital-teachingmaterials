@@ -15045,5 +15045,84 @@
         },
       ],
     },
+    {
+      id: 'inventory-sim',
+      title: '在庫管理のシミュレーション',
+      path: '/simulations/inventory-sim/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'mode', label: '進め方', type: 'select', default: '', choices: [['', 'そのまま'], ['hand', '自分で店長'], ['auto', 'ルールにまかせる'], ['search', 'いちばんよいルールをさがす']] },
+        { key: 'mu', label: '売れる数の平均', type: 'number', default: null },
+        { key: 'sd', label: 'ゆれ', type: 'number', default: null },
+        { key: 'lead', label: '届くまでの日数', type: 'number', default: null },
+        { key: 'life', label: '日もち（日）', type: 'number', default: null },
+        { key: 's', label: '発注点', type: 'number', default: null },
+        { key: 'q', label: '発注量', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種', type: 'number', default: null },
+        { key: 'answer', label: '利益（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '店長をやってみる',
+          steps: [
+            { title: '自分で', message: '30 日間、毎日の注文を決めよう。利益はいくら？ クラスで競おう。', values: { mode: 'hand', mu: 25, sd: 8, lead: 2, life: 5, seed: 4 } },
+            { title: 'ルール', message: '「在庫が 60 より少なくなったら 60 個注文」のルールにまかせると？', values: { mode: 'auto', s: 60, q: 60, answer: 'hide' } },
+            { title: 'さがす', message: '全部の組み合わせを試してみよう。どこが緑？ なぜそこ？', values: { mode: 'search' } },
+            { title: '条件を変える', message: '売れる数のゆれが大きいと、よいルールはどう変わる？', values: { mode: 'search', sd: 15 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'gacha-sim',
+      title: 'くじ（ガチャ）を何回引けば当たる？',
+      path: '/simulations/gacha-sim/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'p', label: '当たる確率（%）', type: 'number', default: null },
+        { key: 'n', label: '引く回数', type: 'number', default: null },
+        { key: 'y', label: '1 回の値段（円）', type: 'number', default: null },
+        { key: 'c', label: '天井（0 はなし）', type: 'number', default: null },
+        { key: 'people', label: 'シミュレーションの人数', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種', type: 'number', default: null },
+        { key: 'answer', label: 'グラフと割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '1% を 100 回',
+          steps: [
+            { title: '予想', message: '確率 1% のくじ。100 回引くと、当たらない人は何 %？', values: { p: 1, n: 100, c: 0, people: 10000, answer: 'hide' } },
+            { title: '自分で引く', message: '「100 回」を押して自分で確かめよう。隣の人とくらべよう。', values: { answer: 'hide' } },
+            { title: '1 万人で', message: 'シミュレーションと計算は合う？ 人数を 100 人にすると？', values: { people: 10000, answer: 'show' } },
+            { title: '天井', message: '「200 回で必ず当たる」天井があると、分布はどう変わる？', values: { c: 200, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'traffic-ca',
+      title: '渋滞のシミュレーション（セルオートマトン）',
+      path: '/simulations/traffic-ca/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'n', label: '車の台数', type: 'number', default: null },
+        { key: 'v', label: '最高速度', type: 'number', default: null },
+        { key: 'p', label: 'ぼんやりブレーキの確率（%）', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種', type: 'number', default: null },
+        { key: 'warm', label: '少し進めた状態で始める', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフと平均の速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '自然渋滞',
+          steps: [
+            { title: 'ブレーキなし', message: 'ぼんやりブレーキ 0% で、25 台は流れる？', values: { n: 25, v: 5, p: 0, warm: true, answer: 'show' } },
+            { title: '1 台のブレーキ', message: '車を押して急ブレーキ。何がおきる？ 渋滞はどちらに進む？', values: { n: 25, v: 5, p: 0, warm: true } },
+            { title: 'ぼんやり', message: '少しだけ 10% のブレーキを入れると？', values: { n: 25, p: 10, warm: true } },
+            { title: '流量', message: '台数を増やすと流量はどうなる？ どこで最大？', values: { n: 30, p: 20, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

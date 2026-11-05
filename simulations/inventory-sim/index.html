@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在庫管理のシミュレーション | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>在庫管理のシミュレーション</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <span class="seg" id="modeSeg"><button data-v="hand" class="active">自分で店長</button><button data-v="auto">ルールにまかせる</button><button data-v="search">いちばんよいルールをさがす</button></span>
+        <button class="btn" id="newBtn">はじめから</button>
+        <button class="btn" id="seedBtn">別の 30 日</button>
+      </div>
+      <div class="stage"><canvas id="cv" aria-label="在庫の変化のグラフ"></canvas></div>
+      <div class="row" id="handRow">
+        <span class="pill" id="dayPill"></span>
+        <label>今日の注文 <input type="number" id="orderIn" min="0" max="200" value="30" style="width:5em;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px"> 個</label>
+        <button class="btn primary" id="nextBtn">注文して次の日へ</button>
+        <span class="note" id="todayNote"></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">利益</span><span class="v" id="profit"></span></div>
+        <div class="stat"><span class="k">売り切れの日</span><span class="v" id="out"></span></div>
+        <div class="stat"><span class="k">売りのがした数</span><span class="v" id="lost"></span></div>
+        <div class="stat"><span class="k">捨てた数</span><span class="v" id="waste"></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">お店の条件</div>
+        <div class="slider"><span class="name">1 日の売れる数（平均）</span><input type="range" id="muR" min="5" max="50" step="1" data-snap="20,30" aria-label="売れる数の平均"><span class="val" id="muV"></span></div>
+        <div class="slider"><span class="name">ゆれ</span><input type="range" id="sdR" min="0" max="20" step="1" data-snap="0,5,10" aria-label="売れる数のゆれ"><span class="val" id="sdV"></span></div>
+        <div class="slider"><span class="name">届くまでの日数</span><input type="range" id="leadR" min="1" max="5" step="1" data-int aria-label="届くまでの日数"><span class="val" id="leadV"></span></div>
+        <div class="slider"><span class="name">日もち（日）</span><input type="range" id="lifeR" min="2" max="14" step="1" data-int data-snap="3,7" aria-label="日もち"><span class="val" id="lifeV"></span></div>
+      </div>
+      <div class="panel" id="rulePanel">
+        <div class="label">発注ルール：在庫が「発注点」より少なくなったら「発注量」を注文する</div>
+        <div class="slider"><span class="name">発注点</span><input type="range" id="sR" min="0" max="150" step="1" data-snap="30,60,90" aria-label="発注点"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">発注量</span><input type="range" id="qR" min="5" max="150" step="1" data-snap="30,60,90" aria-label="発注量"><span class="val" id="qV"></span></div>
+        <div class="code" id="prog"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
