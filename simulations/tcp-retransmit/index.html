@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>データが欠けても届くわけ（TCP） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>データが欠けても届くわけ（TCP）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="送る側と受ける側の間を飛ぶパケット。押すと消える"></canvas></div>
+      <div class="row"><button class="btn primary" id="playBtn">▶ 送信開始</button><button class="btn" id="resetBtn">はじめから</button><span class="seg" id="protoSeg"><button data-v="tcp" class="active">TCP</button><button data-v="udp">UDP</button></span><input class="text" id="msg" style="flex:1;min-width:10em" aria-label="送る文"></div>
+      <div class="row" style="align-items:stretch"><div class="readout" style="flex:1"><div class="label">受けとった文</div><div class="mono" id="recv" style="font-size:1.15rem;min-height:1.6em;word-break:break-all"></div></div></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">失われる確率</span><input type="range" id="lossR" min="0" max="60" step="1" data-snap="0,5,10,30" aria-label="パケットが失われる確率"><span class="val" id="lossV"></span></div>
+        <div class="slider"><span class="name">同時に送る数</span><input type="range" id="winR" min="1" max="8" step="1" data-int aria-label="ウィンドウの大きさ"><span class="val" id="winV"></span></div>
+        <div class="slider"><span class="name">待つ時間</span><input type="range" id="toR" min="1" max="8" step="0.5" data-snap="2,3,5" aria-label="再送まで待つ時間"><span class="val" id="toV"></span></div>
+        <div class="stats"><div class="stat"><span class="k">送った数</span><span class="v" id="sent"></span></div><div class="stat"><span class="k">送り直し</span><span class="v bad" id="retr"></span></div><div class="stat"><span class="k">かかった時間</span><span class="v" id="time"></span></div><div class="stat"><span class="k">届いた割合</span><span class="v" id="rate"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>インターネットではパケットが途中で失われることがある。IP は届くことを保証しない。</li>
+          <li>TCP は番号をつけて送り、受けとったら「確認（ACK）」を返す。確認がなければ送り直す。順番も番号でもどす。</li>
+          <li>UDP は送りっぱなし。欠けても気にしないかわりに速い。ビデオ通話やオンラインゲームなどに使う。</li>
+          <li>同時に送る数をふやすと速いが、確認を待つものもふえる（ウィンドウ制御）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

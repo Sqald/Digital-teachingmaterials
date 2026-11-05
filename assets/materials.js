@@ -16267,5 +16267,72 @@
         },
       ],
     },
+    {
+      id: 'lan-builder',
+      title: 'LAN を組み立てて通信する',
+      path: '/simulations/lan-builder/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'sc', label: '問題', type: 'select', default: '', choices: [['', 'そのまま'], ['a', '① ケーブルをつなぐ'], ['b', '② IP アドレスを直す'], ['c', '③ 同じアドレス'], ['d', '④ 別のネットワークへ'], ['e', '⑤ 自分で全部作る']] },
+      ],
+      samples: [
+        {
+          title: 'つながるまで',
+          steps: [
+            { title: 'つなぐ', message: 'ケーブルをつないで ping を送ろう。', values: { sc: 'a' } },
+            { title: '原因をさがす', message: 'ケーブルはつながっているのに届かない。なぜ？', values: { sc: 'b' } },
+            { title: 'ゲートウェイ', message: '別のネットワークのサーバへ。PC1 に足りない設定は何？', values: { sc: 'd' } },
+            { title: '作る', message: '全部自分で設定してみよう。', values: { sc: 'e' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tcp-retransmit',
+      title: 'データが欠けても届くわけ（TCP）',
+      path: '/simulations/tcp-retransmit/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'proto', label: 'プロトコル', type: 'select', default: '', choices: [['', 'そのまま'], ['tcp', 'TCP'], ['udp', 'UDP']] },
+        { key: 'loss', label: '失われる確率（%）', type: 'number', default: null },
+        { key: 'win', label: '同時に送る数', type: 'number', default: null },
+        { key: 'to', label: '待つ時間（秒）', type: 'number', default: null },
+        { key: 'text', label: '送る文', type: 'text', default: '' },
+      ],
+      samples: [
+        {
+          title: '確認と再送',
+          steps: [
+            { title: '消す', message: '飛んでいるパケットを押して消そう。TCP はどうする？', values: { proto: 'tcp', loss: 0, win: 1, to: 3 } },
+            { title: '自動で失う', message: '30% 失われる回線でも、全部届く？ 送り直しは何個？', values: { proto: 'tcp', loss: 30, win: 3 } },
+            { title: 'UDP', message: 'UDP だと受けとった文はどうなる？ 何に使う？', values: { proto: 'udp', loss: 30 } },
+            { title: 'ウィンドウ', message: '同時に送る数を 1 → 8 にすると、かかる時間は？', values: { proto: 'tcp', loss: 5, win: 8 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'web-api-json',
+      title: 'Web API と JSON',
+      path: '/simulations/web-api-json/',
+      tag: '情報Ⅰ プログラミング・ネットワーク',
+      options: [
+        { key: 'ep', label: 'API', type: 'select', default: '', choices: [['', 'そのまま'], ['weather', '天気'], ['books', '図書室の本'], ['grades', '成績（鍵が必要）']] },
+        { key: 'url', label: 'はじめの URL', type: 'text', default: '' },
+        { key: 'task', label: 'お題の番号（1〜4）', type: 'number', default: null },
+        { key: 'send', label: 'ステップに入ったらすぐ送る', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: 'データをたのむ',
+          steps: [
+            { title: 'たのむ', message: 'city を変えて送ろう。URL のどこが変わる？', values: { ep: 'weather', send: true } },
+            { title: '読む', message: '{ } と [ ] のちがいは？ 1 日目の最高気温を取り出そう。', values: { ep: 'weather', send: true, task: 2 } },
+            { title: 'エラー', message: 'city をなくすと？ ありえない町名だと？ 数字の意味は？', values: { ep: 'weather', url: '/api/weather?city=nai', send: true } },
+            { title: '鍵', message: '鍵なしでは？ key に demo123 を入れると？', values: { ep: 'grades', send: true } },
+          ],
+        },
+      ],
+    },
   ];
 })();
