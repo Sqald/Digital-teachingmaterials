@@ -14835,5 +14835,70 @@
         },
       ],
     },
+    {
+      id: 'full-adder',
+      title: '足し算をする回路（全加算器）',
+      path: '/simulations/full-adder/',
+      tag: '情報Ⅰ コンピュータのしくみ',
+      options: [
+        { key: 'a', label: 'A（0〜15）', type: 'number', default: null },
+        { key: 'b', label: 'B（0〜15）', type: 'number', default: null },
+        { key: 'answer', label: '答え（和）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'くり上がりをたどる',
+          steps: [
+            { title: '予想', message: '5 ＋ 3 は 2 進数で？　どの桁でくり上がる？', values: { a: 5, b: 3, answer: 'hide' } },
+            { title: '回路で確かめる', message: '「くり上がりを順に見る」を押そう。中の回路でもたどってみよう。', values: { a: 5, b: 3, answer: 'show' } },
+            { title: 'あふれ', message: '15 ＋ 1 はどうなる？　なぜ 0 になる？', values: { a: 15, b: 1, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'dncl-runner',
+      title: '共通テスト用プログラム表記を動かす',
+      path: '/simulations/dncl-runner/',
+      tag: '情報Ⅰ プログラミング',
+      options: [
+        { key: 'ex', label: '例のプログラム', type: 'select', default: '', choices: [['', 'そのまま'], ['sum', '合計'], ['max', '最大値'], ['bubble', 'バブルソート'], ['bsearch', '二分探索'], ['func', '関数'], ['wait', '行列の待ち時間']] },
+        { key: 'code', label: 'プログラム（書くと例より優先）', type: 'text', default: '' },
+        { key: 'edit', label: '書く画面で始める', type: 'bool', default: false },
+        { key: 'task', label: '課題の番号（1〜5）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '1 行ずつ追いかける',
+          steps: [
+            { title: '予想する', message: '最後に表示される値を予想して入れてから、1 行ずつ進めよう。', values: { ex: 'sum' } },
+            { title: '配列', message: '最大値をさがす間、saidai はいつ変わる？', values: { ex: 'max' } },
+            { title: '待ち時間', message: '2 分ごとに来て 3 分かかると、待ち時間はどう増える？ 自分で数を変えてみよう。', values: { ex: 'wait', edit: false } },
+            { title: '書く', message: '課題：1 から 100 までの和を表示するプログラムを書いて「判定する」を押そう。', values: { edit: true, task: 1 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'flowchart-run',
+      title: 'フローチャートを動かす（順次・分岐・反復）',
+      path: '/simulations/flowchart-run/',
+      tag: '情報Ⅰ プログラミング',
+      options: [
+        { key: 'ex', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['seq', '順次'], ['branch', '分岐'], ['loop', '反復'], ['nest', '反復＋分岐'], ['gcd', '最大公約数']] },
+        { key: 'code', label: 'プログラム（書くと例より優先）', type: 'text', default: '' },
+      ],
+      samples: [
+        {
+          title: '3 つの構造',
+          steps: [
+            { title: '順次', message: '上から順に実行される。c はいくつ？', values: { ex: 'seq' } },
+            { title: '分岐', message: 'ten を 85 や 40 に書きかえると、光はどの道を通る？', values: { ex: 'branch' } },
+            { title: '反復', message: '合計を求める図。ひし形を何回通る？', values: { ex: 'loop' } },
+            { title: '組み合わせ', message: 'くり返しの中に分岐があると、図はどうなる？', values: { ex: 'nest' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

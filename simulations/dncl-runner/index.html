@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共通テスト用プログラム表記を動かす | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .sim { grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>共通テスト用プログラム表記を動かす</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <select id="exSel" aria-label="例"></select>
+        <button class="btn primary" id="stepBtn">1 行進む</button>
+        <button class="btn" id="playBtn">▶ 自動</button>
+        <button class="btn" id="runBtn">最後まで</button>
+        <button class="btn" id="resetBtn">はじめから</button>
+        <button class="btn" id="editBtn">✎ プログラムを書く</button>
+      </div>
+      <textarea class="editor" id="ed" rows="13" spellcheck="false" aria-label="プログラム" hidden></textarea>
+      <div class="code" id="code" style="min-height:17em"></div>
+      <div class="slider" style="grid-template-columns:5em 1fr 4em"><span class="name" style="font-style:normal;font-size:.88rem;font-family:inherit">速さ</span><input type="range" id="spR" min="1" max="30" step="1" data-int data-snap="5,10" aria-label="1 秒に進む行数"><span class="val" id="spV"></span></div>
+      <div class="readout" id="msg"></div>
+      <div class="label">表示</div>
+      <div class="code" id="out" style="min-height:4em;max-height:9em;overflow:auto;padding:8px 12px"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">変数（いま変わったものを光らせる）</div>
+        <div class="dt-wrap" id="varBox"></div>
+        <div class="label">配列</div>
+        <div id="arrBox" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="stats"><div class="stat"><span class="k">実行した行</span><span class="v" id="steps"></span></div></div>
+      </div>
+      <div class="panel">
+        <div class="label">予想：表示される値は？</div>
+        <div class="row"><input class="text mono" id="guess" style="flex:1" placeholder="予想を入れて実行しよう" aria-label="予想"><span id="guessRes"></span></div>
+        <div class="label">課題</div>
+        <div class="readout" id="taskText"></div>
+        <div class="row"><button class="btn" id="taskBtn">次の課題</button><button class="btn" id="checkBtn">判定する</button><span id="taskRes"></span></div>
+      </div>
+      <details class="panel"><summary class="label" style="cursor:pointer">書き方のまとめ</summary><div class="code" style="white-space:pre-wrap;padding:8px 12px">x = 3
+    Data = [10, 20, 30]     # 添字は 0 から
+    Data[1] = 25
+    表示する("x は", x)
+    もし x &gt; 2 ならば:
+      表示する("大きい")
+    そうでなければ:
+      表示する("小さい")
+    i を 0 から 2 まで 1 ずつ増やしながら,繰り返す:
+      表示する(Data[i])
+    x &lt; 10 の間,繰り返す:
+      x = x + 1
+    関数 f(a) を定義する:
+      返す(a * 2)
+    要素数(Data)  整数(3.7)  乱数(1, 6)
+    ÷ は整数の商、% は余り、** はべき乗
+    かつ・または・でない が使えます</div></details>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/dncl.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

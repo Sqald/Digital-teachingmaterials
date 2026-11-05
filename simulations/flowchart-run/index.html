@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フローチャートを動かす（順次・分岐・反復） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 4 / 4.4; }
+    .stage { max-height: 760px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>フローチャートを動かす（順次・分岐・反復）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="フローチャート"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="row">
+          <select id="exSel" aria-label="例"><option value="seq">順次（順番に）</option><option value="branch">分岐（点数の判定）</option><option value="loop">反復（合計）</option><option value="nest">反復＋分岐（FizzBuzz）</option><option value="gcd">最大公約数</option></select>
+          <button class="btn primary" id="stepBtn">1 手進む</button>
+          <button class="btn" id="playBtn">▶ 自動</button>
+          <button class="btn" id="resetBtn">はじめから</button>
+        </div>
+        <div class="label">プログラム（書きかえると図も変わる）</div>
+        <textarea class="editor" id="ed" rows="9" spellcheck="false" aria-label="プログラム"></textarea>
+        <div class="readout" id="msg"></div>
+        <div class="dt-wrap" id="varBox"></div>
+        <div class="label">表示</div>
+        <div class="code" id="out" style="min-height:3em;max-height:7em;overflow:auto;padding:8px 12px"></div>
+      </div>
+      <div class="panel"><div class="label">予想：次はどの道を通る？</div>
+        <div class="guess"><button class="btn" id="yesBtn">はい（条件が成り立つ）</button><button class="btn" id="noBtn">いいえ</button><span class="result" id="guessRes"></span></div>
+        <div class="slider" style="grid-template-columns:5em 1fr 4em"><span class="name" style="font-style:normal;font-size:.88rem;font-family:inherit">速さ</span><input type="range" id="spR" min="1" max="10" step="1" data-int aria-label="1 秒に進む手数"><span class="val" id="spV"></span></div>
+        <ul class="note">
+          <li>四角は処理、ひし形は判断、平行四辺形は入出力。すべてのプログラムはこの 3 つの構造（順次・分岐・反復）の組み合わせでかける。</li>
+          <li>左の行き止まりの矢印は「くり返しの上にもどる」道。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/dncl.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
