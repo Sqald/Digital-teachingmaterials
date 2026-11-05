@@ -624,6 +624,9 @@ simulations/
   knn/                      k-近傍法で分類する（情報Ⅱ）
   decision-tree/            分類木（決定木）（情報Ⅱ）
   kmeans/                   k-平均法でクラスタリング（情報Ⅱ）
+  confusion-matrix/         分類の評価（混同行列・適合率・再現率）（情報Ⅱ）
+  neural-network/           ニューラルネットワークのしくみ（情報Ⅱ）
+  gradient-descent/         学習のしくみ（誤差を小さくする：勾配降下法）（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

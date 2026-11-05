@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>分類の評価（混同行列・適合率・再現率） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>分類の評価（混同行列・適合率・再現率）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="scSeg"><button data-v="spam" class="active">迷惑メール</button><button data-v="med">病気の検査（まれな病気）</button><button data-v="gate">空港の検査</button></span><button class="btn" id="lazyBtn">全部「いいえ」と答える AI</button></div>
+      <div class="stage"><canvas id="cv" aria-label="スコアの分布としきい値。押すとしきい値が動く"></canvas></div>
+      <div class="row" style="align-items:stretch">
+        <div style="flex:1;min-width:260px"><div class="dt-wrap"><table class="dt" id="mx" style="text-align:center"></table></div></div>
+        <div class="stats" style="flex:1;min-width:230px">
+          <div class="stat"><span class="k">正解率</span><span class="v" id="acc"></span></div>
+          <div class="stat"><span class="k">適合率</span><span class="v" id="pre"></span></div>
+          <div class="stat"><span class="k">再現率</span><span class="v" id="rec"></span></div>
+          <div class="stat"><span class="k">F 値</span><span class="v" id="f1"></span></div>
+        </div>
+      </div>
+      <div class="readout calc" id="calc"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">しきい値</span><input type="range" id="thR" min="0" max="100" step="1" data-snap="30,50,70" aria-label="しきい値"><span class="val" id="thV"></span></div>
+        <div class="slider"><span class="name">「はい」の割合</span><input type="range" id="prR" min="0.5" max="50" step="0.5" data-snap="1,5,10,50" aria-label="はいの割合"><span class="val" id="prV"></span></div>
+        <div class="slider"><span class="name">AI の性能</span><input type="range" id="sepR" min="0" max="60" step="1" data-snap="20,40" aria-label="AI の性能"><span class="val" id="sepV"></span></div>
+        <div class="readout" id="advice"></div>
+      </div>
+      <div class="panel">
+        <div class="label">あなたが判定する（架空のメール）</div>
+        <div class="readout" id="mail"></div>
+        <div class="row"><button class="btn" id="mailY">迷惑メール</button><button class="btn" id="mailN">ふつう</button><span class="pill" id="myScore"></span></div>
+        <ul class="note">
+          <li><b>適合率</b>：「はい」と言ったうち、本当にはいの割合（空ぶりの少なさ）。</li>
+          <li><b>再現率</b>：本当のはいのうち、見つけられた割合（見のがしの少なさ）。</li>
+          <li>しきい値で 2 つは入れかわる。どちらが大事かは場面で決める。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

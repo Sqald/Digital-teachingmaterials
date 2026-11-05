@@ -15737,5 +15737,77 @@
         },
       ],
     },
+    {
+      id: 'confusion-matrix',
+      title: '分類の評価（混同行列・適合率・再現率）',
+      path: '/simulations/confusion-matrix/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'sc', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['spam', '迷惑メール'], ['med', 'まれな病気'], ['gate', '空港の検査']] },
+        { key: 'th', label: 'しきい値', type: 'number', default: null },
+        { key: 'pr', label: '「はい」の割合（%）', type: 'number', default: null },
+        { key: 'sep', label: 'AI の性能（0〜60）', type: 'number', default: null },
+        { key: 'lazy', label: '全部「いいえ」と答える AI', type: 'bool', default: false },
+        { key: 'answer', label: '評価の数字（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '正解率だけでは足りない',
+          steps: [
+            { title: '手で判定', message: '右のメールを判定してみよう。自分の適合率と再現率は？', values: { sc: 'spam', answer: 'show' } },
+            { title: 'しきい値', message: 'しきい値を上げると、見のがしと空ぶりはどう変わる？', values: { sc: 'spam', th: 40, answer: 'hide' } },
+            { title: '正解率のわな', message: '病気の人が 1% のとき、全員「病気でない」と答える AI の正解率は？', values: { sc: 'med', lazy: true, answer: 'hide' } },
+            { title: '場面で決める', message: '空港の検査ではしきい値をどう決める？ 理由も言おう。', values: { sc: 'gate', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'neural-network',
+      title: 'ニューラルネットワークのしくみ',
+      path: '/simulations/neural-network/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'net', label: 'ネットワーク', type: 'select', default: '', choices: [['', 'そのまま'], ['one', 'ニューロン 1 個'], ['two', 'かくれ層あり']] },
+        { key: 'goal', label: '目標', type: 'select', default: '', choices: [['', 'そのまま'], ['AND', 'AND'], ['OR', 'OR'], ['NAND', 'NAND'], ['XOR', 'XOR']] },
+        { key: 'random', label: 'このステップで重みをランダムにする', type: 'bool', default: false },
+        { key: 'seed', label: '重みの種', type: 'number', default: null },
+        { key: 'lr', label: '学習率', type: 'number', default: null },
+        { key: 'answer', label: '出力（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '重みで判断する',
+          steps: [
+            { title: '手で AND', message: '重みとバイアスをどうすれば AND になる？ 手で動かして全部 ○ にしよう。', values: { net: 'one', goal: 'AND', answer: 'show' } },
+            { title: 'XOR', message: 'XOR は 1 個で作れる？ 「学習する」でも試そう。', values: { net: 'one', goal: 'XOR', random: true, answer: 'show' } },
+            { title: 'かくれ層', message: 'ニューロンをふやすとどうなる？ 地図の形を見よう。', values: { net: 'two', goal: 'XOR', random: true, seed: 3, lr: 1 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'gradient-descent',
+      title: '学習のしくみ（誤差を小さくする：勾配降下法）',
+      path: '/simulations/gradient-descent/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'lr', label: '学習率', type: 'number', default: null },
+        { key: 'seed', label: 'データの種', type: 'number', default: null },
+        { key: 'steps', label: 'はじめに進めておく歩数', type: 'number', default: null },
+        { key: 'answer', label: '谷底の位置と最小の誤差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '1 歩の大きさ',
+          steps: [
+            { title: '下る', message: '「1 歩下りる」を押そう。ボールはどちらへ進む？ 直線はどう変わる？', values: { lr: 0.1, seed: 2, answer: 'hide' } },
+            { title: '小さい学習率', message: '学習率 0.01 だと、谷底まで何歩かかる？', values: { lr: 0.01, answer: 'show' } },
+            { title: '大きい学習率', message: '0.8、1.1 と上げるとどうなる？ 予想しよう。', values: { lr: 0.8, answer: 'hide' } },
+            { title: 'スタート', message: '地図の別の場所から始めても、同じ谷底に着く？', values: { lr: 0.2, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
