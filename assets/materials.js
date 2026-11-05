@@ -16463,5 +16463,76 @@
         },
       ],
     },
+    {
+      id: 'digit-recognizer',
+      title: '手書き数字を認識する',
+      path: '/simulations/digit-recognizer/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'k', label: 'k', type: 'number', default: null },
+        { key: 'base', label: 'はじめの学習データ', type: 'select', default: 'on', choices: [['on', '使う'], ['off', '使わない（自分で全部教える）']] },
+        { key: 'clear', label: 'このステップで教えたデータと記録を消す', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: 'データが AI を作る',
+          steps: [
+            { title: 'ためす', message: '数字を 10 個かいて、当たったか記録しよう。正解率は？', values: { base: 'on', k: 5, clear: true } },
+            { title: '教える', message: 'まちがえた数字の正解を教えて、もう一度かこう。変わった？', values: { base: 'on' } },
+            { title: 'ゼロから', message: '印刷の数字を消して、0 と 1 だけ 3 回ずつ教えよう。2 をかくとどう答える？', values: { base: 'off', clear: true, k: 1 } },
+            { title: '弱点', message: 'ななめ、とても細い、変わった字にするとどうなる？ なぜ？', values: { base: 'on', k: 5 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ai-bias',
+      title: '学習データのかたよりと AI',
+      path: '/simulations/ai-bias/',
+      tag: '情報Ⅰ 情報社会・情報Ⅱ データサイエンス',
+      options: [
+        { key: 'share', label: 'B 校のデータの割合（%）', type: 'number', default: null },
+        { key: 'gap', label: '話し方の差', type: 'number', default: null },
+        { key: 'bias', label: '昔の採点のかたより（%）', type: 'number', default: null },
+        { key: 'n', label: 'データの数', type: 'number', default: null },
+        { key: 'seed', label: 'データの種', type: 'number', default: null },
+        { key: 'view', label: '見せるデータ', type: 'select', default: '', choices: [['', 'そのまま'], ['train', '学習データ'], ['test', '本番のデータ']] },
+        { key: 'answer', label: '正解率の表（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'データにないものは学べない',
+          steps: [
+            { title: '予想', message: '学習データの 95% が A 校。この AI で B 校の発表を採点すると？', values: { share: 5, gap: 2, bias: 0, n: 300, seed: 3, view: 'train', answer: 'hide' } },
+            { title: '本番', message: '全体の正解率は高い。でも B 校だけで見ると？', values: { view: 'test', answer: 'show' } },
+            { title: 'データを足す', message: 'B 校のデータを 50% にすると直る？', values: { share: 50, view: 'test' } },
+            { title: '過去のかたより', message: '昔の採点が B 校に厳しかった（40%）とすると、データをふやしても直る？', values: { share: 50, bias: 40, n: 1000, view: 'test' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pagerank',
+      title: '検索の順位のきまり方（リンクの分析）',
+      path: '/simulations/pagerank/',
+      tag: '情報Ⅰ ネットワーク・情報Ⅱ',
+      options: [
+        { key: 'ex', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['small', '小さな Web'], ['hub', '人気のページ'], ['farm', 'リンクをかせぐ'], ['cycle', '輪'], ['blank', '何もない']] },
+        { key: 'd', label: 'リンクをたどる割合（0〜1）', type: 'number', default: null },
+        { key: 'tool', label: 'はじめの道具', type: 'select', default: '', choices: [['', 'そのまま'], ['link', 'リンクを引く'], ['page', 'ページを足す'], ['move', '動かす'], ['del', '消す']] },
+        { key: 'answer', label: 'スコア（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'リンクで順位が決まる',
+          steps: [
+            { title: '予想', message: 'どのページの順位がいちばん高い？ リンクの数と同じ？', values: { ex: 'small', d: 0.85, answer: 'hide' } },
+            { title: '歩く人', message: 'ランダムに歩く人の割合は、スコアに近づく？', values: { ex: 'small', answer: 'show' } },
+            { title: 'リンクを足す', message: '「ブログ」の順位を上げよう。どのページからのリンクが効く？', values: { ex: 'small', tool: 'link' } },
+            { title: 'ずる', message: 'にせのページを作ってリンクさせると？ 検索エンジンはどう対策する？', values: { ex: 'farm' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

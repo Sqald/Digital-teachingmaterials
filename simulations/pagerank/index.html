@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>検索の順位のきまり方（リンクの分析） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>検索の順位のきまり方（リンクの分析）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="ページとリンクの図。押して操作する"></canvas></div>
+      <div class="row"><span class="seg" id="toolSeg"><button data-v="link" class="active">リンクを引く</button><button data-v="page">ページを足す</button><button data-v="move">動かす</button><button data-v="del">消す</button></span><select id="exSel" aria-label="例"><option value="small">小さな Web</option><option value="hub">人気のページ</option><option value="farm">リンクをかせぐページ</option><option value="cycle">輪</option><option value="blank">何もない</option></select></div>
+      <div class="row"><button class="btn primary" id="walkBtn">▶ ランダムに歩く人を動かす</button><button class="btn" id="stepBtn">計算を 1 回</button><button class="btn" id="calcBtn">答えまで計算</button><span class="pill" id="iter"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">リンクをたどる割合</span><input type="range" id="dR" min="0" max="1" step="0.01" data-snap="0,0.5,0.85,1" aria-label="ダンピング係数"><span class="val" id="dV"></span></div>
+        <div class="dt-wrap" style="max-height:240px"><table class="dt" id="rank"></table></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>たくさんのページからリンクされているページは重要そう。重要なページからのリンクはもっと価値がある。これが PageRank の考え方。</li>
+          <li>ランダムにリンクをたどる人が、どのページにいる確率か、と考えても同じ値になる。</li>
+          <li>リンクは人の判断を集めたデータ。最近の検索は、ほかにも多くの情報を使って順位を決めている。</li>
+          <li>順位を上げるためだけのリンクは、検索エンジンにさけられる。上にあるページが正しいとも限らない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
