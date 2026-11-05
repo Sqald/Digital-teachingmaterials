@@ -16075,5 +16075,69 @@
         },
       ],
     },
+    {
+      id: 'html-playground',
+      title: 'HTML と CSS を書いて表示する',
+      path: '/simulations/html-playground/',
+      tag: '情報Ⅰ ネットワークと情報デザイン',
+      options: [
+        { key: 'ex', label: 'ひな形', type: 'select', default: '', choices: [['', 'そのまま'], ['start', 'はじめのページ'], ['css', '色と配置'], ['table', '表とリンク'], ['broken', 'まちがいのあるページ']] },
+        { key: 'code', label: 'はじめの HTML（書くとひな形より優先）', type: 'text', default: '' },
+        { key: 'task', label: 'お題の番号（1〜6）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: 'ページを作る',
+          steps: [
+            { title: 'タグ', message: 'h1 の文字を変えよう。li を 1 つ足すと、どう表示される？', values: { ex: 'start', task: 1 } },
+            { title: 'CSS', message: 'h1 の色を変えてみよう。HTML と CSS はどこがちがう？', values: { ex: 'css', task: 5 } },
+            { title: '直す', message: 'このページのまちがいを、チェックを見ながら全部直そう。', values: { ex: 'broken' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'color-reduction',
+      title: '減色とディザリング',
+      path: '/simulations/color-reduction/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'pic', label: '画像', type: 'select', default: '', choices: [['', 'そのまま'], ['scene', '夕焼け'], ['grad', 'なめらかな変化'], ['face', '顔のような絵']] },
+        { key: 'k', label: '色の数', type: 'number', default: null },
+        { key: 'dit', label: 'ディザリング', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'なし'], ['fs', '誤差拡散'], ['bayer', '規則的']] },
+        { key: 'answer', label: 'データ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '少ない色で見せる',
+          steps: [
+            { title: '減らす', message: '何色まで減らすと、おかしいと感じる？', values: { pic: 'scene', k: 16, dit: 'none', answer: 'hide' } },
+            { title: '帯', message: 'なめらかな変化を 8 色にすると、どうなる？', values: { pic: 'grad', k: 8, dit: 'none', answer: 'show' } },
+            { title: 'ディザリング', message: '同じ 8 色で「誤差拡散」を押そう。画面から離れて見ると？', values: { pic: 'grad', k: 8, dit: 'fs' } },
+            { title: '写真', message: '自分の写真で試そう。データ量はどれだけ減る？', values: { k: 32, dit: 'fs' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'form-ux',
+      title: '入力フォームの使いやすさ',
+      path: '/simulations/form-ux/',
+      tag: '情報Ⅰ 情報デザイン',
+      options: [
+        { key: 'ver', label: '画面', type: 'select', default: '', choices: [['', 'そのまま'], ['bad', '画面 A（使いにくい）'], ['good', '画面 B（使いやすい）']] },
+      ],
+      samples: [
+        {
+          title: '使って気づく',
+          steps: [
+            { title: '画面 A', message: '「スタート」を押して、お題の内容を入力しよう。何秒かかった？', values: { ver: 'bad' } },
+            { title: '画面 B', message: '同じ内容を画面 B で。どこが楽だった？', values: { ver: 'good' } },
+            { title: 'くらべる', message: 'どこがちがった？ 右のチェックをつけ、グループで話し合おう。', values: {} },
+            { title: '直す', message: '学校の申しこみ用紙や、よく使うサイトで、直せる所はある？', values: {} },
+          ],
+        },
+      ],
+    },
   ];
 })();

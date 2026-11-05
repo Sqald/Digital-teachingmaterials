@@ -639,6 +639,9 @@ simulations/
   file-bytes/               ファイルの中身を見る（情報Ⅰ）
   image-logic/              画像の重ね合わせ（論理演算）（情報Ⅰ）
   audio-quality/            音質を聞きくらべる（情報Ⅰ）
+  html-playground/          HTML と CSS を書いて表示する（情報Ⅰ）
+  color-reduction/          減色とディザリング（情報Ⅰ）
+  form-ux/                  入力フォームの使いやすさ（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

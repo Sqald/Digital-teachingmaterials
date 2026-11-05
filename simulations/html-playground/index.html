@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML と CSS を書いて表示する | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .sim { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    iframe.view { width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    @media (max-width: 900px) { .sim { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>HTML と CSS を書いて表示する</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="exSel" aria-label="ひな形"><option value="start">はじめのページ</option><option value="css">色と配置（CSS）</option><option value="table">表とリンク</option><option value="broken">まちがいのあるページ</option></select><button class="btn" id="resetBtn">ひな形にもどす</button></div>
+      <div class="label">HTML と CSS を書く</div>
+      <textarea class="editor" id="src" rows="20" spellcheck="false" aria-label="HTML"></textarea>
+      <div class="label">自動のチェック</div>
+      <div id="lint" style="display:flex;flex-direction:column;gap:4px"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">表示（ブラウザが解釈した結果）</div>
+        <iframe class="view" id="view" sandbox="" title="表示"></iframe>
+      </div>
+      <div class="panel">
+        <div class="label">お題</div>
+        <div class="readout" id="task"></div>
+        <div class="row"><button class="btn" id="taskNext">次のお題</button><span id="taskRes"></span></div>
+        <div class="label">読みとった構造</div>
+        <div class="code" id="tree" style="padding:8px 12px;max-height:10em;overflow:auto"></div>
+        <ul class="note">
+          <li>HTML は文書の構造（見出し・段落・表など）を、CSS は見た目（色・大きさ・配置）を書く。分けておくと直しやすい。</li>
+          <li>画像には alt（代わりの文）をつける。目の見えない人の読み上げに使われる。</li>
+          <li>見出しは h1 → h2 の順に。見た目を大きくするためだけに使わない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

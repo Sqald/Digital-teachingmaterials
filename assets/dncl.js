@@ -189,6 +189,7 @@
       this.done = false;
       this.error = null;
       this.rand = opts.rand || Math.random;
+      this.builtins = opts.builtins || null; // 教材ごとに足す関数（タートルの「前へ」など）
       this.gen = this.main();
       this.written = null; // 直前の 1 手で変わった変数名
       this.advance();
@@ -320,6 +321,7 @@
     *call(e, L) {
       const args = [];
       for (const a of e.args) args.push(yield* this.ev(a, L));
+      if (this.builtins && this.builtins[e.name]) return this.builtins[e.name](...args);
       const f = this.funcs[e.name];
       if (f) {
         if (args.length !== f.params.length) throw new Err(`関数 ${e.name} の引数は ${f.params.length} 個です（${args.length} 個わたした）`, L);

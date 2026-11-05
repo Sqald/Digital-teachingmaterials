@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入力フォームの使いやすさ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>入力フォームの使いやすさ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="readout" id="brief"></div>
+      <div class="row"><span class="seg" id="verSeg"><button data-v="bad" class="active">画面 A</button><button data-v="good">画面 B</button></span><button class="btn primary" id="startBtn">スタート</button><span class="pill" id="timer">0.0 秒</span><span class="pill warn" id="errs">やり直し 0 回</span></div>
+      <div id="form" style="border:1px solid var(--line);border-radius:10px;padding:14px;min-height:300px"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">記録</div>
+        <div class="dt-wrap"><table class="dt" id="log"></table></div>
+        <div class="readout" id="sum"></div>
+      </div>
+      <div class="panel">
+        <div class="label">どこがちがった？ 気づいたものを押そう</div>
+        <div id="points" style="display:flex;flex-direction:column;gap:4px"></div>
+        <ul class="note"><li>入力する人のまちがいを、人のせいにせず設計で防ぐ（ユーザビリティ）。</li><li>「人間中心設計」では、実際に使ってもらって、はかって、直すことをくり返す。</li></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
