@@ -14771,5 +14771,69 @@
         },
       ],
     },
+    {
+      id: 'info-structure',
+      title: '情報の構造化（5 つの整理のしかた）',
+      path: '/simulations/info-structure/',
+      tag: '情報Ⅰ 情報デザイン',
+      options: [
+        { key: 'org', label: '並べ方', type: 'select', default: '', choices: [['', 'そのまま'], ['L', '場所'], ['A', '五十音'], ['T', '時間'], ['C', '分類'], ['H', '人気順']] },
+        { key: 'task', label: '次に出すお題', type: 'select', default: '', choices: [['', '順番どおり'], ['T', '13 時に始まるもの'], ['L', '中庭にあるもの'], ['A', '「えんげき」'], ['H', 'いちばん人気'], ['C', 'ステージのもの']] },
+        { key: 'clear', label: 'このステップで記録を消す', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: '目的で変わる並べ方',
+          steps: [
+            { title: '場所で並べる', message: '場所の並べ方で「13 時に始まるもの」をさがそう。', values: { org: 'L', task: 'T', clear: true } },
+            { title: '時間で並べる', message: '時間の並べ方で同じお題を。何秒ちがう？', values: { org: 'T', task: 'T' } },
+            { title: '考える', message: 'パンフレットを作るなら、何をする人のために、どの並べ方にする？', values: { org: 'C' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'layout-design',
+      title: 'レイアウトの 4 原則（近接・整列・反復・対比）',
+      path: '/simulations/layout-design/',
+      tag: '情報Ⅰ 情報デザイン',
+      options: [
+        { key: 'pic', label: 'ポスター', type: 'select', default: '', choices: [['', 'そのまま'], ['bad', 'くずれた例'], ['good', '整えた例']] },
+        { key: 'size', label: '題名の大きさ（px）', type: 'number', default: null },
+        { key: 'grid', label: '補助線を出す', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: 'ポスターを直す',
+          steps: [
+            { title: 'どこが読みにくい？', message: 'このポスターの読みにくさはどこ？　4 原則で説明しよう。', values: { pic: 'bad' } },
+            { title: '自分で直す', message: 'ドラッグして 80 点以上にしよう。まず左端をそろえると？', values: { pic: 'bad', grid: true } },
+            { title: 'くらべる', message: '整えた例とくらべよう。自分のほうがよい所はある？', values: { pic: 'good' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'fitts-law',
+      title: 'ボタンの大きさと押しやすさ（ユーザインタフェース）',
+      path: '/simulations/fitts-law/',
+      tag: '情報Ⅰ 情報デザイン',
+      options: [
+        { key: 'total', label: 'はかる回数', type: 'number', default: null },
+        { key: 'w', label: 'ボタンの直径（px）', type: 'number', default: null },
+        { key: 'd', label: '動くきょり（px）', type: 'number', default: null },
+        { key: 'answer', label: 'グラフと式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '自分の手で法則を見つける',
+          steps: [
+            { title: '予想', message: '丸の大きさと時間にはどんな関係がある？　予想してからはかろう。', values: { total: 20, answer: 'hide' } },
+            { title: 'グラフ', message: '点はどんな形に並んだ？　クラスで a, b をくらべよう。', values: { answer: 'show' } },
+            { title: 'デザイン', message: '直径 14 px のボタンを 44 px にすると、何ミリ秒速くなる？', values: { w: 14, d: 400, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

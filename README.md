@@ -582,6 +582,9 @@ simulations/
   dictionary-compression/   辞書式圧縮（くり返しを短く）（情報Ⅰ）
   qr-code/                  QR コードと誤り訂正（情報Ⅰ）
   graph-choice/             目的に合ったグラフと誤解をまねくグラフ（情報Ⅰ）
+  info-structure/           情報の構造化（5 つの整理のしかた）（情報Ⅰ）
+  layout-design/            レイアウトの 4 原則（近接・整列・反復・対比）（情報Ⅰ）
+  fitts-law/                ボタンの大きさと押しやすさ（ユーザインタフェース）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

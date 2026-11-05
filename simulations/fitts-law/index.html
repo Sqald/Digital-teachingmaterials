@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ボタンの大きさと押しやすさ（ユーザインタフェース） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ボタンの大きさと押しやすさ（ユーザインタフェース）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage" id="arena" style="background:#f8f9fa;border-radius:10px;overflow:hidden;touch-action:none">
+        <canvas id="cv" aria-label="ここに出る丸を押す"></canvas>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="startBtn">はかる（20 回）</button>
+        <button class="btn" id="clearBtn">記録を消す</button>
+        <span class="pill" id="prog">0 回</span>
+        <span class="note">丸を押すと次の丸が出ます。できるだけ速く、正確に。</span>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">自分のデータ</div>
+        <div class="stage" style="aspect-ratio:4/3"><canvas id="chart" aria-label="むずかしさと時間のグラフ"></canvas></div>
+        <div class="readout calc" id="fit"></div>
+      </div>
+      <div class="panel">
+        <div class="label">予測する（計算）</div>
+        <div class="slider"><span class="name">ボタンの直径</span><input type="range" id="wR" min="8" max="200" step="2" data-snap="20,44,100" aria-label="ボタンの直径"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">動くきょり</span><input type="range" id="dR" min="50" max="1000" step="10" data-snap="200,500" aria-label="動くきょり"><span class="val" id="dV"></span></div>
+        <div class="readout calc" id="pred"></div>
+        <ul class="note">
+          <li>むずかしさ ID ＝ log₂(きょり ÷ 大きさ ＋ 1)。時間 ＝ a ＋ b × ID（フィッツの法則）。</li>
+          <li>よく押すボタンは大きく、近くに置く。スマホのボタンは指に合わせて 44 px 以上がすすめられる。</li>
+          <li>画面の端は行きすぎないので押しやすい（メニューが端にあるわけ）。</li>
+          <li>押せそうに見える工夫（影や色）をシグニファイアという。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

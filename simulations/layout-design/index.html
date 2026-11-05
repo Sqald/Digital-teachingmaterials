@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>レイアウトの 4 原則（近接・整列・反復・対比） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 3 / 2.3; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>レイアウトの 4 原則（近接・整列・反復・対比）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="ポスター。文字をドラッグして動かす"></canvas></div>
+      <div class="row">
+        <button class="btn" id="badBtn">くずれた例</button>
+        <button class="btn" id="goodBtn">整えた例</button>
+        <button class="btn" id="gridBtn" aria-pressed="false">補助線</button>
+        <label class="check"><input type="checkbox" id="snapChk"> ほかの要素にそろえる</label>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">4 原則のチェック</div>
+        <div id="checks" style="display:flex;flex-direction:column;gap:6px"></div>
+        <div class="stat"><span class="k">できばえ</span><span class="v" id="total"></span></div>
+      </div>
+      <div class="panel">
+        <div class="slider"><span class="name">題名の大きさ</span><input type="range" id="tsR" min="16" max="64" step="1" data-int data-snap="24,40,56" aria-label="題名の大きさ"><span class="val" id="tsV"></span></div>
+        <div class="label">見出しの色</div>
+        <span class="seg" id="repSeg"><button data-v="same" class="active">そろえる</button><button data-v="mix">ばらばら</button></span>
+        <ul class="note">
+          <li><b>近接</b>：関係あるものを近くに。見出しと本文を離さない。</li>
+          <li><b>整列</b>：見えない線にそろえる。左端がそろうだけで整って見える。</li>
+          <li><b>反復</b>：同じ役割の部分は同じ見た目に。</li>
+          <li><b>対比</b>：大事なものは大きく。差をつけるときははっきりと。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

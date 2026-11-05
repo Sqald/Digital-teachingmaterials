@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情報の構造化（5 つの整理のしかた） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>情報の構造化（5 つの整理のしかた）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel play">
+      <div class="row">
+        <span class="seg" id="orgSeg"><button data-v="L" class="active">場所</button><button data-v="A">五十音</button><button data-v="T">時間</button><button data-v="C">分類</button><button data-v="H">人気順</button></span>
+        <button class="btn primary" id="goBtn">お題スタート</button>
+        <span class="pill" id="timer">0.0 秒</span>
+      </div>
+      <div class="readout" id="task">「お題スタート」を押すと、さがす問題が出ます。</div>
+      <div id="board" style="display:grid;gap:8px"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">タイムの記録（秒）。どの並べ方がどのお題に合う？</div>
+        <div class="dt-wrap"><table class="dt" id="log"></table></div>
+        <button class="btn" id="clearBtn">記録を消す</button>
+        <div class="readout" id="insight"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>情報を整理する方法は大きく 5 つある：場所（Location）・五十音/アルファベット（Alphabet）・時間（Time）・分類（Category）・大小（Hierarchy）。頭文字で LATCH という。</li>
+          <li>同じ情報でも、何を知りたいかで合う並べ方が変わる。</li>
+          <li>路線図は場所、辞書は五十音、年表は時間、スーパーの棚は分類、ランキングは大小。身のまわりをさがしてみよう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
