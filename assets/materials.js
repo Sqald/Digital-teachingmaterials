@@ -14974,5 +14974,76 @@
         },
       ],
     },
+    {
+      id: 'algorithm-cost',
+      title: '計算量の比較（データが多くなると）',
+      path: '/simulations/algorithm-cost/',
+      tag: '情報Ⅰ アルゴリズム',
+      options: [
+        { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['linear', '合計'], ['sort', '速い整列'], ['bubble', 'バブルソート'], ['subset', '全部の組み合わせ']] },
+        { key: 'n', label: 'データの数', type: 'number', default: null },
+        { key: 'sp', label: '1 秒の命令数（10 の何乗）', type: 'number', default: null },
+        { key: 'clear', label: 'このステップで記録を消す', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフと時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '2 倍にすると何倍？',
+          steps: [
+            { title: 'はかる', message: 'バブルソートで n＝5000 をはかろう。n＝10000 だと何倍かかる？', values: { alg: 'bubble', n: 5000, clear: true, answer: 'hide' } },
+            { title: 'くらべる', message: '同じ n を速い整列ではかると？', values: { alg: 'sort', n: 10000, answer: 'show' } },
+            { title: 'n を大きく', message: 'n＝100 万で、バブルソートと速い整列の時間は？', values: { alg: 'bubble', n: 1000000, sp: 9, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'euler-sim',
+      title: 'プログラムで動きをシミュレーション（刻み幅と誤差）',
+      path: '/simulations/euler-sim/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'v', label: '速さ（m/s）', type: 'number', default: null },
+        { key: 'a', label: '角度（°）', type: 'number', default: null },
+        { key: 'dt', label: '刻み幅（秒）', type: 'number', default: null },
+        { key: 'k', label: '空気抵抗', type: 'number', default: null },
+        { key: 'target', label: '的のきょり（m）', type: 'number', default: null },
+        { key: 'answer', label: '理論の軌道・きょり・ずれ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '刻み幅でどう変わる？',
+          steps: [
+            { title: '大きな刻み', message: 'Δt＝0.5 秒で計算。理論より遠くに落ちる？ 近くに落ちる？', values: { v: 20, a: 45, dt: 0.5, k: 0, answer: 'hide' } },
+            { title: '小さくする', message: 'Δt を 1/10 にすると、ずれは何分の 1 になる？ 計算の回数は？', values: { dt: 0.05, answer: 'show' } },
+            { title: '式で解けないもの', message: '空気抵抗を入れると式では解きにくい。プログラムならどう？ 的に当てよう。', values: { dt: 0.05, k: 0.1, target: 30, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'epidemic-sir',
+      title: '感染症の広がり（SIR モデル）',
+      path: '/simulations/epidemic-sir/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'b', label: 'うつりやすさ（%）', type: 'number', default: null },
+        { key: 'd', label: '治るまでの日数', type: 'number', default: null },
+        { key: 'v', label: 'ワクチンの割合（%）', type: 'number', default: null },
+        { key: 'm', label: '動く人の割合（%）', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種', type: 'number', default: null },
+        { key: 'answer', label: 'グラフとピーク（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '山を低くする',
+          steps: [
+            { title: '何も対策しない', message: 'どんな形のグラフになる？ 山はいつ、どのくらい？', values: { b: 35, d: 8, v: 0, m: 100, seed: 2, answer: 'hide' } },
+            { title: '動きを減らす', message: '動く人を 30% にすると山はどう変わる？', values: { m: 30, v: 0, answer: 'show' } },
+            { title: 'ワクチン', message: 'ワクチンを何 % の人が打つと、広がらなくなる？ R₀ の計算と比べよう。', values: { m: 100, v: 60, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

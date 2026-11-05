@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プログラムで動きをシミュレーション（刻み幅と誤差） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>プログラムで動きをシミュレーション（刻み幅と誤差）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="投げた物の軌道"></canvas></div>
+      <div class="row">
+        <button class="btn primary" id="throwBtn">▶ 投げる</button>
+        <button class="btn" id="stepBtn">1 刻み進む</button>
+        <button class="btn" id="resetBtn">もどす</button>
+        <button class="btn" id="targetBtn">的を動かす</button>
+        <span class="pill" id="hit"></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">計算で届いたきょり</span><span class="v" id="xSim"></span></div>
+        <div class="stat"><span class="k">理論のきょり</span><span class="v" id="xTh"></span></div>
+        <div class="stat"><span class="k">ずれ</span><span class="v" id="xErr"></span></div>
+        <div class="stat"><span class="k">計算の回数</span><span class="v" id="count"></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">速さ v₀</span><input type="range" id="vR" min="5" max="40" step="1" data-snap="10,20,30" aria-label="速さ"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">角度</span><input type="range" id="aR" min="5" max="85" step="1" data-snap="30,45,60" aria-label="角度"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">刻み幅 Δt</span><input type="range" id="dtR" min="0.01" max="1" step="0.01" data-snap="0.01,0.1,0.5,1" aria-label="刻み幅"><span class="val" id="dtV"></span></div>
+        <div class="slider"><span class="name">空気抵抗</span><input type="range" id="kR" min="0" max="0.5" step="0.01" data-snap="0,0.1" aria-label="空気抵抗"><span class="val" id="kV"></span></div>
+        <label class="check"><input type="checkbox" id="thChk" checked> 理論の軌道（点線）を見せる</label>
+      </div>
+      <div class="panel">
+        <div class="label">プログラム（共通テストの表記）</div>
+        <div class="code" id="prog"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

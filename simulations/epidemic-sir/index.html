@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>感染症の広がり（SIR モデル） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 2 / 1; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>感染症の広がり（SIR モデル）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="人の動きと感染者数のグラフ"></canvas></div>
+      <div class="row">
+        <button class="btn primary" id="playBtn">▶ 始める</button>
+        <button class="btn" id="resetBtn">はじめから</button>
+        <button class="btn" id="seedBtn">種を変える</button>
+        <span class="note">人を押すと感染させられます。</span>
+      </div>
+      <div class="legend"><span><i style="border-color:#1f7ad1"></i>まだかかっていない（S）</span><span><i style="border-color:#d0402b"></i>感染中（I）</span><span><i style="border-color:#23885b"></i>回復・免疫（R）</span><span><i style="border-color:#9aa5b1;border-top-style:dashed"></i>式の計算</span></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">うつりやすさ</span><input type="range" id="bR" min="0" max="100" step="1" data-snap="20,50" aria-label="うつりやすさ"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">治るまでの日数</span><input type="range" id="dR" min="2" max="20" step="1" data-int data-snap="5,10" aria-label="治るまでの日数"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">ワクチンの割合</span><input type="range" id="vR" min="0" max="100" step="1" data-snap="30,50,70" aria-label="ワクチンの割合"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">動く人の割合</span><input type="range" id="mR" min="0" max="100" step="1" data-snap="20,50,100" aria-label="動く人の割合"><span class="val" id="mV"></span></div>
+        <div class="stats">
+          <div class="stat"><span class="k">基本再生産数 R₀</span><span class="v" id="r0"></span></div>
+          <div class="stat"><span class="k">感染者のピーク</span><span class="v" id="peak"></span></div>
+          <div class="stat"><span class="k">かかった人の合計</span><span class="v" id="total"></span></div>
+          <div class="stat"><span class="k">集団免疫に必要な割合</span><span class="v" id="herd"></span></div>
+        </div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>S → I → R の 3 つに分けて、人数の変化を式にしたのが SIR モデル。</li>
+          <li>1 人が何人にうつすかが 1 より小さくなると、流行はおさまる。</li>
+          <li>ワクチンも外出の制限も、「うつす相手を減らす」ので山が低くなる。山が低いと病院があふれにくい。</li>
+          <li>モデルは単純化したもの。結果をうのみにせず、何を仮定したかを考える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

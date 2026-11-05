@@ -591,6 +591,9 @@ simulations/
   sensor-control/           センサと制御（しきい値とフィードバック）（情報Ⅰ）
   line-tracer/              ライントレースロボットのプログラム（情報Ⅰ）
   random-numbers/           乱数のつくり方とかたより（情報Ⅰ）
+  algorithm-cost/           計算量の比較（データが多くなると）（情報Ⅰ）
+  euler-sim/                プログラムで動きをシミュレーション（刻み幅と誤差）（情報Ⅰ）
+  epidemic-sir/             感染症の広がり（SIR モデル）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
