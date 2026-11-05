@@ -615,6 +615,9 @@ simulations/
   moving-average/           時系列データと移動平均（情報Ⅰ）
   sakura-forecast/          桜の開花日を予測する（オープンデータ）（情報Ⅰ）
   moores-law/               ムーアの法則と指数的な成長（情報Ⅱ）
+  ab-test/                  A/B テストでコンテンツを改善する（情報Ⅱ）
+  sql-playground/           SQL でデータを取り出す（情報Ⅱ）
+  tidy-data/                データの整形（ワイド形式とロング形式）（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

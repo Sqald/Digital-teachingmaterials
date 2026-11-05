@@ -15534,5 +15534,70 @@
         },
       ],
     },
+    {
+      id: 'ab-test',
+      title: 'A/B テストでコンテンツを改善する',
+      path: '/simulations/ab-test/',
+      tag: '情報Ⅱ コミュニケーションとコンテンツ',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['run', '実験する'], ['aa', '差がないのに 100 回'], ['calc', '実際の数を入れる']] },
+        { key: 'seed', label: '実験の種', type: 'number', default: null },
+        { key: 'base', label: 'A のもとの率（%）', type: 'number', default: null },
+        { key: 'eff', label: '見つけたい差（ポイント）', type: 'number', default: null },
+        { key: 'answer', label: 'p 値と判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '差は本物？',
+          steps: [
+            { title: '少ない人数', message: '100 人でくらべると B が多い。B に決めてよい？', values: { mode: 'run', seed: 5, answer: 'hide' } },
+            { title: '人数をふやす', message: '何人集めると、グラフの線が落ち着く？', values: { mode: 'run', answer: 'show' } },
+            { title: '差がないのに', message: '同じページどうしでも、「差がある」と出るのは 100 回中何回？', values: { mode: 'aa' } },
+            { title: '計画する', message: '10% を 11% に上げた差を見つけるには、何人必要？', values: { mode: 'calc', base: 10, eff: 1 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sql-playground',
+      title: 'SQL でデータを取り出す',
+      path: '/simulations/sql-playground/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'mode', label: '書き方', type: 'select', default: '', choices: [['', 'そのまま'], ['block', 'ブロック'], ['text', 'SQL を書く']] },
+        { key: 'sql', label: 'はじめの SQL', type: 'text', default: '' },
+        { key: 'task', label: 'お題の番号（1〜7）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '問い合わせを組み立てる',
+          steps: [
+            { title: 'SELECT', message: 'ブロックで列を選ぶと、SQL の文はどう変わる？', values: { mode: 'block', sql: 'SELECT * FROM 生徒', task: 1 } },
+            { title: 'WHERE', message: 'A 組の人だけにするには？', values: { task: 2 } },
+            { title: 'GROUP BY', message: '科目ごとの平均点を出そう。', values: { task: 4 } },
+            { title: '書いてみる', message: '情報の点数が 80 点以上の生徒の名前を、SQL で書こう。', values: { mode: 'text', task: 7 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tidy-data',
+      title: 'データの整形（ワイド形式とロング形式）',
+      path: '/simulations/tidy-data/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'start', label: 'はじめの状態', type: 'select', default: '', choices: [['', 'そのまま'], ['wide', 'ワイド（変換の前）'], ['long', 'ロング（変換のあと）']] },
+      ],
+      samples: [
+        {
+          title: '表の形を変える',
+          steps: [
+            { title: '読む', message: 'この表で「月」「クラス」「人数」はどこに書いてある？ 1 マス変換してみよう。', values: { start: 'wide' } },
+            { title: 'ロング形式', message: '全部変換すると何行になる？ なぜ？', values: { start: 'wide' } },
+            { title: '使う', message: '横軸と色分けを入れかえてグラフにしよう。8 月が増えるとどう直す？', values: { start: 'long' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

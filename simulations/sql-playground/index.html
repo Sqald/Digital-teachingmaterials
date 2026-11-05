@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL でデータを取り出す | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>SQL でデータを取り出す</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="block" class="active">ブロックで組み立てる</button><button data-v="text">SQL を書く</button></span></div>
+      <div id="blockBox" style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center">
+        <b class="mono">SELECT</b><div class="row" id="bCols"></div>
+        <b class="mono">FROM</b><div class="row"><select id="bFrom" aria-label="表"></select><span class="mono">JOIN</span><select id="bJoin" aria-label="結合"></select></div>
+        <b class="mono">WHERE</b><div class="row"><select id="bWcol" aria-label="条件の列"></select><select id="bWop" aria-label="比較"><option>=</option><option>&lt;&gt;</option><option>&gt;</option><option>&gt;=</option><option>&lt;</option><option>&lt;=</option><option>LIKE</option></select><input class="text" id="bWval" style="width:8em" aria-label="値"></div>
+        <b class="mono">GROUP BY</b><div class="row"><select id="bGroup" aria-label="グループ"></select><select id="bAgg" aria-label="集計"><option value="">集計なし</option><option>COUNT</option><option>SUM</option><option>AVG</option><option>MAX</option><option>MIN</option></select><select id="bAggCol" aria-label="集計の列"></select></div>
+        <b class="mono">ORDER BY</b><div class="row"><select id="bOrder" aria-label="並べる列"></select><select id="bDir" aria-label="向き"><option value="ASC">小さい順</option><option value="DESC">大きい順</option></select></div>
+      </div>
+      <textarea class="editor" id="sql" rows="5" spellcheck="false" aria-label="SQL"></textarea>
+      <div class="row"><button class="btn primary" id="runBtn">実行</button><span id="msg"></span></div>
+      <div class="dt-wrap" style="max-height:290px"><table class="dt" id="res"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">お題</div>
+        <div class="readout" id="task"></div>
+        <div class="row"><button class="btn" id="checkBtn">判定</button><button class="btn" id="nextBtn">次のお題</button><button class="btn" id="hintBtn">ヒント</button><span id="taskRes"></span></div>
+        <div class="note mono" id="hint"></div>
+      </div>
+      <div class="panel">
+        <div class="label">表（押すと全部見られる SQL が入る）</div>
+        <div id="schema" style="display:flex;flex-direction:column;gap:4px"></div>
+        <ul class="note">
+          <li>SELECT は列を選ぶ（射影）、WHERE は行を選ぶ（選択）、JOIN は表をつなぐ（結合）。</li>
+          <li>GROUP BY はグループごとに集計する。COUNT(*) は行の数。</li>
+          <li>LIKE '%部' は「部で終わる」。文字は '…' で囲む。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
