@@ -630,6 +630,9 @@ simulations/
   image-convolution/        画像認識の第一歩（畳み込みフィルタ）（情報Ⅱ）
   q-learning/               強化学習（迷路をおぼえるロボット）（情報Ⅱ）
   system-availability/      システムの稼働率（直列と並列）（情報Ⅱ）
+  state-machine/            状態遷移図（自動販売機・信号機）（情報Ⅱ）
+  boundary-test/            テストケースと境界値（情報Ⅱ）
+  server-load/              アクセス集中とサーバの負荷（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

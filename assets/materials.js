@@ -15879,5 +15879,70 @@
         },
       ],
     },
+    {
+      id: 'state-machine',
+      title: '状態遷移図（自動販売機・信号機）',
+      path: '/simulations/state-machine/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'm', label: '機械', type: 'select', default: '', choices: [['', 'そのまま'], ['vend', '自動販売機'], ['light', '押しボタン信号'], ['door', '自動ドア'], ['bad', 'まちがいのある販売機'], ['own', '自分で作る']] },
+      ],
+      samples: [
+        {
+          title: '図で考える',
+          steps: [
+            { title: '操作', message: '自動販売機で 50 円を 2 回入れてボタンを押そう。図の丸はどう動く？', values: { m: 'vend' } },
+            { title: '考える', message: '自動ドアが閉じている途中に人が来たらどうなる？', values: { m: 'door' } },
+            { title: 'バグ', message: 'この販売機にはまちがいがある。表の赤いマスとおかしな動きを見つけて直そう。', values: { m: 'bad' } },
+            { title: '作る', message: '身のまわりの機械（信号、エレベーターなど）の表を作ろう。', values: { m: 'own' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'boundary-test',
+      title: 'テストケースと境界値',
+      path: '/simulations/boundary-test/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'q', label: 'プログラムの番号（1〜6）', type: 'number', default: null },
+        { key: 'code', label: 'プログラムを見せる', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: 'どの値をためす？',
+          steps: [
+            { title: '予想', message: '何点をためせば、バグを早く見つけられる？ 5 つ選んでテストしよう。', values: { q: 1, code: false } },
+            { title: '境目', message: 'プログラム 3 と 4 もためそう。どんな値でバグが見つかった？', values: { q: 3 } },
+            { title: '範囲の外', message: '101 や −1 をためさないと見つからないバグは？', values: { q: 2 } },
+            { title: '中を見る', message: 'プログラムを見ると、どこがまちがいかわかる？', values: { q: 5, code: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'server-load',
+      title: 'アクセス集中とサーバの負荷',
+      path: '/simulations/server-load/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'l', label: '1 秒のアクセス', type: 'number', default: null },
+        { key: 'c', label: 'サーバの台数', type: 'number', default: null },
+        { key: 's', label: '1 件の処理（ms）', type: 'number', default: null },
+        { key: 'h', label: 'キャッシュ命中（%）', type: 'number', default: null },
+        { key: 'b', label: '行列の上限', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: 'サーバを守る',
+          steps: [
+            { title: 'ふだん', message: '1 秒に 15 件、3 台。動かして応答時間を見よう。', values: { l: 15, c: 3, s: 100, h: 0, b: 100 } },
+            { title: '発売開始', message: '「発売開始」を押すと何がおきる？ 終わったあとは元にもどる？', values: { l: 25, c: 3, s: 100, h: 0, b: 100 } },
+            { title: '守る', message: 'キャッシュと台数のどちらが効く？ 応答を 500 ms 以内にしよう。', values: { l: 80, c: 3, s: 100, h: 0, b: 100 } },
+            { title: '限界', message: '使用率 80% と 95% で、理論の応答時間はどれだけちがう？', values: { l: 24, c: 3, s: 100, h: 0, b: 100 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

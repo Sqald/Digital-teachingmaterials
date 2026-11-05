@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>テストケースと境界値 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 4; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>テストケースと境界値</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="readout"><b>仕様：</b>80〜100 点は A、60〜79 は B、40〜59 は C、0〜39 は D。それ以外の数は「エラー」と表示する。</div>
+      <div class="row"><select id="qSel" aria-label="プログラム"></select><label class="check"><input type="checkbox" id="codeChk"> プログラムを見る（ホワイトボックス）</label><button class="btn" id="resetBtn">記録を消す</button></div>
+      <div class="row"><label>テストする点数 <input class="text" id="val" type="number" style="width:6em" aria-label="テストする点数"></label><button class="btn primary" id="runBtn">テスト</button><span class="note">Enter でも実行できます</span></div>
+      <div class="stage"><canvas id="cv" aria-label="ためした値の数直線"></canvas></div>
+      <div class="dt-wrap" style="max-height:220px"><table class="dt" id="log"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="stats"><div class="stat"><span class="k">テストの回数</span><span class="v" id="n"></span></div><div class="stat"><span class="k">見つけたバグ</span><span class="v bad" id="found"></span></div><div class="stat"><span class="k">境界のテスト</span><span class="v" id="cov"></span></div></div>
+        <div class="label">バグはどこ？ 答えてみよう</div>
+        <div class="row" id="guess"></div>
+        <div id="res"></div>
+        <div class="code" id="code" hidden style="padding:8px 0"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>全部の値をためすのは無理。同じ動きをするまとまりごとに 1 つ選ぶ（同値分割）。</li>
+          <li>まちがいは境目に多い。59・60、79・80 のように境目の両側をためす（境界値分析）。</li>
+          <li>範囲の外（−1、101）や、100 ちょうどもためす。</li>
+          <li>プログラムを見ずに仕様だけでためすのがブラックボックステスト、中を見てためすのがホワイトボックステスト。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/dncl.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
