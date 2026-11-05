@@ -15264,5 +15264,70 @@
         },
       ],
     },
+    {
+      id: 'authentication',
+      title: '認証のしくみ（多要素認証と生体認証）',
+      path: '/simulations/authentication/',
+      tag: '情報Ⅰ 情報セキュリティ',
+      options: [
+        { key: 'tab', label: '見せるもの', type: 'select', default: '', choices: [['', 'そのまま'], ['bio', '打ち方で本人確認'], ['otp', 'ワンタイムパスワード']] },
+        { key: 'th', label: 'しきい値（0〜100）', type: 'number', default: null },
+        { key: 'answer', label: '分布と割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '本人確認のかんちがいとバランス',
+          steps: [
+            { title: '登録する', message: 'いつもの打ち方で 5 回打って登録しよう。', values: { tab: 'bio', th: 50, answer: 'show' } },
+            { title: '他人が試す', message: '隣の人にも打ってもらおう。本人と他人でスコアはちがう？', values: { tab: 'bio' } },
+            { title: 'しきい値', message: 'しきい値を上げると、2 つの割合はどう変わる？ 両方 0% にできる？', values: { th: 70, answer: 'hide' } },
+            { title: '2 つの要素', message: 'パスワードを知っていても入れないのはなぜ？ 番号は盗まれても大丈夫？', values: { tab: 'otp' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'certificate-https',
+      title: 'HTTPS と電子証明書',
+      path: '/simulations/certificate-https/',
+      tag: '情報Ⅰ 情報セキュリティ',
+      options: [
+        { key: 'site', label: 'はじめのサイト', type: 'select', default: '', choices: [['', 'そのまま'], ['ok', '桜銀行'], ['typo', 'アドレスが少しちがう'], ['expired', '古い証明書'], ['self', '自分で署名'], ['wrong', '別の名前の証明書'], ['http', 'HTTP']] },
+        { key: 'https', label: '盗み見の例', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'HTTPS'], ['off', 'HTTP']] },
+      ],
+      samples: [
+        {
+          title: '鍵マークの意味',
+          steps: [
+            { title: '盗み見', message: 'HTTP と HTTPS で、途中の人に見えるものをくらべよう。', values: { https: 'off' } },
+            { title: '証明書を読む', message: '桜銀行の証明書を見てみよう。ドメインの文字を 1 つ書きかえると？', values: { site: 'ok', https: 'on' } },
+            { title: '見分ける', message: '6 つのサイトで「入力してよい？」に答えよう。', values: { site: 'typo' } },
+            { title: '鍵マーク', message: '鍵マークがあれば安全なサイト？ 2 番目のサイトで考えよう。', values: { site: 'typo' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'relational-db',
+      title: '関係データベース（選択・射影・結合）',
+      path: '/simulations/relational-db/',
+      tag: '情報Ⅰ データベース',
+      options: [
+        { key: 'src', label: 'はじめの表', type: 'select', default: '', choices: [['', 'そのまま'], ['students', '生徒'], ['scores', '成績'], ['clubs', '部活']] },
+        { key: 'clear', label: 'このステップで操作を消す', type: 'bool', default: false },
+        { key: 'task', label: 'お題の番号（1〜5）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '3 つの操作',
+          steps: [
+            { title: '選択', message: 'A 組の生徒だけを取り出そう。行と列のどちらが減る？', values: { src: 'students', clear: true, task: 1 } },
+            { title: '射影', message: '名前と組だけの表にしよう。', values: { task: 2 } },
+            { title: '結合', message: '部活名は別の表にある。つなぐには？ りんさんはどうなる？', values: { task: 4 } },
+            { title: '組み合わせ', message: 'サッカー部の人の名前だけを取り出す手順を考えよう。', values: { task: 5 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -603,6 +603,9 @@ simulations/
   email-flow/               電子メールが届くしくみ（情報Ⅰ）
   http-web/                 Web ページが表示されるまで（情報Ⅰ）
   transfer-time/            通信速度と転送時間（情報Ⅰ）
+  authentication/           認証のしくみ（多要素認証と生体認証）（情報Ⅰ）
+  certificate-https/        HTTPS と電子証明書（情報Ⅰ）
+  relational-db/            関係データベース（選択・射影・結合）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

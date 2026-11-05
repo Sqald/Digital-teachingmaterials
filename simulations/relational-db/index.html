@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>関係データベース（選択・射影・結合） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>関係データベース（選択・射影・結合）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="srcSeg"><button data-v="students" class="active">生徒の表</button><button data-v="scores">成績の表</button><button data-v="clubs">部活の表</button></span></div>
+      <div class="label" id="srcLabel"></div>
+      <div class="dt-wrap" style="max-height:230px"><table class="dt" id="srcT"></table></div>
+      <div class="label">結果の表</div>
+      <div class="dt-wrap" style="max-height:270px"><table class="dt" id="resT"></table></div>
+      <div class="readout mono" id="words"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">① 結合：もう 1 つの表とつなぐ</div>
+        <div class="row"><select id="joinSel" aria-label="結合する表"></select><span class="note" id="joinNote"></span></div>
+        <div class="label">② 選択：条件に合う行だけ残す</div>
+        <div class="row"><select id="colSel" aria-label="列"></select><select id="opSel" aria-label="比較"><option value="=">＝</option><option value="!=">≠</option><option value=">">＞</option><option value=">=">≧</option><option value="<">＜</option><option value="<=">≦</option></select><input class="text" id="valIn" style="width:7em" aria-label="値"></div>
+        <div class="label">③ 射影：見たい列だけ残す</div>
+        <div class="row" id="cols"></div>
+        <button class="btn" id="clearBtn">操作を全部消す</button>
+      </div>
+      <div class="panel">
+        <div class="label">お題</div>
+        <div class="readout" id="task"></div>
+        <div class="row"><button class="btn primary" id="checkBtn">答え合わせ</button><button class="btn" id="nextBtn">次のお題</button><span id="taskRes"></span></div>
+        <ul class="note">
+          <li><b>選択</b>は行（よこ）を選ぶ。<b>射影</b>は列（たて）を選ぶ。</li>
+          <li><b>結合</b>は共通の列（キー）が同じ行どうしをつなぐ。番号があるので、名前を何度も書かなくてよい。</li>
+          <li>1 行を区別する列を主キー、他の表の主キーを指す列を外部キーという。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
