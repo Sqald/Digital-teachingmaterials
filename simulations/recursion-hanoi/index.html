@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>再帰（ハノイの塔） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>再帰（ハノイの塔）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="ハノイの塔。柱を押して円盤を動かす"></canvas></div>
+      <div class="row"><button class="btn primary" id="stepBtn">関数を 1 手</button><button class="btn" id="playBtn">▶ 自動で解く</button><button class="btn" id="resetBtn">はじめから</button><span class="pill" id="count"></span><span class="note">柱を押すと、いちばん上の円盤を持ち上げて移せます。</span></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">円盤の数 n</span><input type="range" id="nR" min="1" max="10" step="1" data-int aria-label="円盤の数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">速さ</span><input type="range" id="spR" min="1" max="30" step="1" data-int aria-label="速さ"><span class="val" id="spV"></span></div>
+        <div class="readout calc" id="calc"></div>
+        <div class="dt-wrap"><table class="dt" id="tbl"></table></div>
+      </div>
+      <div class="panel">
+        <div class="label">プログラム（今の行が光る）</div>
+        <div class="code" id="code"></div>
+        <div class="label">関数の呼び出しの積み重なり（スタック）</div>
+        <div id="stack" style="display:flex;flex-direction:column-reverse;gap:3px"></div>
+        <ul class="note"><li>n 枚を動かすには「上の n−1 枚をよける → 底の 1 枚を動かす → n−1 枚を上にのせる」。自分より小さい同じ問題を自分で呼ぶのが再帰。</li><li>n ＝ 1 のように、すぐ解ける場合（終わる条件）が必ず必要。</li></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

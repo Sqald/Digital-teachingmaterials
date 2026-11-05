@@ -15944,5 +15944,70 @@
         },
       ],
     },
+    {
+      id: 'gantt-critical',
+      title: 'プロジェクト管理（ガントチャート）',
+      path: '/simulations/gantt-critical/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'p', label: '計画', type: 'select', default: '', choices: [['', 'そのまま'], ['fes', '文化祭'], ['app', 'アプリの開発'], ['own', '自分で作る']] },
+        { key: 'deadline', label: 'しめきり（日）', type: 'number', default: null },
+        { key: 'crit', label: 'クリティカルパス', type: 'select', default: 'on', choices: [['on', '見せる'], ['off', '隠す']] },
+        { key: 'answer', label: '全体の日数と余裕（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どの作業が大事？',
+          steps: [
+            { title: '予想', message: '文化祭の準備は全部で何日かかる？ 作業の日数を足した数と同じ？', values: { p: 'fes', answer: 'hide', crit: 'off' } },
+            { title: 'クリティカルパス', message: '赤い作業を見よう。全体の日数を決めているのはどの流れ？', values: { p: 'fes', answer: 'show', crit: 'on' } },
+            { title: '短くする', message: '「宣伝」を 1 日短くすると全体は？ 「教室を飾る」だと？', values: { p: 'fes' } },
+            { title: 'しめきり', message: 'しめきりを 15 日にされた。どの作業をどれだけ短くする？', values: { p: 'fes', deadline: 15 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'stack-queue',
+      title: 'データ構造（スタックとキュー）',
+      path: '/simulations/stack-queue/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'mode', label: '内容', type: 'select', default: '', choices: [['', 'そのまま'], ['both', 'くらべる'], ['browser', 'ブラウザの戻る'], ['print', '印刷待ち'], ['paren', 'かっこの確認']] },
+      ],
+      samples: [
+        {
+          title: '入れた順と逆の順',
+          steps: [
+            { title: '予想', message: 'A B C を順に入れて全部取り出すと、どの順に出る？', values: { mode: 'both' } },
+            { title: '戻るボタン', message: 'リンクを 3 回開いてから戻ろう。履歴はスタック？ キュー？', values: { mode: 'browser' } },
+            { title: '印刷待ち', message: 'なぜ印刷待ちはスタックではだめ？', values: { mode: 'print' } },
+            { title: 'かっこ', message: 'スタックを使うと、かっこが正しいかをどう調べられる？', values: { mode: 'paren' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'recursion-hanoi',
+      title: '再帰（ハノイの塔）',
+      path: '/simulations/recursion-hanoi/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'n', label: '円盤の数', type: 'number', default: null },
+        { key: 'sp', label: '速さ（手/秒）', type: 'number', default: null },
+        { key: 'answer', label: '手数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '小さい問題に分ける',
+          steps: [
+            { title: '手で解く', message: '3 枚を手で動かそう。最少で何手？', values: { n: 3, answer: 'hide' } },
+            { title: '4 枚', message: '4 枚は何手？ 3 枚の解き方をどう使う？', values: { n: 4, answer: 'hide' } },
+            { title: '関数', message: '「関数を 1 手」で、呼び出しの積み重なりを見よう。hanoi(1,…) はいつ呼ばれる？', values: { n: 3, sp: 2, answer: 'show' } },
+            { title: '手数', message: '64 枚を 1 秒 1 手で動かすと何年？', values: { n: 6, sp: 20, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

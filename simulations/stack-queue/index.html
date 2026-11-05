@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>データ構造（スタックとキュー） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>データ構造（スタックとキュー）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="both" class="active">くらべる</button><button data-v="browser">ブラウザの戻る</button><button data-v="print">印刷待ち</button><button data-v="paren">かっこの確認</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="スタックとキューの図"></canvas></div>
+      <div id="bothBox" class="row"><input class="text" id="item" style="width:7em" value="A" aria-label="入れるもの"><button class="btn primary" id="pushBtn">入れる</button><button class="btn" id="popBtn">取り出す</button><button class="btn" id="seqBtn">A B C D を順に入れる</button><button class="btn" id="clrBtn">空にする</button></div>
+      <div id="browserBox" class="row" hidden><span class="note">リンク：</span><span id="links" class="row"></span><button class="btn" id="backBtn">← 戻る</button><button class="btn" id="fwdBtn">進む →</button></div>
+      <div id="printBox" class="row" hidden><button class="btn primary" id="sendBtn">印刷を頼む</button><button class="btn" id="procBtn">1 枚印刷する</button></div>
+      <div id="parenBox" class="row" hidden><input class="text mono" id="parenIn" style="flex:1" value="(1+[2*3])" aria-label="式"><button class="btn primary" id="parenStep">1 文字進む</button><button class="btn" id="parenReset">はじめから</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">予想：A B C を入れて全部取り出すと？</div>
+        <div class="row"><select id="gKind" aria-label="種類"><option value="stack">スタック</option><option value="queue">キュー</option></select><input class="text mono" id="gIn" style="width:8em" placeholder="例：A B C" aria-label="取り出す順"><button class="btn" id="gBtn">確かめる</button><span id="gRes"></span></div>
+        <div class="label">プログラムにすると</div>
+        <div class="code" id="prog"></div>
+        <ul class="note">
+          <li><b>スタック</b>：後から入れたものが先に出る（LIFO）。お皿の山、戻るボタン、関数の呼び出し。</li>
+          <li><b>キュー</b>：先に入れたものが先に出る（FIFO）。レジの行列、印刷待ち、通信のパケット。</li>
+          <li>何をしたいかで、データの持ち方を選ぶ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

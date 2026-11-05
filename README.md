@@ -633,6 +633,9 @@ simulations/
   state-machine/            状態遷移図（自動販売機・信号機）（情報Ⅱ）
   boundary-test/            テストケースと境界値（情報Ⅱ）
   server-load/              アクセス集中とサーバの負荷（情報Ⅱ）
+  gantt-critical/           プロジェクト管理（ガントチャート）（情報Ⅱ）
+  stack-queue/              データ構造（スタックとキュー）（情報Ⅱ）
+  recursion-hanoi/          再帰（ハノイの塔）（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -10,7 +10,7 @@ const state = { l: 30, c: 3, s: 100, h: 0, b: 100, t: 0, q: [], busy: [], spike:
 const cv = $('cv');
 let R = rng(6);
 const exp = (mean) => -Math.log(1 - R()) * mean;
-function reset() { state.t = 0; state.q = []; state.busy = new Array(state.c).fill(null); state.err = 0; state.done = 0; state.hist = []; state.recent = []; state.spike = 0; R = rng(6); next = 0; }
+function reset() { state.t = 0; state.q = []; state.busy = new Array(state.c).fill(null); state.err = 0; state.done = 0; state.hist = []; state.recent = []; state.spike = 0; state.freeAt = []; R = rng(6); next = 0; }
 let next = 0;
 function advance(dt) {
   state.t += dt;
@@ -22,7 +22,8 @@ function advance(dt) {
     else state.q.push({ at: next, id: R() });
     next += exp(1 / rate);
   }
-  state.busy.forEach((b, i) => { if (b && b.end <= state.t) { state.recent.push((state.t - b.at) * 1000); state.done++; state.busy[i] = null; } if (!state.busy[i] && state.q.length) { const job = state.q.shift(); state.busy[i] = { at: job.at, end: state.t + exp(state.s / 1000) }; } });
+  // 刻み幅によらず正しい時刻で計算する（前の処理が終わった瞬間から次を始める）
+  for (let i = 0; i < state.c; i++) { let free = state.freeAt[i] || 0; for (;;) { const b = state.busy[i]; if (b && b.end <= state.t) { state.recent.push((b.end - b.at) * 1000); state.done++; free = b.end; state.busy[i] = null; } if (state.busy[i] || !state.q.length) break; const job = state.q.shift(); state.busy[i] = { at: job.at, end: Math.max(job.at, free) + exp(state.s / 1000) }; } state.freeAt[i] = free; }
   if (state.recent.length > 400) state.recent = state.recent.slice(-400);
   if (Math.floor(state.t * 2) !== Math.floor((state.t - dt) * 2)) { const m = state.recent.slice(-60), av = m.length ? m.reduce((a, b) => a + b, 0) / m.length : 0; state.hist.push([state.t, av, state.q.length]); if (state.hist.length > 240) state.hist.shift(); }
 }
