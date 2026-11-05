@@ -14900,5 +14900,79 @@
         },
       ],
     },
+    {
+      id: 'sensor-control',
+      title: 'センサと制御（しきい値とフィードバック）',
+      path: '/simulations/sensor-control/',
+      tag: '情報Ⅰ 計測と制御',
+      options: [
+        { key: 'mode', label: '制御のしかた', type: 'select', default: '', choices: [['', 'そのまま'], ['hand', '自分の手で'], ['onoff', 'しきい値で自動'], ['prop', '比例制御で自動']] },
+        { key: 'goal', label: '目標温度（℃）', type: 'number', default: null },
+        { key: 'gap', label: 'すきま（±℃）', type: 'number', default: null },
+        { key: 'delay', label: 'センサの遅れ（分）', type: 'number', default: null },
+        { key: 'noise', label: 'センサの誤差（℃）', type: 'number', default: null },
+        { key: 'out', label: '外の気温（℃）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '人間と機械の制御',
+          steps: [
+            { title: '手で保つ', message: '「スタート」して、ヒーターのボタンで 25℃ に保とう。どれだけずれる？', values: { mode: 'hand', goal: 25, delay: 5, noise: 0.3 } },
+            { title: 'しきい値', message: '「25℃ より低ければ ON、高ければ OFF」にすると？ ON/OFF の回数を見よう。', values: { mode: 'onoff', gap: 0 } },
+            { title: 'すきまを作る', message: 'すきまを 1℃ にすると回数はどう変わる？ ずれは？', values: { mode: 'onoff', gap: 1 } },
+            { title: '遅れ', message: 'センサが 20 分遅れると？ 比例制御にしても？', values: { mode: 'onoff', gap: 1, delay: 20 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'line-tracer',
+      title: 'ライントレースロボットのプログラム',
+      path: '/simulations/line-tracer/',
+      tag: '情報Ⅰ 計測と制御',
+      options: [
+        { key: 'course', label: 'コース', type: 'select', default: '', choices: [['', 'そのまま'], ['oval', 'だ円'], ['s', 'カーブが多い'], ['sharp', '急カーブ'], ['draw', '手でかく']] },
+        { key: 'rule', label: 'ルール', type: 'select', default: '', choices: [['', 'そのまま'], ['bad', 'まっすぐ進むだけ'], ['good', '答えの例']] },
+        { key: 'sp', label: '速さ（0.5〜4）', type: 'number', default: null },
+        { key: 'gap', label: 'センサの間かく（6〜40）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: 'ルールで走らせる',
+          steps: [
+            { title: '走らせる', message: '今のルールではまっすぐ進むだけ。左のセンサが黒のときはどうすればいい？', values: { course: 'oval', rule: 'bad', sp: 2 } },
+            { title: 'ルールを作る', message: 'ルール表を変えて、1 周させよう。', values: { course: 'oval', rule: 'bad' } },
+            { title: '速さ', message: '急カーブのコースで速さを上げると？ どの速さまで走れる？', values: { course: 'sharp', rule: 'good', sp: 2 } },
+            { title: '自分のコース', message: 'コースを手でかいて、友だちのルールで走れるか試そう。', values: { course: 'draw', rule: 'good' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'random-numbers',
+      title: '乱数のつくり方とかたより',
+      path: '/simulations/random-numbers/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'a', label: 'a', type: 'number', default: null },
+        { key: 'c', label: 'c', type: 'number', default: null },
+        { key: 'm', label: 'm', type: 'number', default: null },
+        { key: 's', label: '種 X₀', type: 'number', default: null },
+        { key: 'n', label: '個数', type: 'number', default: null },
+        { key: 'useMath', label: 'ブラウザの乱数を使う', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフと周期（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '乱数は計算で作れる',
+          steps: [
+            { title: '手で計算', message: 'a＝5, c＝3, m＝16, 種 1。次の数を手で計算しよう。どんな列になる？', values: { a: 5, c: 3, m: 16, s: 1, n: 20, answer: 'hide' } },
+            { title: '周期', message: '何個目で同じ数にもどる？ 種を変えるとどうなる？', values: { answer: 'show' } },
+            { title: 'よい乱数', message: '右の図で点が広がるのはどれ？ a, c, m を変えてさがそう。', values: { a: 137, c: 187, m: 1024, n: 1000, answer: 'show' } },
+            { title: '人間乱数', message: '0 と 1 をでたらめに 50 回押そう。コンピュータとどこがちがう？', values: { answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

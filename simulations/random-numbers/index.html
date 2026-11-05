@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>乱数のつくり方とかたより | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 2 / 1; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>乱数のつくり方とかたより</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="乱数の分布と、となりどうしの関係"></canvas></div>
+      <div class="readout mono" id="seq" style="word-break:break-all;max-height:6.5em;overflow:auto"></div>
+      <div class="row">
+        <button class="btn" id="badBtn">悪い例</button>
+        <button class="btn" id="goodBtn">よい例</button>
+        <button class="btn" id="mathBtn">ブラウザの乱数</button>
+        <button class="btn" id="seedBtn">種を変える</button>
+      </div>
+      <div class="panel" style="box-shadow:none">
+        <div class="label">人間乱数：でたらめのつもりで 0 と 1 を 50 回押してみよう</div>
+        <div class="row"><button class="btn primary" id="h0">0</button><button class="btn primary" id="h1">1</button><button class="btn" id="hClear">やり直す</button><span class="mono" id="hSeq" style="word-break:break-all"></span></div>
+        <div class="readout calc" id="hRes"></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">線形合同法 X ← (a × X ＋ c) mod m</div>
+        <div class="slider"><span class="name">a</span><input type="range" id="aR" min="1" max="300" step="1" data-int data-snap="5,21,137" aria-label="a"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">c</span><input type="range" id="cR" min="0" max="300" step="1" data-int data-snap="1,3,187" aria-label="c"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">m</span><input type="range" id="mR" min="2" max="1024" step="1" data-int data-snap="16,256,1024" aria-label="m"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">種 X₀</span><input type="range" id="sR" min="0" max="1023" step="1" data-int aria-label="種"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">個数</span><input type="range" id="nR" min="10" max="2000" step="10" data-int data-snap="100,500,1000" aria-label="個数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="calc"></div>
+        <div class="stats"><div class="stat"><span class="k">周期</span><span class="v" id="period"></span></div><div class="stat"><span class="k">平均（0〜1）</span><span class="v" id="mean"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>コンピュータの乱数は計算で作る「擬似乱数」。同じ種からは必ず同じ列になる。実験をやり直せるので便利。</li>
+          <li>有限の数の中で計算するので、いつか同じ値にもどって同じ列をくり返す（周期）。</li>
+          <li>右の図で点が線にそろうのは、となりの数に関係が残っている証拠。</li>
+          <li>暗号には、予測できない特別な乱数を使う。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

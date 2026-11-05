@@ -46,7 +46,7 @@ function draw() {
 function drawGate() {
   $('gateCv').parentElement.hidden = state.view !== 'gates'; $('ttBox').hidden = state.view !== 'table';
   const { c } = compute(), i = state.sel, A = bit(state.a, i), B = bit(state.b, i), C = c[i], x = A ^ B, S = x ^ C, p = A & B, q = x & C, O = p | q;
-  $('detailTitle').textContent = `${2 ** i} の位の全加算器（下の図の箱を押すと変わる）`;
+  $('detailTitle').textContent = `${2 ** i} の位の全加算器（左の図の箱を押すと変わる）`;
   if (state.view !== 'gates') return;
   const { ctx, W, H } = canvas($('gateCv')), X = (t) => (t / 100) * W, Y = (t) => (t / 100) * H;
   const line = (pts, on) => { ctx.strokeStyle = on ? COLORS.warm : '#c9ced4'; ctx.lineWidth = on ? 3 : 2; ctx.beginPath(); pts.forEach(([a, b], k) => (k ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); };

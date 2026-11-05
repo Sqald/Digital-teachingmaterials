@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>センサと制御（しきい値とフィードバック） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>センサと制御（しきい値とフィードバック）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="温度の変化のグラフ"></canvas></div>
+      <div class="row">
+        <span class="seg" id="modeSeg"><button data-v="hand" class="active">自分の手で</button><button data-v="onoff">しきい値で自動</button><button data-v="prop">比例制御で自動</button></span>
+        <button class="btn primary" id="playBtn">▶ スタート</button>
+        <button class="btn" id="resetBtn">はじめから</button>
+        <button class="btn" id="heatBtn" style="min-width:9em">ヒーター OFF</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">室温</span><span class="v" id="temp"></span></div>
+        <div class="stat"><span class="k">目標とのずれ（平均）</span><span class="v" id="err"></span></div>
+        <div class="stat"><span class="k">ON/OFF の回数</span><span class="v" id="sw"></span></div>
+        <div class="stat"><span class="k">使った電力</span><span class="v" id="energy"></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">目標温度</span><input type="range" id="goalR" min="15" max="35" step="1" data-snap="20,25,30" aria-label="目標温度"><span class="val" id="goalV"></span></div>
+        <div class="slider"><span class="name">すきま（±）</span><input type="range" id="gapR" min="0" max="5" step="0.5" data-snap="0,1,2" aria-label="すきま"><span class="val" id="gapV"></span></div>
+        <div class="slider"><span class="name">センサの遅れ</span><input type="range" id="delayR" min="0" max="30" step="1" data-snap="0,10,20" aria-label="センサの遅れ"><span class="val" id="delayV"></span></div>
+        <div class="slider"><span class="name">センサの誤差</span><input type="range" id="noiseR" min="0" max="2" step="0.1" data-snap="0,0.5,1" aria-label="センサの誤差"><span class="val" id="noiseV"></span></div>
+        <div class="slider"><span class="name">外の気温</span><input type="range" id="outR" min="-5" max="30" step="1" data-snap="0,10,20" aria-label="外の気温"><span class="val" id="outV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">今のプログラム</div>
+        <div class="code" id="prog"></div>
+        <ul class="note">
+          <li>センサではかる → 判断する → アクチュエータ（ヒーター）を動かす → 温度が変わる → はかる…。この輪をフィードバックという。</li>
+          <li>しきい値にすきまがないと、ON/OFF を何度もくり返して機械をいためる。</li>
+          <li>センサが遅れると、行きすぎてからしか止められない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

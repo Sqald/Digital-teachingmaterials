@@ -588,6 +588,9 @@ simulations/
   full-adder/               足し算をする回路（全加算器）（情報Ⅰ）
   dncl-runner/              共通テスト用プログラム表記を動かす（情報Ⅰ）
   flowchart-run/            フローチャートを動かす（順次・分岐・反復）（情報Ⅰ）
+  sensor-control/           センサと制御（しきい値とフィードバック）（情報Ⅰ）
+  line-tracer/              ライントレースロボットのプログラム（情報Ⅰ）
+  random-numbers/           乱数のつくり方とかたより（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
