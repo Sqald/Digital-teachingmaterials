@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>強化学習（迷路をおぼえるロボット） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 8 / 5; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>強化学習（迷路をおぼえるロボット）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="迷路。押すと壁などを置く"></canvas></div>
+      <div class="row">
+        <button class="btn primary" id="playBtn">▶ 学習</button>
+        <button class="btn" id="ep1">1 回だけ</button>
+        <button class="btn" id="ep100">100 回</button>
+        <button class="btn" id="showBtn">おぼえた道を走る</button>
+        <button class="btn" id="resetBtn">記憶を消す</button>
+        <span class="seg" id="penSeg"><button data-v="wall" class="active">壁</button><button data-v="trap">落とし穴</button><button data-v="goal">ゴール</button><button data-v="start">スタート</button><button data-v="none">消す</button></span>
+      </div>
+      <div class="stage" style="aspect-ratio:16/3.6"><canvas id="lc" aria-label="ゴールまでの歩数の変化"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">試す割合 ε</span><input type="range" id="eR" min="0" max="1" step="0.01" data-snap="0,0.1,0.5,1" aria-label="ε"><span class="val" id="eV"></span></div>
+        <div class="slider"><span class="name">学ぶ速さ α</span><input type="range" id="aR" min="0.01" max="1" step="0.01" data-snap="0.1,0.5" aria-label="α"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">先の重視 γ</span><input type="range" id="gR" min="0" max="1" step="0.01" data-snap="0.5,0.9" aria-label="γ"><span class="val" id="gV"></span></div>
+        <div class="stats"><div class="stat"><span class="k">学習の回数</span><span class="v" id="ep"></span></div><div class="stat"><span class="k">前回の歩数</span><span class="v" id="len"></span></div><div class="stat"><span class="k">ゴールできた割合（最近）</span><span class="v" id="rate"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>答えを教えなくても、ごほうびと罰だけで行動を学ぶのが強化学習。</li>
+          <li>各マスの各方向の「価値」を表にして持つ（Q 値）。動いた結果を見て少しずつ書きかえる。</li>
+          <li>価値の高い方向ばかり行くと、もっとよい道に気づけない。ときどきランダムに試す（ε）。</li>
+          <li>ゲームの AI やロボットの動きの学習に使われている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

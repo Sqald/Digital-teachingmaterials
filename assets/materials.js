@@ -15781,7 +15781,7 @@
           steps: [
             { title: '手で AND', message: '重みとバイアスをどうすれば AND になる？ 手で動かして全部 ○ にしよう。', values: { net: 'one', goal: 'AND', answer: 'show' } },
             { title: 'XOR', message: 'XOR は 1 個で作れる？ 「学習する」でも試そう。', values: { net: 'one', goal: 'XOR', random: true, answer: 'show' } },
-            { title: 'かくれ層', message: 'ニューロンをふやすとどうなる？ 地図の形を見よう。', values: { net: 'two', goal: 'XOR', random: true, seed: 3, lr: 1 } },
+            { title: 'かくれ層', message: 'ニューロンをふやすとどうなる？ 地図の形を見よう。', values: { net: 'two', goal: 'XOR', random: true, seed: 8, lr: 1 } },
           ],
         },
       ],
@@ -15805,6 +15805,76 @@
             { title: '小さい学習率', message: '学習率 0.01 だと、谷底まで何歩かかる？', values: { lr: 0.01, answer: 'show' } },
             { title: '大きい学習率', message: '0.8、1.1 と上げるとどうなる？ 予想しよう。', values: { lr: 0.8, answer: 'hide' } },
             { title: 'スタート', message: '地図の別の場所から始めても、同じ谷底に着く？', values: { lr: 0.2, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'image-convolution',
+      title: '画像認識の第一歩（畳み込みフィルタ）',
+      path: '/simulations/image-convolution/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'pic', label: '画像', type: 'select', default: '', choices: [['', 'そのまま'], ['seven', '7'], ['four', '4'], ['zero', '0'], ['cross', '斜めの線']] },
+        { key: 'k', label: 'フィルタ', type: 'select', default: '', choices: [['', 'そのまま'], ['v', 'たて'], ['h', 'よこ'], ['d1', '／'], ['d2', '＼'], ['edge', '輪郭'], ['blur', 'ぼかす'], ['sharp', 'くっきり']] },
+        { key: 'pool', label: 'プーリング', type: 'bool', default: false },
+      ],
+      samples: [
+        {
+          title: '特徴を取り出す',
+          steps: [
+            { title: '予想', message: '「たての線を見つける」を 7 にかけると、どこが光る？', values: { pic: 'seven', k: 'v', pool: false } },
+            { title: '計算', message: '右の図のマスを押して、計算を確かめよう。', values: { pic: 'seven', k: 'h' } },
+            { title: 'くらべる', message: '4 と 0 で、反応の棒はどう変わる？ これで数字を見分けられそう？', values: { pic: 'four', k: 'd1' } },
+            { title: '自分で', message: '自分で数字をかいて、3×3 の数を変えてみよう。', values: { k: 'edge' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'q-learning',
+      title: '強化学習（迷路をおぼえるロボット）',
+      path: '/simulations/q-learning/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'e', label: 'ε（試す割合）', type: 'number', default: null },
+        { key: 'a', label: 'α（学ぶ速さ）', type: 'number', default: null },
+        { key: 'g', label: 'γ（先の重視）', type: 'number', default: null },
+        { key: 'reset', label: 'このステップでもとの迷路と記憶のない状態にする', type: 'bool', default: false },
+        { key: 'pre', label: 'はじめに学習させておく回数', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: 'ごほうびで学ぶ',
+          steps: [
+            { title: 'はじめ', message: '何も知らないロボットを「1 回だけ」動かそう。どう動く？', values: { reset: true, e: 0.2, a: 0.5, g: 0.9 } },
+            { title: '学習', message: '「▶ 学習」。歩数のグラフはどう変わる？ 矢印を見よう。', values: { reset: true, e: 0.2 } },
+            { title: '試す割合', message: 'ε を 0 にすると？ 1 にすると？', values: { reset: true, e: 0 } },
+            { title: '迷路を変える', message: '学習したあとで壁を足すと、また学び直す？', values: { reset: true, e: 0.1, pre: 300 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'system-availability',
+      title: 'システムの稼働率（直列と並列）',
+      path: '/simulations/system-availability/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'n0', label: '回線の台数', type: 'number', default: null },
+        { key: 'n1', label: 'Web サーバの台数', type: 'number', default: null },
+        { key: 'n2', label: 'データベースの台数', type: 'number', default: null },
+        { key: 'a2', label: 'データベース 1 台の稼働率（%）', type: 'number', default: null },
+        { key: 'answer', label: '稼働率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どこに予備を足す？',
+          steps: [
+            { title: '直列', message: '3 つとも 98% 以上。全体は何 %？ 1 年で何時間止まる？', values: { n0: 1, n1: 1, n2: 1, a2: 98, answer: 'hide' } },
+            { title: '壊す', message: 'Web サーバを 2 台にして、1 台を押して壊そう。サービスは？', values: { n1: 2, answer: 'show' } },
+            { title: 'どこに足す', message: '1 台だけ足すなら、どこに足すのがいちばん効く？ 理由も。', values: { n0: 1, n1: 1, n2: 1 } },
+            { title: '目標', message: '機械をなるべく少なくして 99.99% にしよう。', values: { n0: 1, n1: 1, n2: 1 } },
           ],
         },
       ],
