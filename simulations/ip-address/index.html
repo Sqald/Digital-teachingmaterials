@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IP アドレスとサブネット | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>IP アドレスとサブネット</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><label class="label" for="ipA">パソコン A</label><input class="text mono" id="ipA" style="width:12em"><label class="label" for="ipB">パソコン B</label><input class="text mono" id="ipB" style="width:12em"></div>
+      <div class="slider" style="grid-template-columns:8em 1fr 4em"><span class="name" style="font-style:normal;font-size:.9rem;font-family:inherit">プレフィックス長</span><input type="range" id="pR" min="0" max="32" step="1" data-int data-snap="8,16,24" aria-label="プレフィックス長"><span class="val" id="pV"></span></div>
+      <div class="dt-wrap"><table class="dt mono" id="bits" style="font-size:.82rem"></table></div>
+      <div class="readout" id="judge" style="font-size:1.1rem"></div>
+      <div class="stats">
+        <div class="stat"><span class="k">ネットワークアドレス</span><span class="v mono" id="net"></span></div>
+        <div class="stat"><span class="k">サブネットマスク</span><span class="v mono" id="mask"></span></div>
+        <div class="stat"><span class="k">ブロードキャスト</span><span class="v mono" id="bc"></span></div>
+        <div class="stat"><span class="k">つなげる台数</span><span class="v" id="hosts"></span></div>
+      </div>
+      <div class="readout calc" id="calc"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">クイズ：同じネットワーク？</div>
+        <div class="readout mono" id="qText"></div>
+        <div class="guess"><button class="btn" id="qYes">同じ</button><button class="btn" id="qNo">ちがう</button><button class="btn primary" id="qNew">次の問題</button><span class="result" id="qRes"></span></div>
+        <div class="note" id="qScore"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>IPv4 のアドレスは 32 ビット。ふつう 8 ビットずつ 10 進数で書く。全部で 2³² ＝ 約 43 億個しかない。</li>
+          <li>/24 は「前の 24 ビットがネットワーク部」という意味。アドレスとマスクの AND（どちらも 1 なら 1）で、ネットワーク部を取り出す。</li>
+          <li>ネットワーク部が同じならルータを通らず直接届く。ちがうならルータに渡す。</li>
+          <li>ホスト部が全部 0 と全部 1 はパソコンに使わないので、台数は 2ⁿ − 2。</li>
+          <li>IPv6 は 128 ビットなので、2¹²⁸ 個ある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

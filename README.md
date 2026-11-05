@@ -597,6 +597,9 @@ simulations/
   inventory-sim/            在庫管理のシミュレーション（情報Ⅰ）
   gacha-sim/                くじ（ガチャ）を何回引けば当たる？（情報Ⅰ）
   traffic-ca/               渋滞のシミュレーション（セルオートマトン）（情報Ⅰ）
+  life-game/                ライフゲーム（簡単なルールから生まれる模様）（情報Ⅰ）
+  ip-address/               IP アドレスとサブネット（情報Ⅰ）
+  dns-lookup/               DNS で名前からアドレスをさがす（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -15124,5 +15124,73 @@
         },
       ],
     },
+    {
+      id: 'life-game',
+      title: 'ライフゲーム（簡単なルールから生まれる模様）',
+      path: '/simulations/life-game/',
+      tag: '情報Ⅰ モデル化とシミュレーション',
+      options: [
+        { key: 'preset', label: 'はじめの形', type: 'select', default: '', choices: [['', 'そのまま'], ['blinker', '信号'], ['block', 'ブロック'], ['glider', 'グライダー'], ['toad', 'ヒキガエル'], ['pulsar', 'パルサー'], ['rpent', 'R ペントミノ'], ['gun', 'グライダー銃']] },
+        { key: 'rule', label: 'ルール', type: 'select', default: '', choices: [['', 'そのまま'], ['life', 'もとのルール'], ['high', 'HighLife'], ['seeds', 'Seeds']] },
+        { key: 'sp', label: '速さ（世代/秒）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '単純なルールから複雑なものへ',
+          steps: [
+            { title: 'ルール', message: '横に 3 つ並ぶと、次はどうなる？「問題を出す」で予想しよう。', values: { preset: 'blinker', rule: 'life' } },
+            { title: '歩く', message: 'グライダーは同じ形にもどるまで何世代？ どちらへ進む？', values: { preset: 'glider' } },
+            { title: '大きくなる', message: '5 マスの R ペントミノは何世代で落ち着く？', values: { preset: 'rpent' } },
+            { title: 'ルールを変える', message: 'ルールを変えると世界はどう変わる？', values: { preset: 'rpent', rule: 'seeds' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ip-address',
+      title: 'IP アドレスとサブネット',
+      path: '/simulations/ip-address/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'a', label: 'パソコン A の IP アドレス', type: 'text', default: '' },
+        { key: 'b', label: 'パソコン B の IP アドレス', type: 'text', default: '' },
+        { key: 'p', label: 'プレフィックス長（0〜32）', type: 'number', default: null },
+        { key: 'answer', label: '判定と台数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どこまでがネットワーク？',
+          steps: [
+            { title: '同じ？', message: '192.168.1.25 と 192.168.1.200 は /24 で同じネットワーク？', values: { a: '192.168.1.25', b: '192.168.1.200', p: 24, answer: 'hide' } },
+            { title: 'マスクを変える', message: '/25 にすると結果はどう変わる？', values: { p: 25, answer: 'hide' } },
+            { title: '台数', message: '/24 と /16 で、つなげる台数はどれだけちがう？', values: { p: 16, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'dns-lookup',
+      title: 'DNS で名前からアドレスをさがす',
+      path: '/simulations/dns-lookup/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'host', label: 'さがす名前', type: 'text', default: '' },
+        { key: 'mode', label: '進め方', type: 'select', default: '', choices: [['', 'そのまま'], ['me', '自分で選ぶ'], ['auto', '見るだけ']] },
+        { key: 'ttl', label: 'キャッシュの寿命（秒）', type: 'number', default: null },
+        { key: 'flush', label: 'このステップでキャッシュを消す', type: 'bool', default: false },
+        { key: 'answer', label: 'かかった時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '終わるまで隠す']] },
+      ],
+      samples: [
+        {
+          title: '分担して名前を解決する',
+          steps: [
+            { title: '自分で聞く', message: 'www.sakura-koukou.ed.jp のアドレスを知りたい。はじめに誰に聞く？', values: { host: 'www.sakura-koukou.ed.jp', mode: 'me', flush: true, ttl: 300, answer: 'hide' } },
+            { title: 'もう一度', message: '同じ名前をもう一度聞くと、何回聞くことになる？', values: { host: 'www.sakura-koukou.ed.jp' } },
+            { title: '近くの名前', message: 'mail.sakura-koukou.ed.jp は？ なぜ回数が減る？', values: { host: 'mail.sakura-koukou.ed.jp' } },
+            { title: 'つづりのミス', message: 'www を wwww と打つと、どこで止まる？', values: { host: 'wwww.sakura-koukou.ed.jp', mode: 'auto' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
