@@ -600,6 +600,9 @@ simulations/
   life-game/                ライフゲーム（簡単なルールから生まれる模様）（情報Ⅰ）
   ip-address/               IP アドレスとサブネット（情報Ⅰ）
   dns-lookup/               DNS で名前からアドレスをさがす（情報Ⅰ）
+  email-flow/               電子メールが届くしくみ（情報Ⅰ）
+  http-web/                 Web ページが表示されるまで（情報Ⅰ）
+  transfer-time/            通信速度と転送時間（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

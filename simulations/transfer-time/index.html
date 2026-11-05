@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通信速度と転送時間 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>通信速度と転送時間</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="回線のレース"></canvas></div>
+      <div class="row"><button class="btn primary" id="raceBtn">▶ よーい、スタート</button><button class="btn" id="resetBtn">もどす</button><span class="pill" id="clock">0.0 秒</span></div>
+      <div class="readout calc" id="calc" style="font-size:1.02rem"></div>
+      <div class="stats">
+        <div class="stat"><span class="k">転送時間</span><span class="v" id="ans"></span></div>
+        <div class="stat"><span class="k">÷8 を忘れた答え</span><span class="v bad" id="wrong"></span></div>
+        <div class="stat"><span class="k">圧縮すると</span><span class="v" id="comp"></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">送るもの</div>
+        <select id="presetSel" aria-label="ファイルの例"><option value="">例から選ぶ…</option><option value="3.5,MB">写真 1 枚（3.5 MB）</option><option value="4,MB">音楽 1 曲（4 MB）</option><option value="30,MB">スマホのアプリ（30 MB）</option><option value="1.5,GB">映画 1 本（1.5 GB）</option><option value="80,GB">ゲーム（80 GB）</option><option value="100,KB">メール（100 KB）</option></select>
+        <div class="slider"><span class="name">大きさ</span><input type="range" id="sR" min="1" max="1000" step="1" data-snap="10,100,500" aria-label="大きさ"><span class="val" id="sV"></span></div>
+        <span class="seg" id="uSeg"><button data-v="KB">KB</button><button data-v="MB" class="active">MB</button><button data-v="GB">GB</button><button data-v="TB">TB</button></span>
+        <div class="slider"><span class="name">圧縮して 1/x</span><input type="range" id="cR" min="1" max="20" step="0.5" data-snap="1,2,5,10" aria-label="圧縮率"><span class="val" id="cV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">回線</div>
+        <div class="slider"><span class="name">速さ（Mbps）</span><input type="range" id="nR" min="0.1" max="1000" step="0.1" data-snap="1,10,100,1000" aria-label="速さ"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">実際に出る割合</span><input type="range" id="eR" min="10" max="100" step="1" data-snap="50,80,100" aria-label="実効の割合"><span class="val" id="eV"></span></div>
+        <span class="seg" id="kSeg"><button data-v="1000" class="active">1 K ＝ 1000</button><button data-v="1024">1 K ＝ 1024</button></span>
+      </div>
+      <div class="panel">
+        <div class="label">力だめし</div>
+        <div class="readout" id="qText"></div>
+        <div class="row"><input class="text" id="qIn" type="number" step="any" style="width:7em" aria-label="答え（秒）"><span>秒</span><button class="btn" id="qCheck">答え合わせ</button><button class="btn" id="qNew">次の問題</button></div>
+        <div id="qRes"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

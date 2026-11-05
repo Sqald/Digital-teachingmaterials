@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電子メールが届くしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電子メールが届くしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="メールが届く流れ"></canvas></div>
+      <div class="row">
+        <button class="btn primary" id="sendBtn">送信する</button>
+        <button class="btn" id="stepBtn" disabled>次へ</button>
+        <button class="btn" id="resetBtn">受信箱を空にする</button>
+      </div>
+      <div class="flow-log" id="log" style="max-height:9em">送りたい人を選んで「送信する」を押そう。</div>
+      <div class="label">受け取った人の画面（押すと切りかわる）</div>
+      <div class="row" id="tabs"></div>
+      <div class="readout" id="mailbox" style="min-height:8em"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">差出人：先生（sensei@sakura-koukou.example）</div>
+        <div class="dt-wrap"><table class="dt" id="addr"></table></div>
+        <input class="text" id="subject" aria-label="件名" placeholder="件名">
+        <textarea class="text" id="body" rows="2" aria-label="本文" placeholder="本文"></textarea>
+        <input class="text mono" id="typo" aria-label="まちがった宛先を足す" placeholder="宛先をまちがえるとどうなる？（例：aki@sakura-kokou.example）">
+      </div>
+      <div class="panel">
+        <div class="label">受信のしかた</div>
+        <span class="seg" id="protoSeg"><button data-v="imap" class="active">IMAP（サーバに残す）</button><button data-v="pop">POP（手元に移す）</button></span>
+        <div class="row"><button class="btn" id="phoneBtn">スマホで受信</button><button class="btn" id="pcBtn">パソコンで受信</button></div>
+        <div class="readout calc" id="devices"></div>
+        <ul class="note">
+          <li><b>宛先・CC</b>は全員に名前が見える。<b>BCC</b> は他の人に見えない。</li>
+          <li>BCC の人が「全員に返信」しても、ほかの BCC の人には届かない。</li>
+          <li>送るときは SMTP。@ の右のドメインの配達先を DNS で調べ、相手のサーバへ運ぶ。読むときは POP か IMAP。</li>
+          <li>メールは途中のサーバをいくつも通る。大事な情報は、経路が暗号化されているとは限らないことも考えて送ろう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

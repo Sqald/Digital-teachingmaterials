@@ -15192,5 +15192,77 @@
         },
       ],
     },
+    {
+      id: 'email-flow',
+      title: '電子メールが届くしくみ',
+      path: '/simulations/email-flow/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'view', label: '見せる人の画面', type: 'select', default: '', choices: [['', 'そのまま'], ['aki', 'あき'], ['ken', 'けん'], ['mio', 'みお'], ['tom', 'トム'], ['pta', '保護者会']] },
+        { key: 'proto', label: '受信のしかた', type: 'select', default: '', choices: [['', 'そのまま'], ['imap', 'IMAP'], ['pop', 'POP']] },
+        { key: 'typo', label: 'まちがった宛先の例', type: 'text', default: '' },
+        { key: 'answer', label: 'BCC の人数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す']] },
+      ],
+      samples: [
+        {
+          title: 'メールの見え方',
+          steps: [
+            { title: '送る', message: 'あきを宛先、みおを CC、トムと保護者会を BCC にして送ろう。何段階で届く？', values: { answer: 'hide' } },
+            { title: '予想', message: 'トムの画面には誰の名前が出る？ 予想してからタブを押そう。', values: { view: 'tom', answer: 'hide' } },
+            { title: 'まちがい', message: 'ドメインをまちがえた宛先を足して送ると、どこで止まる？', values: { typo: 'aki@sakura-kokou.example' } },
+            { title: '受信', message: 'POP と IMAP で、スマホとパソコンの両方で読むとどうなる？', values: { proto: 'pop' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'http-web',
+      title: 'Web ページが表示されるまで',
+      path: '/simulations/http-web/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 'url', label: 'URL', type: 'text', default: '' },
+        { key: 'bw', label: '通信速度（Mbps）', type: 'number', default: null },
+        { key: 'rtt', label: '往復の時間（ms）', type: 'number', default: null },
+        { key: 'par', label: '同時の通信（1〜6）', type: 'number', default: null },
+        { key: 'clear', label: 'このステップでキャッシュを消す', type: 'bool', default: false },
+        { key: 'answer', label: '時間とデータ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'URL を入れてから表示まで',
+          steps: [
+            { title: '順番', message: 'ページを開くと、何回通信する？ 順番はどうなる？', values: { url: 'https://bunkasai.example/', bw: 10, rtt: 80, par: 2, clear: true, answer: 'hide' } },
+            { title: 'リクエストを読む', message: '行を押して、リクエストとレスポンスの中身を読もう。Content-Type は何を表す？', values: { answer: 'show' } },
+            { title: 'ないページ', message: '/nai にアクセスすると？ 404 は誰が返した？', values: { url: 'https://bunkasai.example/nai' } },
+            { title: 'キャッシュ', message: '再読みこみすると時間とデータ量はどう変わる？ 304 って何？', values: { url: 'https://bunkasai.example/' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'transfer-time',
+      title: '通信速度と転送時間',
+      path: '/simulations/transfer-time/',
+      tag: '情報Ⅰ ネットワーク',
+      options: [
+        { key: 's', label: '大きさ（数）', type: 'number', default: null },
+        { key: 'u', label: '単位', type: 'select', default: '', choices: [['', 'そのまま'], ['KB', 'KB'], ['MB', 'MB'], ['GB', 'GB'], ['TB', 'TB']] },
+        { key: 'c', label: '圧縮（1/x の x）', type: 'number', default: null },
+        { key: 'n', label: '速さ（Mbps）', type: 'number', default: null },
+        { key: 'e', label: '実際に出る割合（%）', type: 'number', default: null },
+        { key: 'answer', label: '時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'バイトとビット',
+          steps: [
+            { title: '計算', message: '100 MB を 100 Mbps で送ると何秒？ 1 秒ではない？', values: { s: 100, u: 'MB', n: 100, c: 1, e: 100, answer: 'hide' } },
+            { title: 'レース', message: '同じファイルを回線レース。電話回線はいつ届く？', values: { s: 4, u: 'MB', answer: 'show' } },
+            { title: '実際の速さ', message: '実際は 50% しか出ないとしたら？ 圧縮して 1/4 にしたら？', values: { s: 100, u: 'MB', n: 100, e: 50, c: 4 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

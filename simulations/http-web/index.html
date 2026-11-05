@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web ページが表示されるまで | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>Web ページが表示されるまで</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <input class="text mono" id="url" style="flex:1;min-width:14em" aria-label="URL" list="urls"><datalist id="urls"></datalist>
+        <button class="btn primary" id="goBtn">読みこむ</button>
+        <button class="btn" id="reloadBtn">再読みこみ</button>
+        <button class="btn" id="clearBtn">キャッシュを消す</button>
+      </div>
+      <div class="label">表示される画面</div>
+      <div id="page" style="border:1px solid var(--line);border-radius:10px;min-height:190px;padding:14px;background:#fff;font-family:serif"></div>
+      <div class="label">通信の記録（横は時間）</div>
+      <div class="stage"><canvas id="cv" aria-label="通信の時間の図"></canvas></div>
+      <div class="stats">
+        <div class="stat"><span class="k">全部そろうまで</span><span class="v" id="total"></span></div>
+        <div class="stat"><span class="k">通信の回数</span><span class="v" id="count"></span></div>
+        <div class="stat"><span class="k">送られたデータ</span><span class="v" id="bytes"></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">通信速度 Mbps</span><input type="range" id="bwR" min="0.1" max="100" step="0.1" data-snap="1,10,100" aria-label="通信速度"><span class="val" id="bwV"></span></div>
+        <div class="slider"><span class="name">往復の時間 ms</span><input type="range" id="rttR" min="5" max="800" step="5" data-snap="20,100,300" aria-label="往復の時間"><span class="val" id="rttV"></span></div>
+        <div class="slider"><span class="name">同時の通信</span><input type="range" id="parR" min="1" max="6" step="1" data-int aria-label="同時の通信"><span class="val" id="parV"></span></div>
+        <label class="check"><input type="checkbox" id="httpsChk" checked> HTTPS を使う</label>
+      </div>
+      <div class="panel">
+        <div class="label">行を選ぶと中身が見える（押してね）</div>
+        <div id="list" style="display:flex;flex-direction:column;gap:3px"></div>
+        <div class="label">リクエスト（ブラウザ → サーバ）</div>
+        <div class="code" id="req" style="padding:8px 12px;white-space:pre-wrap"></div>
+        <div class="label">レスポンス（サーバ → ブラウザ）</div>
+        <div class="code" id="res" style="padding:8px 12px;white-space:pre-wrap;max-height:14em;overflow:auto"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
