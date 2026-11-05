@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>おすすめ表示とフィルターバブル | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>おすすめ表示とフィルターバブル</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" style="justify-content:space-between"><div class="label" id="feedTitle">あなたへのおすすめ（読みたい記事を押そう）</div><span class="pill" id="roundPill"></span></div>
+      <div id="feed" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px"></div>
+      <div class="stage" style="aspect-ratio:16/6"><canvas id="cv" aria-label="話題の割合の変化"></canvas></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">まぜるランダムの割合</span><input type="range" id="eR" min="0" max="100" step="1" data-snap="0,10,30,100" aria-label="ランダムにまぜる割合"><span class="val" id="eV"></span></div>
+        <div class="slider"><span class="name">おすすめの強さ</span><input type="range" id="kR" min="1" max="5" step="0.1" data-snap="1,2,3" aria-label="おすすめの強さ"><span class="val" id="kV"></span></div>
+        <div class="row">
+          <button class="btn" id="autoBtn">同じ話題が少し好きな人で 30 回試す</button>
+          <button class="btn" id="resetBtn">はじめから</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="k">見ている話題の広さ</span><span class="v" id="div"></span></div>
+          <div class="stat"><span class="k">いちばん多い話題の割合</span><span class="v" id="top"></span></div>
+        </div>
+        <div class="readout calc" id="weights"></div>
+      </div>
+      <div class="panel">
+        <div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>おすすめは「読んだ記事に近いものを多く出す」くり返し。出たものしか読めないので、ますます同じ話題だけになる。</li>
+          <li>ほかの話題が嫌いになったわけではないのに、目に入らなくなる（フィルターバブル）。</li>
+          <li>「話題の広さ」は、5 つの話題を均等に見ていれば 5、1 つだけなら 1（情報エントロピーから計算）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

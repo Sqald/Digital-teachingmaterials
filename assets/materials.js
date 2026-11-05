@@ -14485,5 +14485,79 @@
         },
       ],
     },
+    {
+      id: 'password-strength',
+      title: 'パスワードの強さと総当たり',
+      path: '/simulations/password-strength/',
+      tag: '情報Ⅰ 情報セキュリティ',
+      options: [
+        { key: 'pw', label: 'はじめに入れておく文字', type: 'text', default: '' },
+        { key: 'set', label: '文字の種類', type: 'select', default: '', choices: [['', 'そのまま'], ['10', '数字のみ'], ['26', '英小文字'], ['62', '英大小＋数字'], ['94', '記号も']] },
+        { key: 'len', label: '長さ', type: 'number', default: null },
+        { key: 'sp', label: '攻撃の速さ（10 の何乗 回/秒）', type: 'number', default: null },
+        { key: 'lock', label: '種類と長さを変えられないようにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフと時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '自分で破ってみる',
+          steps: [
+            { title: '3 文字', message: '「cat」は何秒で破れる？　予想して「総当たり開始」を押そう。', values: { pw: 'cat', set: '26', len: 3, answer: 'hide' } },
+            { title: '1 文字ふやす', message: '「catz」「catzz」と 1 文字ずつふやすと、時間は何倍になる？', values: { pw: 'catz', set: '26', len: 4, answer: 'hide' } },
+            { title: '辞書攻撃', message: '「sunshine123」は 11 文字もあるのに安全？　辞書攻撃を押そう。', values: { pw: 'sunshine123', set: '62', len: 11, answer: 'show' } },
+            { title: 'よい長さは？', message: '1 秒に 1 兆回試せる攻撃でも 100 年以上かかるのは、何文字から？', values: { sp: 12, set: '62', len: 8, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'misinformation-spread',
+      title: 'デマの広がり方（SNS の拡散）',
+      path: '/simulations/misinformation-spread/',
+      tag: '情報Ⅰ 情報社会',
+      options: [
+        { key: 'net', label: 'つながりの形', type: 'select', default: '', choices: [['', 'そのまま'], ['hub', '人気者がいる SNS'], ['even', 'みんな同じくらい']] },
+        { key: 'start', label: '最初に流す人', type: 'select', default: '', choices: [['', '生徒が選ぶ'], ['hub', '友だちがいちばん多い人'], ['edge', '友だちが少ない人']] },
+        { key: 'p', label: '共有する確率（%）', type: 'number', default: null },
+        { key: 'd', label: '訂正が出る日', type: 'number', default: null },
+        { key: 'q', label: '訂正を共有する確率（%）', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種（全員で同じ結果を見る）', type: 'number', default: null },
+        { key: 'answer', label: 'グラフと人数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '誰が流すかで変わる',
+          steps: [
+            { title: '端の人', message: '友だちの少ない人が流したら、何人まで広がる？', values: { net: 'hub', start: 'edge', p: 20, d: 20, q: 30, seed: 3, answer: 'hide' } },
+            { title: '人気者', message: '同じ確率で、友だちの多い人が流すと？', values: { net: 'hub', start: 'hub', p: 20, d: 20, q: 30, seed: 3, answer: 'hide' } },
+            { title: '共有の確率', message: 'みんなが確かめて、共有する確率を 20% → 5% にしたら？', values: { start: 'hub', p: 5, d: 20, answer: 'show' } },
+            { title: '訂正の早さ', message: '訂正が 3 日目と 15 日目で、デマを見る人の数はどれだけちがう？', values: { start: 'hub', p: 20, d: 3, q: 40, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'filter-bubble',
+      title: 'おすすめ表示とフィルターバブル',
+      path: '/simulations/filter-bubble/',
+      tag: '情報Ⅰ 情報社会',
+      options: [
+        { key: 'e', label: 'ランダムにまぜる割合（%）', type: 'number', default: null },
+        { key: 'k', label: 'おすすめの強さ（1〜5）', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種', type: 'number', default: null },
+        { key: 'reset', label: 'このステップに入ったらはじめからにする', type: 'bool', default: false },
+        { key: 'answer', label: 'グラフと割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '自分のおすすめを育てる',
+          steps: [
+            { title: '読んでみる', message: '気になる記事を 15 本読もう。おすすめはどう変わった？', values: { e: 0, k: 2, reset: true, answer: 'hide' } },
+            { title: 'グラフで確認', message: 'はじめは 5 つの話題が 20% ずつ。今はどうなった？', values: { answer: 'show' } },
+            { title: 'ランダムをまぜる', message: 'ランダムを 30% まぜて、もう一度読んでみよう。話題の広さはどう変わる？', values: { e: 30, k: 2, reset: true, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

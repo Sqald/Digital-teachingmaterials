@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パスワードの強さと総当たり | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>パスワードの強さと総当たり</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">本当に破ってみる（練習用の文字で。ふだん使っているパスワードは入れないでね）</div>
+      <div class="row">
+        <input class="text mono" id="pw" style="flex:1;min-width:10em" maxlength="12" aria-label="ためすパスワード" autocomplete="off" spellcheck="false">
+        <button class="btn" id="dictBtn">辞書攻撃</button>
+        <button class="btn primary" id="bruteBtn">総当たり開始</button>
+        <button class="btn" id="stopBtn" disabled>止める</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k">いま試している文字</span><span class="v mono" id="guess">—</span></div>
+        <div class="stat"><span class="k">試した回数</span><span class="v" id="tries">0</span></div>
+        <div class="stat"><span class="k">かかった時間</span><span class="v" id="spent">0 秒</span></div>
+        <div class="stat"><span class="k">このパソコンの速さ</span><span class="v" id="rate">—</span></div>
+      </div>
+      <div class="readout" id="attackResult">ボタンを押すと、この画面の中だけで計算します（どこにも送りません）。</div>
+      <div class="stage"><canvas id="cv" aria-label="長さと総当たりにかかる時間のグラフ"></canvas></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">計算してみる</div>
+        <div class="row"><select id="setSel" aria-label="使う文字の種類">
+          <option value="10">数字のみ（10 種類）</option>
+          <option value="26">英小文字（26 種類）</option>
+          <option value="62">英大小文字＋数字（62 種類）</option>
+          <option value="94">記号も入れる（94 種類）</option>
+        </select></div>
+        <div class="slider"><span class="name">長さ</span><input type="range" id="lenR" min="1" max="20" step="1" data-int data-snap="4,8,12,16" aria-label="長さ"><span class="val" id="lenV"></span></div>
+        <div class="slider"><span class="name">攻撃の速さ（10^x 回/秒）</span><input type="range" id="spR" min="3" max="13" step="1" data-snap="6,10,12" aria-label="1秒に試す回数の指数"><span class="val" id="spV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">わかること</div>
+        <ul class="note">
+          <li>組み合わせの数は（文字の種類）^（長さ）。長さが 1 ふえると、種類の数の<b>倍</b>になる。</li>
+          <li>グラフのたての目もりは 1 目もりで 1000 倍。文字の種類をふやすより、長くするほうがよく効く。</li>
+          <li>ただし「password」のように、よく使われる言葉は辞書攻撃ですぐ破られる。長さだけでは守れない。</li>
+          <li>同じパスワードを使い回すと、1 つのサービスから漏れただけで全部が危なくなる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

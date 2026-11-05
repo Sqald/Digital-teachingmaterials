@@ -21,6 +21,8 @@ assets/geom.js             図形の教材で共通の計算と描画（交点�
 assets/wave2d.js           波が面として広がるようすを計算してかく（波の方程式・場所ごとの速さ・屈折・全反射・音の伝わり方）
 assets/color.js            光の波長の色と、スペクトルから見える色を計算する
 assets/circuit.js          回路図をかく（導線・抵抗・電池・計器・電流の点の流れ・電流の矢印）
+assets/infokit.js          情報の教材で共通の部品（種つき乱数・グラフ・再生ループ・大きな数の読み方）
+assets/info.css            情報の教材で共通の見た目（プログラムの表示・データの表・結果の数字）
 assets/notes.js            先生向け：教材ごとの「ねらい」と「工夫」（教材ページの下の折りたたみと teacher/notes/ に出る）
 assets/catalog.js          トップページの検索と絞り込み（教科・学年・分野。カードの札と見出しから自動で読みとる。条件は URL に残る）
 docs/ROADMAP.md            教材づくりの計画（フェーズ1：約110個、フェーズ2：約400個）と進捗ログ
@@ -568,6 +570,9 @@ simulations/
   plant-water/              植物の体と水の通り道（小6）
   sound-digital/            音のデジタル化（標本化・量子化）（情報Ⅰ）
   spreadsheet-model/        表計算でモデル化（人口・預金）（情報Ⅰ）
+  password-strength/        パスワードの強さと総当たり（情報Ⅰ）
+  misinformation-spread/    デマの広がり方（SNS の拡散）（情報Ⅰ）
+  filter-bubble/            おすすめ表示とフィルターバブル（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

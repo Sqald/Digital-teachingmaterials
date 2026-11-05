@@ -1,0 +1,47 @@
+/* 情報の教材で共通に使う部品（プログラムの表示・データの表・結果の数字など） */
+
+.side .slider { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+.side .slider .name { font-style: normal; font-size: 0.88rem; font-family: inherit; }
+
+/* プログラム（今の行を光らせる） */
+.code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86rem; line-height: 1.55; background: #1f2933; color: #e6edf3; border-radius: 10px; padding: 8px 0; overflow-x: auto; white-space: pre; }
+.code .ln { display: block; padding: 0 12px; min-height: 1.55em; }
+.code .ln.now { background: #3f5f85; color: #fff; }
+.code .ln.done { color: #8fa3b5; }
+textarea.editor { width: 100%; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9rem; line-height: 1.5; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; resize: vertical; tab-size: 2; }
+input.text, textarea.text { width: 100%; font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+
+/* 結果の数字を並べる */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5em, 1fr)); gap: 8px; }
+.stat { background: var(--bg); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+.stat .k { display: block; font-size: 0.76rem; color: var(--ink-soft); }
+.stat .v { display: block; font-size: 1.15rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat .v.bad { color: #b4471a; }
+.stat .v.good { color: #23885b; }
+
+/* データの表 */
+.dt-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+table.dt { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+table.dt th, table.dt td { border: 1px solid #e6e9ed; padding: 5px 8px; text-align: left; white-space: nowrap; }
+table.dt th { background: var(--bg); font-weight: 700; position: sticky; top: 0; }
+table.dt tr.on td { background: var(--accent-soft); }
+table.dt tr.off td { color: #b0b8c0; }
+table.dt td.bad { background: #fdeee6; color: #b4471a; font-weight: 700; }
+table.dt td.good { background: #e7f5ee; color: #23885b; font-weight: 700; }
+table.dt td.num, table.dt th.num { text-align: right; }
+
+/* 計算の途中を出す */
+.calc { font-size: 0.92rem; line-height: 1.75; overflow-wrap: anywhere; }
+.calc code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; }
+
+/* 札 */
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: #15598f; font-size: 0.8rem; font-weight: 700; }
+.pill.warn { background: #fdeee6; color: #b4471a; }
+.pill.ok { background: #e7f5ee; color: #23885b; }
+
+/* 手を動かす大きな舞台（canvas ではなく HTML で作るとき） */
+.play { min-height: 320px; display: flex; flex-direction: column; gap: 10px; }
+.flow-log { font-size: 0.9rem; line-height: 1.6; max-height: 16em; overflow: auto; background: var(--bg); border-radius: 10px; padding: 8px 12px; }
+.flow-log div.now { font-weight: 700; color: var(--accent); }
+
+@media (max-width: 900px) { .side .slider { grid-template-columns: 5.5em minmax(0, 1fr) 4.2em; } }
