@@ -618,6 +618,9 @@ simulations/
   ab-test/                  A/B テストでコンテンツを改善する（情報Ⅱ）
   sql-playground/           SQL でデータを取り出す（情報Ⅱ）
   tidy-data/                データの整形（ワイド形式とロング形式）（情報Ⅱ）
+  multiple-regression/      重回帰分析（説明する変数をふやす）（情報Ⅱ）
+  overfitting/              過学習と交差検証（情報Ⅱ）
+  pca/                      主成分分析（次元を減らす）（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

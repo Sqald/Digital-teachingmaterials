@@ -15599,5 +15599,73 @@
         },
       ],
     },
+    {
+      id: 'multiple-regression',
+      title: '重回帰分析（説明する変数をふやす）',
+      path: '/simulations/multiple-regression/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'vars', label: '使う変数（temp,hol,rain,tempHol,noise1,noise2,noise3 をカンマで）', type: 'text', default: '' },
+        { key: 'seed', label: 'データの種', type: 'number', default: null },
+        { key: 'answer', label: '誤差と R²（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '変数をふやすと',
+          steps: [
+            { title: '気温だけ', message: '気温だけで予測すると、点は線のまわりにどれくらい集まる？', values: { vars: 'temp', seed: 1, answer: 'show' } },
+            { title: '足す', message: '休日と雨を足すと、誤差は何個減る？ 予想しよう。', values: { vars: 'temp,hol,rain', answer: 'hide' } },
+            { title: 'でたらめな数', message: 'でたらめな数を 3 つ足すと、R² は？ 新しいデータの誤差は？', values: { vars: 'temp,hol,rain,noise1,noise2,noise3', answer: 'show' } },
+            { title: '残差', message: '残差のグラフに偏りはある？ 気温 × 休日を足すと変わる？', values: { vars: 'temp,hol,rain,tempHol', answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'overfitting',
+      title: '過学習と交差検証',
+      path: '/simulations/overfitting/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'd', label: '次数', type: 'number', default: null },
+        { key: 'n', label: 'データの数', type: 'number', default: null },
+        { key: 's', label: 'ノイズ', type: 'number', default: null },
+        { key: 'seed', label: 'データの種', type: 'number', default: null },
+        { key: 'showTrue', label: '本当の曲線を見せる', type: 'bool', default: false },
+        { key: 'answer', label: 'テストの誤差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ぴったり合う＝よいモデル？',
+          steps: [
+            { title: '予想', message: '次数を 1 → 3 → 12 と上げよう。どのモデルが新しいデータにも合いそう？', values: { d: 1, n: 15, s: 0.3, seed: 4, answer: 'hide' } },
+            { title: '確かめる', message: 'テストの誤差のグラフを見よう。いちばん低いのは何次？', values: { d: 12, answer: 'show' } },
+            { title: 'データをふやす', message: 'データが 60 個だと、12 次でも暴れる？', values: { d: 12, n: 60, answer: 'show' } },
+            { title: '交差検証', message: 'テストデータを使わず、よい次数を選ぶには？', values: { d: 3, n: 15, answer: 'show', showTrue: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pca',
+      title: '主成分分析（次元を減らす）',
+      path: '/simulations/pca/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'ds', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['hw', '身長と体重'], ['score', '国語と英語'], ['round', '関係のない量']] },
+        { key: 'a', label: '軸の角度（°）', type: 'number', default: null },
+        { key: 'answer', label: '第 1 主成分の寄与率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'いちばん広がる向き',
+          steps: [
+            { title: 'さがす', message: '軸を回して、点の並びがいちばん広がる向きをさがそう。', values: { ds: 'hw', a: 0, answer: 'hide' } },
+            { title: '寄与率', message: '1 つの数にまとめると、ばらつきの何 % が残る？', values: { ds: 'hw', answer: 'show' } },
+            { title: 'まとめにくいデータ', message: '関係のない 2 つの量はどう？ 自分で点を打って、寄与率を 90% 以上にできる？', values: { ds: 'round', answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

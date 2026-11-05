@@ -45,3 +45,7 @@ table.dt td.num, table.dt th.num { text-align: right; }
 .flow-log div.now { font-weight: 700; color: var(--accent); }
 
 @media (max-width: 900px) { .side .slider { grid-template-columns: 5.5em minmax(0, 1fr) 4.2em; } }
+
+/* 細長い図でも canvas の大きさに押されて高くならないように、図を .stage いっぱいに重ねる */
+.stage { min-height: 0; }
+.stage > canvas { position: absolute; inset: 0; }

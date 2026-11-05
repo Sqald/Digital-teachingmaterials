@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主成分分析（次元を減らす） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>主成分分析（次元を減らす）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="点と回せる軸。点はドラッグできる"></canvas></div>
+      <div class="row">
+        <select id="dsSel" aria-label="データ"><option value="hw">身長と体重</option><option value="score">国語と英語の点数</option><option value="round">関係のない 2 つの量</option></select>
+        <button class="btn primary" id="findBtn">いちばん広がる向きにする</button>
+        <label class="check"><input type="checkbox" id="projChk" checked> 軸に落とした線を見せる</label>
+        <button class="btn" id="clearBtn">点を消して自分で打つ</button>
+      </div>
+      <div class="note">グラフを押すと点を足せます。点はドラッグで動かせます。</div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">軸の角度</span><input type="range" id="aR" min="0" max="180" step="1" data-snap="0,45,90,135" aria-label="軸の角度"><span class="val" id="aV"></span></div>
+        <div class="stats">
+          <div class="stat"><span class="k">この軸のばらつき（分散）</span><span class="v" id="var"></span></div>
+          <div class="stat"><span class="k">全体のうちの割合（寄与率）</span><span class="v" id="ratio"></span></div>
+          <div class="stat"><span class="k">第 1 主成分の寄与率</span><span class="v" id="pc1"></span></div>
+        </div>
+        <div class="label">軸に落とした 1 次元の並び</div>
+        <div class="stage" style="aspect-ratio:16/3"><canvas id="line" aria-label="軸に落とした点の並び"></canvas></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>たくさんの数をもつデータを、少ない数にまとめるのが次元削減。</li>
+          <li>第 1 主成分は、データを軸に落としたときばらつきが最大になる向き。第 2 主成分はそれに直角で次に大きい向き。</li>
+          <li>寄与率が高ければ、1 つの数にまとめても情報がほとんど失われない（身長と体重 → 「体の大きさ」）。</li>
+          <li>関係のない量はまとめにくい。寄与率が 50% 近くになる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

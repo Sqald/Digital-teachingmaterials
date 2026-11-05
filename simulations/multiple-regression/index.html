@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>重回帰分析（説明する変数をふやす） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>重回帰分析（説明する変数をふやす）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="plotSeg"><button data-v="fit" class="active">予測と実際</button><button data-v="resid">残差</button></span><button class="btn" id="seedBtn">別のデータ</button></div>
+      <div class="stage"><canvas id="cv" aria-label="予測と実際のグラフ"></canvas></div>
+      <div class="readout calc mono" id="eq"></div>
+      <div class="stats">
+        <div class="stat"><span class="k">予測の誤差（RMSE）</span><span class="v" id="rmse"></span></div>
+        <div class="stat"><span class="k">決定係数 R²</span><span class="v" id="r2"></span></div>
+        <div class="stat"><span class="k">自由度調整済み R²</span><span class="v" id="ar2"></span></div>
+        <div class="stat"><span class="k">新しいデータの誤差</span><span class="v" id="test"></span></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">説明する変数を選ぶ（売上を予測する）</div>
+        <div id="vars" style="display:flex;flex-direction:column;gap:4px"></div>
+        <div class="dt-wrap"><table class="dt" id="log"></table></div>
+        <button class="btn" id="clearLog">記録を消す</button>
+      </div>
+      <div class="panel">
+        <div class="label">自分で予測してみる</div>
+        <div class="slider"><span class="name">気温</span><input type="range" id="pT" min="10" max="38" step="1" data-snap="20,30" aria-label="気温"><span class="val" id="pTV"></span></div>
+        <label class="check"><input type="checkbox" id="pW">休日</label> <label class="check"><input type="checkbox" id="pR">雨</label>
+        <div class="readout calc" id="pred"></div>
+        <ul class="note">
+          <li>重回帰は y ＝ a ＋ b₁x₁ ＋ b₂x₂ ＋… の式で予測する。誤差の 2 乗の和が最小になる係数を計算で求める。</li>
+          <li>変数を足すと R² は必ず上がる（でたらめな数でも！）。調整済み R² や新しいデータでの誤差で判断する。</li>
+          <li>係数は「ほかの変数が同じとき、その変数が 1 ふえると y がいくつ変わるか」。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
