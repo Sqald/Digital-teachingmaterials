@@ -654,6 +654,9 @@ simulations/
   phishing-url/             あやしい URL を見分ける（情報Ⅰ）
   k-anonymity/              名前を消しても個人がわかる（匿名化）（情報Ⅰ）
   copyright-check/          著作権とクリエイティブ・コモンズ（情報Ⅰ）
+  check-digit/              チェックディジット（バーコード）（情報Ⅰ）
+  spreadsheet-functions/    表計算の関数を使ってみる（情報Ⅰ）
+  transaction-race/         同時に更新するとデータが消える（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

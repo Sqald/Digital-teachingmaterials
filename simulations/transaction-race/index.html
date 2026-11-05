@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同時に更新するとデータが消える | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>同時に更新するとデータが消える</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="scSel" aria-label="場面"><option value="bank">入金（残高 ＋1000 円を 2 人で）</option><option value="seat">座席の予約（のこり 1 席を 2 人で）</option><option value="dead">2 つの口座の間で送金（デッドロック）</option></select><span class="seg" id="lockSeg"><button data-v="none" class="active">ロックなし</button><button data-v="lock">ロックあり</button></span><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="row" style="align-items:stretch" id="board"></div>
+      <div class="readout" id="verdict"></div>
+      <div class="flow-log" id="log" style="max-height:9em"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">ランダムな順番で何度も試す</div>
+        <div class="slider"><span class="name">回数</span><input type="range" id="nR" min="10" max="5000" step="10" data-snap="100,1000" aria-label="回数"><span class="val" id="nV"></span></div>
+        <button class="btn primary" id="runBtn">試す</button>
+        <div class="stats"><div class="stat"><span class="k">正しかった</span><span class="v good" id="ok"></span></div><div class="stat"><span class="k">まちがった</span><span class="v bad" id="bad"></span></div><div class="stat"><span class="k">行きづまった</span><span class="v bad" id="stuck"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>読む・計算する・書くの間に別の人が割りこむと、前の人の結果を上書きして消してしまう（更新の喪失）。</li>
+          <li>ロック：使っている間は、ほかの人を待たせる。データベースのトランザクションの基本。</li>
+          <li>2 人がおたがいのロックを待つと、永久に進まない（デッドロック）。順番を決めて防ぐ。</li>
+          <li>同時に動くシステムのバグは、タイミングによってしか出ないので、見つけにくい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

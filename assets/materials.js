@@ -16399,5 +16399,69 @@
         },
       ],
     },
+    {
+      id: 'check-digit',
+      title: 'チェックディジット（バーコード）',
+      path: '/simulations/check-digit/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'kind', label: '種類', type: 'select', default: '', choices: [['', 'そのまま'], ['jan', 'JAN'], ['isbn10', 'ISBN-10']] },
+        { key: 'num', label: 'はじめの番号', type: 'text', default: '' },
+        { key: 'answer', label: 'チェックディジットと割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '最後の 1 けた',
+          steps: [
+            { title: '計算', message: '12 けたからチェックディジットを手で計算しよう。', values: { kind: 'jan', num: '490123456789', answer: 'hide' } },
+            { title: '身のまわり', message: '手元のお菓子や本の番号を入れよう。計算は合う？', values: { kind: 'jan', answer: 'show' } },
+            { title: '読みまちがい', message: '数字を 1 つ変えると気づける？ 入れかえると？', values: { kind: 'jan' } },
+            { title: 'くらべる', message: 'ISBN-10 は入れかえにいつも気づける。なぜ JAN より強い？', values: { kind: 'isbn10' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'spreadsheet-functions',
+      title: '表計算の関数を使ってみる',
+      path: '/simulations/spreadsheet-functions/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'ex', label: '表', type: 'select', default: '', choices: [['', 'そのまま'], ['grade', '成績の表'], ['shop', '売上の表'], ['blank', 'まっさら']] },
+        { key: 'task', label: 'お題の番号（1〜7）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '式を書いてコピーする',
+          steps: [
+            { title: '合計', message: 'D2 にあおいの合計を入れよう。', values: { ex: 'grade', task: 1 } },
+            { title: 'コピー', message: '下へコピーすると、式はどう変わる？ D3 を押して確かめよう。', values: { task: 2 } },
+            { title: '関数', message: '国語の平均は？ 60 点以上は何人？', values: { task: 3 } },
+            { title: '表を引く', message: '単価を別の表から引こう。$ をつけないとコピーでどうなる？', values: { ex: 'shop', task: 6 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'transaction-race',
+      title: '同時に更新するとデータが消える',
+      path: '/simulations/transaction-race/',
+      tag: '情報Ⅱ 情報システム',
+      options: [
+        { key: 'sc', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['bank', '入金'], ['seat', '座席の予約'], ['dead', '送金（デッドロック）']] },
+        { key: 'lock', label: 'ロック', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'なし'], ['lock', 'あり']] },
+      ],
+      samples: [
+        {
+          title: '同時に動くと',
+          steps: [
+            { title: '順番に', message: 'まず A を最後まで、次に B を。残高は 7000 円になる？', values: { sc: 'bank', lock: 'none' } },
+            { title: '割りこみ', message: 'A が読んだあと B も読むと？ わざと消してみよう。', values: { sc: 'bank', lock: 'none' } },
+            { title: 'ロック', message: 'ロックをつけると、割りこめる？', values: { sc: 'bank', lock: 'lock' } },
+            { title: 'デッドロック', message: '送金の例で「行きづまり」を作れる？ どう防ぐ？', values: { sc: 'dead', lock: 'lock' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
