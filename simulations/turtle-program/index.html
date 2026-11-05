@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タートルでプログラミング | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .stage { max-width: 620px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>タートルでプログラミング</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="カメの絵。灰色の線はお題の形"></canvas></div>
+      <div class="stats"><div class="stat"><span class="k">お題との重なり</span><span class="v" id="score"></span></div><div class="stat"><span class="k">カメが動いた回数</span><span class="v" id="moves"></span></div><div class="stat"><span class="k">プログラムの行数</span><span class="v" id="lines"></span></div></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="row"><select id="taskSel" aria-label="お題"></select><button class="btn primary" id="runBtn">▶ 実行</button><button class="btn" id="stepBtn">1 歩</button><button class="btn" id="resetBtn">もどす</button></div>
+        <textarea class="editor" id="ed" rows="11" spellcheck="false" aria-label="プログラム"></textarea>
+        <div class="slider" style="grid-template-columns:5em 1fr 4em"><span class="name" style="font-style:normal;font-size:.88rem;font-family:inherit">速さ</span><input type="range" id="spR" min="1" max="60" step="1" data-int data-snap="5,20" aria-label="速さ"><span class="val" id="spV"></span></div>
+        <div class="readout" id="msg"></div>
+        <div class="code" id="code" hidden></div>
+      </div>
+      <div class="panel"><div class="label">使える命令</div>
+        <div class="code" style="padding:8px 12px;white-space:pre-wrap">前へ(100)     右へ(90)     左へ(90)
+    後ろへ(50)    ペンを上げる()  ペンを下げる()
+    色(255, 0, 0)  太さ(3)
+    i を 1 から 4 まで 1 ずつ増やしながら,繰り返す:
+      前へ(100)
+      右へ(90)</div>
+        <ul class="note"><li>同じ命令をくり返すときは、くり返しを使うと短く書ける。</li><li>外に向かって曲がる角の合計はいつも 360°。正 n 角形なら 1 回に 360 ÷ n 度。</li><li>関数も使える：関数 三角形(a) を定義する:</li></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/dncl.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

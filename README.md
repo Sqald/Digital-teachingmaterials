@@ -642,6 +642,9 @@ simulations/
   html-playground/          HTML と CSS を書いて表示する（情報Ⅰ）
   color-reduction/          減色とディザリング（情報Ⅰ）
   form-ux/                  入力フォームの使いやすさ（情報Ⅰ）
+  turtle-program/           タートルでプログラミング（情報Ⅰ）
+  array-image/              2 次元配列と画像（情報Ⅰ）
+  debug-challenge/          デバッグに挑戦（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -35,7 +35,13 @@
       if (s.startsWith('かつ', i)) { out.push({ t: 'op', v: 'かつ' }); i += 2; continue; }
       if (s.startsWith('または', i)) { out.push({ t: 'op', v: 'または' }); i += 3; continue; }
       if (s.startsWith('でない', i)) { out.push({ t: 'op', v: 'でない' }); i += 3; continue; }
-      if (idStart.test(c)) { let j = i + 1; while (j < s.length && idCont.test(s[j])) j++; out.push({ t: 'id', v: s.slice(i, j) }); i = j; continue; }
+      if (idStart.test(c)) {
+        // 「前へ」「ペンを上げる」のように途中にひらがなが入る名前も読む（「かつ」などの前で切る）
+        const hira = /[ぁ-ゖ]/, stop = (k) => s.startsWith('かつ', k) || s.startsWith('または', k) || s.startsWith('でない', k);
+        let j = i + 1;
+        while (j < s.length && (idCont.test(s[j]) || (hira.test(s[j]) && !stop(j)))) j++;
+        out.push({ t: 'id', v: s.slice(i, j) }); i = j; continue;
+      }
       const two = s.slice(i, i + 2);
       if (['==', '!=', '>=', '<=', '**'].includes(two)) { out.push({ t: 'op', v: two }); i += 2; continue; }
       if ('+-*/÷%<>()[],='.includes(c)) { out.push({ t: 'op', v: c }); i++; continue; }

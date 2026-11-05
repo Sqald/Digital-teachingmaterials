@@ -16139,5 +16139,68 @@
         },
       ],
     },
+    {
+      id: 'turtle-program',
+      title: 'タートルでプログラミング',
+      path: '/simulations/turtle-program/',
+      tag: '情報Ⅰ プログラミング',
+      options: [
+        { key: 'task', label: 'お題（0 自由、1 正方形、2 正三角形、3 正六角形、4 星）', type: 'number', default: null },
+        { key: 'code', label: 'はじめのプログラム', type: 'text', default: '' },
+      ],
+      samples: [
+        {
+          title: 'くり返しで形をかく',
+          steps: [
+            { title: '正方形', message: '続きを書いて正方形にしよう。何行で書ける？', values: { task: 1 } },
+            { title: 'くり返し', message: 'くり返しを使って書き直そう。', values: { task: 1, code: 'i を 1 から 4 まで 1 ずつ増やしながら,繰り返す:\n  前へ(200)\n  右へ(90)' } },
+            { title: '正三角形', message: '正三角形は何度曲がる？ 60°？', values: { task: 2 } },
+            { title: '自由に', message: 'くり返しの中で少しずつ長くすると？ うずまきを作ろう。', values: { task: 0, code: 'i を 1 から 60 まで 1 ずつ増やしながら,繰り返す:\n  前へ(i * 4)\n  右へ(61)' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'array-image',
+      title: '2 次元配列と画像',
+      path: '/simulations/array-image/',
+      tag: '情報Ⅰ プログラミング',
+      options: [
+        { key: 'pic', label: '絵', type: 'select', default: '', choices: [['', 'そのまま'], ['smile', 'にこにこ'], ['A', '文字 A'], ['grad', 'グラデーション'], ['heart', 'ハート']] },
+        { key: 'ex', label: 'プログラムの例', type: 'select', default: '', choices: [['', 'そのまま'], ['invert', '白黒反転'], ['flip', '左右反転'], ['thresh', '2 値化'], ['rot', '回転'], ['empty', '自分で書く']] },
+        { key: 'task', label: 'お題', type: 'select', default: '', choices: [['', 'そのまま'], ['vflip', '上下反転'], ['border', 'ふちを 9 に'], ['half', '明るさを半分に']] },
+      ],
+      samples: [
+        {
+          title: '画像は数の表',
+          steps: [
+            { title: '数を変える', message: '表の数を書きかえよう。絵はどこが変わる？', values: { pic: 'smile', ex: 'invert' } },
+            { title: '読む', message: 'この 3 行で何がおきる？ 予想して「実行」を押そう。', values: { pic: 'smile', ex: 'invert' } },
+            { title: '左右反転', message: 'なぜ x は N ÷ 2 - 1 までで止める？ N - 1 までやるとどうなる？', values: { pic: 'A', ex: 'flip' } },
+            { title: '書く', message: 'お題：上下反転のプログラムを書こう。', values: { pic: 'A', ex: 'empty', task: 'vflip' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'debug-challenge',
+      title: 'デバッグに挑戦',
+      path: '/simulations/debug-challenge/',
+      tag: '情報Ⅰ プログラミング',
+      options: [
+        { key: 'q', label: '問題の番号（1〜7）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: 'バグの見つけ方',
+          steps: [
+            { title: '動かす', message: '合計がおかしい。「テスト実行」で何がおきるか確かめよう。', values: { q: 1 } },
+            { title: '追う', message: '「1 行進む」で goukei の変化を追おう。どの行がまちがい？', values: { q: 1 } },
+            { title: '範囲の外', message: 'エラーのメッセージを読もう。何を教えてくれている？', values: { q: 2 } },
+            { title: '自分で', message: '残りの問題に挑戦しよう。', values: { q: 5 } },
+          ],
+        },
+      ],
+    },
   ];
 })();
