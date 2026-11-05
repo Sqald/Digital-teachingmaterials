@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画像の重ね合わせ（論理演算） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>画像の重ね合わせ（論理演算）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="画像 A、画像 B、結果。A と B は押してかける"></canvas></div>
+      <div class="row"><span class="seg" id="opSeg"><button data-v="AND" class="active">AND</button><button data-v="OR">OR</button><button data-v="XOR">XOR</button><button data-v="NOTA">NOT A</button><button data-v="ANDNOT">A AND NOT B</button></span><span class="seg" id="penSeg"><button data-v="1" class="active">黒でかく</button><button data-v="0">白でけす</button></span></div>
+      <div class="row"><select id="aSel" aria-label="A の絵"><option value="">A の絵…</option><option value="square">四角</option><option value="left">左半分</option><option value="heart">ハート</option><option value="clear">まっ白</option></select><select id="bSel" aria-label="B の絵"><option value="">B の絵…</option><option value="circle">丸</option><option value="top">上半分</option><option value="check">チェック</option><option value="clear">まっ白</option></select><button class="btn" id="swapBtn">A と B を入れかえ</button></div>
+      <div class="readout calc" id="cell">マスの上に指やマウスを置くと、そのマスの計算が出ます。</div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">お題：この形を作ろう（A と B の絵を選び、演算を選ぶ）</div>
+        <div class="stage" style="aspect-ratio:1/1;max-width:180px"><canvas id="goal" aria-label="お題の形"></canvas></div>
+        <div class="row"><button class="btn" id="nextQ">次のお題</button><span class="pill" id="match"></span></div>
+        <div class="readout" id="qText"></div>
+      </div>
+      <div class="panel">
+        <div class="label">XOR で絵を隠す</div>
+        <div class="row"><button class="btn" id="encBtn">A を「ノイズの鍵」で XOR する</button><button class="btn" id="decBtn">もう 1 回 XOR する</button></div>
+        <div class="note" id="encNote"></div>
+        <div class="dt-wrap"><table class="dt" style="text-align:center"><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div>
+        <ul class="note">
+          <li>コンピュータの画像の合成は、1 画素ごとの論理演算でできている。ここでは黒を 1、白を 0 とする。</li>
+          <li>AND で「型抜き」（マスク）、OR で「重ねる」。</li>
+          <li>同じ鍵で 2 回 XOR すると、もとにもどる（暗号に使われる性質）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

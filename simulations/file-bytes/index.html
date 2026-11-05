@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ファイルの中身を見る | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 5; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ファイルの中身を見る</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <label class="btn primary"><input type="file" id="fileIn" hidden>ファイルを選ぶ</label>
+        <select id="sampleSel" aria-label="例"><option value="">例から選ぶ…</option><option value="text">短い文章（UTF-8）</option><option value="png">小さな絵（PNG）</option><option value="same">同じ文字ばかり</option><option value="rand">でたらめなデータ</option></select>
+        <span class="note">ファイルはこの画面の中だけで読みます。送信はしません。</span>
+      </div>
+      <div class="readout" id="kind"></div>
+      <div class="code" id="dump" style="padding:8px 12px;max-height:330px;overflow:auto;font-size:.8rem"></div>
+      <div class="readout calc mono" id="pick">上の数字を押すと、そのバイトの値が見えます。</div>
+      <div class="label">バイトの値の分布（0〜255）</div>
+      <div class="stage"><canvas id="cv" aria-label="バイトの値の分布"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="stats">
+          <div class="stat"><span class="k">大きさ</span><span class="v" id="size"></span></div>
+          <div class="stat"><span class="k">1 バイトあたりの情報量</span><span class="v" id="ent"></span></div>
+        </div>
+        <div class="readout calc" id="entNote"></div>
+      </div>
+      <div class="panel">
+        <div class="label">クイズ：これは何のファイル？</div>
+        <div class="code" id="qHex" style="padding:8px 12px"></div>
+        <div class="row" id="qBtns"></div>
+        <div id="qRes"></div>
+        <button class="btn" id="qNext">次の問題</button>
+        <ul class="note">
+          <li>どんなファイルも、中身は 0〜255 の数（バイト）の並び。1 バイトは 8 ビットで、16 進数 2 けたで書ける。</li>
+          <li>先頭の決まったバイト列（マジックナンバー）で種類がわかる。拡張子を変えても中身は変わらない。</li>
+          <li>圧縮されたファイルは値がまんべんなく散らばる。「でたらめ」に近いほど、それ以上縮まない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

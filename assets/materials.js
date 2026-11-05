@@ -16009,5 +16009,71 @@
         },
       ],
     },
+    {
+      id: 'file-bytes',
+      title: 'ファイルの中身を見る',
+      path: '/simulations/file-bytes/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'sample', label: 'はじめの例', type: 'select', default: '', choices: [['', 'そのまま'], ['text', '短い文章'], ['png', '小さな絵'], ['same', '同じ文字ばかり'], ['rand', 'でたらめなデータ']] },
+        { key: 'answer', label: '情報量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ファイルは数の並び',
+          steps: [
+            { title: 'のぞく', message: '文章のファイルの中身を見よう。「H」は 16 進数でいくつ？', values: { sample: 'text' } },
+            { title: '自分のファイル', message: '手元の写真を選ぼう。先頭のバイトはどうなっている？（PNG か JPEG か）', values: { sample: 'png' } },
+            { title: '情報量', message: '同じ文字ばかりと、でたらめ。どちらがよく縮む？', values: { sample: 'same', answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'image-logic',
+      title: '画像の重ね合わせ（論理演算）',
+      path: '/simulations/image-logic/',
+      tag: '情報Ⅰ コンピュータのしくみ',
+      options: [
+        { key: 'op', label: '演算', type: 'select', default: '', choices: [['', 'そのまま'], ['AND', 'AND'], ['OR', 'OR'], ['XOR', 'XOR'], ['NOTA', 'NOT A'], ['ANDNOT', 'A AND NOT B']] },
+        { key: 'a', label: 'A の絵', type: 'select', default: '', choices: [['', 'そのまま'], ['square', '四角'], ['left', '左半分'], ['heart', 'ハート'], ['clear', 'まっ白']] },
+        { key: 'b', label: 'B の絵', type: 'select', default: '', choices: [['', 'そのまま'], ['circle', '丸'], ['top', '上半分'], ['check', 'チェック'], ['clear', 'まっ白']] },
+        { key: 'q', label: 'お題の番号（1〜4）', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: '画素ごとの計算',
+          steps: [
+            { title: '予想', message: '四角と丸を AND すると、どんな形？ 結果が見える前に紙にかこう。', values: { a: 'square', b: 'circle', op: 'AND' } },
+            { title: 'お題', message: '右のお題の形を作ろう。', values: { q: 1 } },
+            { title: '切り抜き', message: 'ハートの形に切り抜くには？ チェックの絵と重ねてみよう。', values: { a: 'heart', b: 'check', op: 'AND' } },
+            { title: '隠す', message: '「鍵で XOR」を押してから、もう 1 回。何がおきる？', values: { a: 'heart', op: 'XOR' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'audio-quality',
+      title: '音質を聞きくらべる',
+      path: '/simulations/audio-quality/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'src', label: '音', type: 'select', default: '', choices: [['', 'そのまま'], ['music', '音楽のような音'], ['sine', 'ドの音'], ['sweep', 'だんだん高くなる音'], ['high', '高い音（5000 Hz）']] },
+        { key: 'fs', label: '標本化周波数（Hz）', type: 'number', default: null },
+        { key: 'bits', label: '量子化ビット数', type: 'number', default: null },
+        { key: 'answer', label: 'データ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '耳でくらべる',
+          steps: [
+            { title: 'ビット数', message: '16 ビットから 4 ビットにすると、どんな音になる？ データ量は？', values: { src: 'music', fs: 44100, bits: 4, answer: 'hide' } },
+            { title: '標本化', message: '44.1 kHz から 4 kHz にすると、高い音はどうなる？', values: { src: 'music', fs: 4000, bits: 16 } },
+            { title: '折り返し', message: 'だんだん高くなる音を 4 kHz で聞くと？ 途中で音が下がるのはなぜ？', values: { src: 'sweep', fs: 4000, bits: 16, answer: 'show' } },
+            { title: 'どこまで', message: 'どこまで下げても、ちがいに気づかない？ 耳のテストをしよう。', values: { src: 'music', fs: 22050, bits: 12 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

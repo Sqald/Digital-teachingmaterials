@@ -636,6 +636,9 @@ simulations/
   gantt-critical/           プロジェクト管理（ガントチャート）（情報Ⅱ）
   stack-queue/              データ構造（スタックとキュー）（情報Ⅱ）
   recursion-hanoi/          再帰（ハノイの塔）（情報Ⅱ）
+  file-bytes/               ファイルの中身を見る（情報Ⅰ）
+  image-logic/              画像の重ね合わせ（論理演算）（情報Ⅰ）
+  audio-quality/            音質を聞きくらべる（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
