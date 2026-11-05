@@ -645,6 +645,9 @@ simulations/
   turtle-program/           タートルでプログラミング（情報Ⅰ）
   array-image/              2 次元配列と画像（情報Ⅰ）
   debug-challenge/          デバッグに挑戦（情報Ⅰ）
+  function-scope/           関数（引数・戻り値・変数の有効範囲）（情報Ⅰ）
+  maze-search/              迷路を解く（幅優先・深さ優先）（情報Ⅰ）
+  tsp-explosion/            巡回セールスマンと組み合わせ爆発（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

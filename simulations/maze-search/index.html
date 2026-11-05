@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迷路を解く（幅優先・深さ優先） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>迷路を解く（幅優先・深さ優先）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="迷路。押すと壁を置く"></canvas></div>
+      <div class="row">
+        <span class="seg" id="algSeg"><button data-v="bfs" class="active">幅優先</button><button data-v="dfs">深さ優先</button><button data-v="astar">A*（目標を見る）</button></span>
+        <button class="btn primary" id="runBtn">▶ 解く</button><button class="btn" id="stepBtn">1 歩</button><button class="btn" id="resetBtn">調べ直す</button>
+      </div>
+      <div class="row"><span class="seg" id="penSeg"><button data-v="wall" class="active">壁</button><button data-v="start">スタート</button><button data-v="goal">ゴール</button></span><select id="mapSel" aria-label="迷路"><option value="maze">自動で作った迷路</option><option value="open">広い部屋</option><option value="wall">大きな壁</option><option value="blank">何もない</option></select><button class="btn" id="newBtn">別の迷路</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="stats"><div class="stat"><span class="k">調べたマス</span><span class="v" id="seen"></span></div><div class="stat"><span class="k">道の長さ</span><span class="v" id="plen"></span></div><div class="stat"><span class="k">待ち行列の大きさ</span><span class="v" id="front"></span></div></div>
+        <div class="dt-wrap"><table class="dt" id="log"></table></div>
+        <div class="slider"><span class="name">速さ</span><input type="range" id="spR" min="1" max="200" step="1" data-snap="10,50" aria-label="速さ"><span class="val" id="spV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="label">プログラム（ちがいは 1 行だけ）</div>
+        <div class="code" id="prog"></div>
+        <ul class="note">
+          <li>幅優先はキュー：近いマスから順に調べる。必ず最短の道が見つかる。</li>
+          <li>深さ優先はスタック：行ける所まで進んで、だめならもどる。覚えるマスは少ないが、道は長いことがある。</li>
+          <li>A* は「あとどれくらいか」の見積もりを使って、ゴールに近そうな所から調べる。カーナビのような道さがしの基本。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>巡回セールスマンと組み合わせ爆発 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>巡回セールスマンと組み合わせ爆発</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="町と道。町を順に押すと道ができる"></canvas></div>
+      <div class="row">
+        <span class="seg" id="modeSeg"><button data-v="hand" class="active">自分で道を作る</button><button data-v="town">町を置く</button></span>
+        <button class="btn" id="clearRoute">道を消す</button>
+        <button class="btn" id="nnBtn">近い町から順に</button>
+        <button class="btn" id="optBtn">交差をなくす（2-opt）</button>
+        <button class="btn primary" id="bruteBtn">全部試す</button>
+        <button class="btn" id="stopBtn" disabled>止める</button>
+      </div>
+      <div class="dt-wrap"><table class="dt" id="log"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">町の数</span><input type="range" id="nR" min="3" max="60" step="1" data-int data-snap="5,8,10,20" aria-label="町の数"><span class="val" id="nV"></span></div>
+        <button class="btn" id="seedBtn">町を置き直す</button>
+        <div class="stats"><div class="stat"><span class="k">あなたの道</span><span class="v" id="mine"></span></div><div class="stat"><span class="k">全部試した答え</span><span class="v" id="best"></span></div><div class="stat"><span class="k">試した回数</span><span class="v" id="tried"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="label">町の数と、全部試す時間（1 秒に 10 億通り）</div>
+        <div class="dt-wrap"><table class="dt" id="grow"></table></div>
+        <ul class="note">
+          <li>まわる順番は (n−1)! ÷ 2 通り。町が 1 つふえると、前の n 倍くらいになる（組み合わせ爆発）。</li>
+          <li>全部試せないときは、完全でなくてもよい答えを短い時間で出す（近似解法・ヒューリスティック）。</li>
+          <li>配送の順番、基板の穴あけなど、現実の問題にたくさんある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

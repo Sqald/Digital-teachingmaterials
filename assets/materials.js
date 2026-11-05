@@ -16202,5 +16202,70 @@
         },
       ],
     },
+    {
+      id: 'function-scope',
+      title: '関数（引数・戻り値・変数の有効範囲）',
+      path: '/simulations/function-scope/',
+      tag: '情報Ⅰ プログラミング',
+      options: [
+        { key: 'ex', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['basic', '引数と戻り値'], ['scope', '同じ名前の変数'], ['chain', '関数から関数を呼ぶ'], ['array', '配列をわたす'], ['rec', '再帰'], ['noret', '返すのを忘れる']] },
+        { key: 'code', label: 'プログラム（書くと例より優先）', type: 'text', default: '' },
+      ],
+      samples: [
+        {
+          title: '関数の箱を追う',
+          steps: [
+            { title: '戻り値', message: 'y には何が入る？ 関数の箱が積まれて消えるのを見よう。', values: { ex: 'basic' } },
+            { title: '同じ名前', message: '関数の中で x を変えると、外の x も変わる？ 予想を入れよう。', values: { ex: 'scope' } },
+            { title: '配列', message: '配列をわたして中身を変えると、外はどうなる？', values: { ex: 'array' } },
+            { title: '再帰', message: 'kaijo(4) で箱はいくつ積まれる？', values: { ex: 'rec' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'maze-search',
+      title: '迷路を解く（幅優先・深さ優先）',
+      path: '/simulations/maze-search/',
+      tag: '情報Ⅰ アルゴリズム',
+      options: [
+        { key: 'map', label: '迷路', type: 'select', default: '', choices: [['', 'そのまま'], ['maze', '自動で作った迷路'], ['open', '広い部屋'], ['wall', '大きな壁'], ['blank', '何もない']] },
+        { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['bfs', '幅優先'], ['dfs', '深さ優先'], ['astar', 'A*']] },
+        { key: 'seed', label: '迷路の種', type: 'number', default: null },
+      ],
+      samples: [
+        {
+          title: 'さがし方のちがい',
+          steps: [
+            { title: '広がり方', message: '広い部屋で幅優先。色はどう広がる？', values: { map: 'open', alg: 'bfs' } },
+            { title: '深さ優先', message: '同じ部屋で深さ優先。道の長さはどうなる？', values: { map: 'open', alg: 'dfs' } },
+            { title: '迷路', message: '迷路で 3 つをくらべよう。調べたマスと道の長さの表を見よう。', values: { map: 'maze', alg: 'bfs', seed: 1 } },
+            { title: 'わな', message: '大きな壁があると A* はどう動く？ 自分でもっと意地悪な壁を作ろう。', values: { map: 'wall', alg: 'astar' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'tsp-explosion',
+      title: '巡回セールスマンと組み合わせ爆発',
+      path: '/simulations/tsp-explosion/',
+      tag: '情報Ⅰ アルゴリズム',
+      options: [
+        { key: 'n', label: '町の数', type: 'number', default: null },
+        { key: 'seed', label: '町の種', type: 'number', default: null },
+        { key: 'answer', label: '最短の答えと時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '全部試せない問題',
+          steps: [
+            { title: '自分で', message: '町を順に押して、できるだけ短い道を作ろう。', values: { n: 8, seed: 3, answer: 'hide' } },
+            { title: '全部試す', message: '「全部試す」で最短を見つけよう。自分の道は何 % 長い？', values: { n: 8, seed: 3, answer: 'show' } },
+            { title: 'ふやす', message: '町が 10、12 だとどれくらいかかる？ 20 こなら？', values: { n: 10, seed: 3, answer: 'hide' } },
+            { title: 'よい答えでよい', message: '60 の町は全部試せない。「近い町」と「交差をなくす」の結果は？', values: { n: 60, seed: 3, answer: 'show' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
