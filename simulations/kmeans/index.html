@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>k-平均法でクラスタリング | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>k-平均法でクラスタリング</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="点とクラスタ。押すと点を足す。✕ はドラッグで動かす"></canvas></div>
+      <div class="row">
+        <button class="btn primary" id="stepBtn">次の手</button>
+        <button class="btn" id="runBtn">▶ 最後まで</button>
+        <button class="btn" id="randBtn">中心をランダムに置き直す</button>
+        <button class="btn" id="tenBtn">10 回試してよい結果を選ぶ</button>
+        <select id="dsSel" aria-label="データ"><option value="three">3 つのかたまり</option><option value="five">5 つのかたまり</option><option value="ring">ドーナツ形</option><option value="even">かたまりなし</option><option value="own">自分で打つ</option></select>
+      </div>
+      <div class="readout" id="phase"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">k（グループの数）</span><input type="range" id="kR" min="1" max="8" step="1" data-int aria-label="k"><span class="val" id="kV"></span></div>
+        <div class="stats"><div class="stat"><span class="k">まとまりの悪さ（SSE）</span><span class="v" id="sse"></span></div><div class="stat"><span class="k">手の数</span><span class="v" id="steps"></span></div></div>
+        <div class="stage" style="aspect-ratio:16/9"><canvas id="elbow" aria-label="k とまとまりの悪さのグラフ"></canvas></div>
+        <div class="note">k をふやすと必ず SSE は下がる。下がり方がゆるくなる所（ひじ）が目安。</div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>正解のラベルなしでデータを分ける「教師なし学習」。</li>
+          <li>① 中心を置く ② 各点をいちばん近い中心の組に入れる ③ 中心を組の平均に動かす ②③をくり返す。</li>
+          <li>はじめの中心の置き方で、結果が変わることがある。</li>
+          <li>丸いかたまりは得意だが、ドーナツ形は苦手。グループの意味は人が解釈する。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

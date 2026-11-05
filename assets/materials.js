@@ -15667,5 +15667,75 @@
         },
       ],
     },
+    {
+      id: 'knn',
+      title: 'k-近傍法で分類する',
+      path: '/simulations/knn/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'ds', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['blob', '2 つのかたまり'], ['moon', '入りくんだ形'], ['noise', 'まざったデータ'], ['empty', '何もない']] },
+        { key: 'k', label: 'k', type: 'number', default: null },
+        { key: 'map', label: '境界の地図', type: 'select', default: 'on', choices: [['on', '見せる'], ['off', '隠す']] },
+        { key: 'pen', label: 'はじめのペン', type: 'select', default: '', choices: [['', 'そのまま'], ['q', '調べる点'], ['0', '犬'], ['1', '猫']] },
+        { key: 'answer', label: '判定と正解率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '多数決で分類',
+          steps: [
+            { title: '予想', message: '黒い点は犬？ 猫？ 近い点を見て判断しよう。', values: { ds: 'blob', k: 5, map: 'off', answer: 'hide' } },
+            { title: 'k を変える', message: 'k＝1 と k＝31 で地図の境界はどう変わる？', values: { ds: 'noise', k: 1, map: 'on', answer: 'show' } },
+            { title: 'よい k', message: 'テストの正解率がいちばん高い k は？', values: { ds: 'noise', k: 15 } },
+            { title: '教える', message: '何もない所に自分で点を打ち、地図がどう変わるか試そう。', values: { ds: 'empty', pen: '0', k: 3 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'decision-tree',
+      title: '分類木（決定木）',
+      path: '/simulations/decision-tree/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'ds', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['drink', '飲み物'], ['iris', '花の種類']] },
+        { key: 'view', label: '図', type: 'select', default: '', choices: [['', 'そのまま'], ['tree', '木'], ['map', '領域']] },
+        { key: 'reset', label: 'このステップで木を切る', type: 'bool', default: false },
+        { key: 'answer', label: '正解率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'よい質問を作る',
+          steps: [
+            { title: '1 つ目の質問', message: '何を聞くと、いちばんきれいに分かれる？ 項目としきい値を動かそう。', values: { ds: 'drink', view: 'tree', reset: true, answer: 'hide' } },
+            { title: '不純度', message: '不純度が大きく下がるしきい値はどこ？ 分けて正解率を確かめよう。', values: { answer: 'show' } },
+            { title: '領域', message: '領域の図で見ると、質問はどんな線になる？', values: { view: 'map' } },
+            { title: '育てすぎ', message: '「自動で 1 段」を何度も押すと、訓練とテストの正解率はどうなる？', values: { view: 'tree', reset: true } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'kmeans',
+      title: 'k-平均法でクラスタリング',
+      path: '/simulations/kmeans/',
+      tag: '情報Ⅱ データサイエンス',
+      options: [
+        { key: 'ds', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['three', '3 つのかたまり'], ['five', '5 つのかたまり'], ['ring', 'ドーナツ形'], ['even', 'かたまりなし'], ['own', '自分で打つ']] },
+        { key: 'k', label: 'k', type: 'number', default: null },
+        { key: 'seed', label: 'はじめの中心の種', type: 'number', default: null },
+        { key: 'answer', label: 'まとまりの悪さのグラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '分ける・動かす',
+          steps: [
+            { title: '1 手ずつ', message: '「次の手」を押して、✕ の動きを予想しよう。', values: { ds: 'three', k: 3, seed: 1, answer: 'hide' } },
+            { title: 'はじめの位置', message: '5 つのかたまりで k＝5。何回か置き直すと結果は同じ？', values: { ds: 'five', k: 5, seed: 2, answer: 'show' } },
+            { title: 'k の決め方', message: 'グラフの「ひじ」はどこ？', values: { ds: 'five', k: 3 } },
+            { title: '苦手なもの', message: 'ドーナツ形はきれいに分かれる？ なぜ？', values: { ds: 'ring', k: 2 } },
+          ],
+        },
+      ],
+    },
   ];
 })();

@@ -621,6 +621,9 @@ simulations/
   multiple-regression/      重回帰分析（説明する変数をふやす）（情報Ⅱ）
   overfitting/              過学習と交差検証（情報Ⅱ）
   pca/                      主成分分析（次元を減らす）（情報Ⅱ）
+  knn/                      k-近傍法で分類する（情報Ⅱ）
+  decision-tree/            分類木（決定木）（情報Ⅱ）
+  kmeans/                   k-平均法でクラスタリング（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
