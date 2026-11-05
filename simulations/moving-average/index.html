@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時系列データと移動平均 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>時系列データと移動平均</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="dsSel" aria-label="データ"><option value="tokyo">東京の毎日の平均気温（2025 年）</option><option value="shop">お店の毎日の売上（例）</option><option value="own">自分のデータ</option></select>
+        <span class="seg" id="kindSeg"><button data-v="center" class="active">中心をそろえる</button><button data-v="back">過去の分だけ</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="もとの値と移動平均のグラフ。押すと計算が見える"></canvas></div>
+      <div class="readout calc" id="calc">グラフを押すと、その点の計算が出ます。</div>
+      <div id="ownBox" hidden><div class="label">1 行に 1 つ、数を書く</div><textarea class="editor" id="own" rows="4" aria-label="自分のデータ"></textarea></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">区間の長さ</span><input type="range" id="kR" min="1" max="91" step="1" data-int data-snap="7,14,30,60" aria-label="区間の長さ"><span class="val" id="kV"></span></div>
+        <div class="stats">
+          <div class="stat"><span class="k">もとの値の日ごとの変化</span><span class="v" id="rough0"></span></div>
+          <div class="stat"><span class="k">移動平均の日ごとの変化</span><span class="v" id="rough1"></span></div>
+          <div class="stat"><span class="k">山の高さ（最大）</span><span class="v" id="peak"></span></div>
+        </div>
+        <div class="note" id="src"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>移動平均は、その前後（または過去）の区間の平均をならべたもの。細かいゆれが消えて傾向が見える。</li>
+          <li>区間が長いほどなめらかになるが、山は低くなり、「過去の分だけ」だと変化に遅れる。</li>
+          <li>売上に 7 日の周期があるときは、区間を 7 にすると曜日のゆれがきれいに消える。</li>
+          <li>感染者数のニュースの「7 日間平均」もこの考え方。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

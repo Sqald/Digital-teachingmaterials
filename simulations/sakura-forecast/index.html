@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桜の開花日を予測する（オープンデータ） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8.5; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>桜の開花日を予測する（オープンデータ）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><label>年 <select id="yrSel" aria-label="年"></select></label><span class="seg" id="tSeg"><button data-v="max" class="active">最高気温</button><button data-v="mean">平均気温</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="気温を足した合計のグラフ"></canvas></div>
+      <div class="readout calc" id="calc"></div>
+      <div class="dt-wrap"><table class="dt" id="tbl"></table></div>
+      <div class="note">出典：気象庁「過去の気象データ検索」（東京の日別気温）、東京管区気象台「さくらの開花」（開花日）</div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="label">あなたの予測ルール：○月○日から気温を足して、合計が「目標」をこえたら開花</div>
+        <div class="slider"><span class="name">目標の合計</span><input type="range" id="thR" min="100" max="1000" step="10" data-snap="400,600" aria-label="目標の合計"><span class="val" id="thV"></span></div>
+        <div class="slider"><span class="name">足し始める日</span><input type="range" id="stR" min="0" max="40" step="1" data-int data-snap="0,28" aria-label="足し始める日（2 月 1 日から何日後）"><span class="val" id="stV"></span></div>
+        <div class="slider"><span class="name">基準の温度</span><input type="range" id="baseR" min="0" max="10" step="0.5" data-snap="0,5" aria-label="基準の温度"><span class="val" id="baseV"></span></div>
+        <button class="btn" id="fitBtn">誤差がいちばん小さい目標をさがす</button>
+        <div class="stats">
+          <div class="stat"><span class="k">予測の誤差（平均）</span><span class="v" id="mae"></span></div>
+          <div class="stat"><span class="k">まだ見ていない 2024〜26 年の誤差</span><span class="v" id="test"></span></div>
+        </div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>「2 月 1 日からの最高気温の合計が 600℃ で開花」「平均気温なら 400℃」という目安が知られている。</li>
+          <li>2015〜2023 年でルールを決めて、2024〜2026 年で試すと、作ったルールが本当に使えるかがわかる。</li>
+          <li>2024 年は大きくはずれる。冬があたたかいと花芽の目覚め（休眠打破）がおくれるといわれ、単純なモデルでは表せない。</li>
+          <li>データとモデルをくらべて、はずれた理由を考えるのが分析。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

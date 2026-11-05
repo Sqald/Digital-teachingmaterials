@@ -612,6 +612,9 @@ simulations/
   cross-tab/                クロス集計と質的データ（情報Ⅰ）
   spurious-correlation/     相関と因果（見かけの相関）（情報Ⅰ）
   text-mining/              テキストマイニング（言葉を数える）（情報Ⅰ）
+  moving-average/           時系列データと移動平均（情報Ⅰ）
+  sakura-forecast/          桜の開花日を予測する（オープンデータ）（情報Ⅰ）
+  moores-law/               ムーアの法則と指数的な成長（情報Ⅱ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -15462,5 +15462,77 @@
         },
       ],
     },
+    {
+      id: 'moving-average',
+      title: '時系列データと移動平均',
+      path: '/simulations/moving-average/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'ds', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['tokyo', '東京の気温'], ['shop', 'お店の売上'], ['own', '自分のデータ']] },
+        { key: 'k', label: '区間の長さ（日）', type: 'number', default: null },
+        { key: 'kind', label: '平均のとり方', type: 'select', default: '', choices: [['', 'そのまま'], ['center', '中心をそろえる'], ['back', '過去の分だけ']] },
+        { key: 'answer', label: '移動平均（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'ゆれの中の傾向',
+          steps: [
+            { title: '予想', message: '毎日の気温はギザギザ。7 日で平均すると、どんな線になる？', values: { ds: 'tokyo', k: 7, kind: 'center', answer: 'hide' } },
+            { title: '区間', message: '区間を 30、60 と長くすると？ 夏の山の高さはどう変わる？', values: { ds: 'tokyo', k: 30, answer: 'show' } },
+            { title: '周期', message: 'お店の売上は週末に多い。区間をいくつにすると曜日のゆれが消える？', values: { ds: 'shop', k: 3, answer: 'show' } },
+            { title: '遅れ', message: '「過去の分だけ」にすると、変化に遅れるのはなぜ？', values: { ds: 'tokyo', k: 30, kind: 'back' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'sakura-forecast',
+      title: '桜の開花日を予測する（オープンデータ）',
+      path: '/simulations/sakura-forecast/',
+      tag: '情報Ⅰ データの活用',
+      options: [
+        { key: 'year', label: '年', type: 'number', default: null },
+        { key: 't', label: '使う気温', type: 'select', default: '', choices: [['', 'そのまま'], ['max', '最高気温'], ['mean', '平均気温']] },
+        { key: 'th', label: '目標の合計（℃）', type: 'number', default: null },
+        { key: 'st', label: '足し始める日（2 月 1 日から何日後）', type: 'number', default: null },
+        { key: 'base', label: '基準の温度（℃）', type: 'number', default: null },
+        { key: 'answer', label: '実際の開花日と誤差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'モデルを作って確かめる',
+          steps: [
+            { title: '600 度の法則', message: '2025 年、最高気温の合計が 600℃ をこえるのはいつ？ 実際の開花日は？', values: { year: 2025, t: 'max', th: 600, st: 0, base: 0, answer: 'hide' } },
+            { title: '12 年間', message: '実際とのずれを見よう。いちばんずれている年はどれ？', values: { answer: 'show' } },
+            { title: 'よいルール', message: '目標や基準の温度を変えて、誤差を小さくしよう。', values: { answer: 'show' } },
+            { title: 'はずれた理由', message: '2024 年はなぜ大きくはずれた？ データにないものは何？', values: { year: 2024, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'moores-law',
+      title: 'ムーアの法則と指数的な成長',
+      path: '/simulations/moores-law/',
+      tag: '情報Ⅱ 情報社会の進展',
+      options: [
+        { key: 'd', label: '何年で 2 倍', type: 'number', default: null },
+        { key: 'y', label: '何年後', type: 'number', default: null },
+        { key: 'axis', label: '目もり', type: 'select', default: '', choices: [['', 'そのまま'], ['lin', 'ふつう'], ['log', '対数']] },
+        { key: 'pts', label: '本物のデータ', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+        { key: 'answer', label: '倍率と式の線（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '指数の速さ',
+          steps: [
+            { title: '予想', message: '2 年で 2 倍になると、50 年で何倍？ 100 倍？ 1 万倍？', values: { d: 2, y: 50, axis: 'lin', answer: 'hide' } },
+            { title: '紙を折る', message: '0.1 mm の紙を何回折ると富士山をこえる？ ボタンで確かめよう。', values: { answer: 'show' } },
+            { title: '目もり', message: 'ふつうの目もりでは昔の点がつぶれる。対数目もりにすると？', values: { axis: 'log', pts: 'on' } },
+            { title: 'データに合わせる', message: '本物の CPU は何年で 2 倍？「データに式を合わせる」で求めよう。', values: { axis: 'log', pts: 'on' } },
+          ],
+        },
+      ],
+    },
   ];
 })();
