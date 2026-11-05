@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>色の表し方（RGB と 16 進カラーコード） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>色の表し方（RGB と 16 進カラーコード）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" style="align-items:stretch">
+        <div style="flex:1;min-width:140px">
+          <div class="label">お題の色</div>
+          <div id="targetBox" style="height:130px;border-radius:10px;border:1px solid var(--line)"></div>
+        </div>
+        <div style="flex:1;min-width:140px">
+          <div class="label">あなたの色</div>
+          <div id="mineBox" style="height:130px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:700 1.3rem ui-monospace,monospace" id2="hex"></div>
+        </div>
+      </div>
+      <div class="row">
+        <span class="seg" id="modeSeg"><button data-v="rgb" class="active">RGB（光）</button><button data-v="cmy">CMY（インク）</button></span>
+        <button class="btn primary" id="newBtn">新しいお題</button>
+        <button class="btn" id="answerBtn">答えを見る</button>
+        <span id="score" class="pill"></span>
+      </div>
+      <div class="stage"><canvas id="cv" aria-label="3 色の重なり"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name" id="n0">R（赤）</span><input type="range" id="r0" min="0" max="255" step="1" data-int data-snap="0,128,255" aria-label="1 つ目の色"><span class="val" id="v0"></span></div>
+        <div class="slider"><span class="name" id="n1">G（緑）</span><input type="range" id="r1" min="0" max="255" step="1" data-int data-snap="0,128,255" aria-label="2 つ目の色"><span class="val" id="v1"></span></div>
+        <div class="slider"><span class="name" id="n2">B（青）</span><input type="range" id="r2" min="0" max="255" step="1" data-int data-snap="0,128,255" aria-label="3 つ目の色"><span class="val" id="v2"></span></div>
+        <div class="row"><label class="label" for="hexIn">カラーコード</label><input class="text mono" id="hexIn" maxlength="7" style="width:8em" aria-label="カラーコード"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel">
+        <div class="slider"><span class="name">1 色のビット数</span><input type="range" id="bitR" min="1" max="8" step="1" data-int aria-label="1 色のビット数"><span class="val" id="bitV"></span></div>
+        <div class="readout calc" id="bitsCalc"></div>
+        <ul class="note">
+          <li>画面は光の 3 色。全部強いと白、全部 0 だと黒（加法混色）。</li>
+          <li>印刷はインクの 3 色。重ねるほど暗くなる（減法混色）。</li>
+          <li>16 進数 2 けたは 0〜255（8 ビット）。#FF8000 は R＝255, G＝128, B＝0。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

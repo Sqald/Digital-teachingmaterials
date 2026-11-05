@@ -14559,5 +14559,78 @@
         },
       ],
     },
+    {
+      id: 'next-word-ai',
+      title: '生成 AI のしくみ（次の言葉を確率で選ぶ）',
+      path: '/simulations/next-word-ai/',
+      tag: '情報Ⅰ 生成 AI',
+      options: [
+        { key: 'corpus', label: '学習させる文章', type: 'select', default: '', choices: [['', 'そのまま'], ['fact', '国と首都'], ['story', '昔話ふう'], ['weather', '天気予報'], ['own', '自分で書く']] },
+        { key: 'start', label: '書き出しの言葉', type: 'text', default: '' },
+        { key: 'n', label: '前の何語を見るか（1〜3）', type: 'number', default: null },
+        { key: 'T', label: '温度（0.1〜3）', type: 'number', default: null },
+        { key: 'seed', label: '乱数の種', type: 'number', default: null },
+        { key: 'answer', label: '次の言葉の確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから選ぶ）']] },
+      ],
+      samples: [
+        {
+          title: 'もっともらしいのにまちがえる',
+          steps: [
+            { title: '続きを予想', message: '「今日 の 天気 は」の次は？　確率を予想しよう。', values: { corpus: 'weather', start: '今日の天気は', n: 2, T: 1, answer: 'hide' } },
+            { title: 'まちがいを作る', message: '「パリ」から何回か生成しよう。「パリは日本の首都です」は出る？　なぜ？', values: { corpus: 'fact', start: 'パリ', n: 1, T: 1, answer: 'show' } },
+            { title: '文脈を長くする', message: '前の 3 語を見ると、まちがいは減る？　覚えた文をそのまま出すだけにならない？', values: { corpus: 'fact', start: 'パリ', n: 3, answer: 'show' } },
+            { title: '自分の文章', message: '好きな文章をはりつけて学習させよう。話し方はどう変わった？', values: { corpus: 'own', n: 2, T: 1, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'color-model',
+      title: '色の表し方（RGB と 16 進カラーコード）',
+      path: '/simulations/color-model/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'mode', label: '色の表し方', type: 'select', default: '', choices: [['', 'そのまま'], ['rgb', 'RGB（光）'], ['cmy', 'CMY（インク）']] },
+        { key: 'hex', label: 'はじめの色（#RRGGBB）', type: 'text', default: '' },
+        { key: 'bits', label: '1 色のビット数（1〜8）', type: 'number', default: null },
+        { key: 'seed', label: 'お題の乱数の種', type: 'number', default: null },
+        { key: 'newTarget', label: 'このステップに入ったら新しいお題を出す', type: 'bool', default: false },
+        { key: 'answer', label: '色の数・データ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '光の 3 色で色をつくる',
+          steps: [
+            { title: '黄色をつくる', message: '画面で黄色をつくるには、R・G・B をどうすればいい？（絵の具と同じ？）', values: { mode: 'rgb', hex: '#808080', bits: 8, answer: 'show' } },
+            { title: 'ゲーム', message: 'お題の色に合わせよう。85 点を超えられる？', values: { mode: 'rgb', seed: 12, newTarget: true } },
+            { title: 'コードを読む', message: '#FF8000 はどんな色？　スライダーを動かす前に予想しよう。', values: { mode: 'rgb', hex: '#808080' } },
+            { title: 'ビット数', message: '1 色を 8 ビットから 4 ビットにすると、色の数はどれだけ減る？', values: { bits: 4, answer: 'hide' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'color-universal',
+      title: '色覚の多様性とカラーユニバーサルデザイン',
+      path: '/simulations/color-universal/',
+      tag: '情報Ⅰ 情報デザイン',
+      options: [
+        { key: 'type', label: '見え方', type: 'select', default: '', choices: [['', 'そのまま'], ['p', 'P 型'], ['d', 'D 型'], ['t', 'T 型'], ['g', '明るさだけ']] },
+        { key: 'pal', label: '配色', type: 'select', default: '', choices: [['', 'そのまま'], ['bad', '赤・緑を中心'], ['good', '配慮した配色'], ['own', '自分で選ぶ']] },
+        { key: 'mark', label: '模様と文字でも区別する', type: 'bool', default: false },
+        { key: 'answer', label: '右の見え方と差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '色だけにたよらない',
+          steps: [
+            { title: '予想', message: '赤と緑を使ったこのグラフ。P 型の人にはどう見える？', values: { type: 'p', pal: 'bad', mark: false, answer: 'hide' } },
+            { title: '確かめる', message: 'どの 2 つが見分けにくい？', values: { answer: 'show' } },
+            { title: '直す', message: '色を変えて、差を 20 以上にしてみよう（明るさの差がポイント）。', values: { pal: 'own' } },
+            { title: '形でも', message: '模様や文字を足すと？　白黒印刷でも区別できるか「明るさだけ」でも確かめよう。', values: { type: 'g', mark: true, pal: 'bad' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

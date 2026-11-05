@@ -573,6 +573,9 @@ simulations/
   password-strength/        パスワードの強さと総当たり（情報Ⅰ）
   misinformation-spread/    デマの広がり方（SNS の拡散）（情報Ⅰ）
   filter-bubble/            おすすめ表示とフィルターバブル（情報Ⅰ）
+  next-word-ai/             生成 AI のしくみ（次の言葉を確率で選ぶ）（情報Ⅰ）
+  color-model/              色の表し方（RGB と 16 進カラーコード）（情報Ⅰ）
+  color-universal/          色覚の多様性とカラーユニバーサルデザイン（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
