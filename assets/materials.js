@@ -14632,5 +14632,76 @@
         },
       ],
     },
+    {
+      id: 'vector-raster',
+      title: 'ベクタ画像とラスタ画像',
+      path: '/simulations/vector-raster/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'pic', label: '絵', type: 'select', default: '', choices: [['', 'そのまま'], ['draw', '何もない（自分でかく）'], ['sample', '例の絵'], ['photo', '写真のような絵']] },
+        { key: 'zoom', label: '拡大率（1〜16）', type: 'number', default: null },
+        { key: 'res', label: 'ラスタの大きさ（16〜256）', type: 'number', default: null },
+        { key: 'answer', label: 'データ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '拡大するとどうなる？',
+          steps: [
+            { title: 'かいてみる', message: '顔をかいて、8 倍に拡大しよう。左右でどうちがう？', values: { pic: 'draw', zoom: 8, res: 64, answer: 'hide' } },
+            { title: 'データ量', message: '線をたくさんかき足すと、どちらのデータ量がふえる？', values: { answer: 'show' } },
+            { title: '写真', message: '写真のような絵は、なぜベクタにしにくい？', values: { pic: 'photo', zoom: 4, res: 128 } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'video-digital',
+      title: '動画のデジタル化とデータ量',
+      path: '/simulations/video-digital/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'w', label: '横の画素', type: 'number', default: null },
+        { key: 'h', label: 'たての画素', type: 'number', default: null },
+        { key: 'b', label: '色のビット', type: 'number', default: null },
+        { key: 'f', label: 'コマ/秒', type: 'number', default: null },
+        { key: 't', label: '長さ（分）', type: 'number', default: null },
+        { key: 'c', label: '圧縮（1/x の x）', type: 'number', default: null },
+        { key: 'n', label: '通信速度（Mbps）', type: 'number', default: null },
+        { key: 'answer', label: 'データ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: '動画はなぜ大きい？',
+          steps: [
+            { title: '予想', message: 'フル HD・30 コマ/秒・10 分の動画は、圧縮なしで何 GB？', values: { w: 1920, h: 1080, b: 24, f: 30, t: 10, c: 1, answer: 'hide' } },
+            { title: 'カクカク', message: 'コマ数をどこまで下げると、動きが気になる？', values: { f: 5, w: 640, h: 360, answer: 'show' } },
+            { title: '圧縮', message: '実際の動画は 1/100 以下に圧縮する。通信速度 10 Mbps で止まらず見られる？', values: { w: 1920, h: 1080, f: 30, c: 200, n: 10, answer: 'show' } },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'lossy-compression',
+      title: '非可逆圧縮（画質とデータ量）',
+      path: '/simulations/lossy-compression/',
+      tag: '情報Ⅰ デジタル化',
+      options: [
+        { key: 'pic', label: '画像', type: 'select', default: '', choices: [['', 'そのまま'], ['scene', '絵'], ['text', '文字と線'], ['noise', '細かい模様'], ['flat', 'なめらかな変化だけ']] },
+        { key: 'q', label: '画質（1〜100）', type: 'number', default: null },
+        { key: 'view', label: '右に出すもの', type: 'select', default: '', choices: [['', 'そのまま'], ['after', '圧縮後'], ['diff', '失われた部分']] },
+        { key: 'answer', label: 'データ量と差（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+      ],
+      samples: [
+        {
+          title: 'どこまで捨てても気づかない？',
+          steps: [
+            { title: '予想', message: '画質を 95 から 30 に下げたら、データ量は何分の 1？　見た目はどう変わる？', values: { pic: 'scene', q: 95, view: 'after', answer: 'hide' } },
+            { title: '文字', message: '文字の画像で画質を下げよう。どこが先に乱れる？', values: { pic: 'text', q: 30, answer: 'show' } },
+            { title: '苦手な画像', message: '細かい模様となめらかな変化、同じ画質で小さくなるのはどっち？', values: { pic: 'noise', q: 50 } },
+            { title: '失われた部分', message: '差を見ると、どんな情報を捨てている？', values: { pic: 'scene', q: 20, view: 'diff' } },
+          ],
+        },
+      ],
+    },
   ];
 })();

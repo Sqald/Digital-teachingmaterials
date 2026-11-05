@@ -576,6 +576,9 @@ simulations/
   next-word-ai/             生成 AI のしくみ（次の言葉を確率で選ぶ）（情報Ⅰ）
   color-model/              色の表し方（RGB と 16 進カラーコード）（情報Ⅰ）
   color-universal/          色覚の多様性とカラーユニバーサルデザイン（情報Ⅰ）
+  vector-raster/            ベクタ画像とラスタ画像（情報Ⅰ）
+  video-digital/            動画のデジタル化とデータ量（情報Ⅰ）
+  lossy-compression/        非可逆圧縮（画質とデータ量）（情報Ⅰ）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

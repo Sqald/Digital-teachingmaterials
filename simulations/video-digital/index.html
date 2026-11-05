@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>動画のデジタル化とデータ量 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>動画のデジタル化とデータ量</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="動画の見え方"></canvas></div>
+      <div class="row">
+        <span class="seg" id="presetSeg"><button data-v="sd">SD</button><button data-v="hd" class="active">フル HD</button><button data-v="4k">4K</button></span>
+        <button class="btn" id="pauseBtn">⏸ 止める</button>
+      </div>
+      <div class="note">左：コマ数と画素数を変えた動画（線が細かく動く）。右：なめらかな見本。コマ数を下げるとカクカク、画素数を下げるとモザイクになる。</div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">横の画素</span><input type="range" id="wR" min="64" max="3840" step="64" data-int data-snap="640,1280,1920,3840" aria-label="横の画素"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">たての画素</span><input type="range" id="hR" min="36" max="2160" step="36" data-int data-snap="360,720,1080,2160" aria-label="たての画素"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">色のビット</span><input type="range" id="bR" min="1" max="30" step="1" data-int data-snap="8,24,30" aria-label="色のビット"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">コマ/秒</span><input type="range" id="fR" min="1" max="60" step="1" data-int data-snap="5,15,24,30,60" aria-label="コマ/秒"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">長さ（分）</span><input type="range" id="tR" min="1" max="120" step="1" data-int data-snap="10,60,90" aria-label="長さ"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">圧縮（1/x）</span><input type="range" id="cR" min="1" max="500" step="1" data-int data-snap="1,100,200" aria-label="圧縮率"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">通信速度 Mbps</span><input type="range" id="nR" min="1" max="1000" step="1" data-snap="10,100,1000" aria-label="通信速度"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel">
+        <div class="readout calc" id="calc"></div>
+        <div class="stats">
+          <div class="stat"><span class="k">データ量（圧縮前）</span><span class="v" id="raw"></span></div>
+          <div class="stat"><span class="k">データ量（圧縮後）</span><span class="v" id="comp"></span></div>
+          <div class="stat"><span class="k">送る時間</span><span class="v" id="send"></span></div>
+          <div class="stat"><span class="k">128 GB に入る時間</span><span class="v" id="fit"></span></div>
+        </div>
+        <div class="readout" id="stream"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>非可逆圧縮（画質とデータ量） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>非可逆圧縮（画質とデータ量）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="もとの画像と圧縮した画像"></canvas></div>
+      <div class="row">
+        <select id="picSel" aria-label="画像"><option value="scene">絵（空と太陽）</option><option value="text">文字と線</option><option value="noise">細かい模様（砂あらし）</option><option value="flat">なめらかな変化だけ</option></select>
+        <label class="btn"><input type="file" id="fileIn" accept="image/*" hidden>自分の画像</label>
+        <span class="seg" id="viewSeg"><button data-v="after" class="active">圧縮後</button><button data-v="diff">失われた部分</button></span>
+      </div>
+      <div class="note">画像の上を押すと、その 8×8 のブロックの中身が右に出ます。</div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">画質</span><input type="range" id="qR" min="1" max="100" step="1" data-int data-snap="10,30,50,75,95" aria-label="画質"><span class="val" id="qV"></span></div>
+        <div class="stats">
+          <div class="stat"><span class="k">もとのデータ量</span><span class="v" id="orig"></span></div>
+          <div class="stat"><span class="k">圧縮後（見積もり）</span><span class="v" id="after"></span></div>
+          <div class="stat"><span class="k">0 になった成分</span><span class="v" id="zeros"></span></div>
+          <div class="stat"><span class="k">もとの絵との差（PSNR）</span><span class="v" id="psnr"></span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label">選んだブロックの成分（左上が全体の明るさ、右下ほど細かい変化）</div>
+        <canvas id="blockCv" style="width:100%;aspect-ratio:2/1;display:block" aria-label="ブロックの成分"></canvas>
+        <ul class="note">
+          <li>JPEG は 8×8 のマスごとに、明るさの変化を「ゆるやかな波〜細かい波」の成分に分ける（DCT）。</li>
+          <li>人の目は細かい変化に鈍いので、細かい成分を大きく丸めて 0 にする。0 が多いと少ないデータで記録できる。</li>
+          <li>捨てた情報はもとにもどらない（非可逆）。文字のふちは乱れやすい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
