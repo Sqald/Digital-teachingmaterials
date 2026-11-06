@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSMA/CD と衝突 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>CSMA/CD と衝突</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="端末ごとに、いつ送ったか、衝突したかを表す時間の図"></canvas></div>
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="aloha">聞かずに送る</button><button data-v="csma">聞いてから送る</button><button data-v="cd" class="active">CSMA/CD</button></span></div>
+      <div class="row"><button class="btn primary" id="runBtn">▶ 動かす</button><button class="btn" id="fastBtn">一気に 20000 コマ</button><button class="btn" id="meBtn">端末 1 で今すぐ送る</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">端末の数</span><input type="range" id="nR" min="2" max="30" step="1" data-int data-snap="5,10,20" aria-label="端末の数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">送りたさ</span><input type="range" id="pR" min="0.001" max="0.3" step="0.001" data-snap="0.01,0.05,0.1,0.2" aria-label="1 コマに送りたくなる確率"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">データの長さ</span><input type="range" id="lR" min="2" max="30" step="1" data-int data-snap="5,10,20" aria-label="データの長さ（コマ）"><span class="val" id="lV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">線の有効利用</span><span class="v good" id="sU"></span></div><div class="stat"><span class="k">送れた回数</span><span class="v" id="sOk"></span></div><div class="stat"><span class="k">衝突の回数</span><span class="v bad" id="sCol"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">3 つの方式をくらべる</div><div class="dt-wrap"><table class="dt" id="cmp"></table></div><button class="btn" id="cmpBtn">今の設定で実験する</button></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>CS（聞く）：だれかが送っている間は待つ。MA（共有）：みんなで 1 本の線を使う。CD（検出）：ぶつかったら、すぐ止める。</li>
+          <li>ぶつかったら、ランダムな時間だけ待ってやりなおす。失敗するほど待つ時間の範囲を 2 倍に広げる（バイナリ指数バックオフ）。</li>
+          <li>全員が同じ時間だけ待つと、また同じようにぶつかるので、ランダムにする。</li>
+          <li>今の有線 LAN はスイッチで線が分かれるので衝突はほぼ起きない。無線 LAN は衝突に気づきにくいので、前もって避ける CSMA/CA を使う。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

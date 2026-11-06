@@ -671,6 +671,9 @@ simulations/
   tcp-handshake/            TCP の接続と切断（情報 発展）
   sliding-window/           スライディングウィンドウ（情報 発展）
   tcp-congestion/           TCP の輻輳制御（情報 発展）
+  csma-collision/           CSMA/CD と衝突（情報 発展）
+  dhcp-flow/                DHCP でアドレスをもらう（情報 発展）
+  cdn-cache/                CDN とキャッシュ（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

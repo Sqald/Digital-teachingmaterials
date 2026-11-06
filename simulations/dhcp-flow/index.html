@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DHCP でアドレスをもらう | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>DHCP でアドレスをもらう</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="DHCP サーバと端末の図"></canvas></div>
+      <div class="row"><button class="btn primary" id="stepBtn">やりとりを 1 つ進める</button><button class="btn" id="joinBtn">端末を 1 台つなぐ（4 回まとめて）</button><button class="btn" id="leaveBtn">端末を 1 台切る</button><button class="btn" id="timeBtn">時間を 1 時間すすめる</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="readout" id="msg"></div>
+      <div class="dt-wrap" style="max-height:220px"><table class="dt" id="tb"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">今のやりとり</div><div class="dt-wrap"><table class="dt" id="pk"></table></div></div>
+      <div class="panel">
+        <div class="slider"><span class="name">配れる数</span><input type="range" id="poolR" min="1" max="30" step="1" data-int data-snap="5,10,20" aria-label="配れるアドレスの数"><span class="val" id="poolV"></span></div>
+        <div class="slider"><span class="name">貸す時間</span><input type="range" id="leaseR" min="1" max="24" step="1" data-int data-snap="2,8,24" aria-label="貸す時間（時間）"><span class="val" id="leaseV"></span></div>
+      </div>
+      <div class="panel"><div class="label">どれだけ必要？（計算ツール）</div>
+        <div class="slider"><span class="name">1 時間に来る</span><input type="range" id="arrR" min="1" max="300" step="1" data-int data-snap="10,50,100" aria-label="1 時間に新しく来る端末の数"><span class="val" id="arrV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>新しい端末は自分のアドレスも相手も知らない。だから全員あて（255.255.255.255）に「だれか貸して」と呼びかける。</li>
+          <li>DISCOVER（探す）→ OFFER（提案）→ REQUEST（お願い）→ ACK（決定）の 4 回で決まる。</li>
+          <li>アドレスは一時的に貸す（リース）。帰った端末の分を、時間がたつと他の人に回せる。</li>
+          <li>使い続ける端末は、半分の時間がたつと延長を頼む。駅やカフェのように人が多く入れかわる所では、貸す時間を短くする。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/netkit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

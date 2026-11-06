@@ -26,9 +26,9 @@
     </section>
     <aside class="side">
       <div class="panel">
-        <div class="slider"><span class="name">窓の大きさ</span><input type="range" id="wR" min="1" max="32" step="1" data-int data-snap="1,4,8,16" aria-label="ウィンドウの大きさ（パケット数）"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">窓の大きさ</span><input type="range" id="wR" min="1" max="128" step="1" data-int data-snap="1,4,8,16,32,64,128" aria-label="ウィンドウの大きさ（パケット数）"><span class="val" id="wV"></span></div>
         <div class="slider"><span class="name">往復時間</span><input type="range" id="rR" min="10" max="300" step="1" data-snap="20,50,100,200" aria-label="往復時間（ミリ秒）"><span class="val" id="rV"></span></div>
-        <div class="slider"><span class="name">回線の速さ</span><input type="range" id="bR" min="1" max="100" step="1" data-snap="10,50,100" aria-label="回線の速さ（Mbps）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">回線（Mbps）</span><input type="range" id="bR" min="1" max="100" step="1" data-snap="10,50,100" aria-label="回線の速さ（Mbps）"><span class="val" id="bV"></span></div>
       </div>
       <div class="panel"><div class="label">計算（式と途中）</div><div class="readout calc" id="calc"></div>
         <div class="stats"><div class="stat"><span class="k">送り終えたパケット</span><span class="v" id="sDone"></span></div><div class="stat"><span class="k">実測の速さ</span><span class="v" id="sMeas"></span></div></div>

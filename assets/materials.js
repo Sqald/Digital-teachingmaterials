@@ -16714,8 +16714,8 @@
             steps: [
               { title: '1 個ずつ', message: '窓 1（返事を待ってから次を送る）で動かそう。回線の何 % を使えている？', values: { w: 1, rtt: 100, b: 10, answer: 'show' } },
               { title: '予想', message: '窓を 8 にすると何倍速くなる？ 予想しよう。', values: { w: 8, rtt: 100, b: 10, answer: 'hide' } },
-              { title: '上限', message: '窓をどこまで大きくすると速くならなくなる？ グラフで見つけよう。', values: { w: 16, rtt: 100, b: 10, answer: 'show' } },
-              { title: '遠い相手', message: '往復 300 ms にすると？ 同じ速さを出すのに窓はどれだけ必要？', values: { w: 16, rtt: 300, b: 10 } },
+              { title: '上限', message: '窓をどこまで大きくすると速くならなくなる？ グラフで見つけよう。', values: { w: 64, rtt: 100, b: 10, answer: 'show' } },
+              { title: '遠い相手', message: '往復 300 ms にすると？ 同じ速さを出すのに窓はどれだけ必要？', values: { w: 64, rtt: 300, b: 10 } },
             ],
           },
         ],
@@ -16739,6 +16739,77 @@
               { title: 'のこぎり', message: 'なぜ限界のあたりをくり返し上下するの？ 消失がなければわからないのはなぜ？', values: { cap: 40, ss: 32, run: 40 } },
               { title: '失う', message: '「パケットを落とす」と「タイムアウト」で、窓の減り方はどうちがう？', values: { cap: 80, ss: 32, run: 12 } },
               { title: '分け合う', message: 'もう 1 本がいっしょに使うと、2 本はどんな量に落ち着く？', values: { cap: 60, ss: 32, two: 'on', run: 60 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'csma-collision',
+      title: 'CSMA/CD と衝突',
+      path: '/simulations/csma-collision/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '方式', type: 'select', default: '', choices: [['', 'そのまま'], ['aloha', '聞かずに送る'], ['csma', '聞いてから送る'], ['cd', 'CSMA/CD']] },
+          { key: 'modeLock', label: '方式を変えられないようにする', type: 'bool', default: false },
+          { key: 'n', label: '端末の数', type: 'number', default: null },
+          { key: 'p', label: '送りたさ（確率）', type: 'number', default: null },
+          { key: 'L', label: 'データの長さ（コマ）', type: 'number', default: null },
+        ],
+        samples: [
+          {
+            title: 'どの工夫がいちばん効く？',
+            steps: [
+              { title: 'ぶつかる', message: 'みんなが聞かずに送ると、どうなる？', values: { mode: 'aloha', n: 8, p: 0.01, L: 10 } },
+              { title: '聞く', message: '送る前に聞くと、衝突は全部なくなる？ 同時に送り始めると？', values: { mode: 'csma', n: 8, p: 0.01, L: 10 } },
+              { title: 'すぐ止める', message: 'ぶつかったらすぐ止めると、どれだけ良くなる？', values: { mode: 'cd', n: 8, p: 0.01, L: 10 } },
+              { title: 'くらべる', message: '台数を増やして 3 方式を実験しよう。CD の効果が大きいのはどんな場合？', values: { mode: 'cd', n: 20, p: 0.05, L: 20 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'dhcp-flow',
+      title: 'DHCP でアドレスをもらう',
+      path: '/simulations/dhcp-flow/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pool', label: '配れるアドレスの数', type: 'number', default: null },
+          { key: 'lease', label: '貸す時間（時間）', type: 'number', default: null },
+          { key: 'arr', label: '1 時間に来る端末の数', type: 'number', default: null },
+          { key: 'join', label: 'はじめにつなぐ端末の数', type: 'number', default: null },
+          { key: 'answer', label: '必要な数の計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'Wi-Fi につなぐと何が起きる？',
+            steps: [
+              { title: '4 回', message: '1 つずつ進めよう。自分のアドレスを知らないのに、どうやって送る？', values: { pool: 5, lease: 8 } },
+              { title: '足りない', message: '6 台目をつなぐと、どうなる？', values: { pool: 5, lease: 8, join: 5 } },
+              { title: '帰る', message: '1 台切っても、すぐにアドレスが空かない。時間をすすめて確かめよう。', values: { pool: 5, lease: 8, join: 5 } },
+              { title: '設計', message: '1 時間に 50 人来るカフェで /24。貸す時間は何時間にする？', values: { pool: 5, lease: 8, arr: 50, answer: 'hide' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'cdn-cache',
+      title: 'CDN とキャッシュ',
+      path: '/simulations/cdn-cache/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'on', label: 'CDN', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'size', label: '置き場の大きさ（個）', type: 'number', default: null },
+          { key: 'z', label: '人気の集中（0〜1.5）', type: 'number', default: null },
+          { key: 'ttl', label: '有効期間（アクセス回数）', type: 'number', default: null },
+        ],
+        samples: [
+          {
+            title: '小さな置き場で速くなるわけ',
+            steps: [
+              { title: 'なし', message: 'CDN なしで平均の待ち時間は？ 本体へのアクセスは？', values: { on: 'off', size: 20, z: 1, ttl: 1000 } },
+              { title: '予想', message: '1000 個のうち 20 個しか置けない。ヒット率はどれくらい？ 予想しよう。', values: { on: 'on', size: 20, z: 1, ttl: 1000 } },
+              { title: '人気', message: '人気の集中を 0（みんなバラバラ）にすると？', values: { on: 'on', size: 20, z: 0, ttl: 1000 } },
+              { title: '古さ', message: '人気 1 位を更新すると、古いものを見る人が出る。有効期間を短くしてくらべよう。', values: { on: 'on', size: 20, z: 1, ttl: 200 } },
             ],
           },
         ],

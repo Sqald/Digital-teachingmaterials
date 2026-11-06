@@ -36,14 +36,14 @@ function draw() {
   ctx.fillStyle = '#5b6672'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText('上：データ → 　下：← ACK', W / 2, lane + laneH + 5);
 }
 function drawGraph() {
-  const { ctx, W, H } = canvas(gr), max = Math.max(state.b * 1.15, 1), data = []; for (let w = 1; w <= 32; w++) data.push([w, theory(w)]);
+  const { ctx, W, H } = canvas(gr), max = Math.max(state.b * 1.15, 1), data = []; for (let w = 1; w <= 128; w++) data.push([w, theory(w)]);
   const hide = lesson.answer !== 'show';
-  chart(ctx, { x: 0, y: 0, w: W, h: H }, { x: [1, 32], y: [0, max], xLabel: '窓の大きさ（パケット）', yLabel: '速さ（Mbps）', xTicks: 4, series: hide ? [] : [{ data, color: COLORS.main }, { data: [[state.w, theory()]], color: COLORS.warm, dots: 6, noLine: true }] });
+  chart(ctx, { x: 0, y: 0, w: W, h: H }, { x: [1, 128], y: [0, max], xLabel: '窓の大きさ（パケット）', yLabel: '速さ（Mbps）', xTicks: 16, series: hide ? [] : [{ data, color: COLORS.main }, { data: [[state.w, theory()]], color: COLORS.warm, dots: 6, noLine: true }] });
 }
 const redraw = redrawer(() => { draw(); drawGraph(); });
 const lp = loop((dt) => { advance(dt * state.sp * 0.5); update(); });
 function update() {
-  $('wR').value = state.w; $('wV').textContent = `${state.w} 個`; $('rR').value = state.rtt; $('rV').textContent = `${Math.round(state.rtt)} ms`; $('bR').value = state.b; $('bV').textContent = `${state.b} Mbps`;
+  $('wR').value = state.w; $('wV').textContent = `${state.w} 個`; $('rR').value = state.rtt; $('rV').textContent = `${Math.round(state.rtt)} ms`; $('bR').value = state.b; $('bV').textContent = state.b;
   const rate = (state.w * MSS) / (state.rtt / 1000) / 1e6, th = theory(), hide = lesson.answer !== 'show', B = bdp();
   hideable($('calc'), `窓の量 ＝ ${state.w} × 1500 B × 8 ＝ ${(state.w * MSS).toLocaleString()} ビット<br>窓 ÷ 往復 ＝ ${(state.w * MSS).toLocaleString()} ÷ ${(state.rtt / 1000).toFixed(3)} 秒 ＝ ${rate.toFixed(2)} Mbps<br>回線 ${state.b} Mbps とくらべて小さいほう ＝ <b>${th.toFixed(2)} Mbps</b><br>ちょうどよい窓 ＝ 回線 × 往復 ＝ ${B.toFixed(1)} 個ぶん`, hide);
   $('sDone').textContent = `${state.done} 個`; $('sMeas').textContent = state.t > 500 ? `${measured().toFixed(2)} Mbps` : '—';
