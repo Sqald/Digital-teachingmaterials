@@ -17097,5 +17097,79 @@
           },
         ],
     },
+    {
+      id: 'firewall-rules',
+      title: 'ファイアウォールのルールを書く',
+      path: '/simulations/firewall-rules/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mis', label: '課題', type: 'select', default: '', choices: [['', 'そのまま'], ['web', 'Web サーバを公開'], ['block', 'あやしい相手だけ止める'], ['dns', 'DNS サーバ']] },
+          { key: 'start', label: 'はじめのルール', type: 'select', default: '', choices: [['', '空のまま'], ['ans', 'お手本'], ['swap', 'お手本の順番を逆にしたもの']] },
+          { key: 'def', label: 'どれにも合わないとき', type: 'select', default: '', choices: [['', 'そのまま'], ['deny', '止める'], ['allow', '通す']] },
+          { key: 'ansLock', label: 'お手本のボタンを押せないようにする', type: 'bool', default: false },
+          { key: 'answer', label: '判定の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '必要なものだけ通す',
+            steps: [
+              { title: '課題 1', message: 'ルールを自分で書いて、全部のパケットを正しく判定しよう。', values: { mis: 'web', ansLock: true, def: 'deny' } },
+              { title: 'デフォルト', message: '最後の決まりを「通す」にすると、同じルールでどうなる？', values: { mis: 'web', start: 'ans', def: 'allow' } },
+              { title: '順番', message: 'お手本の順番を逆にした。正しい？ 結果を予想しよう。', values: { mis: 'block', start: 'swap', def: 'deny', answer: 'hide' } },
+              { title: '確かめる', message: 'なぜあやしい相手が通ってしまう？ 順番を直そう。', values: { mis: 'block', start: 'swap', def: 'deny', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'risk-assessment',
+      title: '情報セキュリティのリスク評価',
+      path: '/simulations/risk-assessment/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'budget', label: '年間の予算（万円）', type: 'number', default: null },
+          { key: 'start', label: 'はじめの状態', type: 'select', default: '', choices: [['', '何も選ばない'], ['best', '一番得な組み合わせ']] },
+          { key: 'bestLock', label: '「一番得」のボタンを押せないようにする', type: 'bool', default: false },
+          { key: 'answer', label: '計算の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '限られた予算で守る',
+            steps: [
+              { title: '数える', message: 'どの事故のリスクが一番大きい？ 被害の大きさだけで決めてよい？', values: { budget: 200, answer: 'hide' } },
+              { title: '選ぶ', message: '予算 200 万円で対策を選ぼう。差し引きの効果はいくら？', values: { budget: 200, answer: 'show', bestLock: true } },
+              { title: '最適', message: 'コンピュータが全部の組み合わせを調べた結果と比べよう。', values: { budget: 200, start: 'best', answer: 'show' } },
+              { title: '受容', message: '予算を 500 万円に増やしても選ばれない対策はある？ なぜ？', values: { budget: 500, start: 'best', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'backup-strategy',
+      title: 'バックアップの方法',
+      path: '/simulations/backup-strategy/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['full', '毎回フル'], ['diff', '週 1 フル＋差分'], ['incr', '週 1 フル＋増分']] },
+          { key: 'fail', label: '故障の時刻（日目）', type: 'number', default: null },
+          { key: 'S', label: '全体の大きさ（GB）', type: 'number', default: null },
+          { key: 'D', label: '1 日に変わる大きさ（GB）', type: 'number', default: null },
+          { key: 'virus', label: 'ウイルスに感染', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'broken', label: '途中の 1 つがこわれている', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'answer', label: '必要なもの（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'どの方法で備える？',
+            steps: [
+              { title: '増分', message: '5.5 日目に故障した。増分の方法で、どのバックアップが必要？ 予想しよう。', values: { mode: 'incr', fail: 5.5, virus: 'off', broken: 'off', answer: 'hide' } },
+              { title: '差分', message: '差分だと、どれが必要？ 増分とくらべよう。', values: { mode: 'diff', fail: 5.5, answer: 'hide' } },
+              { title: 'くらべる', message: '表で 3 つの方法の容量と時間をくらべよう。どんなときどれを選ぶ？', values: { mode: 'full', fail: 5.5, answer: 'show' } },
+              { title: 'こわれる', message: '増分の途中が 1 つこわれていたら？ 差分なら？', values: { mode: 'incr', fail: 7.5, broken: 'on', answer: 'show' } },
+              { title: 'ウイルス', message: 'ウイルスに 3 日前から感染していたら、最新のバックアップで戻してよい？', values: { mode: 'incr', fail: 12.5, virus: 'on', broken: 'off' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

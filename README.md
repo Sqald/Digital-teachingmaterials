@@ -687,6 +687,9 @@ simulations/
   diffie-hellman/           鍵を送らずに共有する（DH 鍵交換）（情報 発展）
   digital-signature/        デジタル署名（情報 発展）
   salted-hash/              パスワードの保存とソルト（情報 発展）
+  firewall-rules/           ファイアウォールのルールを書く（情報 発展）
+  risk-assessment/          情報セキュリティのリスク評価（情報 発展）
+  backup-strategy/          バックアップの方法（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

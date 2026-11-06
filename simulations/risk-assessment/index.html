@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情報セキュリティのリスク評価 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 4 / 3; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>情報セキュリティのリスク評価</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="dt-wrap"><table class="dt" id="tb"></table></div>
+      <div class="row"><div class="slider" style="flex:1;min-width:260px"><span class="name" style="font-style:normal;font-family:inherit;font-size:0.88rem">年間の予算</span><input type="range" id="bR" min="0" max="500" step="5" data-snap="50,100,200,300" aria-label="年間の予算（万円）"><span class="val" id="bV"></span></div><button class="btn primary" id="bestBtn">一番得な組み合わせを探す</button><button class="btn" id="clearBtn">全部外す</button></div>
+      <div class="readout" id="msg"></div>
+      <div class="stage" style="max-width:520px"><canvas id="cv" aria-label="起こりやすさと被害の大きさの図。リスクの位置を表す"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">結果（年あたり）</div>
+        <div class="stats"><div class="stat"><span class="k">対策前の損失</span><span class="v bad" id="sBefore"></span></div><div class="stat"><span class="k">対策後の損失</span><span class="v bad" id="sAfter"></span></div><div class="stat"><span class="k">対策の費用</span><span class="v" id="sCost"></span></div><div class="stat"><span class="k">差し引きの効果</span><span class="v good" id="sNet"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">事故を選んで条件を変える</div><div id="selName" class="note"></div>
+        <div class="slider"><span class="name">1 回の被害</span><input type="range" id="lossR" min="1" max="3000" step="1" data-snap="100,500,1000,2000" aria-label="1 回の被害（万円）"><span class="val" id="lossV"></span></div>
+        <div class="slider"><span class="name">年に何回</span><input type="range" id="freqR" min="0.01" max="10" step="0.01" data-snap="0.1,0.5,1,5" aria-label="1 年に起きる回数"><span class="val" id="freqV"></span></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>リスクの大きさ ＝ 1 回の被害 × 1 年に起きる回数（年間予想損失）。</li>
+          <li>対策の価値 ＝ 減らせる損失 − 対策の費用。費用のほうが大きい対策は、そのリスクを受け入れるほうが得なこともある。</li>
+          <li>リスクへの対応は 4 つ：低減（減らす）、移転（保険など）、回避（やめる）、受容（受け入れる）。</li>
+          <li>「全部対策」はできない。数字にすると説明できる。ただし、信用を失うなど数字にしにくい被害もある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

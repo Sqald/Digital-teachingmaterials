@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>バックアップの方法 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>バックアップの方法</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="日ごとのバックアップの大きさと、復旧に必要なものの図"></canvas></div>
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="full">毎回フル</button><button data-v="diff">週 1 フル＋差分</button><button data-v="incr" class="active">週 1 フル＋増分</button></span></div>
+      <div class="slider"><span class="name" style="font-style:normal;font-family:inherit;font-size:0.88rem">故障の時刻</span><input type="range" id="failR" min="0.5" max="14" step="0.1" data-snap="1,2,3,4,5,6,7,8,9,10,11,12,13,14" aria-label="故障が起きた日"><span class="val" id="failV"></span></div>
+      <div class="readout" id="msg"></div>
+      <div class="row"><label class="check"><input type="checkbox" id="virusChk"> ウイルスに感染していた（故障の 3 日前から）</label><label class="check"><input type="checkbox" id="brokenChk"> 途中の 1 つのバックアップがこわれていた</label></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">全体の大きさ</span><input type="range" id="sR" min="10" max="2000" step="10" data-snap="100,500,1000" aria-label="全部のデータの大きさ（GB）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">1 日に変わる</span><input type="range" id="dR" min="1" max="200" step="1" data-snap="10,50,100" aria-label="1 日に変わるデータの大きさ（GB）"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">読み書きの速さ</span><input type="range" id="vR" min="10" max="1000" step="10" data-snap="100,200,500" aria-label="読み書きの速さ（MB/s）"><span class="val" id="vV"></span></div>
+      </div>
+      <div class="panel"><div class="label">くらべる（2 週間で）</div><div class="dt-wrap"><table class="dt" id="cmp"></table></div></div>
+      <div class="panel"><div class="label">今の設定の計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>フル：全部をコピー。復旧は 1 つでよいが、時間と容量がかかる。</li>
+          <li>増分：前回のバックアップから変わった所だけ。毎日は速いが、復旧には全部の鎖が必要で、1 つこわれると以後が使えない。</li>
+          <li>差分：前回のフルから変わった所。だんだん大きくなるが、復旧はフルと最新の差分の 2 つでよい。</li>
+          <li>バックアップの後に作ったデータは戻らない。どこまで失ってよいか（RPO）と、何時間で戻すか（RTO）を先に決める。ウイルスに備えて古い世代や切りはなした場所にも残す。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
