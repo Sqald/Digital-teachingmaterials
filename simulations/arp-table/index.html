@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARP で相手の MAC アドレスを聞く | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ARP で相手の MAC アドレスを聞く</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="同じネットワークの端末とルータの図"></canvas></div>
+      <div class="row"><label class="note">送る人 <select id="srcSel" aria-label="送る人"><option value="A">PC-A</option><option value="B">PC-B</option><option value="C">PC-C</option></select></label><label class="note">あて先 IP <input class="text mono" id="dstIn" style="width:10em" aria-label="あて先の IP アドレス"></label><select id="dstSel" aria-label="あて先の例"><option value="192.168.1.20">同じネットワーク（PC-B）</option><option value="192.168.1.30">同じネットワーク（PC-C）</option><option value="8.8.8.8">外（ルータの向こう）</option><option value="192.168.2.20">となりのネットワーク</option><option value="192.168.1.99">いない相手</option></select></div>
+      <div class="row"><button class="btn primary" id="nextBtn">次の手順へ</button><button class="btn" id="allBtn">最後まで</button><button class="btn" id="restartBtn">はじめから</button><button class="btn" id="flushBtn">ARP の表を全部消す</button></div>
+      <div class="flow-log" id="log"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">判定の計算（同じネットワーク？）</div>
+        <div class="slider"><span class="name">プレフィックス長</span><input type="range" id="pR" min="8" max="30" step="1" data-int data-snap="8,16,24" aria-label="プレフィックス長"><span class="val" id="pV"></span></div>
+        <div class="readout calc mono" id="calc" style="font-size:0.78rem"></div>
+      </div>
+      <div class="panel"><div class="label">送る人の ARP の表</div><div class="dt-wrap"><table class="dt" id="tb"></table></div></div>
+      <div class="panel"><div class="label">送るフレーム</div><div class="dt-wrap"><table class="dt" id="fr"></table></div><div class="stats"><div class="stat"><span class="k">全員に聞いた回数</span><span class="v" id="sBc"></span></div></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>LAN の中で実際に届けるときは、IP アドレスではなく MAC アドレス（機器ごとの番号）を使う。</li>
+          <li>相手が同じネットワークなら相手の MAC を、外ならルータ（デフォルトゲートウェイ）の MAC を聞く。</li>
+          <li>ARP は「この IP の人はだれ？」と全員に聞く（ブロードキャスト）。本人だけが答える。</li>
+          <li>答えは表に残すので、次からは聞かなくてよい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/netkit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

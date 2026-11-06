@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サブネットを設計する | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 3; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>サブネットを設計する</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><label class="note">もらったアドレス <input class="text mono" id="baseIn" style="width:12em" aria-label="全体のアドレス"></label><select id="exSel" aria-label="例"><option value="school">学校（4 つの部屋）</option><option value="office">会社（5 部署）</option><option value="tight">ぎりぎりの例</option><option value="over">入りきらない例</option></select></div>
+      <div class="stage"><canvas id="cv" aria-label="アドレスの全体のうち、どの部署がどこを使うかの図"></canvas></div>
+      <div class="dt-wrap"><table class="dt" id="tb"></table></div>
+      <div class="row"><button class="btn primary" id="autoBtn">大きい順に自動で割り当てる</button><button class="btn" id="badBtn">小さい順に割り当ててみる</button><button class="btn" id="clearBtn">全部消す</button></div>
+      <div class="readout" id="verdict"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">何台なら、どの大きさ？（計算ツール）</div>
+        <div class="slider"><span class="name">必要な台数</span><input type="range" id="hR" min="1" max="1000" step="1" data-int data-snap="2,6,14,30,62,126,254,510" aria-label="必要な台数"><span class="val" id="hV"></span></div>
+        <div class="readout calc" id="hCalc"></div>
+      </div>
+      <div class="panel"><div class="label">全体の結果</div>
+        <div class="stats"><div class="stat"><span class="k">割り当てた数</span><span class="v" id="sUsed"></span></div><div class="stat"><span class="k">まだ空き</span><span class="v good" id="sFree"></span></div><div class="stat"><span class="k">余らせた台数分</span><span class="v bad" id="sWaste"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>サブネットの大きさは 2 のべき乗だけ。端末に使える数は「2<sup>(32−プレフィックス長)</sup> − 2」。</li>
+          <li>引く 2 は、全部 0 のネットワークアドレスと、全部 1 のブロードキャストアドレスの分。</li>
+          <li>ブロックは、自分の大きさの倍数の位置からしか始められない。大きい順に置くとすき間ができにくい。</li>
+          <li>将来ふえる分も考えて、少し余裕をもたせて設計する。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/netkit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

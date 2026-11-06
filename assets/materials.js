@@ -16534,5 +16534,75 @@
         },
       ],
     },
+    {
+      id: 'subnet-design',
+      title: 'サブネットを設計する',
+      path: '/simulations/subnet-design/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'ex', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['school', '学校（4 つの部屋）'], ['office', '会社（5 部署）'], ['tight', 'ぎりぎりの例'], ['over', '入りきらない例']] },
+          { key: 'h', label: '計算ツールの台数', type: 'number', default: null },
+          { key: 'auto', label: 'はじめの割り当て', type: 'select', default: '', choices: [['', 'そのまま'], ['large', '大きい順で埋める'], ['small', '小さい順で埋める']] },
+          { key: 'answer', label: '判定と計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+          { key: 'autoLock', label: '自動のボタンを押せないようにする', type: 'bool', default: false },
+        ],
+        samples: [
+          {
+            title: '学校のネットワークを設計する',
+            steps: [
+              { title: '大きさ', message: '30 台つなぐには、どのプレフィックス長が必要？ 2 のべき乗で考えよう。', values: { ex: 'school', h: 30, answer: 'hide' } },
+              { title: '自分で設計', message: '4 つの部屋にサブネットを書いてみよう。判定を読んで直す。', values: { ex: 'school', answer: 'show', autoLock: true } },
+              { title: 'くらべる', message: '大きい順と小さい順で、すき間はどう変わる？', values: { ex: 'tight', auto: 'small' } },
+              { title: '足りない', message: '130 台の部屋が 2 つ。/24 に入らないのはなぜ？', values: { ex: 'over', auto: 'large' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'nat-port',
+      title: '家のルータと NAT',
+      path: '/simulations/nat-port/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '方式', type: 'select', default: '', choices: [['', 'そのまま'], ['napt', 'NAPT'], ['nat', 'NAT']] },
+          { key: 'modeLock', label: '方式を変えられないようにする', type: 'bool', default: false },
+          { key: 'fw', label: 'ポート開放', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'answer', label: '書きかえた後のアドレス（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '1 つのアドレスを何台で使う？',
+            steps: [
+              { title: '予想', message: 'A から Web へ送ると、ルータは送信元をどう書きかえる？', values: { mode: 'napt', fw: 'off', answer: 'hide' } },
+              { title: '表を見る', message: 'A・B・ゲーム機から送ろう。ポート番号が同じ 50001 でも区別できるのはなぜ？', values: { mode: 'napt', fw: 'off', answer: 'show' } },
+              { title: 'NAT', message: 'アドレスだけ変える NAT だと、2 台目はどうなる？', values: { mode: 'nat' } },
+              { title: '外から', message: '外から送るとどうなる？ ポート開放をするとどう変わる？', values: { mode: 'napt', fw: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'arp-table',
+      title: 'ARP で相手の MAC アドレスを聞く',
+      path: '/simulations/arp-table/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'dst', label: 'あて先', type: 'select', default: '', choices: [['', 'そのまま'], ['192.168.1.20', '同じネットワーク（PC-B）'], ['8.8.8.8', '外'], ['192.168.2.20', 'となりのネットワーク'], ['192.168.1.99', 'いない相手']] },
+          { key: 'p', label: 'プレフィックス長', type: 'number', default: null },
+          { key: 'flush', label: 'ステップの始めに ARP の表を消す', type: 'bool', default: false },
+          { key: 'answer', label: '判定の計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '外へ送るときは、だれの MAC？',
+            steps: [
+              { title: '同じ LAN', message: 'PC-A から PC-B へ送る。最初に何をする？ 手順を 1 つずつ進めよう。', values: { dst: '192.168.1.20', p: 24, flush: true } },
+              { title: '2 回目', message: 'もう一度送ると、全員に聞く回数はどうなる？', values: { dst: '192.168.1.20', p: 24 } },
+              { title: '外へ', message: '8.8.8.8 へ送るとき、ARP でだれの MAC を聞く？ 予想しよう。', values: { dst: '8.8.8.8', p: 24, answer: 'hide', flush: true } },
+              { title: 'マスク', message: '/16 にすると、192.168.2.20 は同じネットワーク？ /24 と比べよう。', values: { dst: '192.168.2.20', p: 16, flush: true } },
+            ],
+          },
+        ],
+    },
   ];
 })();

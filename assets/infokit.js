@@ -134,7 +134,7 @@
   // fn(経過ミリ秒) を毎フレーム呼ぶ。stop() で止める
   function loop(fn) {
     let id = null, last = 0;
-    const tick = (t) => { const dt = Math.min(100, t - last); last = t; if (fn(dt) === false) { id = null; return; } id = requestAnimationFrame(tick); };
+    const tick = (t) => { const dt = Math.max(0, Math.min(100, t - last)); last = t; if (fn(dt) === false) { id = null; return; } id = requestAnimationFrame(tick); };
     return {
       start() { if (id !== null) return; last = performance.now(); id = requestAnimationFrame(tick); },
       stop() { if (id !== null) cancelAnimationFrame(id); id = null; },
