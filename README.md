@@ -25,6 +25,7 @@ assets/dncl.js             共通テスト用プログラム表記のインタ�
 assets/infokit.js          情報の教材で共通の部品（種つき乱数・グラフ・再生ループ・大きな数の読み方）
 assets/info.css            情報の教材で共通の見た目（プログラムの表示・データの表・結果の数字）
 assets/netkit.js           ネットワークの教材で共通の計算（IPv4 アドレスとサブネット・図の箱と矢印）
+assets/cryptokit.js        暗号の教材で共通の計算（AES-128 の暗号化と復号、SHA-256）
 assets/notes.js            先生向け：教材ごとの「ねらい」と「工夫」（教材ページの下の折りたたみと teacher/notes/ に出る）
 assets/catalog.js          トップページの検索と絞り込み（教科・学年・分野。カードの札と見出しから自動で読みとる。条件は URL に残る）
 docs/ROADMAP.md            教材づくりの計画（フェーズ1：約110個、フェーズ2：約400個、フェーズ3：高校の情報 90 個、フェーズ4：情報の発展 90 個）と進捗ログ
@@ -677,6 +678,9 @@ simulations/
   http-request/             HTTP リクエストを組み立てる（情報 発展）
   cookie-session/           Cookie とセッション（情報 発展）
   ipv6-address/             IPv6 アドレスと省略表記（情報 発展）
+  wifi-channel/             無線 LAN のチャネルと干渉（情報 発展）
+  vpn-tunnel/               VPN とトンネル（情報 発展）
+  base64-url/               Base64 と URL エンコード（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

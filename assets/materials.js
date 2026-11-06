@@ -16882,5 +16882,77 @@
           },
         ],
     },
+    {
+      id: 'wifi-channel',
+      title: '無線 LAN のチャネルと干渉',
+      path: '/simulations/wifi-channel/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'band', label: '周波数', type: 'select', default: '', choices: [['', 'そのまま'], ['24', '2.4 GHz'], ['5', '5 GHz']] },
+          { key: 'start', label: 'はじめのチャネル', type: 'select', default: '', choices: [['', '全部同じ'], ['auto', '1・6・11 で分けた形']] },
+          { key: 'range', label: '電波が届く範囲（m）', type: 'number', default: null },
+          { key: 'moveLock', label: '機器を動かせないようにする', type: 'bool', default: false },
+          { key: 'answer', label: '速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'チャネルを設計しよう',
+            steps: [
+              { title: '全部同じ', message: '5 台が全部チャネル 1。一番遅い機器はどれ？ 速さを予想しよう。', values: { band: '24', answer: 'hide', range: 35 } },
+              { title: '自分で', message: 'チャネルを変えて、一番遅い機器を速くしよう。動かしてもよい。', values: { band: '24', answer: 'show', moveLock: true } },
+              { title: 'となり', message: 'チャネル 1 と 2 にするだけでは足りないのはなぜ？ 下の図を見よう。', values: { band: '24' } },
+              { title: '5 GHz', message: '5 GHz にすると、どう変わる？ 届く距離が短くなると？', values: { band: '5', start: 'auto', range: 20 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'vpn-tunnel',
+      title: 'VPN とトンネル',
+      path: '/simulations/vpn-tunnel/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'https', label: 'HTTPS', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'vpn', label: 'VPN', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'who', label: 'だれから見る', type: 'select', default: '', choices: [['', 'そのまま'], ['cafe', 'カフェの Wi-Fi'], ['isp', 'プロバイダ'], ['vpn', 'VPN サーバ'], ['site', '目的のサイト']] },
+          { key: 'ov', label: 'VPN のヘッダ（バイト）', type: 'number', default: null },
+          { key: 'answer', label: '見えるもの（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'だれに何が見えている？',
+            steps: [
+              { title: 'そのまま', message: 'HTTP でカフェの Wi-Fi を使う。カフェの管理者からは何が見える？', values: { https: 'off', vpn: 'off', who: 'cafe', answer: 'show' } },
+              { title: 'HTTPS', message: 'HTTPS で隠れるのは何？ 隠れないのは何？ 予想しよう。', values: { https: 'on', vpn: 'off', who: 'cafe', answer: 'hide' } },
+              { title: 'VPN', message: 'VPN を使うとカフェからは？ プロバイダからは？', values: { https: 'on', vpn: 'on', who: 'cafe', answer: 'show' } },
+              { title: 'VPN サーバ', message: 'では VPN サーバからは？ VPN を使えば完全に安全？', values: { https: 'off', vpn: 'on', who: 'vpn', answer: 'hide' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'base64-url',
+      title: 'Base64 と URL エンコード',
+      path: '/simulations/base64-url/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '方式', type: 'select', default: '', choices: [['', 'そのまま'], ['b64', 'Base64'], ['url', 'URL エンコード']] },
+          { key: 'dir', label: '向き', type: 'select', default: '', choices: [['', 'そのまま'], ['enc', '変換する'], ['dec', '元にもどす']] },
+          { key: 'inp', label: '入力（空欄でそのまま）', type: 'text', default: '' },
+          { key: 'sz', label: '計算ツールの大きさ（バイト）', type: 'number', default: null },
+          { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '文字にして送る工夫',
+            steps: [
+              { title: 'Man', message: '「Man」は Base64 で何になる？ 表で手順を追おう。', values: { mode: 'b64', dir: 'enc', inp: 'Man', answer: 'show' } },
+              { title: '端数', message: '「M」だけだと結果はどうなる？ = はなぜ付く？', values: { mode: 'b64', dir: 'enc', inp: 'M', answer: 'hide' } },
+              { title: 'URL', message: '検索のアドレスにある %E6%97… の正体を調べよう。', values: { mode: 'url', dir: 'enc', inp: '東京の天気', answer: 'show' } },
+              { title: '暗号？', message: 'この文字列は何と書いてある？ 鍵は必要？ パスワードを Base64 で保存してよい？', values: { mode: 'b64', dir: 'dec', inp: '44OR44K544Ov44O844OJ44Gv' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>無線 LAN のチャネルと干渉 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>無線 LAN のチャネルと干渉</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="学校の平面図とアクセスポイント。ドラッグで動かす。押すと選べる"></canvas></div>
+      <div class="stage" style="aspect-ratio:16/4"><canvas id="sp" aria-label="チャネルごとの電波の図"></canvas></div>
+      <div class="row"><span class="seg" id="bandSeg"><button data-v="24" class="active">2.4 GHz（1〜13）</button><button data-v="5">5 GHz（重ならない）</button></span><button class="btn" id="sameBtn">全部同じチャネルに</button><button class="btn primary" id="autoBtn">1・6・11 で自動に分ける</button><button class="btn" id="addBtn">1 台足す</button><button class="btn" id="delBtn">選んだ機器を消す</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label" id="selT"></div>
+        <div class="slider"><span class="name">チャネル</span><input type="range" id="chR" min="1" max="13" step="1" data-int data-snap="1,6,11" aria-label="チャネル"><span class="val" id="chV"></span></div>
+        <div class="slider"><span class="name">電波の強さ</span><input type="range" id="rangeR" min="10" max="60" step="1" data-snap="20,40" aria-label="電波が届く範囲"><span class="val" id="rangeV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">全部の速さの合計</span><span class="v good" id="sSum"></span></div><div class="stat"><span class="k">一番遅い機器</span><span class="v bad" id="sMin"></span></div></div>
+        <div class="dt-wrap"><table class="dt" id="tb"></table></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>無線は 1 つの空間を分け合う。同じチャネルの機器は順番に話すので、台数で速さを分け合うことになる。</li>
+          <li>2.4 GHz はチャネルの幅が広く、となりの番号とも重なる。だから、完全に重ならないのは 1・6・11 のように 5 つ以上離した組み合わせ。</li>
+          <li>チャネルを分ければ同じ部屋でも同時に話せる。離して置けば同じチャネルでも干渉しない。</li>
+          <li>5 GHz は重ならないチャネルが多いが、届く距離は短く、壁に弱い。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

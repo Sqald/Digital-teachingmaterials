@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base64 と URL エンコード | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>Base64 と URL エンコード</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="b64" class="active">Base64</button><button data-v="url">URL エンコード</button></span><span class="seg" id="dirSeg"><button data-v="enc" class="active">変換する</button><button data-v="dec">元にもどす</button></span></div>
+      <textarea class="editor" id="inp" rows="2" aria-label="入力"></textarea>
+      <div class="label">結果</div>
+      <div class="code mono" id="out" style="padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3em"></div>
+      <div class="row"><button class="btn" id="swapBtn">結果を入力へ（元にもどせるか試す）</button><span class="note" id="err"></span></div>
+      <div class="label">しくみ（はじめの 6 バイトまで）</div>
+      <div class="dt-wrap"><table class="dt" id="tb"></table></div>
+      <div class="readout calc" id="how"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">大きさはどれだけ増える？（計算ツール）</div>
+        <div class="slider"><span class="name">元の大きさ</span><input type="range" id="szR" min="1" max="10000" step="1" data-int data-snap="1,2,3,100,1000" aria-label="元の大きさ（バイト）"><span class="val" id="szV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">自分のファイルで試す</div>
+        <input type="file" id="fileIn" aria-label="ファイルを選ぶ">
+        <div class="readout calc" id="fileOut"></div>
+        <div class="note">ファイルはこの画面の中だけで読みます。どこにも送りません。</div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>Base64：3 バイト（24 ビット）を 6 ビットずつ 4 つに分けて、64 種類の文字（A〜Z・a〜z・0〜9・+・/）で表す。足りない所は = で埋める。</li>
+          <li>文字しか送れない所（メールなど）でも、画像のようなどんなデータでも送れるようになる。そのかわり大きさは約 1.33 倍。</li>
+          <li>URL エンコード：URL に使えない文字を、UTF-8 のバイトごとに %16進数 で書く。日本語の 1 文字は多くの場合 %XX が 3 つ。</li>
+          <li>どちらも暗号ではない！ 鍵がなくても、だれでも元にもどせる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
