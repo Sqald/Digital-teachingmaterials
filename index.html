@@ -8528,7 +8528,46 @@
           <svg viewBox="0 0 160 90">
             <g fill="#e3effb" stroke="#1f7ad1"><circle cx="20" cy="45" r="8"/><circle cx="55" cy="45" r="8"/><circle cx="90" cy="45" r="8"/><circle cx="125" cy="45" r="8"/></g><path d="M28 45H47M63 45H82M98 45H117" stroke="#5b6672" stroke-width="1.5"/><text x="20" y="28" font-size="10" text-anchor="middle">TTL3</text><text x="55" y="28" font-size="10" text-anchor="middle">2</text><text x="90" y="28" font-size="10" text-anchor="middle">1</text><text x="125" y="28" font-size="10" text-anchor="middle" fill="#b4471a">0 ✕</text>
           </svg>
+    
+      <a class="card" href="simulations/tcp-handshake/">
+        <div class="card-thumb" aria-hidden="true">
+          <svg viewBox="0 0 160 90">
+            <path d="M36 10V82M124 10V82" stroke="#5b6672" stroke-width="2"/><g stroke="#1f7ad1" stroke-width="1.6" fill="none"><path d="M36 18 L124 32"/><path d="M124 42 L36 56"/><path d="M36 64 L124 78"/></g><text x="80" y="22" font-size="10" text-anchor="middle">SYN</text><text x="80" y="46" font-size="10" text-anchor="middle">SYN+ACK</text><text x="80" y="68" font-size="10" text-anchor="middle">ACK</text>
+          </svg>
+    
+      <a class="card" href="simulations/sliding-window/">
+        <div class="card-thumb" aria-hidden="true">
+          <svg viewBox="0 0 160 90">
+            <g fill="#d5efe2" stroke="#23885b"><rect x="10" y="34" width="16" height="22"/><rect x="26" y="34" width="16" height="22"/></g><g fill="#fff0b3" stroke="#b58900"><rect x="42" y="34" width="16" height="22"/><rect x="58" y="34" width="16" height="22"/><rect x="74" y="34" width="16" height="22"/><rect x="90" y="34" width="16" height="22"/></g><g fill="#f4f5f7" stroke="#9aa5b1"><rect x="106" y="34" width="16" height="22"/><rect x="122" y="34" width="16" height="22"/></g><rect x="40" y="28" width="68" height="34" fill="none" stroke="#e2703a" stroke-width="2.5"/>
+          </svg>
+    
+      <a class="card" href="simulations/tcp-congestion/">
+        <div class="card-thumb" aria-hidden="true">
+          <svg viewBox="0 0 160 90">
+            <path d="M10 78 L24 70 L36 50 L44 22 L56 50 L80 28 L92 52 L116 30 L128 54 L150 34" fill="none" stroke="#1f7ad1" stroke-width="2.4"/><path d="M10 22 H150" stroke="#b4471a" stroke-dasharray="4 3"/><text x="150" y="16" font-size="10" text-anchor="end" fill="#b4471a">限界</text>
+          </svg>
         </div>
+        <div class="card-body">
+          <span class="card-tag">情報 発展・応用情報</span>
+          <h3>TCP の輻輳制御</h3>
+          <p>ネットワークの込み具合は見えない。送る量を増やして、パケットが失われたら減らす。のこぎりの形に。</p>
+        </div>
+      </a>
+    </div>
+        <div class="card-body">
+          <span class="card-tag">情報 発展・応用情報</span>
+          <h3>スライディングウィンドウ</h3>
+          <p>1 個ごとに返事を待つと遅い。まとめて送ると何倍速くなる？ 通信路の遅れと窓の大きさで実験。</p>
+        </div>
+      </a>
+    </div>
+        <div class="card-body">
+          <span class="card-tag">情報 発展・基本情報</span>
+          <h3>TCP の接続と切断</h3>
+          <p>つなぐのに 3 回、切るのに 4 回。自分で旗を選んで送り、番号がどう進むかを確かめよう。</p>
+        </div>
+      </a>
+    </div>
         <div class="card-body">
           <span class="card-tag">情報 発展・基本情報</span>
           <h3>TTL と traceroute</h3>

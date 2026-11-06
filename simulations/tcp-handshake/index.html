@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCP の接続と切断 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 11; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>TCP の接続と切断</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="クライアントとサーバの間で送られたパケットの時間の図"></canvas></div>
+      <div class="row"><span class="seg" id="sideSeg"><button data-v="C" class="active">クライアントが送る</button><button data-v="S">サーバが送る</button></span><button class="btn" id="undoBtn">1 つもどす</button><button class="btn" id="resetBtn">はじめから</button><button class="btn" id="autoBtn">正しい手順を 1 つ進める</button></div>
+      <div class="row" id="flags"><span class="note">送る旗：</span><button class="btn primary" data-f="SYN">SYN</button><button class="btn primary" data-f="SYN+ACK">SYN+ACK</button><button class="btn primary" data-f="ACK">ACK</button><button class="btn primary" data-f="DATA">データ</button><button class="btn primary" data-f="FIN">FIN</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">今の状態</div>
+        <div class="stats"><div class="stat"><span class="k">クライアント</span><span class="v" id="sC" style="font-size:0.95rem"></span></div><div class="stat"><span class="k">サーバ</span><span class="v" id="sS" style="font-size:0.95rem"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">番号の計算</div>
+        <div class="slider"><span class="name">データの大きさ</span><input type="range" id="lenR" min="1" max="1460" step="1" data-int data-snap="100,500,1000,1460" aria-label="1 回に送るデータの大きさ（バイト）"><span class="val" id="lenV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">SYN だけ送り続けると？</div>
+        <button class="btn" id="floodBtn">SYN を 100 個送る（SYN フラッド）</button>
+        <div class="readout calc" id="flood"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>SYN：「つなぎたい。私の番号は ○○ から」。SYN+ACK：「いいよ。私の番号は △△ から」。ACK：「わかった」。この 3 回で接続する（3 ウェイハンドシェイク）。</li>
+          <li>ACK の番号は「次はこの番号から送って」という意味。もらったバイト数のぶん進む。SYN と FIN も 1 つ分に数える。</li>
+          <li>切るときはそれぞれが FIN を送るので、合計 4 回になる。片方がまだ送り終わっていないことがあるから。</li>
+          <li>サーバは SYN を受けると相手のために場所を用意する。これを悪用する攻撃が SYN フラッド。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/netkit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -16674,5 +16674,74 @@
           },
         ],
     },
+    {
+      id: 'tcp-handshake',
+      title: 'TCP の接続と切断',
+      path: '/simulations/tcp-handshake/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'start', label: 'はじめの状態', type: 'select', default: '', choices: [['', '最初から'], ['est', '接続ずみ'], ['data', 'データを送ったところ']] },
+          { key: 'len', label: 'データの大きさ（バイト）', type: 'number', default: null },
+          { key: 'flagLock', label: '旗のボタンを押せないようにする（手順の見本）', type: 'bool', default: false },
+          { key: 'answer', label: 'ACK の番号（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '3 回でつなぎ、4 回で切る',
+            steps: [
+              { title: 'つなぐ', message: '自分で手順を考えて、接続してみよう。どちらが何を送る？', values: {} },
+              { title: '番号', message: '500 バイト送ると、次の番号はいくつ？ ack は何になる？', values: { start: 'est', len: 500, answer: 'hide' } },
+              { title: '切る', message: 'クライアントから切ろう。なぜ 3 回でなく 4 回必要？', values: { start: 'data', answer: 'show' } },
+              { title: '攻撃', message: 'SYN だけ大量に送られると、サーバはどうなる？', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'sliding-window',
+      title: 'スライディングウィンドウ',
+      path: '/simulations/sliding-window/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'w', label: '窓の大きさ（個）', type: 'number', default: null },
+          { key: 'rtt', label: '往復時間（ミリ秒）', type: 'number', default: null },
+          { key: 'b', label: '回線の速さ（Mbps）', type: 'number', default: null },
+          { key: 'answer', label: '計算とグラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '待たずに送ると何倍速い？',
+            steps: [
+              { title: '1 個ずつ', message: '窓 1（返事を待ってから次を送る）で動かそう。回線の何 % を使えている？', values: { w: 1, rtt: 100, b: 10, answer: 'show' } },
+              { title: '予想', message: '窓を 8 にすると何倍速くなる？ 予想しよう。', values: { w: 8, rtt: 100, b: 10, answer: 'hide' } },
+              { title: '上限', message: '窓をどこまで大きくすると速くならなくなる？ グラフで見つけよう。', values: { w: 16, rtt: 100, b: 10, answer: 'show' } },
+              { title: '遠い相手', message: '往復 300 ms にすると？ 同じ速さを出すのに窓はどれだけ必要？', values: { w: 16, rtt: 300, b: 10 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'tcp-congestion',
+      title: 'TCP の輻輳制御',
+      path: '/simulations/tcp-congestion/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'cap', label: '道の余裕（パケット／往復）', type: 'number', default: null },
+          { key: 'ss', label: 'はじめのしきい値', type: 'number', default: null },
+          { key: 'two', label: 'もう 1 本の通信', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'run', label: 'はじめに進めておく往復の回数', type: 'number', default: null },
+        ],
+        samples: [
+          {
+            title: '見えない込み具合を探る',
+            steps: [
+              { title: 'はじめ', message: 'グラフはどんな形になる？ 予想して手元にかいてから動かそう。', values: { cap: 40, ss: 32, two: 'off' } },
+              { title: 'のこぎり', message: 'なぜ限界のあたりをくり返し上下するの？ 消失がなければわからないのはなぜ？', values: { cap: 40, ss: 32, run: 40 } },
+              { title: '失う', message: '「パケットを落とす」と「タイムアウト」で、窓の減り方はどうちがう？', values: { cap: 80, ss: 32, run: 12 } },
+              { title: '分け合う', message: 'もう 1 本がいっしょに使うと、2 本はどんな量に落ち着く？', values: { cap: 60, ss: 32, two: 'on', run: 60 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

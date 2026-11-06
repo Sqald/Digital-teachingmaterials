@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スライディングウィンドウ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>スライディングウィンドウ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="送信側のデータの列とウィンドウ、通信路を流れるパケットと ACK"></canvas></div>
+      <div class="row"><button class="btn primary" id="runBtn">▶ 送る</button><button class="btn" id="resetBtn">はじめから</button><span class="seg" id="spSeg"><button data-v="0.5">ゆっくり</button><button data-v="1" class="active">ふつう</button><button data-v="3">速く</button></span></div>
+      <div class="readout" id="msg"></div>
+      <div class="stage" style="aspect-ratio:16/6"><canvas id="gr" aria-label="ウィンドウの大きさとスループットのグラフ"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">窓の大きさ</span><input type="range" id="wR" min="1" max="32" step="1" data-int data-snap="1,4,8,16" aria-label="ウィンドウの大きさ（パケット数）"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">往復時間</span><input type="range" id="rR" min="10" max="300" step="1" data-snap="20,50,100,200" aria-label="往復時間（ミリ秒）"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">回線の速さ</span><input type="range" id="bR" min="1" max="100" step="1" data-snap="10,50,100" aria-label="回線の速さ（Mbps）"><span class="val" id="bV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算（式と途中）</div><div class="readout calc" id="calc"></div>
+        <div class="stats"><div class="stat"><span class="k">送り終えたパケット</span><span class="v" id="sDone"></span></div><div class="stat"><span class="k">実測の速さ</span><span class="v" id="sMeas"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ウィンドウ：ACK を待たずに送ってよいデータの量。ACK が返ると窓が右へずれる（スライド）。</li>
+          <li>速さの上限は「窓の大きさ ÷ 往復時間」。ただし回線の速さは超えられない。</li>
+          <li>遠い相手（往復時間が長い）ほど窓を大きくしないと速さが出ない。回線の速さ × 往復時間（帯域遅延積）がちょうどよい窓の大きさ。</li>
+          <li>受信側は、受け取れる量を窓の大きさとして伝えて、あふれないようにしている（フロー制御）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

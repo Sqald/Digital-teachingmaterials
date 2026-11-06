@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCP の輻輳制御 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>TCP の輻輳制御</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="ウィンドウの大きさの時間変化のグラフ"></canvas></div>
+      <div class="row"><button class="btn primary" id="runBtn">▶ 動かす</button><button class="btn" id="stepBtn">1 往復すすめる</button><button class="btn" id="resetBtn">はじめから</button><button class="btn" id="lossBtn">パケットを落とす</button><button class="btn" id="timeoutBtn">タイムアウトを起こす</button></div>
+      <div class="row"><label class="check"><input type="checkbox" id="twoChk"> もう 1 本の通信がいっしょに使う</label></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel">
+        <div class="slider"><span class="name">道の余裕</span><input type="range" id="capR" min="10" max="100" step="1" data-int data-snap="20,40,60,80" aria-label="ネットワークの限界（パケット／往復）"><span class="val" id="capV"></span></div>
+        <div class="slider"><span class="name">しきい値</span><input type="range" id="ssR" min="2" max="64" step="1" data-int data-snap="8,16,32" aria-label="はじめのスロースタートのしきい値"><span class="val" id="ssV"></span></div>
+      </div>
+      <div class="panel"><div class="label">今の状態</div>
+        <div class="stats"><div class="stat"><span class="k">送る量（窓）</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">しきい値</span><span class="v" id="sS"></span></div><div class="stat"><span class="k">利用率</span><span class="v" id="sU"></span></div></div>
+        <div class="readout" id="phase"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>スロースタート：はじめは 1 から。ACK が返るたびに増やし、1 往復で 2 倍になる。</li>
+          <li>しきい値を超えたら、ゆっくり（1 往復で 1 ずつ）増やす。これが輻輳回避。</li>
+          <li>パケットの消失を、「道が込んできた合図」と考える。少しの消失（重複 ACK）なら半分へ、タイムアウトなら 1 へ戻す。</li>
+          <li>全員がこの規則で動くと、みんなで道を分け合える。増やすのはゆっくり、減らすのは大きく（AIMD）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

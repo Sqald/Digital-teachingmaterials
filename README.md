@@ -668,6 +668,9 @@ simulations/
   routing-table/            ルーティングテーブルを引く（情報 発展）
   distance-vector/          ルータが経路を教え合う（情報 発展）
   traceroute-ttl/           TTL と traceroute（情報 発展）
+  tcp-handshake/            TCP の接続と切断（情報 発展）
+  sliding-window/           スライディングウィンドウ（情報 発展）
+  tcp-congestion/           TCP の輻輳制御（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
