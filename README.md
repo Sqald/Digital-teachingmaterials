@@ -684,6 +684,9 @@ simulations/
   sql-injection/            SQL インジェクションと防ぎ方（情報 発展）
   xss-sanitize/             XSS とエスケープ（情報 発展）
   block-cipher-mode/        共通鍵暗号と暗号モード（情報 発展）
+  diffie-hellman/           鍵を送らずに共有する（DH 鍵交換）（情報 発展）
+  digital-signature/        デジタル署名（情報 発展）
+  salted-hash/              パスワードの保存とソルト（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

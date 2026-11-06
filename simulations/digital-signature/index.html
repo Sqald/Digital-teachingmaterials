@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>デジタル署名 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>デジタル署名</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" style="align-items:stretch">
+        <div class="panel" style="flex:1;min-width:230px;box-shadow:none;background:#fff8ef"><div class="label">① 送る人（A さん）</div>
+          <textarea class="editor" id="msgIn" rows="2" aria-label="文書"></textarea>
+          <div class="note">ハッシュ値（短くした値）</div><div class="mono note" id="h1" style="overflow-wrap:anywhere"></div>
+          <button class="btn primary" id="signBtn">秘密鍵で署名する</button>
+          <div class="note">署名</div><div class="mono" id="sig" style="overflow-wrap:anywhere"></div>
+          <button class="btn" id="sendBtn">受け取る人へ送る</button>
+        </div>
+        <div class="panel" style="flex:1;min-width:230px;box-shadow:none;background:#fdeee6"><div class="label">② 途中の悪い人</div>
+          <div class="note">届く前に書きかえられる</div>
+          <textarea class="editor" id="wireMsg" rows="2" aria-label="届く文書"></textarea>
+          <div class="row"><input class="text mono" id="wireSig" style="flex:1;min-width:8em" aria-label="届く署名"></div>
+          <div class="row"><button class="btn" id="fakeBtn">自分の秘密鍵で署名しなおす</button><button class="btn" id="swapBtn">公開鍵もすりかえる</button></div>
+        </div>
+      </div>
+      <div class="panel" style="box-shadow:none;background:#f0f6fc"><div class="label">③ 受け取る人の確かめ（公開鍵を使う）</div>
+        <div class="readout calc" id="verify"></div>
+      </div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">A さんの鍵（小さな RSA）</div><div class="readout calc mono" id="keys" style="font-size:0.85rem;overflow-wrap:anywhere"></div></div>
+      <div class="panel"><div class="label">受け取る人が使う公開鍵</div><div class="readout calc mono" id="pubUsed" style="font-size:0.85rem;overflow-wrap:anywhere"></div><button class="btn" id="certBtn">認証局の証明書で確かめる</button><div class="readout" id="certMsg"></div></div>
+      <div class="panel"><div class="label">暗号と署名の鍵の使い方</div><div class="dt-wrap"><table class="dt"><tr><th></th><th>閉じる</th><th>開ける</th></tr><tr><td>暗号</td><td>相手の公開鍵</td><td>相手の秘密鍵</td></tr><tr><td>署名</td><td>自分の秘密鍵</td><td>自分の公開鍵</td></tr></table></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>署名：文書のハッシュ値を、本人だけが持つ秘密鍵で計算したもの。公開鍵で確かめられる。</li>
+          <li>確かめ：署名を公開鍵で計算した結果と、届いた文書のハッシュ値が同じなら OK。</li>
+          <li>これで「本人が作った（なりすましでない）」「途中で変わっていない（改ざんがない）」がわかる。あとで「書いていない」とも言えない（否認防止）。</li>
+          <li>公開鍵がすりかえられると意味がなくなる。だれの鍵かを認証局が保証するのが電子証明書。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/cryptokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

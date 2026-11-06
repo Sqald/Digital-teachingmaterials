@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鍵を送らずに共有する（DH 鍵交換） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>鍵を送らずに共有する（DH 鍵交換）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><label class="note">大きさ <select id="pSel" aria-label="素数 p の大きさ"><option value="23">小さい（p = 23）</option><option value="1000003">7 けた（p = 1000003）</option><option value="2147483647">10 けた（p = 2147483647）</option><option value="2305843009213693951">19 けた（p = 2<sup>61</sup>−1）</option></select></label><span class="note">g = <span class="mono" id="gV"></span></span><label class="check"><input type="checkbox" id="mitmChk"> 途中でなりすます人がいる</label></div>
+      <div class="row" style="align-items:stretch">
+        <div class="panel" style="flex:1;min-width:190px;box-shadow:none;background:#fff8ef"><div class="label">A さん</div>
+          <div class="note">ひみつの数 a（自分で決める）</div><input class="text mono" id="aIn" aria-label="A さんのひみつの数">
+          <div class="note" id="aCalc" style="overflow-wrap:anywhere"></div>
+          <div class="readout calc" id="aKey" style="overflow-wrap:anywhere"></div></div>
+        <div class="panel" style="flex:1;min-width:190px;box-shadow:none;background:#f0f6fc"><div class="label">B さん</div>
+          <div class="note">ひみつの数 b（自分で決める）</div><input class="text mono" id="bIn" aria-label="B さんのひみつの数">
+          <div class="note" id="bCalc" style="overflow-wrap:anywhere"></div>
+          <div class="readout calc" id="bKey" style="overflow-wrap:anywhere"></div></div>
+      </div>
+      <div class="panel" style="box-shadow:none;background:var(--bg)"><div class="label">通信路を流れるもの（だれでも見える）</div><div class="mono" id="wire" style="overflow-wrap:anywhere;font-size:0.9rem"></div></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">色でたとえると</div><div class="stage" style="aspect-ratio:16/9"><canvas id="cv" aria-label="共通の色に、それぞれの秘密の色を混ぜる図"></canvas></div></div>
+      <div class="panel" style="background:#fdeee6"><div class="label">盗聴者の総当たり（本当に計算する）</div>
+        <button class="btn primary" id="crackBtn">p・g・A・B から a を探す</button>
+        <div class="readout calc" id="crack"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>g<sup>a</sup> mod p は速く計算できる。でも、結果から a を求める（離散対数）のは、大きな p ではとても難しい。この差を使う。</li>
+          <li>A さんは B の a 乗、B さんは A の b 乗を計算する。どちらも g<sup>ab</sup> になるので、同じ数が手に入る。</li>
+          <li>色でたとえると：混ぜるのは簡単。でも混ざった色を分けるのは難しい。</li>
+          <li>ただし相手がだれかは確認していない。途中でなりすまされると破られるので、電子証明書と組み合わせて使う。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

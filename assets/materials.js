@@ -17026,5 +17026,76 @@
           },
         ],
     },
+    {
+      id: 'diffie-hellman',
+      title: '鍵を送らずに共有する（DH 鍵交換）',
+      path: '/simulations/diffie-hellman/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'p', label: '素数 p', type: 'select', default: '', choices: [['', 'そのまま'], ['23', '23'], ['1000003', '1000003'], ['2147483647', '2147483647'], ['2305843009213693951', '2^61−1']] },
+          { key: 'a', label: 'A のひみつの数（空欄でそのまま）', type: 'text', default: '' },
+          { key: 'b', label: 'B のひみつの数（空欄でそのまま）', type: 'text', default: '' },
+          { key: 'mitm', label: 'なりすまし', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'answer', label: '共有した数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'みんなの前で秘密を作る',
+            steps: [
+              { title: '2 人で', message: '2 人組で、秘密の数を決めて A と B だけを教え合おう。同じ数になる？', values: { p: '23', a: '6', b: '15', mitm: 'off', answer: 'hide' } },
+              { title: '確かめる', message: 'なぜ同じになる？ 指数のきまりで説明しよう。', values: { p: '23', answer: 'show' } },
+              { title: '破る', message: 'p = 23 なら、盗聴者はすぐ a を見つける。19 けたでは？', values: { p: '2305843009213693951', a: '123456789012345', b: '987654321098765' } },
+              { title: 'なりすまし', message: 'この方法の弱点は？ 途中でなりすまされると、2 人は気づける？', values: { p: '23', a: '6', b: '15', mitm: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'digital-signature',
+      title: 'デジタル署名',
+      path: '/simulations/digital-signature/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'msg', label: '文書（空欄でそのまま）', type: 'text', default: '' },
+          { key: 'reset', label: 'ステップの始めに元へもどす', type: 'bool', default: false },
+          { key: 'autoSend', label: '署名して送った状態から始める', type: 'bool', default: false },
+          { key: 'hideD', label: '秘密鍵 d を隠す', type: 'bool', default: true },
+          { key: 'answer', label: '検証の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '本物かを確かめる',
+            steps: [
+              { title: '署名', message: '署名して送ろう。受け取る人はどう確かめる？', values: { reset: true, answer: 'show' } },
+              { title: '改ざん', message: '途中の人が「100 万」を「900 万」にした。検証は通る？', values: { reset: true, autoSend: true, answer: 'hide' } },
+              { title: 'なりすまし', message: '悪い人が自分の秘密鍵で署名しなおす。A さんの公開鍵で確かめると？', values: { autoSend: true, reset: true, answer: 'show' } },
+              { title: '鍵のすりかえ', message: '公開鍵もすりかえると検証が通る！ どう防ぐ？', values: { autoSend: true, reset: true, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'salted-hash',
+      title: 'パスワードの保存とソルト',
+      path: '/simulations/salted-hash/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '保存のしかた', type: 'select', default: '', choices: [['', 'そのまま'], ['plain', 'そのまま'], ['hash', 'ハッシュ'], ['salt', 'ハッシュ＋ソルト']] },
+          { key: 'it', label: 'くり返しの回数', type: 'number', default: null },
+          { key: 'answer', label: '見破られた結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '盗まれたときに守るには',
+            steps: [
+              { title: 'そのまま', message: 'パスワードをそのまま保存すると、盗まれたら？', values: { mode: 'plain' } },
+              { title: 'ハッシュ', message: 'ハッシュ値にしておけば安全？ 表を見て気づくことは？ 予想してから攻撃しよう。', values: { mode: 'hash', answer: 'hide' } },
+              { title: 'ソルト', message: 'ソルトを足すと、同じパスワードの行はどうなる？ 計算の回数は？', values: { mode: 'salt', answer: 'show' } },
+              { title: '遅くする', message: 'くり返しを増やすと、攻撃にかかる時間はどう変わる？ ログインする人は困らない？', values: { mode: 'salt', it: 1000, answer: 'show' } },
+              { title: '自分で', message: '長くて弱くないパスワードの人だけ守られている。なぜ？ 利用者にできることは？', values: { mode: 'salt', it: 1 } },
+            ],
+          },
+        ],
+    },
   ];
 })();
