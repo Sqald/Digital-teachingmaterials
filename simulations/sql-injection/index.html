@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL インジェクションと防ぎ方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>SQL インジェクションと防ぎ方</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="readout note"><b style="font-size:0.9rem;color:#b4471a">注意：</b>これは画面の中だけの模擬サイトです。他人のサイトで試すと、許可がなければ犯罪になることがあります。防ぎ方を学ぶために使いましょう。</div>
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="concat" class="active">文字をつなげる（危ない）</button><button data-v="escape">エスケープする</button><button data-v="bind">プレースホルダ</button></span></div>
+      <div class="row"><label class="note">名前 <input class="text mono" id="u" style="width:13em" aria-label="名前"></label><label class="note">パスワード <input class="text mono" id="p" style="width:13em" aria-label="パスワード"></label><button class="btn primary" id="goBtn">ログイン</button></div>
+      <div class="row"><span class="note">試す入力：</span><select id="exSel" aria-label="試す入力"><option value="ok">正しいログイン</option><option value="ng">パスワードちがい</option><option value="or">' OR を使う</option><option value="cm">コメントで後ろを消す</option><option value="q">名前に ' が入る人（オニール）</option></select></div>
+      <div class="label">データベースに送られる命令（<span style="color:#ffb59d">色つきが入力</span>）</div>
+      <div class="code" id="sql" style="padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere"></div>
+      <div class="readout" id="res"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">users の表（模擬）</div><div class="dt-wrap"><table class="dt" id="tb"></table></div></div>
+      <div class="panel"><div class="label">かたまりの読まれ方</div><div id="toks" style="display:flex;flex-wrap:wrap;gap:3px"></div><div class="note" id="tokNote"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>入力を命令の文字列にそのままつなげると、' で文字列が終わり、続きが「命令」として読まれてしまう。</li>
+          <li>「データ」が「命令」に化けるのが問題の本質。どんな言葉を入力されても安全なつくりにする必要がある。</li>
+          <li>プレースホルダ：命令の形を先に決めて、値はあとから別に渡す。これが基本の防ぎ方。</li>
+          <li>エスケープは ' を '' にして文字として扱う方法。やり忘れの危険があるので、プレースホルダを使う。権限をしぼる・エラーの中身を見せないことも大切。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

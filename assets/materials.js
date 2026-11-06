@@ -16954,5 +16954,77 @@
           },
         ],
     },
+    {
+      id: 'sql-injection',
+      title: 'SQL インジェクションと防ぎ方',
+      path: '/simulations/sql-injection/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '作り方', type: 'select', default: '', choices: [['', 'そのまま'], ['concat', '文字をつなげる'], ['escape', 'エスケープ'], ['bind', 'プレースホルダ']] },
+          { key: 'modeLock', label: '作り方を変えられないようにする', type: 'bool', default: false },
+          { key: 'ex', label: 'はじめの入力', type: 'select', default: '', choices: [['', 'そのまま'], ['ok', '正しいログイン'], ['ng', 'パスワードちがい'], ['or', "' OR を使う"], ['cm', 'コメントで消す'], ['q', '名前に \' が入る人']] },
+          { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'データが命令に化ける',
+            steps: [
+              { title: 'ふつう', message: 'ログインすると、データベースにはどんな命令が送られる？', values: { mode: 'concat', ex: 'ok' } },
+              { title: '予想', message: 'この入力で命令はどう読まれる？ 結果を予想しよう。', values: { mode: 'concat', ex: 'or', answer: 'hide', modeLock: true } },
+              { title: '確かめる', message: '「かたまりの読まれ方」を見よう。なぜ全員分が返った？', values: { mode: 'concat', ex: 'or', answer: 'show' } },
+              { title: '防ぐ', message: 'プレースホルダにすると同じ入力はどうなる？ なぜ防げる？', values: { mode: 'bind', ex: 'or', answer: 'hide' } },
+              { title: 'ふつうの人も', message: "名前に ' が入るオニールさん。つなげる作りだと正しい人がログインできない。3 つをくらべよう。", values: { mode: 'concat', ex: 'q', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'xss-sanitize',
+      title: 'XSS とエスケープ',
+      path: '/simulations/xss-sanitize/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '表示のしかた', type: 'select', default: '', choices: [['', 'そのまま'], ['raw', 'そのまま表示'], ['esc', 'エスケープ'], ['csp', 'CSP']] },
+          { key: 'modeLock', label: '表示のしかたを変えられないようにする', type: 'bool', default: false },
+          { key: 'ex', label: 'はじめの書きこみ', type: 'select', default: '', choices: [['', 'そのまま'], ['plain', 'ふつう'], ['bold', '太字のタグ'], ['script', 'script タグ'], ['img', '画像のエラー'], ['math', '不等号']] },
+          { key: 'clear', label: 'ステップの始めに掲示板を消す', type: 'bool', default: false },
+        ],
+        samples: [
+          {
+            title: '書きこみがプログラムになる',
+            steps: [
+              { title: 'タグ', message: '太字のタグを書きこむと、どう表示される？ なぜ？', values: { mode: 'raw', ex: 'bold', clear: true } },
+              { title: '動く', message: 'script タグを書くと？ 右の「攻撃者のサーバ」を見よう。', values: { mode: 'raw', ex: 'script', clear: true } },
+              { title: 'script を禁止？', message: 'script という言葉を禁止すれば防げる？ 画像のエラーの例で試そう。', values: { mode: 'raw', ex: 'img', clear: true } },
+              { title: 'エスケープ', message: '同じ内容をエスケープして表示しよう。HTML のソースはどう変わる？', values: { mode: 'esc', ex: 'img', clear: true } },
+              { title: 'ふつうの文', message: '「5 < 7」のような文は、そのまま表示とエスケープでどうちがう？', values: { mode: 'raw', ex: 'math', clear: true } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'block-cipher-mode',
+      title: '共通鍵暗号と暗号モード',
+      path: '/simulations/block-cipher-mode/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'mode', label: '暗号モード', type: 'select', default: '', choices: [['', 'そのまま'], ['ecb', 'ECB'], ['cbc', 'CBC'], ['ctr', 'CTR']] },
+          { key: 'modeLock', label: 'モードを変えられないようにする', type: 'bool', default: false },
+          { key: 'pic', label: '画像', type: 'select', default: '', choices: [['', 'そのまま'], ['shape', '図形'], ['text', '文字'], ['grad', 'なめらかな変化']] },
+          { key: 'broken', label: '暗号文の 1 ビットをこわす', type: 'select', default: '', choices: [['', 'なし'], ['on', 'こわす']] },
+          { key: 'answer', label: '暗号化した画像（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '暗号化しても形が見える？',
+            steps: [
+              { title: '予想', message: '「秘密」と書いた画像を AES で暗号化する。どんな画像になる？', values: { mode: 'ecb', pic: 'text', answer: 'hide' } },
+              { title: 'なぜ', message: '形が見えるのはなぜ？ 右の「文字でくらべる」で同じブロックを探そう。', values: { mode: 'ecb', pic: 'text' } },
+              { title: 'CBC', message: 'CBC にすると？ 前の暗号文と混ぜると何が変わる？', values: { mode: 'cbc', pic: 'text' } },
+              { title: 'こわれる', message: '1 ビットこわすと、復号でどれだけ広がる？ 3 つのモードをくらべよう。', values: { mode: 'cbc', pic: 'shape', broken: 'on' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

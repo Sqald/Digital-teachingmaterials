@@ -681,6 +681,9 @@ simulations/
   wifi-channel/             無線 LAN のチャネルと干渉（情報 発展）
   vpn-tunnel/               VPN とトンネル（情報 発展）
   base64-url/               Base64 と URL エンコード（情報 発展）
+  sql-injection/            SQL インジェクションと防ぎ方（情報 発展）
+  xss-sanitize/             XSS とエスケープ（情報 発展）
+  block-cipher-mode/        共通鍵暗号と暗号モード（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
