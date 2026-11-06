@@ -16604,5 +16604,75 @@
           },
         ],
     },
+    {
+      id: 'routing-table',
+      title: 'ルーティングテーブルを引く',
+      path: '/simulations/routing-table/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'ex', label: '表の例', type: 'select', default: '', choices: [['', 'そのまま'], ['home', '小さな会社のルータ'], ['isp', '大きなネットワーク'], ['nodefault', 'デフォルトなし']] },
+          { key: 'dst', label: 'あて先 IP（空欄でそのまま）', type: 'text', default: '' },
+          { key: 'answer', label: '判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（生徒が答えると開く）']] },
+        ],
+        samples: [
+          {
+            title: '合う行が何行もあるとき',
+            steps: [
+              { title: '予想', message: '10.1.2.200 に合う行は 4 行全部。どの行が選ばれる？ 答えてみよう。', values: { ex: 'home', dst: '10.1.2.200', answer: 'hide' } },
+              { title: '確かめる', message: 'ビットの太字を見て、一番長く一致する行を確かめよう。', values: { ex: 'home', dst: '10.1.2.200', answer: 'show' } },
+              { title: '練習', message: '「問題を出す」で練習。全問正解をめざそう。', values: { ex: 'isp', answer: 'hide' } },
+              { title: 'デフォルトなし', message: '8.8.8.8 へのパケットはどうなる？ デフォルトルートの役割を考えよう。', values: { ex: 'nodefault', dst: '8.8.8.8', answer: 'hide' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'distance-vector',
+      title: 'ルータが経路を教え合う',
+      path: '/simulations/distance-vector/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'ex', label: 'つなぎ方', type: 'select', default: '', choices: [['', 'そのまま'], ['net', '6 台のネットワーク'], ['ring', '輪'], ['line', '一列（A−B−C）']] },
+          { key: 'start', label: 'はじめの状態', type: 'select', default: '', choices: [['', 'そのまま'], ['run', '落ち着いた状態から'], ['cut', '落ち着いた後、最後の線を切る']] },
+          { key: 'sh', label: 'スプリットホライズン', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'cutLock', label: '線を切れないようにする', type: 'bool', default: false },
+          { key: 'answer', label: '表の中身（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'となりと話すだけで全体がわかる',
+            steps: [
+              { title: 'はじめ', message: 'A が D までの道を知るまで、何回教え合う必要がある？ 予想しよう。', values: { ex: 'net', answer: 'hide', sh: 'off' } },
+              { title: '教え合う', message: '1 回ずつ押して、A の表が増えていくのを見よう。', values: { ex: 'net', answer: 'show' } },
+              { title: '切る', message: 'B と E の線が切れた。道順はどう変わる？', values: { ex: 'net', start: 'cut', answer: 'show' } },
+              { title: '無限カウント', message: 'B と C の線が切れた。A と B はいない C の話を教え合い、歩数が増え続ける。', values: { ex: 'line', start: 'cut', sh: 'off' } },
+              { title: '防ぐ', message: 'スプリットホライズンを入れて、もう一度切ると？ 何回で落ち着く？', values: { ex: 'line', start: 'cut', sh: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'traceroute-ttl',
+      title: 'TTL と traceroute',
+      path: '/simulations/traceroute-ttl/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'ex', label: '行き先', type: 'select', default: '', choices: [['', 'そのまま'], ['jp', '国内のサイト'], ['us', 'アメリカのサイト'], ['star', '答えないルータがある道'], ['loop', '経路がループしている']] },
+          { key: 'ttl', label: 'TTL', type: 'number', default: null },
+          { key: 'd', label: '計算ツールの距離（km）', type: 'number', default: null },
+          { key: 'answer', label: 'どこで止まったか（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '寿命を使って道順を調べる',
+            steps: [
+              { title: 'TTL', message: 'TTL 2 で送ると、どこで止まる？ 予想して、スライダーと送るボタンで確かめよう。', values: { ex: 'jp', ttl: 2, answer: 'hide' } },
+              { title: '増やす', message: 'TTL を 1 ずつ増やすと、何がわかる？', values: { ex: 'jp', ttl: 1, answer: 'show' } },
+              { title: '海を渡る', message: 'アメリカのサイトで traceroute。時間がはね上がるのはどこ？ 距離の計算と比べよう。', values: { ex: 'us', d: 9000 } },
+              { title: 'ループ', message: '経路がループしていても、パケットが永久に残らないのはなぜ？', values: { ex: 'loop' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

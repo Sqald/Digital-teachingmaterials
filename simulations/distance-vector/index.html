@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ルータが経路を教え合う | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ルータが経路を教え合う</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="ルータと回線の図。線を押すと切れる。丸を押すとそのルータの表を見られる"></canvas></div>
+      <div class="row"><select id="exSel" aria-label="つなぎ方"><option value="net">6 台のネットワーク</option><option value="ring">輪</option><option value="line">一列（A−B−C）</option></select><button class="btn primary" id="stepBtn">1 回教え合う</button><button class="btn" id="runBtn">落ち着くまで</button><button class="btn" id="resetBtn">はじめから</button><label class="check"><input type="checkbox" id="shChk"> スプリットホライズン</label></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label" id="tbTitle"></div><div class="dt-wrap"><table class="dt" id="tb"></table></div></div>
+      <div class="panel"><div class="label">パケットをたどる</div>
+        <div class="row"><label class="note">から <select id="fromSel" aria-label="送る元"></select></label><label class="note">へ <select id="toSel" aria-label="送る先"></select></label></div>
+        <div class="readout" id="path"></div>
+        <div class="stats"><div class="stat"><span class="k">教え合った回数</span><span class="v" id="sR"></span></div><div class="stat"><span class="k">変わった行</span><span class="v" id="sC"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ルータは「となり」としか話さない。「私から○○までは △ 歩」という表を教え合うだけで、遠くの道順もわかる。</li>
+          <li>となりの歩数 ＋ 1 が一番小さいとなりを選ぶ。これが距離ベクトル型（RIP など）の考え方。</li>
+          <li>線が切れると、いない相手の情報を教え合って歩数が少しずつ増え続けることがある（無限カウント）。16 歩を「届かない」とみなして止める。</li>
+          <li>スプリットホライズン：「その道を教えてくれた相手には、その道を教えない」と決めると防げることがある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/netkit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

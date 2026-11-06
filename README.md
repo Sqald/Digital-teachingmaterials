@@ -665,6 +665,9 @@ simulations/
   subnet-design/            サブネットを設計する（情報 発展）
   nat-port/                 家のルータと NAT（情報 発展）
   arp-table/                ARP で相手の MAC アドレスを聞く（情報 発展）
+  routing-table/            ルーティングテーブルを引く（情報 発展）
+  distance-vector/          ルータが経路を教え合う（情報 発展）
+  traceroute-ttl/           TTL と traceroute（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
