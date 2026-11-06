@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTTP リクエストを組み立てる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>HTTP リクエストを組み立てる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="mSel" aria-label="メソッド"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>HEAD</option></select><input class="text mono" id="path" style="flex:1;min-width:10em" aria-label="パス"><button class="btn primary" id="sendBtn">送る</button></div>
+      <div class="row"><select id="exSel" aria-label="例"><option value="">例を選ぶ…</option><option value="home">トップページを見る</option><option value="list">メモの一覧をもらう</option><option value="add">メモを追加する</option><option value="secret">ひみつのページ</option><option value="old">引っ越したページ</option><option value="none">ないページ</option><option value="boom">こわれた機能</option></select><button class="btn" id="resetBtn">サーバを元にもどす</button></div>
+      <div class="label">ヘッダ（1 行に 1 つ。「名前: 値」）</div>
+      <textarea class="editor" id="hdr" rows="3" aria-label="ヘッダ"></textarea>
+      <div class="label">本文（POST や PUT で送る中身）</div>
+      <textarea class="editor" id="body" rows="2" aria-label="本文"></textarea>
+      <div class="label">実際に送る文字</div>
+      <div class="code" id="raw" style="padding:8px 12px;white-space:pre-wrap"></div>
+      <div class="label">サーバからの返事</div>
+      <div class="code" id="res" style="padding:8px 12px;white-space:pre-wrap;min-height:6em"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">集めよう：出せた状態コード</div><div class="dt-wrap"><table class="dt" id="codes"></table></div><div class="stats"><div class="stat"><span class="k">集めた数</span><span class="v good" id="sGot"></span></div></div></div>
+      <div class="panel"><div class="label">このサーバにあるもの（模擬）</div><ul class="note" style="margin:0;padding-left:1.2em"><li><code>/</code> トップページ</li><li><code>/notes</code> メモの一覧（GET）・追加（POST）</li><li><code>/notes/1</code> 1 つのメモ（GET・PUT・DELETE）</li><li><code>/secret</code> ログインした人だけ</li><li><code>/old</code> 引っ越した</li><li><code>/boom</code> こわれている</li></ul></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>Web の通信は、じつはただの文字のやりとり。1 行目に「何を（メソッド）どこに（パス）」、続けて補足（ヘッダ）を書く。</li>
+          <li>GET は「ください」、POST は「新しく作って」、PUT は「置きかえて」、DELETE は「消して」。</li>
+          <li>返事の 1 行目の 3 けたの数字が状態コード。2xx 成功、3xx 別の場所へ、4xx 送った側のまちがい、5xx サーバの故障。</li>
+          <li>ここの通信は、ページの中の模擬サーバとだけ行う。インターネットへは送っていない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

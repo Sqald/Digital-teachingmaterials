@@ -674,6 +674,9 @@ simulations/
   csma-collision/           CSMA/CD と衝突（情報 発展）
   dhcp-flow/                DHCP でアドレスをもらう（情報 発展）
   cdn-cache/                CDN とキャッシュ（情報 発展）
+  http-request/             HTTP リクエストを組み立てる（情報 発展）
+  cookie-session/           Cookie とセッション（情報 発展）
+  ipv6-address/             IPv6 アドレスと省略表記（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

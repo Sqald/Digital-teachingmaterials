@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPv6 アドレスと省略表記 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>IPv6 アドレスと省略表記</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">アドレスを入れる（どんな書き方でも OK）</div>
+      <input class="text mono" id="inp" aria-label="IPv6 アドレス">
+      <div class="row"><select id="exSel" aria-label="例"><option value="2001:0db8:0000:0000:0000:ff00:0042:8329">例：文書用のアドレス</option><option value="fe80:0000:0000:0000:02ab:cdff:fe12:3456">例：リンクローカル</option><option value="0000:0000:0000:0000:0000:0000:0000:0001">例：ループバック</option><option value="fd12:3456:789a:0001:0000:0000:0000:0001">例：ユニークローカル</option><option value="ff02:0000:0000:0000:0000:0000:0000:0001">例：マルチキャスト</option><option value="2001:0db8:0000:0001:0000:0000:0001:0000">例：0 のかたまりが 2 つ</option></select></div>
+      <div id="groups" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:4px"></div>
+      <div class="readout calc" id="out"></div>
+      <div class="panel" style="box-shadow:none;background:var(--bg)"><div class="label">練習：短く書こう</div>
+        <div class="mono" id="qText" style="font-size:0.95rem;overflow-wrap:anywhere"></div>
+        <div class="row"><input class="text mono" id="ans" style="flex:1;min-width:12em" placeholder="ここに省略した形で" aria-label="答え"><button class="btn primary" id="checkBtn">答え合わせ</button><button class="btn" id="nextBtn">次の問題</button></div>
+        <div class="readout" id="qMsg"></div>
+        <div class="stats"><div class="stat"><span class="k">正解</span><span class="v good" id="sOk"></span></div><div class="stat"><span class="k">まちがい</span><span class="v bad" id="sNg"></span></div></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">大きさをくらべる（計算ツール）</div>
+        <div class="slider"><span class="name">プレフィックス</span><input type="range" id="pR" min="16" max="128" step="1" data-int data-snap="32,48,56,64,128" aria-label="プレフィックス長"><span class="val" id="pV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">IPv4 と IPv6</div><div class="dt-wrap"><table class="dt" id="cmp"></table></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>IPv6 は 128 ビット。16 ビットごとに区切り、16 進数 4 けたずつ、8 つのグループで書く。</li>
+          <li>省略のきまり ①：各グループの先頭の 0 は書かなくてよい（0042 → 42）。</li>
+          <li>省略のきまり ②：0 だけのグループの連続は「::」にできる。ただし 1 か所だけ。2 か所使うと元に戻せなくなる。</li>
+          <li>かたまりが複数あれば一番長い所を「::」に。同じ長さなら前の方を選ぶのがきまり（RFC 5952）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

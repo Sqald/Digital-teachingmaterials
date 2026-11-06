@@ -16814,5 +16814,73 @@
           },
         ],
     },
+    {
+      id: 'http-request',
+      title: 'HTTP リクエストを組み立てる',
+      path: '/simulations/http-request/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'ex', label: 'はじめのリクエスト', type: 'select', default: '', choices: [['', 'そのまま'], ['home', 'トップページ'], ['list', 'メモの一覧'], ['add', 'メモを追加'], ['secret', 'ひみつのページ'], ['old', '引っ越したページ'], ['none', 'ないページ'], ['boom', 'こわれた機能']] },
+          { key: 'clear', label: 'ステップの始めにサーバと記録を元にもどす', type: 'bool', default: false },
+          { key: 'answer', label: 'コードの意味（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（出すと開く）']] },
+        ],
+        samples: [
+          {
+            title: '全部の状態コードを集めよう',
+            steps: [
+              { title: 'もらう', message: '送って返事を読もう。1 行目の数字は何？', values: { ex: 'list', clear: true } },
+              { title: '追加', message: 'メモを追加して、一覧がふえたか確かめよう。Content-Type を消すとどうなる？', values: { ex: 'add' } },
+              { title: '認証', message: 'ひみつのページを見るには、ヘッダに何を足す？ 返事の本文をよく読もう。', values: { ex: 'secret' } },
+              { title: 'コレクション', message: '残りの状態コードを全部出そう。どう書けば出る？', values: { ex: 'home', answer: 'hide' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'cookie-session',
+      title: 'Cookie とセッション',
+      path: '/simulations/cookie-session/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'clear', label: 'ステップの始めに全部消す', type: 'bool', default: false },
+          { key: 'fill', label: '名前とパスワードを入れておく', type: 'bool', default: false },
+          { key: 'accept', label: 'Cookie を受け取る', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '受け取る'], ['off', '受け取らない']] },
+          { key: 'httpOnly', label: 'HttpOnly', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'secure', label: 'Secure', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+        ],
+        samples: [
+          {
+            title: 'ログインを覚えているわけ',
+            steps: [
+              { title: 'ログイン', message: 'ログインしてマイページを開こう。やりとりの Set-Cookie と Cookie を探そう。', values: { clear: true, fill: true, accept: 'on', httpOnly: 'off', secure: 'off' } },
+              { title: 'Cookie なし', message: 'Cookie を受け取らないと、ログインは成功するのにマイページはどうなる？', values: { clear: true, fill: true, accept: 'off' } },
+              { title: '盗まれる', message: 'ログインした後に番号を盗まれると？ パスワードは必要？', values: { clear: true, fill: true, accept: 'on', httpOnly: 'off', secure: 'off' } },
+              { title: '守る', message: 'HttpOnly・Secure をつけ、ログアウトの効果も確かめよう。', values: { clear: true, fill: true, accept: 'on', httpOnly: 'on', secure: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'ipv6-address',
+      title: 'IPv6 アドレスと省略表記',
+      path: '/simulations/ipv6-address/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'inp', label: 'アドレス（空欄でそのまま）', type: 'text', default: '' },
+          { key: 'p', label: 'プレフィックス長', type: 'number', default: null },
+          { key: 'answer', label: '省略した形（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '長いアドレスを短く書く',
+            steps: [
+              { title: '大きさ', message: '32 ビットと 128 ビットは、どれだけちがう？ 2 倍？ 4 倍？', values: { p: 64 } },
+              { title: '省略', message: '2 つのきまりで、このアドレスを短く書いてみよう。', values: { inp: '2001:0db8:0000:0000:0000:ff00:0042:8329', answer: 'hide' } },
+              { title: '2 か所', message: '0 のかたまりが 2 つあるときは？ なぜ 2 か所に :: を使えないの？', values: { inp: '2001:0db8:0000:0001:0000:0000:0001:0000', answer: 'hide' } },
+              { title: '練習', message: '練習問題を 5 問やろう。', values: { answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
