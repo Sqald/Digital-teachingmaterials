@@ -690,6 +690,9 @@ simulations/
   firewall-rules/           ファイアウォールのルールを書く（情報 発展）
   risk-assessment/          情報セキュリティのリスク評価（情報 発展）
   backup-strategy/          バックアップの方法（情報 発展）
+  blockchain/               ブロックチェーンをほる（情報 発展）
+  rsa-factor/               素因数分解の難しさと RSA（情報 発展）
+  log-analysis/             アクセスログから攻撃を見つける（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

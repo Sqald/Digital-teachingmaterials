@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>素因数分解の難しさと RSA | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>素因数分解の難しさと RSA</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><div class="slider" style="flex:1;min-width:240px"><span class="name" style="font-style:normal;font-family:inherit;font-size:0.88rem">桁数</span><input type="range" id="dR" min="2" max="15" step="1" data-int data-snap="4,8,12,15" aria-label="合成数の桁数"><span class="val" id="dV"></span></div><button class="btn" id="newBtn">別の数を作る</button></div>
+      <div class="readout calc">
+        <div class="note">2 つの素数をかける（これは一瞬）</div>
+        <div class="mono" id="mul" style="font-size:1.05rem;overflow-wrap:anywhere"></div>
+      </div>
+      <div class="row"><input class="text mono" id="nIn" style="flex:1;min-width:12em" aria-label="分解する数"><button class="btn primary" id="facBtn">この数を分解する（総当たり）</button></div>
+      <div class="readout calc" id="res"></div>
+      <div class="stage" style="aspect-ratio:16/7"><canvas id="cv" aria-label="桁数とかかった時間のグラフ（対数）"></canvas></div>
+      <div class="row"><button class="btn" id="sweepBtn">いろいろな桁で測る</button><span class="note" id="sweepMsg"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">分解できると RSA が破れる</div>
+        <div class="readout calc" id="rsa"></div>
+        <div class="row"><input class="text mono" id="msgIn" style="width:7em" aria-label="送る数"><button class="btn" id="crackBtn">分解して秘密鍵を作り、解読する</button></div>
+        <div class="readout calc" id="crack"></div>
+      </div>
+      <div class="panel"><div class="label">大きな数だと？（見積もり）</div>
+        <div class="slider"><span class="name">桁数</span><input type="range" id="eR" min="10" max="620" step="1" data-snap="50,100,200,309,617" aria-label="見積もる桁数"><span class="val" id="eV"></span></div>
+        <div class="readout calc" id="est"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>RSA の公開鍵には、2 つの大きな素数 p と q の積 n が入っている。n は全員に見せる。</li>
+          <li>p と q がわかると秘密鍵が計算できてしまう。安全なのは、大きな n を分解するのがとても難しいから。</li>
+          <li>総当たりは √n までの数で割る。桁数が 2 増えると、手間は 10 倍。かけ算の手間は少ししか増えない。</li>
+          <li>実際はもっと賢い方法があるので、もっと大きな数でないと安全でない。2048 ビット（617 桁）以上が使われる。将来の量子コンピュータの影響も研究されている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

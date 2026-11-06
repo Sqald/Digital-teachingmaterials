@@ -17171,5 +17171,73 @@
           },
         ],
     },
+    {
+      id: 'blockchain',
+      title: 'ブロックチェーンをほる',
+      path: '/simulations/blockchain/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'd', label: '難しさ（先頭の 0 の数）', type: 'number', default: null },
+          { key: 'tamper', label: 'ブロック 2 の内容を書きかえておく（空欄でなし）', type: 'text', default: '' },
+          { key: 'q', label: '自分の計算力（%）', type: 'number', default: null },
+          { key: 'z', label: '何個前を書きかえるか', type: 'number', default: null },
+        ],
+        samples: [
+          {
+            title: '改ざんしにくいわけ',
+            steps: [
+              { title: 'ほる', message: '新しいブロックを足そう。何回計算した？ 難しさを 1 つ上げると何倍になる？', values: { d: 3 } },
+              { title: '書きかえる', message: 'ブロック 2 の「3 円」が「300 円」に！ どこがこわれた？', values: { d: 3, tamper: 'B → C に 300 円' } },
+              { title: 'ほりなおす', message: '全部ほりなおせば正しく見える。では、みんなのコピーと比べると？', values: { d: 3, tamper: 'B → C に 300 円' } },
+              { title: '追いつく', message: '計算力が全体の 25% の人が、6 個前を書きかえて追いつける確率は？', values: { q: 25, z: 6 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'rsa-factor',
+      title: '素因数分解の難しさと RSA',
+      path: '/simulations/rsa-factor/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'd', label: '桁数', type: 'number', default: null },
+          { key: 'e', label: '見積もりの桁数', type: 'number', default: null },
+          { key: 'answer', label: '分解の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '元にもどすのは大変',
+            steps: [
+              { title: '手で', message: '3233 はどんな素数の積？ 手で割って試そう。かけ算と比べてどう？', values: { d: 4, answer: 'hide' } },
+              { title: '計る', message: '「いろいろな桁で測る」を押そう。桁が 2 増えると時間は何倍？', values: { d: 8, answer: 'show' } },
+              { title: '解読', message: 'n を分解できると、秘密鍵を計算して解読できる。やってみよう。', values: { d: 10, answer: 'show' } },
+              { title: '617 桁', message: '617 桁なら？ 宇宙の年齢とくらべよう。', values: { d: 12, e: 617, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'log-analysis',
+      title: 'アクセスログから攻撃を見つける',
+      path: '/simulations/log-analysis/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'q', label: 'はじめの言葉（空欄で全部）', type: 'text', default: '' },
+          { key: 'st', label: 'はじめの状態コード', type: 'select', default: '', choices: [['', '全部'], ['2', '2xx'], ['4', '4xx'], ['401', '401'], ['404', '404'], ['5', '5xx']] },
+          { key: 'clear', label: 'ステップの始めに答えを消す', type: 'bool', default: false },
+          { key: 'answer', label: 'ヒントのボタン', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '見せない']] },
+        ],
+        samples: [
+          {
+            title: 'ログ探偵',
+            steps: [
+              { title: '全体', message: '3000 行を全部読むのは無理。ふつうの一日はどんな形？ グラフで見よう。', values: { clear: true } },
+              { title: '総当たり', message: '401 で絞って集計しよう。ひとつだけ多い IP がないかな？', values: { st: '401' } },
+              { title: '成功', message: 'その IP は、最後にログインに成功している！ 時刻を調べよう。どんな対策がある？', values: { q: '203.0.113.66' } },
+              { title: '残りの攻撃', message: '残りの課題も、自分で方法を考えて調べよう。', values: { answer: 'hide' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
