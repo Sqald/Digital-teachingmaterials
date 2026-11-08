@@ -717,6 +717,9 @@ simulations/
   adaptive-bitrate/         動画の画質が変わるしくみ（情報 発展）
   totp-code/                ワンタイムパスワードを計算する（情報 発展）
   procedural-terrain/       ゲームの地形を自動でつくる（情報 発展）
+  cdma-codes/               同時に話しても聞き分けられる（CDMA）（情報 発展）
+  touch-panel/              タッチパネルのしくみ（情報 発展）
+  secret-sharing/           秘密を分けて守る（秘密分散）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

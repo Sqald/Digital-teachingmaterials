@@ -17831,5 +17831,79 @@
           },
         ],
     },
+    {
+      id: 'cdma-codes',
+      title: '同時に話しても聞き分けられる（CDMA）',
+      path: '/simulations/cdma-codes/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'users', label: '同時に送る人数', type: 'number', default: '' },
+          { key: 'rx', label: '聞く人（1〜4）', type: 'number', default: '' },
+          { key: 'code', label: '符号', type: 'select', default: '', choices: [['', 'そのまま'], ['walsh', '直交する符号'], ['rand', 'でたらめな符号']] },
+          { key: 'noise', label: '雑音', type: 'number', default: '' },
+          { key: 'answer', label: '取り出した結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '混ぜても分けられる',
+            steps: [
+              { title: 'まざる', message: '3 人が同時に送った。下の「まざった電波」から A さんのビットがわかる？', values: { users: 3, rx: 1, code: 'walsh', noise: 0, answer: 'hide' } },
+              { title: '取り出す', message: 'A さんの符号をかけて足すと、A さんのビットだけが出てきた。計算を追おう。', values: { users: 3, rx: 1, answer: 'show' } },
+              { title: '符号の性質', message: '右下の表で、ちがう符号どうしのかけ算はいくつ？', values: { rx: 2 } },
+              { title: 'でたらめな符号', message: '符号をでたらめにすると？ 何人まで正しく取り出せる？', values: { code: 'rand', users: 4, rx: 1 } },
+              { title: '雑音', message: '雑音を入れても取り出せるか試そう。', values: { code: 'walsh', noise: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'touch-panel',
+      title: 'タッチパネルのしくみ',
+      path: '/simulations/touch-panel/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'mode', label: '測り方', type: 'select', default: '', choices: [['', 'そのまま'], ['self', '縦と横を別々に（自己容量）'], ['mutual', '交わる所を全部（相互容量）']] },
+          { key: 'pre', label: '指の置き方', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '1 本'], ['diag', '2 本（ななめ）'], ['row', '2 本（横に並ぶ）'], ['three', '3 本'], ['pinch', '2 本（近い）']] },
+          { key: 'answer', label: '見つけた位置（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '指を見つける',
+            steps: [
+              { title: '1 本', message: '縦と横を別々に測る方法で、1 本の指。行と列の山から位置がわかる。', values: { mode: 'self', pre: 'one' } },
+              { title: '2 本', message: '2 本の指をななめに置くと、候補はいくつ出る？ 予想しよう。', values: { mode: 'self', pre: 'diag', answer: 'hide' } },
+              { title: 'ゴースト', message: '4 つの候補のうち 2 つはゴースト。横に並べるとどうなる？', values: { mode: 'self', pre: 'diag', answer: 'show' } },
+              { title: '全部測る', message: '交わる所を全部測ると、ゴーストは出る？ そのかわり何がふえる？', values: { mode: 'mutual', pre: 'three' } },
+              { title: 'ピンチ', message: '2 本の指を近づけていくと、どこで見分けられなくなる？ ドラッグしてみよう。', values: { mode: 'mutual', pre: 'pinch' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'secret-sharing',
+      title: '秘密を分けて守る（秘密分散）',
+      path: '/simulations/secret-sharing/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'mode', label: '見せ方', type: 'select', default: '', choices: [['', 'そのまま'], ['real', 'ふつうの数でグラフ'], ['mod', '本物の方式（余りの世界）']] },
+          { key: 's', label: '秘密の数', type: 'number', default: '' },
+          { key: 'k', label: '必要な人数 k', type: 'number', default: '' },
+          { key: 'n', label: '配る人数 n', type: 'number', default: '' },
+          { key: 'pick', label: '集めるかけら（例：1 3）', type: 'text', default: '' },
+          { key: 'answer', label: '戻した秘密（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '2 人そろえば開く金庫',
+            steps: [
+              { title: '1 人', message: 'アオイのかけらだけ。秘密はわかる？ 灰色の線を見よう。', values: { mode: 'real', k: 2, n: 3, pick: '1' } },
+              { title: '2 人', message: 'ユイのかけらを足した。秘密はいくつ？ 予想しよう。', values: { pick: '1 3', answer: 'hide' } },
+              { title: '確かめる', message: '直線が 1 本に決まり、x＝0 の所が秘密。計算も見よう。', values: { pick: '1 3', answer: 'show' } },
+              { title: '3 人必要', message: 'k＝3 にした。2 人では足りない。3 人集めると？', values: { k: 3, n: 4, pick: '1 2' } },
+              { title: '本物の方式', message: '余りの世界では、点がばらばら。1 人分では本当に何もわからない。', values: { mode: 'mod', k: 2, n: 3, pick: '2' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

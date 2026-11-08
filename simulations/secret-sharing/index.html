@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>秘密を分けて守る（秘密分散） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .shares { display: flex; flex-wrap: wrap; gap: 8px; }
+    .share { border: 2px solid var(--line); border-radius: 10px; padding: 6px 10px; cursor: pointer; background: #fff; font: inherit; text-align: left; }
+    .share.on { border-color: #e2703a; background: #fff4ec; }
+    .share .who { font-weight: 700; }
+    .share .xy { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>秘密を分けて守る（秘密分散）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="real" class="active">ふつうの数でグラフを見る</button><button data-v="mod">本物の方式（余りの世界）</button></span></div>
+      <div class="row"><span class="name" style="font-weight:700">秘密</span><input class="text mono" id="sIn" style="width:6em" inputmode="numeric" aria-label="秘密の数"><button class="btn" id="newBtn">配り直す（係数を変える）</button></div>
+      <div class="label">配った「かけら」（押して集める）</div>
+      <div class="shares" id="shares"></div>
+      <div class="stage"><canvas id="cv" aria-label="秘密をかくしたグラフ。点がかけら、x＝0 の所が秘密"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">しくみの設定</div>
+        <div class="slider"><span class="name">必要な人数 k</span><input type="range" id="kR" min="2" max="4" step="1" data-int aria-label="秘密を戻すのに必要な人数"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">配る人数 n</span><input type="range" id="nR" min="2" max="6" step="1" data-int aria-label="かけらを配る人数"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel"><div class="label">集めたかけらから戻す</div>
+        <div class="stats"><div class="stat"><span class="k">集めた数</span><span class="v" id="sGot"></span></div><div class="stat"><span class="k">戻した秘密</span><span class="v" id="sRec"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>秘密 s を、グラフ y ＝ s ＋ a x（直線）の y 切片にかくす。a は配る人が決めて捨てる乱数。</li>
+          <li>x ＝ 1, 2, 3 のときの点を 1 人 1 つずつ配る。2 点あれば直線が決まり、x ＝ 0 の所＝秘密がわかる。1 点だけでは、その点を通る直線はいくらでもあるので、秘密は何でもありうる。</li>
+          <li>k 人で戻したいなら、(k − 1) 次式にする。2 次式なら 3 点必要。</li>
+          <li>本物の方式は、大きな素数で割った余りの世界で計算する。そうすると、1 点からは秘密について本当に何もわからない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

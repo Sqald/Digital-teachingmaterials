@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>タッチパネルのしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 3 / 2; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>タッチパネルのしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="タッチパネルの電極と、測った値。押すと指を置き、ドラッグで動かし、ダブルクリックで消す"></canvas></div>
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="self">縦と横を別々に測る（自己容量）</button><button data-v="mutual" class="active">交わる所を全部測る（相互容量）</button></span><select id="preSel" aria-label="指の置き方の例"></select><button class="btn" id="clrBtn">指を全部はなす</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">見つけた指</div>
+        <div class="stats"><div class="stat"><span class="k">本当の指</span><span class="v" id="sReal"></span></div><div class="stat"><span class="k">候補の数</span><span class="v" id="sCand"></span></div><div class="stat"><span class="k">位置のずれ</span><span class="v" id="sErr"></span></div></div>
+        <div class="readout" id="msg"></div>
+      </div>
+      <div class="panel"><div class="label">1 回調べるのにかかる時間</div><div class="readout calc" id="calc"></div>
+        <div class="slider"><span class="name">1 か所</span><input type="range" id="usR" min="1" max="50" step="1" data-int data-snap="10" aria-label="1 回の測定にかかる時間（マイクロ秒）"><span class="val" id="usV"></span></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>画面の下には、横向き（行）と縦向き（列）の透明な電極があり、指が近づくと電気のたまり方（静電容量）が少し変わる。</li>
+          <li>縦と横を別々に測ると、測る回数は少ない（行の数＋列の数）。でも 2 本指だと、どの行とどの列の組か区別できず、ゴーストが出る。</li>
+          <li>交わる所を全部測ると（行の数×列の数）、何本指でも正しくわかる。今のスマホはこちら。そのかわり測る回数が多い。</li>
+          <li>電極の間でも、となりの電極の値の重み付き平均で位置を細かく計算できる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

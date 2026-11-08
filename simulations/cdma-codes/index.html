@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同時に話しても聞き分けられる（CDMA） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 11; }
+    .bits button { font-family: ui-monospace, monospace; font-size: 1.1rem; min-width: 2em; }
+    .urow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+    .urow .nm { font-weight: 700; width: 4.5em; }
+    .urow .cd { font-family: ui-monospace, monospace; font-size: 0.85rem; color: #5b6672; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>同時に話しても聞き分けられる（CDMA）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div id="users"></div>
+      <div class="stage"><canvas id="cv" aria-label="上から、送る人ごとの信号、まざった電波、取り出した結果"></canvas></div>
+      <div class="row"><span class="seg" id="codeSeg"><button data-v="walsh" class="active">直交する符号（ウォルシュ）</button><button data-v="rand">でたらめな符号</button></span><span class="seg" id="rxSeg"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">取り出した結果</div>
+        <div class="stats"><div class="stat"><span class="k">送ったビット</span><span class="v mono" id="sTx"></span></div><div class="stat"><span class="k">取り出したビット</span><span class="v mono" id="sRx"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">雑音</div>
+        <div class="slider"><span class="name">雑音</span><input type="range" id="nR" min="0" max="3" step="0.05" data-snap="0,0.5,1" aria-label="雑音の大きさ"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">人数</span><input type="range" id="uR" min="1" max="4" step="1" data-int aria-label="同時に送る人数"><span class="val" id="uV"></span></div>
+      </div>
+      <div class="panel"><div class="label">符号どうしのかけ算（内積 ÷ 8）</div><div class="dt-wrap"><table class="dt" id="orth"></table></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 ビットを、8 個の ＋1・−1 の並び（符号、チップ）にかけて送る。1 なら符号そのまま、0 なら符号の ＋ と − を反対にする。</li>
+          <li>みんなの信号は電波の中で足し算されてまざる。</li>
+          <li>受け取る側は、まざった信号に、取り出したい人の符号を 1 つずつかけて足す。自分の符号どうしなら 8、ちがう符号どうしなら 0 になるように選んであるので、ほかの人の分が消える（直交）。</li>
+          <li>携帯電話の 3G で使われた方式。今の 4G・5G は別の方法だが、「混ぜても分けられる」考えは GPS などにも使われている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
