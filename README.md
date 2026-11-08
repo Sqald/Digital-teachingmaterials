@@ -720,6 +720,9 @@ simulations/
   cdma-codes/               同時に話しても聞き分けられる（CDMA）（情報 発展）
   touch-panel/              タッチパネルのしくみ（情報 発展）
   secret-sharing/           秘密を分けて守る（秘密分散）（情報 発展）
+  eew-alert/                緊急地震速報が間に合うしくみ（情報 発展）
+  keyboard-layout/          キーボードの配列をくらべる（情報 発展）
+  seam-carving/             画像を賢く縮める（シームカービング）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

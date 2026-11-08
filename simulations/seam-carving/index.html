@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画像を賢く縮める（シームカービング） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .trio figure { margin: 0; text-align: center; }
+    .trio canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; background: #eee; }
+    .trio figcaption { font-size: 0.85rem; color: #5b6672; }
+    @media (max-width: 560px) { .trio { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>画像を賢く縮める（シームカービング）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="trio">
+        <figure><canvas id="cA" width="240" height="160" aria-label="もとの画像と、次にぬき取る線（赤）"></canvas><figcaption id="capA">もとの画像</figcaption></figure>
+        <figure><canvas id="cB" width="240" height="160" aria-label="シームカービングでちぢめた画像"></canvas><figcaption>シームカービング</figcaption></figure>
+        <figure><canvas id="cC" width="240" height="160" aria-label="ふつうにちぢめた画像"></canvas><figcaption>ふつうにちぢめる</figcaption></figure>
+      </div>
+      <div class="slider"><span class="name">ちぢめる幅</span><input type="range" id="kR" min="0" max="120" step="1" data-int data-snap="40,80" aria-label="ぬき取る線の本数（ピクセル）"><span class="val" id="kV"></span></div>
+      <div class="row"><span class="seg" id="viewSeg"><button data-v="img" class="active">画像</button><button data-v="energy">目立ち具合（エネルギー）</button><button data-v="seams">ぬいた線を全部見る</button></span><label class="btn" for="fileIn">自分の画像を使う</label><input type="file" id="fileIn" accept="image/*" hidden></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">次にぬき取る線</div>
+        <div class="stats"><div class="stat"><span class="k">今の幅</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">線の目立ち具合</span><span class="v" id="sE"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">全部の線を調べると？</div><div class="readout calc" id="brute"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>画像の各画素に「目立ち具合（エネルギー）」をつける。となりとの色の差が大きい所（物のふち）ほど大きい。</li>
+          <li>上から下まで、1 段ごとに真下かななめ下へつながる線（シーム）のうち、エネルギーの合計が一番小さい線をぬき取る。</li>
+          <li>線は 3 の 160 乗通り以上あって全部は調べられない。上の段から「そこまでの最小の合計」を順に表にする（動的計画法）と、一瞬で求まる。</li>
+          <li>空や地面のような、のっぺりした所から先にぬけるので、人や木などの形が残る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

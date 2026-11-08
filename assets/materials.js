@@ -17905,5 +17905,78 @@
           },
         ],
     },
+    {
+      id: 'eew-alert',
+      title: '緊急地震速報が間に合うしくみ',
+      path: '/simulations/eew-alert/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'dist', label: 'あなたの場所（震央から東へ）', type: 'number', default: '', unit: 'km' },
+          { key: 'h', label: '震源の深さ', type: 'number', default: '', unit: 'km' },
+          { key: 'grid', label: '地震計の間かく', type: 'number', default: '', unit: 'km' },
+          { key: 'proc', label: '計算の時間', type: 'number', default: '', unit: '秒' },
+          { key: 'comm', label: '通信の時間', type: 'number', default: '', unit: '秒' },
+          { key: 't', label: '時間', type: 'number', default: '', unit: '秒' },
+          { key: 'answer', label: '猶予の時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '速報は間に合う？',
+            steps: [
+              { title: '地震', message: '「地震を起こす」を押そう。青い P 波と赤い S 波、どちらが速い？', values: { dist: 80, h: 10, grid: 20, proc: 4, comm: 1, t: 0 } },
+              { title: '予想', message: '80 km はなれた ★ の所では、S 波の何秒前に速報が届く？', values: { dist: 80, answer: 'hide' } },
+              { title: '確かめる', message: '計算を追おう。どの時間を短くすると猶予がのびる？', values: { dist: 80, answer: 'show' } },
+              { title: '近いと', message: '★ を震源の近く（20 km）にすると？ 赤い範囲の意味を考えよう。', values: { dist: 20 } },
+              { title: '速くする', message: '地震計を 5 km おきにし、計算を 1 秒にすると、間に合わない範囲はどれだけせまくなる？', values: { dist: 20, grid: 5, proc: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'keyboard-layout',
+      title: 'キーボードの配列をくらべる',
+      path: '/simulations/keyboard-layout/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'ex', label: '例文', type: 'select', default: '', choices: [['', 'そのまま'], ['romaji', 'ローマ字の文'], ['en', '英語の文'], ['home', 'ホームの段だけ'], ['school', 'ローマ字：学校と名前']] },
+          { key: 'text', label: '打つ文', type: 'text', default: '' },
+          { key: 'lay', label: '配列', type: 'select', default: '', choices: [['', 'そのまま'], ['qwerty', 'QWERTY'], ['dvorak', 'Dvorak'], ['colemak', 'Colemak']] },
+          { key: 'answer', label: '距離と回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '打ちやすい配列は？',
+            steps: [
+              { title: '英語', message: '英語の文を 3 つの配列で打つと、指の移動が一番少ないのは？ 予想しよう。', values: { ex: 'en', lay: 'qwerty', answer: 'hide' } },
+              { title: '確かめる', message: '下のグラフを見よう。QWERTY のよく使うキーはどこにある？', values: { ex: 'en', answer: 'show' } },
+              { title: 'ローマ字', message: '日本語のローマ字入力だと、結果は同じ？ ホームの段の割合を見よう。', values: { ex: 'romaji' } },
+              { title: '自分の文', message: '自分の名前や好きな文を打って、くらべてみよう。', values: { ex: '' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'seam-carving',
+      title: '画像を賢く縮める（シームカービング）',
+      path: '/simulations/seam-carving/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'k', label: 'ちぢめる幅', type: 'number', default: '', unit: 'px' },
+          { key: 'view', label: '左の画像の見せ方', type: 'select', default: '', choices: [['', 'そのまま'], ['img', '画像'], ['energy', 'エネルギー'], ['seams', 'ぬいた線を全部']] },
+          { key: 'answer', label: 'ぬく線と目立ち具合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '大事な物を残してちぢめる',
+            steps: [
+              { title: 'くらべる', message: '横幅を 80 px ちぢめた。右の 2 つはどうちがう？', values: { k: 80, view: 'img' } },
+              { title: 'エネルギー', message: '目立ち具合を見よう。白い所はどこ？ 最初にぬかれるのはどこだと思う？', values: { k: 0, view: 'energy', answer: 'hide' } },
+              { title: '確かめる', message: '赤い線が 1 本目。空のような、のっぺりした所を通っている。', values: { k: 0, view: 'img', answer: 'show' } },
+              { title: 'ぬいた線', message: '100 本ぬいた線を全部見よう。人や家は残った？', values: { k: 100, view: 'seams' } },
+              { title: '自分の画像', message: '自分の写真でも試してみよう（端末の外へは送られない）。', values: {} },
+            ],
+          },
+        ],
+    },
   ];
 })();
