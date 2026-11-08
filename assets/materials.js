@@ -18268,5 +18268,80 @@
           },
         ],
     },
+    {
+      id: 'freq-hopping',
+      title: '周波数ホッピング（Bluetooth）',
+      path: '/simulations/freq-hopping/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'mode', label: '送り方', type: 'select', default: '', choices: [['', 'そのまま'], ['hop', '飛び移る'], ['fix', '1 つに固定']] },
+          { key: 'fix', label: '固定のチャネル', type: 'number', default: '' },
+          { key: 'wifi', label: 'Wi-Fi', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'mw', label: '電子レンジ', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'afh', label: 'AFH', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'answer', label: '届いた数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'じゃまをよけて飛び移る',
+            steps: [
+              { title: '固定すると', message: 'Wi-Fi と同じ所（チャネル 10）に固定すると？', values: { mode: 'fix', fix: 10, wifi: 'on', mw: 'off', afh: 'off' } },
+              { title: '飛び移る', message: '飛び移ると、何 % 届く？ 予想しよう。', values: { mode: 'hop', wifi: 'on', answer: 'hide' } },
+              { title: '確かめる', message: 'Wi-Fi の帯に入った分だけこわれた。計算とくらべよう。', values: { mode: 'hop', answer: 'show' } },
+              { title: 'AFH', message: 'じゃまなチャネルをさけると？ 電子レンジも入れてみよう。', values: { afh: 'on', mw: 'on' } },
+              { title: 'ぬすみ聞き', message: 'ぬすみ聞きする人は、1 つのチャネルで待つと何個聞ける？', values: { afh: 'off', mw: 'off' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'search-index',
+      title: '検索エンジンのしくみ（転置索引）',
+      path: '/simulations/search-index/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'q', label: '検索する言葉', type: 'text', default: '' },
+          { key: 'sc', label: '点のつけ方', type: 'select', default: '', choices: [['', 'そのまま'], ['tfidf', 'TF-IDF'], ['count', '回数だけ']] },
+          { key: 'reset', label: '追加した文書を消す', type: 'bool', default: false },
+          { key: 'answer', label: '点数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '索引で探す',
+            steps: [
+              { title: '検索', message: '「宇宙の本」で検索。1 位はどの文書？ 予想しよう。', values: { q: '宇宙の本', sc: 'tfidf', reset: true, answer: 'hide' } },
+              { title: '確かめる', message: '索引の表を見よう。「の本」より「宇宙」が効いているのはなぜ？', values: { q: '宇宙の本', answer: 'show' } },
+              { title: '回数だけ', message: '点を回数だけにすると、順位は変わる？', values: { q: '練習の日', sc: 'count' } },
+              { title: '文書を追加', message: '自分でお知らせを追加して、検索で見つかるか試そう。', values: { sc: 'tfidf' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'genetic-algorithm',
+      title: '進化で答えを探す（遺伝的アルゴリズム）',
+      path: '/simulations/genetic-algorithm/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'target', label: '目標の文（英大文字）', type: 'text', default: '' },
+          { key: 'n', label: '集団の数', type: 'number', default: '' },
+          { key: 'mut', label: '突然変異', type: 'number', default: '', unit: '%' },
+          { key: 'sel', label: '選択', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+          { key: 'cross', label: '交叉', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+          { key: 'answer', label: '一番よい点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '選んで、まぜて、変える',
+            steps: [
+              { title: '進化', message: '「進化させる」を押そう。何世代で HELLO WORLD になる？', values: { target: 'HELLO WORLD', n: 100, mut: 2, sel: 'on', cross: 'on' } },
+              { title: '選ばない', message: '選択をやめると、どうなると思う？ 予想して進化させよう。', values: { sel: 'off', answer: 'hide' } },
+              { title: '確かめる', message: 'ほとんど進まない。選ぶことが大切。', values: { sel: 'off', answer: 'show' } },
+              { title: '変えすぎ', message: '突然変異を 15% にすると？ 0% だと？', values: { sel: 'on', mut: 15 } },
+              { title: '自分の文', message: '目標の文を変えてみよう（英大文字と空白）。', values: { mut: 2 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

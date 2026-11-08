@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>進化で答えを探す（遺伝的アルゴリズム） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .pop { font-family: ui-monospace, monospace; font-size: 0.9rem; columns: 2; }
+    .pop div { white-space: pre; }
+    .pop .hit { color: #23885b; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>進化で答えを探す（遺伝的アルゴリズム）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="tIn" style="flex:1;min-width:10em" aria-label="目標の文（英大文字と空白）"><button class="btn primary" id="playBtn">進化させる</button><button class="btn" id="stepBtn">1 世代進める</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="readout"><div class="note">いちばんよい個体</div><div class="mono" id="best" style="font-size:1.6rem;letter-spacing:0.08em"></div></div>
+      <div class="stage"><canvas id="cv" aria-label="世代ごとの、いちばんよい点と平均の点のグラフ"></canvas></div>
+      <div class="label">今の集団（上位 20）</div>
+      <div class="pop" id="pop"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">しくみの設定</div>
+        <div class="slider"><span class="name">集団の数</span><input type="range" id="nR" min="10" max="400" step="10" data-int data-snap="100,200" aria-label="集団の個体の数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">突然変異</span><input type="range" id="mR" min="0" max="20" step="0.5" data-snap="1,2,5" aria-label="1 文字が変わる確率（%）"><span class="val" id="mV"></span></div>
+        <label class="check"><input type="checkbox" id="selC" checked> よいものを選んで親にする（選択）</label>
+        <label class="check"><input type="checkbox" id="xC" checked> 2 つの親をまぜる（交叉）</label>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">世代</span><span class="v" id="sGen"></span></div><div class="stat"><span class="k">一番よい点</span><span class="v" id="sBest"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>個体：答えの候補（ここでは文字の並び）。点（適応度）：目標の文と同じ位置に同じ文字がいくつあるか。</li>
+          <li>選択：点の高い個体ほど親になりやすい。交叉：2 つの親の前半と後半をつなぐ。突然変異：ときどき 1 文字をでたらめに変える。</li>
+          <li>これをくり返すと、世代ごとによい個体が増えていく。全部の並び（27 の 11 乗＝約 5 兆通り）を調べなくても答えに近づける。</li>
+          <li>選択をやめると、ただのでたらめのくり返しになり、ほとんど進まない。実際には、時間割や部品の形、ゲームの AI の調整などに使われている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

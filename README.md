@@ -735,6 +735,9 @@ simulations/
   shannon-capacity/         通信の速さの限界（シャノン）（情報 発展）
   spell-correct/            打ちまちがいを直す（編集距離）（情報 発展）
   zero-knowledge/           答えを見せずに知っていると証明する（情報 発展）
+  freq-hopping/             周波数ホッピング（Bluetooth）（情報 発展）
+  search-index/             検索エンジンのしくみ（転置索引）（情報 発展）
+  genetic-algorithm/        進化で答えを探す（遺伝的アルゴリズム）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
