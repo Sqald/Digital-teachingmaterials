@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写真にかくれた情報（Exif） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .photo { max-width: 100%; max-height: 300px; border-radius: 10px; display: block; margin: 4px auto; }
+    .hexline { font-family: ui-monospace, monospace; font-size: 0.82rem; word-break: break-all; color: #5b6672; }
+    .hexline b { color: #b4471a; }
+    tr.gps td { background: #fde2d6; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>写真にかくれた情報（Exif）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><button class="btn primary" id="sampleBtn">見本の写真を使う</button><label class="btn" for="fileIn">自分の写真を開く</label><input type="file" id="fileIn" accept="image/jpeg,.jpg,.jpeg" hidden><button class="btn" id="stripBtn">情報を消した写真を作る</button><a class="btn" id="dlBtn" download="photo-clean.jpg" hidden>消した写真を保存</a></div>
+      <div class="note">写真はこの端末の中だけで読み、どこにも送らない。</div>
+      <img class="photo" id="img" alt="調べている写真">
+      <div class="label">ファイルの先頭（16 進数）。<b>45 78 69 66</b> は「Exif」の文字</div>
+      <div class="readout hexline" id="hex"></div>
+      <div class="dt-wrap"><table class="dt" id="tags"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">この写真からわかること</div>
+        <div class="stats"><div class="stat"><span class="k">ファイルの大きさ</span><span class="v" id="sSize"></span></div><div class="stat"><span class="k">かくれた項目</span><span class="v" id="sTags"></span></div><div class="stat"><span class="k">位置情報</span><span class="v" id="sGps"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">共有する前に</div><ul class="note"><li>SNS には位置情報を自動で消すものもあるが、メールやファイルの送信ではそのまま届くことがある。</li><li>スマホのカメラの設定で、位置情報を記録しないようにできる。</li><li>写真に写っている物（窓の外の景色・制服・表札）からも場所はわかる。</li></ul></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>写真のファイルには、画像のほかに「データについてのデータ（メタデータ）」が入っている。写真では Exif という形式。</li>
+          <li>撮影日時・カメラの機種・設定のほか、GPS の緯度・経度が入っていることもある。</li>
+          <li>緯度・経度は「度・分・秒」で保存されている。度 ＋ 分÷60 ＋ 秒÷3600 で、地図で使う数になる。</li>
+          <li>ファイルを共有すると、目に見えない情報も一緒に渡る。消してから共有する習慣をつけよう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

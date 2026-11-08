@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPS で場所がわかるしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>GPS で場所がわかるしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="衛星と受信機の地図。衛星と人の印はドラッグで動かせる"></canvas></div>
+      <div class="row"><span class="seg" id="nSeg"><button data-v="2">衛星 2 つ</button><button data-v="3" class="active">3 つ</button><button data-v="4">4 つ</button></span><button class="btn" id="againBtn">もう一度測る（雑音が変わる）</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">受信機の時計と測定</div>
+        <div class="slider"><span class="name">時計のずれ</span><input type="range" id="bR" min="-10" max="10" step="0.1" data-snap="0,1,-1,5" aria-label="受信機の時計のずれ（マイクロ秒）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">測定の雑音</span><input type="range" id="nzR" min="0" max="200" step="1" data-snap="0,10,50,100" aria-label="時間の測定の雑音（ナノ秒）"><span class="val" id="nzV"></span></div>
+        <label class="check"><input type="checkbox" id="solveC" checked> 時計のずれも計算で求める</label>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">位置のずれ</span><span class="v" id="sErr"></span></div><div class="stat"><span class="k">求めた時計のずれ</span><span class="v" id="sBias"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>衛星は「いつ送ったか」を電波にのせる。届いた時刻との差 × 光の速さ ＝ 衛星までの距離。</li>
+          <li>距離がわかると、衛星を中心とする円の上にいる。円が 2 つで候補が 2 点、3 つで 1 点に決まる。</li>
+          <li>電波は 1 マイクロ秒で 300 m 進む。受信機の時計が少しずれるだけで大きくずれる。</li>
+          <li>受信機の時計のずれも「わからない数」として計算で求める。だから本物の GPS（3 次元）は衛星が 4 つ必要。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

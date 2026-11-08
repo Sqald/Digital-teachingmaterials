@@ -699,6 +699,9 @@ simulations/
   dtmf-tones/               電話のピポパ（DTMF）（情報 発展）
   mojibake/                 文字化けを起こしてみる（情報 発展）
   nim-xor/                  石取りゲームの必勝法（2 進数と XOR）（情報 発展）
+  gps-trilateration/        GPS で場所がわかるしくみ（情報 発展）
+  photo-exif/               写真にかくれた情報（Exif）（情報 発展）
+  boids/                    鳥の群れをつくる 3 つのきまり（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

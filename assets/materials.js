@@ -17390,5 +17390,80 @@
           },
         ],
     },
+    {
+      id: 'gps-trilateration',
+      title: 'GPS で場所がわかるしくみ',
+      path: '/simulations/gps-trilateration/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'n', label: '衛星の数', type: 'select', default: '', choices: [['', 'そのまま'], ['2', '2 つ'], ['3', '3 つ'], ['4', '4 つ']] },
+          { key: 'bias', label: '受信機の時計のずれ', type: 'number', default: '', unit: 'μs' },
+          { key: 'noise', label: '測定の雑音', type: 'number', default: '', unit: 'ns' },
+          { key: 'solve', label: '時計のずれも計算で求める', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '求める'], ['off', '求めない']] },
+          { key: 'answer', label: '求めた位置（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '時間から場所を決める',
+            steps: [
+              { title: '2 つの衛星', message: '円が 2 つだと、場所の候補はいくつ？', values: { n: '2', bias: 0, noise: 0, solve: 'off' } },
+              { title: '3 つの衛星', message: '3 つ目の円で 1 点に決まる。人の印を動かしてみよう。', values: { n: '3', bias: 0, noise: 0, solve: 'off' } },
+              { title: '時計のずれ', message: '受信機の時計が 1 μs ずれたら、位置は何 m ずれる？ 予想しよう。', values: { n: '3', bias: 1, solve: 'off', answer: 'hide' } },
+              { title: '確かめる', message: '円が 1 点で交わらない。数百 m ずれた。', values: { n: '3', bias: 1, solve: 'off', answer: 'show' } },
+              { title: 'ずれも求める', message: '時計のずれもわからない数にして計算すると？', values: { n: '3', bias: 1, solve: 'on' } },
+              { title: '雑音', message: '測定に 50 ナノ秒の雑音。衛星を 4 つにするとずれはどう変わる？', values: { n: '4', bias: 1, noise: 50, solve: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'photo-exif',
+      title: '写真にかくれた情報（Exif）',
+      path: '/simulations/photo-exif/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'reset', label: '見本の写真にもどす', type: 'bool', default: false },
+          { key: 'answer', label: 'かくれた情報（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '写真から何がわかる？',
+            steps: [
+              { title: '予想', message: 'この写真のファイルには、絵のほかにどんな情報が入っていると思う？', values: { reset: true, answer: 'hide' } },
+              { title: '読む', message: '撮った日時・機種・場所まで！ 緯度と経度を計算してみよう。', values: { answer: 'show' } },
+              { title: '消す', message: '「情報を消した写真を作る」を押そう。見た目は変わった？', values: {} },
+              { title: '自分の写真', message: '自分のスマホの写真を開いて調べよう（端末の外へは送られない）。', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'boids',
+      title: '鳥の群れをつくる 3 つのきまり',
+      path: '/simulations/boids/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'sep', label: '離れる強さ', type: 'number', default: '' },
+          { key: 'ali', label: 'そろえる強さ', type: 'number', default: '' },
+          { key: 'coh', label: '近づく強さ', type: 'number', default: '' },
+          { key: 'rad', label: '見える距離', type: 'number', default: '' },
+          { key: 'n', label: '鳥の数', type: 'number', default: '' },
+          { key: 'pred', label: '天敵', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '出す'], ['off', '出さない']] },
+          { key: 'mix', label: 'ばらばらにしてから始める', type: 'bool', default: false },
+          { key: 'answer', label: 'そろい具合と群れの数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '3 つのきまりを 1 つずつ',
+            steps: [
+              { title: 'きまりなし', message: '3 つとも 0。再生するとどう動く？', values: { sep: 0, ali: 0, coh: 0, mix: true } },
+              { title: 'そろえるだけ', message: '「そろえる」だけ 1 にした。そろい具合はどうなる？ 予想して再生しよう。', values: { sep: 0, ali: 1, coh: 0, mix: true, answer: 'hide' } },
+              { title: '確かめる', message: 'みんな同じ向きに。でも、かたまりにはなっている？', values: { sep: 0, ali: 1, coh: 0, answer: 'show' } },
+              { title: '3 つとも', message: '3 つのきまりを全部入れた。群れらしくなった？', values: { sep: 1.5, ali: 1, coh: 1, mix: true } },
+              { title: '天敵', message: '天敵を出して、群れの中を押してみよう。群れはどう逃げる？', values: { pred: 'on' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
