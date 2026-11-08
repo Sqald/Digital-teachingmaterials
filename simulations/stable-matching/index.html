@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マッチングのしくみ（受け入れ保留） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .prefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .pcard { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; background: #fff; }
+    .pcard .who { font-weight: 700; }
+    .pcard ol { margin: 4px 0 0 1.2em; padding: 0; }
+    .pcard li { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .pcard li button { padding: 0 6px; font-size: 0.8rem; }
+    .pcard li.got { background: #e3f2dc; border-radius: 4px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>マッチングのしくみ（受け入れ保留）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="da" class="active">受け入れ保留（DA）</button><button data-v="boston">第 1 希望から順に確定</button></span><button class="btn primary" id="stepBtn">1 回ずつ進める</button><button class="btn" id="runBtn">最後まで</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="stage"><canvas id="cv" aria-label="生徒と部活の図。線は申しこみと決まった組。赤い点線は入れかわりたい組"></canvas></div>
+      <div class="readout" id="log"></div>
+      <div class="label">生徒の希望（↑で順位を上げる）</div>
+      <div class="prefs" id="sp"></div>
+      <div class="label">部活がほしい生徒の順位（体験の結果など）</div>
+      <div class="prefs" id="cp"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">入れかわりたい組</span><span class="v" id="sBlock"></span></div><div class="stat"><span class="k">第 1 希望に入れた</span><span class="v" id="sFirst"></span></div><div class="stat"><span class="k">回数</span><span class="v" id="sRound"></span></div></div>
+        <div class="readout" id="block"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>受け入れ保留（DA）：生徒が希望順に申しこむ。部活は定員まで「仮に」受け入れ、もっとほしい生徒が来たら入れかえる。断られた生徒は次の希望へ。</li>
+          <li>最後まで確定しないので、あとから来たほしい生徒を受け入れられる。終わったとき、「おたがいに今より相手がいい」という組（ブロッキングペア）はできない＝安定。</li>
+          <li>第 1 希望から順にすぐ確定させる方法だと、第 2 希望で出しても席がうまっていて、安定しないことがある。うその希望を出したほうが得になることも。</li>
+          <li>この考え方は、研修医の配属、学校選択、臓器移植などで使われている（2012 年ノーベル経済学賞）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

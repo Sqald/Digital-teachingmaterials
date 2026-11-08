@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>おすすめはどう決まる（協調フィルタリング） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .stars button { border: none; background: none; font-size: 1.2rem; cursor: pointer; padding: 0 1px; color: #c4ccd4; }
+    .stars button.on { color: #f0a500; }
+    .mx td, .mx th { text-align: center; padding: 4px 5px; font-variant-numeric: tabular-nums; }
+    .mx td.r0 { color: #c4ccd4; }
+    .mx tr.me td { background: #fff4ec; }
+    .mx th.sel { background: #fde2d6; }
+    .bar { display: inline-block; height: 10px; background: #1f7ad1; border-radius: 3px; vertical-align: middle; }
+    .bar.neg { background: #e2703a; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>おすすめはどう決まる（協調フィルタリング）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">あなたの評価（★ を押す。もう一度押すと消える。見ていない物はそのまま）</div>
+      <div class="dt-wrap"><table class="dt" id="mine"></table></div>
+      <div class="row"><select id="preSel" aria-label="例の好み"></select><button class="btn" id="clrBtn">全部消す</button></div>
+      <div class="label">みんなの評価（0 は見ていない）</div>
+      <div class="dt-wrap"><table class="dt mx" id="mx"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">あなたへのおすすめ</div><div class="readout" id="recs"></div></div>
+      <div class="panel"><div class="label">好みの似ている度合い</div><div id="sims"></div>
+        <div class="slider"><span class="name">参考にする人数</span><input type="range" id="kR" min="1" max="8" step="1" data-int aria-label="似ている人を何人まで参考にするか"><span class="val" id="kV"></span></div>
+      </div>
+      <div class="panel"><div class="label">予想の計算（作品を押して選ぶ）</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>同じ作品に、同じように高い・低い点をつけている人は「好みが似ている」と考える。</li>
+          <li>似ている人が高い点をつけた作品で、あなたがまだ見ていない物をおすすめする。売れている順とはちがう。</li>
+          <li>人によって点のつけ方がちがう（甘い人・からい人）ので、その人の平均からの差で考える。</li>
+          <li>だれも評価していない新しい作品や、何も評価していない新しい人には、おすすめが作れない（コールドスタート）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

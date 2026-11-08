@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家の Wi-Fi の電波マップ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 12 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>家の Wi-Fi の電波マップ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="家の間取りと電波の強さの地図。ルーターとスマホはドラッグで動かせる"></canvas></div>
+      <div class="row"><select id="rSel" aria-label="ルーターの場所"></select><select id="dSel" aria-label="スマホの場所"></select><span class="seg" id="fSeg"><button data-v="2.4" class="active">2.4 GHz</button><button data-v="5">5 GHz</button></span><label class="check"><input type="checkbox" id="extC"> 中継器を置く</label></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">スマホの場所の電波</div>
+        <div class="stats"><div class="stat"><span class="k">強さ</span><span class="v" id="sRssi"></span></div><div class="stat"><span class="k">つながり</span><span class="v" id="sQ"></span></div><div class="stat"><span class="k">速さの目安</span><span class="v" id="sRate"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">家全体</div><div class="readout" id="cover"></div></div>
+      <div class="panel"><div class="label">かべで弱くなる量（dB）</div><div class="dt-wrap"><table class="dt" id="mat"></table></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>電波の強さは dBm で表す。−30 はとても強く、−70 より小さいと動画が止まりやすく、−85 くらいでつながらない。</li>
+          <li>10 dB 小さくなると、電力は 1/10。距離が 2 倍になるだけでも、何 dB も弱くなる。</li>
+          <li>かべを通るたびに弱くなる。コンクリートや金属（冷蔵庫）は特に通しにくい。</li>
+          <li>5 GHz は速いが、かべに弱い。2.4 GHz は遠くまで届くが、電子レンジなどとまざりやすい。置き場所は家の真ん中・高い所が基本。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

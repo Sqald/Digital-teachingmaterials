@@ -711,6 +711,9 @@ simulations/
   qam-constellation/        Wi-Fi が速いわけ（QAM）（情報 発展）
   synthesizer/              シンセサイザーで音をつくる（情報 発展）
   game-tunneling/           ゲームのすり抜けバグ（情報 発展）
+  wifi-heatmap/             家の Wi-Fi の電波マップ（情報 発展）
+  recommend-cf/             おすすめはどう決まる（協調フィルタリング）（情報 発展）
+  stable-matching/          マッチングのしくみ（受け入れ保留）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

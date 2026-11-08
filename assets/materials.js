@@ -17681,5 +17681,79 @@
           },
         ],
     },
+    {
+      id: 'wifi-heatmap',
+      title: '家の Wi-Fi の電波マップ',
+      path: '/simulations/wifi-heatmap/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'router', label: 'ルーターの場所', type: 'select', default: '', choices: [['', 'そのまま'], ['living', 'リビングのすみ'], ['tv', 'リビングのテレビの横'], ['center', '家の真ん中'], ['kitchen', '台所（冷蔵庫の横）']] },
+          { key: 'dev', label: 'スマホの場所', type: 'select', default: '', choices: [['', 'そのまま'], ['living', 'リビング'], ['bed', '寝室'], ['kids', '子ども部屋'], ['bath', '風呂'], ['garden', '庭']] },
+          { key: 'f', label: '周波数', type: 'select', default: '', choices: [['', 'そのまま'], ['2.4', '2.4 GHz'], ['5', '5 GHz']] },
+          { key: 'ext', label: '中継器', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '置く'], ['off', '置かない']] },
+          { key: 'answer', label: '電波の地図と強さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ルーターの置き場所',
+            steps: [
+              { title: '予想', message: 'ルーターはリビングのすみ。寝室のスマホの電波は強い？ 予想しよう。', values: { router: 'living', dev: 'bed', f: '2.4', ext: 'off', answer: 'hide' } },
+              { title: '確かめる', message: '地図を見よう。どこが弱い？ 計算でどのかべが効いている？', values: { router: 'living', dev: 'bed', answer: 'show' } },
+              { title: '冷蔵庫', message: 'ルーターを冷蔵庫の横に置くと？', values: { router: 'kitchen', dev: 'bath' } },
+              { title: '5 GHz', message: '5 GHz にすると、地図はどう変わる？', values: { router: 'center', f: '5' } },
+              { title: 'いちばんの場所', message: 'ルーターをドラッグして、「動画 OK」の広さが一番大きくなる場所を探そう。中継器も使ってよい。', values: { f: '5' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'recommend-cf',
+      title: 'おすすめはどう決まる（協調フィルタリング）',
+      path: '/simulations/recommend-cf/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'pre', label: 'あなたの評価', type: 'select', default: '', choices: [['', 'そのまま'], ['none', '空にする'], ['action', 'アクションが好き'], ['calm', 'のんびり・恋愛が好き'], ['mystery', 'なぞときが好き'], ['aoi', 'アオイと同じ']] },
+          { key: 'k', label: '参考にする人数', type: 'number', default: '' },
+          { key: 'sel', label: '計算を見る作品の番号（1〜10）', type: 'number', default: '' },
+          { key: 'answer', label: '似ている度合いとおすすめ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '似た人からおすすめ',
+            steps: [
+              { title: 'はじめて', message: 'まだ何も評価していない。おすすめはどうなる？', values: { pre: 'none' } },
+              { title: '評価する', message: '見たことがあるつもりで、好きな作品に星をつけよう。おすすめが変わる！', values: {} },
+              { title: '似た人', message: 'アクション好きの評価を入れた。似ている人はだれ？ 予想しよう。', values: { pre: 'action', answer: 'hide' } },
+              { title: '確かめる', message: '似ている人が高い点をつけた作品がおすすめされている。計算を見よう。', values: { pre: 'action', answer: 'show', sel: 4 } },
+              { title: '人数', message: '参考にする人数を 1 人にすると、おすすめはどう変わる？', values: { pre: 'calm', k: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'stable-matching',
+      title: 'マッチングのしくみ（受け入れ保留）',
+      path: '/simulations/stable-matching/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['da', '受け入れ保留（DA）'], ['boston', '第 1 希望から順に確定']] },
+          { key: 'reset', label: '希望をはじめにもどす', type: 'bool', default: false },
+          { key: 'lie', label: '生徒 C の希望', type: 'select', default: '', choices: [['', 'そのまま'], ['C', '本当は吹奏楽が 1 番だが、野球を 1 番と書く']] },
+          { key: 'run', label: '最後まで進めておく', type: 'bool', default: false },
+          { key: 'answer', label: '結果の判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '安定なマッチング',
+            steps: [
+              { title: '先に確定', message: '第 1 希望から順に確定する方法。1 回ずつ進めよう。C はどうなる？', values: { alg: 'boston', reset: true } },
+              { title: '入れかわりたい組', message: '最後まで進めた。C と野球部は、おたがいに今より相手がいい？', values: { alg: 'boston', reset: true, run: true } },
+              { title: 'DA', message: '受け入れ保留で同じ希望を進めると？ 予想してから見よう。', values: { alg: 'da', reset: true, answer: 'hide' } },
+              { title: '確かめる', message: '入れかわりたい組が 0。仮に受け入れる、がポイント。', values: { alg: 'da', run: true, answer: 'show' } },
+              { title: 'うその希望', message: '先に確定する方法で、C が野球を 1 番と書いたら？ うそが得になるのは公平？', values: { alg: 'boston', lie: 'C', run: true } },
+            ],
+          },
+        ],
+    },
   ];
 })();
