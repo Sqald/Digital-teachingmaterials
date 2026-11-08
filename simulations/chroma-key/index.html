@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>グリーンバックの合成 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .trio figure { margin: 0; text-align: center; }
+    .trio canvas { width: 100%; height: auto; border-radius: 6px; background: repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+    .trio figcaption { font-size: 0.82rem; color: #5b6672; }
+    @media (max-width: 560px) { .trio { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>グリーンバックの合成</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="bgSel" aria-label="合成する背景"></select><label class="check"><input type="checkbox" id="shirtC"> 緑の服を着る</label><label class="btn" for="fileIn">自分の画像を使う</label><input type="file" id="fileIn" accept="image/*" hidden></div>
+      <div class="trio">
+        <figure><canvas id="c0" width="240" height="160" aria-label="撮った画像"></canvas><figcaption>撮った画像（押すと消す色をえらべる）</figcaption></figure>
+        <figure><canvas id="c1" width="240" height="160" aria-label="とう明度"></canvas><figcaption>残す所（白）と消す所（黒）</figcaption></figure>
+        <figure><canvas id="c2" width="240" height="160" aria-label="合成した画像"></canvas><figcaption>合成</figcaption></figure>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">消す色と、しきい値</div>
+        <div class="row"><span class="name">消す色</span><span id="keySw" style="display:inline-block;width:28px;height:20px;border-radius:4px;border:1px solid #9aa5b1"></span><span class="mono" id="keyV"></span></div>
+        <div class="slider"><span class="name">しきい値</span><input type="range" id="tR" min="0" max="200" step="1" data-int data-snap="60,130" aria-label="消す色からの近さのしきい値"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">ふちのぼかし</span><input type="range" id="sR" min="0" max="80" step="1" data-int data-snap="20" aria-label="半とう明にする幅"><span class="val" id="sV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">消した画素</span><span class="v" id="sGone"></span></div><div class="stat"><span class="k">人の所で消えた</span><span class="v" id="sBad"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>画素の色 (R, G, B) と、消したい緑の色との「近さ」を計算する。3 次元の空間での距離：√((R−r)² ＋ (G−g)² ＋ (B−b)²)。</li>
+          <li>近さがしきい値より小さい画素はとう明、大きい画素は残す。しきい値の近くは半とう明にすると、ふちがなめらかになる。</li>
+          <li>しきい値が小さいと緑が残り、大きいと人の一部まで消える。服や小物に緑を使うと、そこも消えてしまう。</li>
+          <li>緑や青が使われるのは、人のはだの色から遠いから。天気予報や映画、オンライン会議の背景も同じ考え。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

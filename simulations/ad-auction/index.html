@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ネット広告のオークション | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ネット広告のオークション</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="typeSeg"><button data-v="second" class="active">2 番目の値段で払う</button><button data-v="first">自分の入札額で払う</button></span><button class="btn" id="newBtn">別の相手で</button></div>
+      <div class="dt-wrap"><table class="dt" id="tb"></table></div>
+      <div class="readout" id="msg"></div>
+      <div class="stage"><canvas id="cv" aria-label="入札額と、あなたのもうけのグラフ"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">あなた（シューズ屋）</div>
+        <div class="slider"><span class="name">本当の価値</span><input type="range" id="vR" min="10" max="100" step="1" data-int data-snap="50" aria-label="この広告で得られる見こみ（円）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">入札額</span><input type="range" id="bR" min="0" max="120" step="1" data-int data-snap="50" aria-label="入札する金額（円）"><span class="val" id="bV"></span></div>
+      </div>
+      <div class="panel"><div class="label">1,000 回くり返すと</div>
+        <div class="slider"><span class="name">入札の割合</span><input type="range" id="fR" min="0.3" max="1.5" step="0.01" data-snap="1,0.8" aria-label="本当の価値の何倍で入札するか"><span class="val" id="fV"></span></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ページを開くと、広告を出したい会社が「この人に 1 回見せるならいくら払うか」を自動で入札し、一番高い会社の広告が出る。0.1 秒もかからない。</li>
+          <li>自分の入札額で払うオークションでは、本当の価値より少し安く入札しないと得をしない。いくら下げればよいか、かけひきが必要。</li>
+          <li>2 番目に高い入札額で払うオークション（ヴィックリー・オークション）では、本当の価値どおりに入札するのが、相手がどうでもいつも一番得（または同じ）になる。</li>
+          <li>みんなが正直に入札すると、広告を出す側も売る側も計算しやすい。この考え方は 1996 年のノーベル経済学賞の研究につながっている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -18564,5 +18564,76 @@
           },
         ],
     },
+    {
+      id: 'ntp-sync',
+      title: '時計を合わせる（NTP）',
+      path: '/simulations/ntp-sync/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'th', label: 'あなたの時計のずれ', type: 'number', default: '', unit: 'ms' },
+          { key: 'd1', label: '行きの時間', type: 'number', default: '', unit: 'ms' },
+          { key: 'd2', label: '帰りの時間', type: 'number', default: '', unit: 'ms' },
+          { key: 'jit', label: 'ゆらぎ', type: 'number', default: '', unit: 'ms' },
+          { key: 'answer', label: '直す量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '4 つの時刻で時計を合わせる',
+            steps: [
+              { title: '問い合わせ', message: 'あなたの時計は 750 ms 進んでいる。問い合わせて、4 つの時刻を読もう。', values: { th: 750, d1: 40, d2: 40, jit: 0, answer: 'hide' } },
+              { title: '計算', message: '直す量を計算しよう。答えを開いて確かめよう。', values: { answer: 'show' } },
+              { title: '行きと帰りがちがう', message: '行き 100 ms・帰り 20 ms だと、何 ms まちがえる？', values: { th: 750, d1: 100, d2: 20, jit: 0 } },
+              { title: 'ゆらぎ', message: 'ゆらぎがあるとき、8 回問い合わせて往復が一番短いものを使うと？', values: { th: 750, d1: 40, d2: 40, jit: 120 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'ad-auction',
+      title: 'ネット広告のオークション',
+      path: '/simulations/ad-auction/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'type', label: '払い方', type: 'select', default: '', choices: [['', 'そのまま'], ['second', '2 番目の値段'], ['first', '自分の入札額']] },
+          { key: 'v', label: '本当の価値', type: 'number', default: '', unit: '円' },
+          { key: 'b', label: '入札額', type: 'number', default: '', unit: '円' },
+          { key: 'answer', label: 'もうけ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '正直がいちばん？',
+            steps: [
+              { title: '入札', message: 'あなたにとってこの広告の価値は 60 円。いくらで入札する？', values: { type: 'second', v: 60, b: 60, answer: 'hide' } },
+              { title: '2 番目の値段', message: '入札額を動かして、もうけのグラフを見よう。価値より高くすると？ 低くすると？', values: { answer: 'show' } },
+              { title: '自分の値段', message: '自分の入札額で払うと、グラフはどう変わる？', values: { type: 'first' } },
+              { title: 'くり返す', message: '1,000 回くり返したとき、一番得な入札の割合はどちら？ 2 つの方式をくらべよう。', values: { type: 'second' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'chroma-key',
+      title: 'グリーンバックの合成',
+      path: '/simulations/chroma-key/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 't', label: 'しきい値', type: 'number', default: '' },
+          { key: 'soft', label: 'ふちのぼかし', type: 'number', default: '' },
+          { key: 'shirt', label: '緑の服', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '着る'], ['off', '着ない']] },
+          { key: 'bg', label: '背景', type: 'select', default: '', choices: [['', 'そのまま'], ['space', '宇宙'], ['sea', '海'], ['room', '教室']] },
+          { key: 'answer', label: '合成の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '緑をぬいて合成する',
+            steps: [
+              { title: 'しきい値が小さい', message: 'しきい値 20。緑はきれいに消える？ 予想しよう。', values: { t: 20, soft: 0, shirt: 'off', answer: 'hide' } },
+              { title: '確かめる', message: '照明のむらで、緑の一部が残った。', values: { t: 20, soft: 0, answer: 'show' } },
+              { title: 'ちょうどよく', message: 'しきい値を上げて、人を残したまま緑を全部消そう。', values: { t: 130, soft: 20 } },
+              { title: '緑の服', message: '緑の服を着ると？', values: { shirt: 'on', t: 130 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

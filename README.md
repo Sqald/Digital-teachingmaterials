@@ -747,6 +747,9 @@ simulations/
   sneakernet/               データはトラックで運ぶほうが速い？（情報 発展）
   market-basket/            いっしょに買われる物を探す（アソシエーション分析）（情報 発展）
   graph-coloring/           時間割を色ぬりで作る（グラフ彩色）（情報 発展）
+  ntp-sync/                 時計を合わせる（NTP）（情報 発展）
+  ad-auction/               ネット広告のオークション（情報 発展）
+  chroma-key/               グリーンバックの合成（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
