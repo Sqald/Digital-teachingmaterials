@@ -17755,5 +17755,81 @@
           },
         ],
     },
+    {
+      id: 'adaptive-bitrate',
+      title: '動画の画質が変わるしくみ',
+      path: '/simulations/adaptive-bitrate/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'tr', label: '回線のようす', type: 'select', default: '', choices: [['', 'そのまま'], ['fiber', '家の光回線'], ['train', '電車で移動'], ['wifi', '混んだ Wi-Fi'], ['drop', '急に遅くなる']] },
+          { key: 'alg', label: '画質の選び方', type: 'select', default: '', choices: [['', 'そのまま'], ['fixed', '画質を固定'], ['thr', '速さを見て選ぶ'], ['buf', 'バッファを見て選ぶ']] },
+          { key: 'fix', label: '固定する画質（0＝240p 〜 5＝4K）', type: 'number', default: '' },
+          { key: 't', label: '見る時刻', type: 'number', default: '', unit: '秒' },
+          { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '止まらない動画',
+            steps: [
+              { title: '4K で固定', message: '電車の中で 4K に固定。何回止まるか予想しよう。', values: { tr: 'train', alg: 'fixed', fix: 5, answer: 'hide' } },
+              { title: '確かめる', message: '赤い所が止まっている時間。4 秒分を取るのに何秒かかっている？', values: { tr: 'train', alg: 'fixed', fix: 5, t: 20, answer: 'show' } },
+              { title: '速さを見る', message: '速さを見て選ぶと？ トンネル（40 秒ごろ）で画質はどうなる？', values: { tr: 'train', alg: 'thr', t: 45 } },
+              { title: 'バッファを見る', message: 'バッファを見て選ぶと、止まらないが切りかえは？', values: { tr: 'train', alg: 'buf' } },
+              { title: '自分で書く', message: '図をドラッグして意地悪な回線を書き、止まらない選び方を考えよう。', values: { tr: 'drop' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'totp-code',
+      title: 'ワンタイムパスワードを計算する',
+      path: '/simulations/totp-code/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'secret', label: '秘密の鍵（Base32）', type: 'text', default: '' },
+          { key: 'time', label: '時刻を決める（UNIX 時間・秒）', type: 'number', default: '' },
+          { key: 'live', label: '時刻が空のときは今の時刻にもどす', type: 'bool', default: false },
+          { key: 'digits', label: 'けた数', type: 'select', default: '', choices: [['', 'そのまま'], ['6', '6 けた'], ['8', '8 けた']] },
+          { key: 'answer', label: '計算の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '6 けたの数ができるまで',
+            steps: [
+              { title: '今の数', message: '30 秒ごとに数が変わる。円が一周すると何が変わる？', values: { live: true } },
+              { title: '時刻を決める', message: '時刻を 59 秒に決めた。上から順に計算を追いかけよう。', values: { time: 59, digits: '6' } },
+              { title: '1 秒あと', message: '60 秒にすると、カウンターはいくつ？ 数は変わる？ 予想しよう。', values: { time: 60, answer: 'hide' } },
+              { title: '確かめる', message: 'カウンターが 1 から 2 になったので、全部が変わった。', values: { time: 60, answer: 'show' } },
+              { title: '時計のずれ', message: 'スマホの時計がずれると？ 右のスライダーで試そう。', values: { live: true } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'procedural-terrain',
+      title: 'ゲームの地形を自動でつくる',
+      path: '/simulations/procedural-terrain/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'seed', label: '種', type: 'number', default: '' },
+          { key: 'oct', label: '重ねる数', type: 'number', default: '' },
+          { key: 'per', label: '小さい波の強さ（倍）', type: 'number', default: '' },
+          { key: 'sea', label: '海面の高さ', type: 'number', default: '' },
+          { key: 'island', label: '島にする', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+          { key: 'answer', label: '陸の割合と一番高い所（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '波を重ねて世界を作る',
+            steps: [
+              { title: '1 段だけ', message: '大きな波 1 段だけ。どんな地形？', values: { oct: 1, seed: 2026, island: 'off' } },
+              { title: '重ねる', message: '5 段重ねると？ 断面の細い線と太い線を見よう。', values: { oct: 5, seed: 2026 } },
+              { title: '同じ種', message: '種を 2026 にもどすと、さっきと同じ世界になる？ 予想しよう。', values: { oct: 5, seed: 2026, island: 'on', answer: 'hide' } },
+              { title: '確かめる', message: '同じ種なら何度でも同じ。友達と種を教え合おう。', values: { seed: 2026, answer: 'show' } },
+              { title: '海面', message: '海面を上げ下げして、陸の割合がどう変わるか見よう。', values: {} },
+            ],
+          },
+        ],
+    },
   ];
 })();

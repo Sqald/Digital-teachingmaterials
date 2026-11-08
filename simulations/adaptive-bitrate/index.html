@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>動画の画質が変わるしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .prev { width: 100%; max-width: 320px; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; display: block; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>動画の画質が変わるしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="trSel" aria-label="回線のようす"></select><span class="seg" id="algSeg"><button data-v="fixed">画質を固定</button><button data-v="thr" class="active">速さを見て選ぶ</button><button data-v="buf">バッファを見て選ぶ</button></span><select id="fixSel" aria-label="固定する画質"></select></div>
+      <div class="stage"><canvas id="cv" aria-label="上：回線の速さ（灰色）と選んだ画質（色の線）。下：バッファにたまった秒数。赤は止まった時間。上の図をドラッグすると回線の速さを書きかえられる"></canvas></div>
+      <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="0" max="119.9" step="0.1" data-snap="40,80" aria-label="見る時刻（秒）"><span class="val" id="tV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">その時刻の画面</div><canvas class="prev" id="pv" width="320" height="180" aria-label="その時刻の動画の画面"></canvas><div class="note" id="pvNote"></div></div>
+      <div class="panel"><div class="label">2 分間の結果</div>
+        <div class="stats"><div class="stat"><span class="k">止まった回数</span><span class="v" id="sStall"></span></div><div class="stat"><span class="k">平均の画質</span><span class="v" id="sAvg"></span></div><div class="stat"><span class="k">切りかえ</span><span class="v" id="sSw"></span></div><div class="stat"><span class="k">データ量</span><span class="v" id="sMB"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>動画は数秒ずつの「かけら」に分けて、画質ごとに用意されている。プレーヤーはかけらを 1 つずつ取りに行き、そのたびに画質を選べる。</li>
+          <li>取ってきたかけらはバッファにためてから再生する。バッファがなくなると止まる（くるくる）。</li>
+          <li>回線の速さを見て選ぶ方法は、急に遅くなると間に合わないことがある。バッファの量を見て選ぶ方法は、止まりにくいが切りかえが多くなりやすい。</li>
+          <li>高い画質ほどデータ量が多い。スマホの通信量の上限にも関係する。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

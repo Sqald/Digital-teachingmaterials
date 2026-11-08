@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ワンタイムパスワードを計算する | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .otp { font-family: ui-monospace, monospace; font-size: 2.8rem; font-weight: 700; letter-spacing: 0.12em; text-align: center; }
+    #uri { word-break: break-all; }
+    .ring { width: 110px; height: 110px; margin: 0 auto; display: block; }
+    .steps td { vertical-align: top; white-space: normal; }
+    .steps .mono { word-break: break-all; }
+    .hx b { background: #ffd34d; }
+    .hx i { font-style: normal; background: #fbd7c3; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ワンタイムパスワードを計算する</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="secIn" style="flex:1;min-width:14em" aria-label="秘密の鍵（Base32）"><button class="btn" id="rndBtn">新しい鍵を作る</button></div>
+      <div class="note">認証アプリに登録するときの QR コードには、この鍵が入っている：<span class="mono" id="uri"></span></div>
+      <div class="row"><span class="seg" id="tSeg"><button data-v="now" class="active">今の時刻</button><button data-v="fix">時刻を決める</button></span><input class="text mono" id="tIn" style="width:9em" inputmode="numeric" aria-label="UNIX 時間（秒）"><span class="seg" id="dSeg"><button data-v="6" class="active">6 けた</button><button data-v="8">8 けた</button></span></div>
+      <div class="row" style="align-items:center;justify-content:center;gap:24px"><canvas class="ring" id="ring" width="110" height="110" aria-label="次に変わるまでの残り時間"></canvas><div><div class="otp" id="code"></div><div class="note" id="when"></div></div></div>
+      <div class="dt-wrap"><table class="dt steps" id="steps"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">サーバで確かめる</div>
+        <div class="row"><input class="text mono" id="tryIn" style="width:8em" inputmode="numeric" aria-label="入力するコード"><button class="btn primary" id="tryBtn">ログイン</button></div>
+        <div class="slider"><span class="name">時計のずれ</span><input type="range" id="skR" min="-120" max="120" step="1" data-int data-snap="0,30,-30,60" aria-label="スマホの時計のずれ（秒）"><span class="val" id="skV"></span></div>
+        <div class="readout" id="tryOut"></div>
+      </div>
+      <div class="panel"><div class="label">当てずっぽうで当たる？</div><div class="readout calc" id="guess"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>スマホとサーバは、登録のときに同じ「秘密の鍵」を持つ。そのあとは通信しなくても、同じ時刻なら同じ数を計算できる。</li>
+          <li>時刻を 30 秒ごとの番号（カウンター）にして、鍵といっしょに HMAC（ハッシュを使ったしるし）を計算し、そこから 6 けたを取り出す。</li>
+          <li>6 けたは 30 秒で変わるので、盗み見されても少しあとには使えない。パスワードとあわせて使う（多要素認証）。</li>
+          <li>ただし、にせのサイトにすぐ入力してしまうと、その 30 秒のうちに悪用されることがある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/cryptokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

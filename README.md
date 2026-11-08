@@ -714,6 +714,9 @@ simulations/
   wifi-heatmap/             家の Wi-Fi の電波マップ（情報 発展）
   recommend-cf/             おすすめはどう決まる（協調フィルタリング）（情報 発展）
   stable-matching/          マッチングのしくみ（受け入れ保留）（情報 発展）
+  adaptive-bitrate/         動画の画質が変わるしくみ（情報 発展）
+  totp-code/                ワンタイムパスワードを計算する（情報 発展）
+  procedural-terrain/       ゲームの地形を自動でつくる（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

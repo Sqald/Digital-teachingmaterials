@@ -5,6 +5,8 @@
  *   Crypt.aesKey(bytes16)              … AES-128 の鍵を展開する
  *   Crypt.aesEnc(key, block16) / aesDec … 16 バイトを 1 ブロック暗号化・復号する（Uint8Array を返す）
  *   Crypt.sha256(bytes | 文字列)        … SHA-256（Uint8Array を返す）
+ *   Crypt.sha1(bytes | 文字列)          … SHA-1（Uint8Array を返す。ワンタイムパスワードの説明用）
+ *   Crypt.hmac(hash, key, msg)          … HMAC（hash は Crypt.sha1 か Crypt.sha256、ブロック 64 バイト）
  *   Crypt.hex(bytes) / Crypt.fromHex(s) … 16 進数の文字列と行き来する
  */
 (function () {
@@ -57,5 +59,30 @@
   }
   const hex = (b) => [...b].map((v) => v.toString(16).padStart(2, '0')).join('');
   const fromHex = (s) => { const c = s.replace(/\s+/g, ''); const out = new Uint8Array(c.length >> 1); for (let i = 0; i < out.length; i++) out[i] = parseInt(c.substr(i * 2, 2), 16); return out; };
-  window.Crypt = { aesKey, aesEnc, aesDec, sha256, hex, fromHex };
+  function sha1(input) {
+    const m = typeof input === 'string' ? new TextEncoder().encode(input) : input, L = m.length, n = (((L + 8) >> 6) + 1) << 6, b = new Uint8Array(n);
+    b.set(m); b[L] = 0x80; const dv = new DataView(b.buffer); dv.setUint32(n - 4, (L * 8) >>> 0); dv.setUint32(n - 8, Math.floor((L * 8) / 4294967296));
+    let h0 = 0x67452301, h1 = 0xefcdab89, h2 = 0x98badcfe, h3 = 0x10325476, h4 = 0xc3d2e1f0; const w = new Uint32Array(80);
+    const rot = (x, k) => (x << k) | (x >>> (32 - k));
+    for (let o = 0; o < n; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+      for (let i = 16; i < 80; i++) w[i] = rot(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+      let a = h0, bb = h1, c = h2, d = h3, e = h4;
+      for (let i = 0; i < 80; i++) {
+        const f = i < 20 ? (bb & c) | (~bb & d) : i < 40 ? bb ^ c ^ d : i < 60 ? (bb & c) | (bb & d) | (c & d) : bb ^ c ^ d;
+        const k = i < 20 ? 0x5a827999 : i < 40 ? 0x6ed9eba1 : i < 60 ? 0x8f1bbcdc : 0xca62c1d6;
+        const t = (rot(a, 5) + f + e + k + w[i]) >>> 0; e = d; d = c; c = rot(bb, 30) >>> 0; bb = a; a = t;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + bb) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0; h4 = (h4 + e) >>> 0;
+    }
+    const out = new Uint8Array(20), ov = new DataView(out.buffer); [h0, h1, h2, h3, h4].forEach((h, i) => ov.setUint32(i * 4, h)); return out;
+  }
+  function hmac(hash, key, msg) {
+    const k0 = typeof key === 'string' ? new TextEncoder().encode(key) : key, m = typeof msg === 'string' ? new TextEncoder().encode(msg) : msg;
+    let k = k0.length > 64 ? hash(k0) : k0; const kp = new Uint8Array(64); kp.set(k);
+    const ip = new Uint8Array(64 + m.length), op = new Uint8Array(64 + (hash === sha1 ? 20 : 32));
+    for (let i = 0; i < 64; i++) { ip[i] = kp[i] ^ 0x36; op[i] = kp[i] ^ 0x5c; }
+    ip.set(m, 64); op.set(hash(ip), 64); return hash(op);
+  }
+  window.Crypt = { aesKey, aesEnc, aesDec, sha256, sha1, hmac, hex, fromHex };
 })();

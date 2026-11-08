@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲームの地形を自動でつくる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 5; }
+    .map { width: 100%; aspect-ratio: 3 / 2; border-radius: 10px; image-rendering: auto; display: block; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ゲームの地形を自動でつくる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="name" style="font-weight:700">種</span><input class="text mono" id="seedIn" style="width:7em" inputmode="numeric" aria-label="種（数字）"><button class="btn primary" id="rndBtn">別の種で作る</button><label class="check"><input type="checkbox" id="islandC"> 島にする（まわりを海に）</label></div>
+      <canvas class="map" id="map" width="300" height="200" aria-label="作った地形の地図"></canvas>
+      <div class="stage"><canvas id="cv" aria-label="横に切った断面。細い線は 1 つ 1 つの波、太い線は合計"></canvas></div>
+      <div class="slider"><span class="name">断面の位置</span><input type="range" id="rowR" min="0" max="199" step="1" data-int aria-label="断面を取る行"><span class="val" id="rowV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">ノイズの重ね方</div>
+        <div class="slider"><span class="name">重ねる数</span><input type="range" id="octR" min="1" max="7" step="1" data-int aria-label="オクターブの数"><span class="val" id="octV"></span></div>
+        <div class="slider"><span class="name">小さい波の強さ</span><input type="range" id="perR" min="0.2" max="0.8" step="0.01" data-snap="0.5" aria-label="1 段ごとに強さを何倍にするか"><span class="val" id="perV"></span></div>
+        <div class="slider"><span class="name">大きさ</span><input type="range" id="scR" min="10" max="150" step="1" data-snap="50,100" aria-label="一番大きな波の幅（ピクセル）"><span class="val" id="scV"></span></div>
+        <div class="slider"><span class="name">海面の高さ</span><input type="range" id="seaR" min="0.2" max="0.8" step="0.01" data-snap="0.5" aria-label="海面の高さ（0〜1）"><span class="val" id="seaV"></span></div>
+      </div>
+      <div class="panel"><div class="label">できた世界</div>
+        <div class="stats"><div class="stat"><span class="k">陸の割合</span><span class="v" id="sLand"></span></div><div class="stat"><span class="k">一番高い所</span><span class="v" id="sHigh"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ゲームの広い世界は、手で全部作らずにプログラムで作ることが多い（手続き的生成）。</li>
+          <li>ノイズは「なめらかな乱数」。格子の点に乱数を置き、そのあいだをなめらかにつなぐ。</li>
+          <li>大きな波（大陸の形）に、半分の幅・半分の強さの波（山や谷）を何段も重ねると、自然な地形になる。</li>
+          <li>乱数は「種」から計算で作るので、同じ種なら何度でも同じ世界になる。マインクラフトなどの「シード値」と同じ考え。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
