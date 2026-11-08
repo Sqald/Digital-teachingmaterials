@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>衛星と海底ケーブルの遅れ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>衛星と海底ケーブルの遅れ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="destSel" aria-label="行き先"></select><button class="btn primary" id="raceBtn">よーいドン（ゆっくり再生）</button></div>
+      <div class="stage"><canvas id="cv" aria-label="地球の断面と、3 つの通り道。光の点がデータ"></canvas></div>
+      <div class="dt-wrap"><table class="dt" id="tb"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">ケーブルの遠回り</span><input type="range" id="detR" min="1" max="1.8" step="0.05" data-snap="1,1.3" aria-label="海底ケーブルが最短距離の何倍の長さか"><span class="val" id="detV"></span></div>
+        <div class="slider"><span class="name">低軌道の高さ</span><input type="range" id="leoR" min="300" max="2000" step="10" data-snap="550,1200" aria-label="低軌道衛星の高さ（km）"><span class="val" id="leoV"></span></div>
+        <div class="slider"><span class="name">機器での待ち</span><input type="range" id="procR" min="0" max="20" step="0.5" data-snap="0,1,5" aria-label="中継の機器 1 台あたりの処理時間（ミリ秒）"><span class="val" id="procV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">宇宙はもっと遠い</div><div class="readout" id="space"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>光（電波）は真空中を 1 秒に約 30 万 km 進む。ガラスの光ファイバーの中では約 2/3 の 20 万 km。</li>
+          <li>静止衛星は高さ約 3 万 6 千 km。上がって下りるだけで 7 万 km 以上あり、片道 0.25 秒ほどかかる。</li>
+          <li>低軌道衛星は高さ数百 km。衛星どうしをレーザーでつなぐと、真空の中を進むので、ガラスのケーブルより速いこともある。</li>
+          <li>ゲームやビデオ通話では往復の時間（RTT）が大事。速さ（帯域幅）が大きくても、遅れ（レイテンシ）は縮まらない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

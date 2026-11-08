@@ -17538,5 +17538,77 @@
           },
         ],
     },
+    {
+      id: 'satellite-latency',
+      title: '衛星と海底ケーブルの遅れ',
+      path: '/simulations/satellite-latency/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'dest', label: '行き先', type: 'select', default: '', choices: [['', 'そのまま'], ['osaka', '大阪'], ['seoul', 'ソウル'], ['singapore', 'シンガポール'], ['sydney', 'シドニー'], ['la', 'ロサンゼルス'], ['london', 'ロンドン'], ['ny', 'ニューヨーク'], ['saopaulo', 'サンパウロ']] },
+          { key: 'det', label: 'ケーブルの遠回り（倍）', type: 'number', default: '' },
+          { key: 'leo', label: '低軌道の高さ', type: 'number', default: '', unit: 'km' },
+          { key: 'proc', label: '機器での待ち（1 台あたり）', type: 'number', default: '', unit: 'ms' },
+          { key: 'answer', label: 'かかる時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '光の速さでも遅れる',
+            steps: [
+              { title: '予想', message: '東京からロサンゼルスへ。いちばん早く届く通り道はどれ？ 予想しよう。', values: { dest: 'la', det: 1.3, leo: 550, proc: 0, answer: 'hide' } },
+              { title: '競争', message: '「よーいドン」で競争させよう。', values: { dest: 'la', answer: 'show' } },
+              { title: '静止衛星', message: '静止衛星はなぜこんなに遅い？ 進む距離を見よう。', values: { dest: 'osaka' } },
+              { title: 'ガラスと真空', message: '低軌道衛星がケーブルより速くなるのはなぜ？ ケーブルの遠回りを 1 倍にしても？', values: { dest: 'london', det: 1 } },
+              { title: '中継の機器', message: '機器 1 台で 1 ms 待つと？ 中継が多い通り道はどれ？', values: { dest: 'london', det: 1.3, proc: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'kana-kanji',
+      title: 'かな漢字変換のしくみ',
+      path: '/simulations/kana-kanji/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'ex', label: '例文', type: 'select', default: '', choices: [['', 'そのまま'], ['きしゃのきしゃがきしゃできしゃした', 'きしゃのきしゃが…'], ['にわにはにわにわとりがいる', 'にわにはにわ…'], ['ここではきものをぬぐ', 'ここではきもの…'], ['すもももももももものうち', 'すもももも…'], ['きょうはいいてんきだ', 'きょうはいいてんきだ'], ['はしをわたる', 'はしをわたる']] },
+          { key: 'text', label: 'ひらがなの文', type: 'text', default: '' },
+          { key: 'forget', label: '学習をわすれてから始める', type: 'bool', default: false },
+          { key: 'answer', label: '変換の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '区切りとつながりで決まる',
+            steps: [
+              { title: '予想', message: '「きしゃのきしゃがきしゃできしゃした」は、どう変換されると思う？', values: { ex: 'きしゃのきしゃがきしゃできしゃした', forget: true, answer: 'hide' } },
+              { title: '確かめる', message: '下の図はたくさんの候補。オレンジの道が選ばれた。右のコストを見よう。', values: { ex: 'きしゃのきしゃがきしゃできしゃした', answer: 'show' } },
+              { title: '2 通りの意味', message: '「ここではきものをぬぐ」。区切りを押して、もう 1 つの意味に変えてみよう。', values: { ex: 'ここではきものをぬぐ' } },
+              { title: '学習', message: '「はし」を「箸」に変えたあと、もう一度「はしをわたる」を選ぶと？', values: { ex: 'はしをわたる' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'steganography',
+      title: '画像に秘密の文章をかくす',
+      path: '/simulations/steganography/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'msg', label: 'かくす文章', type: 'text', default: '' },
+          { key: 'bits', label: '1 色あたりのビット数', type: 'number', default: '' },
+          { key: 'view', label: '右の画像の見せ方', type: 'select', default: '', choices: [['', 'そのまま'], ['stego', '秘密入り'], ['diff', 'ちがいを強調'], ['plane', '一番下のビットだけ']] },
+          { key: 'answer', label: '色の変化と画素の中身（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '見えない秘密',
+            steps: [
+              { title: 'くらべる', message: '左と右の画像、ちがいがわかる？ 右には秘密の文章が入っている。', values: { bits: 1, view: 'stego', answer: 'hide' } },
+              { title: '中身', message: '画素の数の一番下のビットだけが変わった。色は 1 しか変わらない。', values: { bits: 1, answer: 'show' } },
+              { title: 'ちがいを強調', message: 'ちがいを強調すると、上のほうだけ変わっているのが見える。なぜ上だけ？', values: { view: 'diff' } },
+              { title: 'ビットを増やす', message: '4 ビット使うと、たくさんかくせる。でも画像はどうなる？', values: { bits: 4, view: 'stego' } },
+              { title: 'JPEG', message: '「JPEG にしてから取り出す」を押そう。読める？', values: { bits: 1 } },
+            ],
+          },
+        ],
+    },
   ];
 })();
