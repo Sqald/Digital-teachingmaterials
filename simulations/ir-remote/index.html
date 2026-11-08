@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>リモコンの赤外線信号 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    .rc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 260px; background: #3b4652; padding: 12px; border-radius: 22px; }
+    .rc button { border-radius: 10px; border: none; padding: 8px 0; font-weight: 700; background: #d5dbe1; cursor: pointer; }
+    .rc button.pw { background: #e8694a; color: #fff; }
+    .rc .ir { grid-column: 1 / -1; height: 10px; border-radius: 6px; background: #20262c; }
+    .rc .ir.on { background: #b06cff; box-shadow: 0 0 16px #b06cff; }
+    .tv { background: #1f2933; color: #fff; border-radius: 12px; padding: 10px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; border: 8px solid #3b4652; }
+    .tv.off { background: #0d1114; color: #3b4652; }
+    .tv .ch { font-size: 2rem; font-weight: 700; }
+    .tv .vol { width: 80%; height: 8px; background: #3b4652; border-radius: 4px; overflow: hidden; }
+    .tv .vol span { display: block; height: 100%; background: #6fcf97; }
+    .bits { font-family: ui-monospace, monospace; display: flex; flex-wrap: wrap; gap: 6px; }
+    .bits .byte { border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; text-align: center; }
+    .bits .byte .b { letter-spacing: 0.12em; }
+    .bits .byte .h { font-weight: 700; }
+    .bits .flip { color: #c0392b; text-decoration: underline; }
+    .duo { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+    @media (max-width: 560px) { .duo { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>リモコンの赤外線信号</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="duo">
+        <div class="rc" id="rc"></div>
+        <div><div class="tv off" id="tv"></div><div class="row"><span class="seg" id="makerSeg"><button data-v="0x20" class="active">このテレビのリモコン</button><button data-v="0x45">別のメーカーのリモコン</button></span></div></div>
+      </div>
+      <div class="stage"><canvas id="cv" aria-label="赤外線の点滅の時間の図"></canvas></div>
+      <div class="label">送った 32 ビット（1 バイトずつ、小さいけたから送る）</div>
+      <div class="bits" id="bits"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">受け取ったテレビの判断</div><div class="readout" id="judge"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">じゃまな光</div>
+        <div class="slider"><span class="name">まちがう割合</span><input type="range" id="errR" min="0" max="20" step="0.5" data-snap="0,1,5,10" aria-label="1 ビットがまちがう割合（パーセント）"><span class="val" id="errV"></span></div>
+        <div class="note">日光や照明の光がまざると、0 と 1 を読みまちがえることがある。</div>
+      </div>
+      <div class="panel"><div class="label">自分で信号を作る</div>
+        <div class="slider"><span class="name">あて先</span><input type="range" id="aR" min="0" max="255" step="1" data-int data-snap="32,69" aria-label="あて先（メーカー）の番号"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">命令</span><input type="range" id="cR" min="0" max="255" step="1" data-int data-snap="2,8,17" aria-label="命令の番号"><span class="val" id="cV"></span></div>
+        <button class="btn primary" id="sendBtn">この信号を送る</button>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>赤外線 LED を 1 秒に約 3 万 8 千回点滅させた光の「ある・なし」と、その長さで 0 と 1 を表す（NEC 方式）。</li>
+          <li>はじめに長い光（9 ミリ秒）で「今から送るよ」と知らせる。そのあとの暗い時間が短いと 0、長いと 1。</li>
+          <li>あて先（メーカー）・命令を送り、それぞれ 0 と 1 を反対にした値も送る。合わなければまちがいとして無視する。</li>
+          <li>テレビは自分あての番号の信号だけに反応する。だから別のメーカーのリモコンでは動かない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

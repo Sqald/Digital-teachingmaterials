@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数当てカードマジック | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    .mcard { border: 2px solid #b9c4cf; border-radius: 14px; padding: 8px; background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+    .mcard.sel { border-color: #e2703a; background: #fff4ec; box-shadow: 0 0 0 3px #fbd7c3; }
+    .mcard .nums { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; font-variant-numeric: tabular-nums; font-size: 0.95rem; text-align: center; }
+    .mcard .nums span.first { color: #e2703a; font-weight: 700; text-decoration: underline; }
+    .mcard .nums span.me { background: #ffd34d; border-radius: 4px; }
+    .mcard .head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+    .big { font-size: 2.6rem; font-weight: 700; color: #e2703a; }
+    .bin td, .bin th { text-align: center; font-family: ui-monospace, monospace; }
+    .bin td.one { background: #fff4ec; color: #e2703a; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>数当てカードマジック</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="guess" class="active">コンピュータが当てる</button><button data-v="magic">あなたがマジシャン</button></span><span class="seg" id="nSeg"><button data-v="4">4 枚（1〜15）</button><button data-v="5" class="active">5 枚（1〜31）</button><button data-v="6">6 枚（1〜63）</button></span></div>
+      <div class="readout" id="instr"></div>
+      <div class="cards" id="cards"></div>
+      <div class="row" id="guessRow"><button class="btn primary" id="goBtn">当てて！</button><button class="btn" id="resetBtn">選び直す</button></div>
+      <div class="row" id="magicRow" hidden><button class="btn primary" id="newBtn">お客さんが数を決める</button><input class="text" id="ansIn" style="width:6em" inputmode="numeric" aria-label="あなたの答え"><button class="btn" id="ansBtn">答える</button></div>
+      <div class="readout" id="result"></div>
+    </section>
+    <aside class="side">
+      <div class="panel" id="binPanel"><div class="label">種明かし：2 進数で書く</div>
+        <div class="slider"><span class="name">数</span><input type="range" id="kR" min="1" max="31" step="1" data-int aria-label="調べる数"><span class="val" id="kV"></span></div>
+        <div class="dt-wrap"><table class="dt bin" id="bin"></table></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>カード k 枚目には、2 進数で書いたときに下から k けた目が 1 の数だけがのっている。</li>
+          <li>だから「どのカードにあるか」は、その数を 2 進数で書いた 0 と 1 そのもの。</li>
+          <li>カードの左上の数（1, 2, 4, 8, 16）を足すと、もとの数にもどる。2 進数を 10 進数に直す計算と同じ。</li>
+          <li>カードを 1 枚増やすと、当てられる数は 2 倍になる。n 枚なら 2ⁿ − 1 まで。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

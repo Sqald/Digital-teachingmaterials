@@ -17465,5 +17465,78 @@
           },
         ],
     },
+    {
+      id: 'ir-remote',
+      title: 'リモコンの赤外線信号',
+      path: '/simulations/ir-remote/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'maker', label: 'リモコン', type: 'select', default: '', choices: [['', 'そのまま'], ['0x20', 'このテレビのリモコン'], ['0x45', '別のメーカーのリモコン']] },
+          { key: 'err', label: '1 ビットがまちがう割合', type: 'number', default: '', unit: '%' },
+          { key: 'tvOn', label: 'テレビの電源', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '入れておく'], ['off', '切っておく']] },
+          { key: 'answer', label: '受け取った値とテレビの判断（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '光の点滅で送る',
+            steps: [
+              { title: '押してみる', message: '電源ボタンを押そう。光の点滅は何ミリ秒続いた？', values: { maker: '0x20', err: 0 } },
+              { title: '0 と 1', message: '暗い時間が短いと 0、長いと 1。ボタンを変えると、どのバイトが変わる？', values: { tvOn: 'on' } },
+              { title: '別のメーカー', message: '別のメーカーのリモコンで電源を押すと、テレビはどうする？ 予想しよう。', values: { maker: '0x45', answer: 'hide' } },
+              { title: '確かめる', message: 'あて先の番号がちがうので無視した。', values: { maker: '0x45', answer: 'show' } },
+              { title: 'じゃまな光', message: '10% のビットをまちがえる。何回か押して、テレビがまちがえて動くことはある？', values: { maker: '0x20', err: 10 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'barcode-ean',
+      title: 'バーコードを描いて読む',
+      path: '/simulations/barcode-ean/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'num', label: '12 けたの数字', type: 'text', default: '' },
+          { key: 'stain', label: '汚れ', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'なし'], ['center', '真ん中に 1 つ']] },
+          { key: 'y', label: '読む高さ（0〜1）', type: 'number', default: '' },
+          { key: 'rev', label: '読む向き', type: 'select', default: '', choices: [['', 'そのまま'], ['off', '左から'], ['on', '右から（逆さ）']] },
+          { key: 'answer', label: '読み取った結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'しまの秘密',
+            steps: [
+              { title: '描く', message: '数字を変えると、しまはどう変わる？ 表で 1 けたが 7 モジュールなのを確かめよう。', values: { stain: 'none', y: 0.5, rev: 'off' } },
+              { title: '汚れ', message: '真ん中に汚れ。このまま読めるか予想しよう。', values: { stain: 'center', y: 0.5, answer: 'hide' } },
+              { title: '確かめる', message: '読めない！ レーザーの高さを変えて読める所を探そう。', values: { stain: 'center', y: 0.5, answer: 'show' } },
+              { title: '逆さ', message: '右から左へ読んでも正しく読めるのはなぜ？ 表の「奇数・偶数・右」を見よう。', values: { stain: 'none', rev: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'binary-cards',
+      title: '数当てカードマジック',
+      path: '/simulations/binary-cards/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'mode', label: '遊び方', type: 'select', default: '', choices: [['', 'そのまま'], ['guess', 'コンピュータが当てる'], ['magic', 'あなたがマジシャン']] },
+          { key: 'n', label: 'カードの枚数', type: 'select', default: '', choices: [['', 'そのまま'], ['4', '4 枚'], ['5', '5 枚'], ['6', '6 枚']] },
+          { key: 'k', label: '種明かしで調べる数', type: 'number', default: '' },
+          { key: 'binHide', label: '種明かしを隠す', type: 'bool', default: false },
+          { key: 'answer', label: '種明かしの中身（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'マジックの種明かし',
+            steps: [
+              { title: 'マジック', message: '数を 1 つ決めて、のっているカードを選ぼう。当たるかな？', values: { mode: 'guess', n: '5', binHide: true } },
+              { title: 'ふしぎ', message: 'どうやって当てた？ 各カードの左上の数に注目しよう。', values: { mode: 'guess', binHide: true } },
+              { title: '2 進数', message: '21 を 2 進数で書くと？ 予想してから開こう。', values: { k: 21, answer: 'hide' } },
+              { title: '種明かし', message: '1 のけたと、21 がのっているカードは同じ！', values: { k: 21, answer: 'show' } },
+              { title: 'マジシャン', message: '今度はあなたがマジシャン。光ったカードから数を当てよう。', values: { mode: 'magic' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

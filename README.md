@@ -702,6 +702,9 @@ simulations/
   gps-trilateration/        GPS で場所がわかるしくみ（情報 発展）
   photo-exif/               写真にかくれた情報（Exif）（情報 発展）
   boids/                    鳥の群れをつくる 3 つのきまり（情報 発展）
+  ir-remote/                リモコンの赤外線信号（情報 発展）
+  barcode-ean/              バーコードを描いて読む（情報 発展）
+  binary-cards/             数当てカードマジック（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
