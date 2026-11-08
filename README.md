@@ -729,6 +729,9 @@ simulations/
   fsk-modem/                音でデータを送る（モデム）（情報 発展）
   image-upscale/            写真を拡大するとぼやける理由（情報 発展）
   elo-rating/               強さのレーティング（イロレーティング）（情報 発展）
+  interleave-burst/         傷があっても再生できる（インターリーブ）（情報 発展）
+  music-fingerprint/        流れている曲を当てるしくみ（情報 発展）
+  lights-out/               ライツアウトを解く（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

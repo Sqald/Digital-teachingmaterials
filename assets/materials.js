@@ -18122,5 +18122,79 @@
           },
         ],
     },
+    {
+      id: 'interleave-burst',
+      title: '傷があっても再生できる（インターリーブ）',
+      path: '/simulations/interleave-burst/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'D', label: '混ぜる数', type: 'select', default: '', choices: [['', 'そのまま'], ['1', '混ぜない'], ['4', '4'], ['8', '8'], ['16', '16']] },
+          { key: 'len', label: '傷の長さ（ビット）', type: 'number', default: '' },
+          { key: 'pos', label: '傷の場所', type: 'number', default: '' },
+          { key: 'answer', label: '直したあとの文（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'まとまった傷を直す',
+            steps: [
+              { title: '1 ビット', message: '傷が 1 ビットなら、混ぜなくても直せる。', values: { D: '1', len: 1, pos: 30 } },
+              { title: '長い傷', message: '6 ビットの傷。混ぜないと直せる？ 予想しよう。', values: { D: '1', len: 6, answer: 'hide' } },
+              { title: '確かめる', message: '1 つのまとまりに何ビットも入って、直せない文字が出た。', values: { D: '1', len: 6, answer: 'show' } },
+              { title: '混ぜる', message: '8 つずつ混ぜると、同じ傷でも直せる？ 色のならびを見よう。', values: { D: '8', len: 6 } },
+              { title: '限界', message: '8 つずつ混ぜて、傷を 9 ビット以上にすると？', values: { D: '8', len: 12 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'music-fingerprint',
+      title: '流れている曲を当てるしくみ',
+      path: '/simulations/music-fingerprint/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'song', label: '録音する曲（1〜5）', type: 'number', default: '' },
+          { key: 'st', label: '録音の始まり', type: 'number', default: '', unit: '秒' },
+          { key: 'len', label: '録音の長さ', type: 'number', default: '', unit: '秒' },
+          { key: 'noise', label: '雑音', type: 'number', default: '' },
+          { key: 'talk', label: 'まわりの話し声', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'まぜる'], ['off', 'まぜない']] },
+          { key: 'answer', label: '探した結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '数秒で曲を当てる',
+            steps: [
+              { title: '図にする', message: '録音を周波数の図にした。黄色い点は何？', values: { song: 3, st: 5, len: 5, noise: 0.3, talk: 'off' } },
+              { title: '当てる', message: '5 秒の録音で当たるか予想しよう。', values: { answer: 'hide' } },
+              { title: '確かめる', message: '1 曲だけ一致がとびぬけて多い。ずれ時間＝録音した場所。', values: { answer: 'show' } },
+              { title: 'うるさい店', message: '雑音と話し声をまぜても当たる？ 録音を短くすると？', values: { noise: 1.5, talk: 'on', len: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'lights-out',
+      title: 'ライツアウトを解く',
+      path: '/simulations/lights-out/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'n', label: '大きさ', type: 'select', default: '', choices: [['', 'そのまま'], ['3', '3×3'], ['4', '4×4'], ['5', '5×5'], ['6', '6×6']] },
+          { key: 'board', label: 'ついているライトの番号（例：2 4 5 6 8）', type: 'text', default: '' },
+          { key: 'hint', label: '解き方を見せる', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '見せない']] },
+          { key: 'hintLock', label: '「解き方を見せる」を押せないようにする', type: 'bool', default: false },
+          { key: 'answer', label: '最少の回数と解き方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '順番は関係ない',
+            steps: [
+              { title: '遊ぶ', message: '3×3 で全部消そう。何回で消せた？', values: { n: '3', hint: 'off', hintLock: true } },
+              { title: '十字', message: '十字の形。どこを押せば一発で消える？', values: { n: '3', board: '2 4 5 6 8', hint: 'off', hintLock: true } },
+              { title: '5×5', message: '5×5 に挑戦。押す場所の数を予想しよう。', values: { n: '5', hint: 'off', answer: 'hide' } },
+              { title: '解き方', message: '解き方を見せた。光った場所を、どんな順番で押しても消える？', values: { hint: 'on', answer: 'show' } },
+              { title: '消せない', message: '5×5 で、左上 1 つだけついている。消せるかな？', values: { n: '5', board: '1', hint: 'on' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

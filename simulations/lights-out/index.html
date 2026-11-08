@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ライツアウトを解く | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .lo { display: grid; gap: 6px; max-width: 380px; margin: 6px auto; }
+    .lo button { aspect-ratio: 1; border-radius: 10px; border: 2px solid #5b6672; background: #3b4652; cursor: pointer; position: relative; padding: 0; }
+    .lo button.on { background: #ffd34d; box-shadow: 0 0 12px #ffd34d; }
+    .lo button.hint::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; border: 3px solid #e2703a; }
+    .lo button .n { position: absolute; left: 4px; top: 2px; font-size: 0.7rem; color: #9aa5b1; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ライツアウトを解く</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="nSeg"><button data-v="3">3×3</button><button data-v="4">4×4</button><button data-v="5" class="active">5×5</button><button data-v="6">6×6</button></span><button class="btn primary" id="newBtn">新しい問題</button><button class="btn" id="undoBtn">1 手もどす</button></div>
+      <div class="lo" id="grid"></div>
+      <div class="readout" id="msg"></div>
+      <div class="row"><label class="check"><input type="checkbox" id="hintC"> 解き方（押す場所）を見せる</label><label class="check"><input type="checkbox" id="editC"> 押さずにライトだけ切りかえる（問題を作る）</label></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">記録</div>
+        <div class="stats"><div class="stat"><span class="k">ついているライト</span><span class="v" id="sOn"></span></div><div class="stat"><span class="k">押した回数</span><span class="v" id="sMoves"></span></div><div class="stat"><span class="k">最少で</span><span class="v" id="sMin"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">XOR で考える</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 つのマスを押すと、そのマスと上下左右のライトが反転する。反転は XOR（1 なら 0、0 なら 1）と同じ。</li>
+          <li>XOR は順番を入れかえても結果が同じ。だから押す順番は関係ない。同じマスを 2 回押すと元にもどるので、各マスは「押す・押さない」の 2 通りだけ。</li>
+          <li>「どのマスを押すか」を 0 と 1 で表すと、ライトを全部消す条件は、マスの数だけの式（連立方程式）になる。XOR の世界で解ける。</li>
+          <li>5×5 では、どうしても消せない並べ方もある（式が足りない）。そのときは「解なし」と出る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
