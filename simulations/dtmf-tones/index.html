@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電話のピポパ（DTMF） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .pad { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 6px; max-width: 420px; align-items: center; }
+    .pad .f { font-size: 0.78rem; color: #5b6672; text-align: center; font-variant-numeric: tabular-nums; }
+    .pad button { font-size: 1.4rem; font-weight: 700; padding: 10px 0; border-radius: 12px; border: 1px solid #b9c4cf; background: #fff; cursor: pointer; }
+    .pad button.on { background: #ffd34d; border-color: #e2a400; }
+    .pad button.ext { color: #5b6672; }
+    .dial { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電話のピポパ（DTMF）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="pad" id="pad"></div>
+      <div class="stage"><canvas id="cv" aria-label="上は音の波形、下は 8 つの周波数の強さの棒グラフ"></canvas></div>
+      <div class="row"><input class="text mono" id="dialIn" style="flex:1;min-width:10em" aria-label="ダイヤルする番号"><button class="btn primary" id="dialBtn">この番号をダイヤルする</button></div>
+      <div class="readout" id="dialOut"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">聞き取った結果</div>
+        <div class="stats"><div class="stat"><span class="k">押したボタン</span><span class="v" id="sKey"></span></div><div class="stat"><span class="k">聞き取ったボタン</span><span class="v good" id="sDec"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">条件を変える</div>
+        <div class="slider"><span class="name">雑音</span><input type="range" id="nR" min="0" max="3" step="0.1" data-snap="0,0.5,1,2" aria-label="雑音の大きさ（音の大きさとの比）"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">聞く長さ</span><input type="range" id="lenR" min="40" max="800" step="5" data-snap="100,205,400" aria-label="聞く長さ（サンプル数）"><span class="val" id="lenV"></span></div>
+        <div class="note" id="lenNote"></div>
+        <label class="check"><input type="checkbox" id="soundC" checked> 音を出す</label>
+      </div>
+      <div class="panel"><div class="label">マイクで聞き取る（使える端末だけ）</div>
+        <div class="row"><button class="btn" id="micBtn">マイクで聞く</button><button class="btn" id="micStop">やめる</button></div>
+        <div class="note">別のスマホの電話アプリでボタンを押してみよう。音はこの端末の中だけで調べ、どこにも送らない。</div>
+        <div class="readout dial" id="micOut"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ボタンの音は、低い音（行で決まる）と高い音（列で決まる）を 2 つ同時に鳴らしたもの。</li>
+          <li>2 つの組にすると、人の声や音楽とまちがえにくい。音の高さは整数倍にならないように選ばれている。</li>
+          <li>聞く側は、決まった 8 つの高さの強さを計算して、一番強い行と列を選ぶ（周波数に分ける）。</li>
+          <li>短い時間だけ聞くと、近い高さの区別がつかなくなる。正確さと速さのかね合い。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

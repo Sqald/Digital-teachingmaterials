@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字化けを起こしてみる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .bytes { display: flex; flex-wrap: wrap; gap: 4px; }
+    .bytes .ch { border: 1px solid var(--line); border-radius: 8px; padding: 2px 6px; text-align: center; background: #fff; }
+    .bytes .ch .c { font-size: 1.15rem; min-height: 1.4em; }
+    .bytes .ch .h { font-family: ui-monospace, monospace; font-size: 0.78rem; color: #5b6672; }
+    .bytes .ch:nth-child(odd) { background: #eef5fc; }
+    .garbled { font-size: 1.5rem; font-weight: 700; word-break: break-all; color: #b4471a; min-height: 1.5em; }
+    .flow { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>文字化けを起こしてみる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text" id="tIn" style="flex:1;min-width:10em" aria-label="変換する文"></div>
+      <div class="flow">
+        <span class="label" style="margin:0">① 保存する方式</span><span class="seg" id="encSeg"><button data-v="utf-8" class="active">UTF-8</button><button data-v="shift_jis">Shift_JIS</button><button data-v="euc-jp">EUC-JP</button></span>
+        <span class="label" style="margin:0">② 読む方式</span><span class="seg" id="decSeg"><button data-v="utf-8">UTF-8</button><button data-v="shift_jis" class="active">Shift_JIS</button><button data-v="euc-jp">EUC-JP</button><button data-v="windows-1252">欧米用（Latin-1）</button></span>
+      </div>
+      <div class="label">① で保存したバイト（文字ごとに色分け）</div>
+      <div class="bytes" id="bytes"></div>
+      <div class="label">② で読んだ結果</div>
+      <div class="readout garbled" id="out"></div>
+      <div class="label">② で読んだ人には、バイトがこう区切られて見えている</div>
+      <div class="bytes" id="bytes2"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">数</div>
+        <div class="stats"><div class="stat"><span class="k">もとの文字</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">バイト</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">直せる？</span><span class="v" id="sFix"></span></div></div>
+        <div class="readout" id="fix"></div>
+      </div>
+      <div class="panel"><div class="label">なぞとき：どう取りちがえた？</div>
+        <div class="readout garbled" id="qText"></div>
+        <div class="row"><select id="qEnc" aria-label="書いた方式"><option value="utf-8">UTF-8 で書いた</option><option value="shift_jis">Shift_JIS で書いた</option><option value="euc-jp">EUC-JP で書いた</option></select><select id="qDec" aria-label="読んだ方式"><option value="utf-8">UTF-8 で読んだ</option><option value="shift_jis">Shift_JIS で読んだ</option><option value="euc-jp">EUC-JP で読んだ</option><option value="windows-1252">欧米用で読んだ</option></select></div>
+        <div class="row"><button class="btn primary" id="qTry">この組み合わせで直してみる</button><button class="btn" id="qNext">次のなぞ</button></div>
+        <div class="readout" id="qOut"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>文字はバイト（0〜255 の数）の並びとして保存される。どの数がどの文字かの決まりが文字コード（符号化方式）。</li>
+          <li>UTF-8 はひらがな 1 文字が 3 バイト、Shift_JIS と EUC-JP は 2 バイト。同じ文字でもバイトがちがう。</li>
+          <li>書いた方式とちがう方式で読むと、区切り方も対応する文字もずれて「文字化け」になる。</li>
+          <li>読めないバイトが「�」に置きかわると、情報が消えてしまい元に戻せない。今は UTF-8 にそろえるのが基本。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

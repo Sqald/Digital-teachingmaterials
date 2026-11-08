@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>石取りゲームの必勝法（2 進数と XOR） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .piles { display: flex; flex-direction: column; gap: 10px; }
+    .pile { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pile .lab { width: 4.6em; font-weight: 700; }
+    .stone { width: 30px; height: 30px; border-radius: 50%; border: none; background: radial-gradient(circle at 35% 35%, #9aa5b1, #4b5563); cursor: pointer; padding: 0; }
+    .stone:hover, .stone.pre { outline: 3px solid #e2703a; }
+    .stone.gone { background: #e6e9ed; cursor: default; outline: none; }
+    .stone.cpu { background: #f6c9b4; cursor: default; outline: none; }
+    .bt td { text-align: center; font-family: ui-monospace, monospace; font-size: 1.05rem; }
+    .bt td.one { color: #1f7ad1; font-weight: 700; }
+    .bt tr.sum td { border-top: 2px solid #1f2933; }
+    .bt td.odd { background: #fde2d6; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>石取りゲームの必勝法（2 進数と XOR）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="pIn" style="width:9em" aria-label="山の石の数（空白で区切る）"><button class="btn primary" id="newBtn">この山で始める</button><button class="btn" id="rndBtn">ランダムな山</button><span class="seg" id="firstSeg"><button data-v="human" class="active">あなたが先</button><button data-v="cpu">コンピュータが先</button></span></div>
+      <div class="piles" id="piles"></div>
+      <div class="readout" id="msg"></div>
+      <div class="row"><button class="btn" id="undoBtn">1 回もどす</button><label class="check"><input type="checkbox" id="hintC"> 勝てる手を教えてもらう</label></div>
+    </section>
+    <aside class="side">
+      <div class="panel" id="binPanel"><div class="label">石の数を 2 進数で書く</div>
+        <div class="dt-wrap"><table class="dt bt" id="bt"></table></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">成績</div><div class="stats"><div class="stat"><span class="k">あなた</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">コンピュータ</span><span class="v" id="sL"></span></div></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>山の石の数を 2 進数で書き、各けたの 1 の個数を数える。全部のけたが偶数なら、その局面は「次に打つ人が負け」。</li>
+          <li>これは XOR（排他的論理和）でまとめて計算できる。全部の数の XOR が 0 なら負けの局面。</li>
+          <li>XOR が 0 でないときは、うまく取ると相手に XOR ＝ 0 の局面を渡せる。0 の局面からどう取っても 0 でなくなる。</li>
+          <li>だから最初に XOR が 0 でなければ先手が、0 なら後手が、正しく打てば必ず勝つ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

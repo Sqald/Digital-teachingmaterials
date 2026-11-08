@@ -17315,5 +17315,80 @@
           },
         ],
     },
+    {
+      id: 'dtmf-tones',
+      title: '電話のピポパ（DTMF）',
+      path: '/simulations/dtmf-tones/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'key', label: '押したボタン', type: 'select', default: '', choices: [['', 'そのまま'], ['1', '1'], ['5', '5'], ['9', '9'], ['0', '0'], ['#', '#']] },
+          { key: 'noise', label: '雑音の大きさ', type: 'number', default: '' },
+          { key: 'len', label: '聞く長さ', type: 'number', default: '', unit: 'サンプル' },
+          { key: 'dial', label: 'ダイヤルする番号', type: 'text', default: '' },
+          { key: 'answer', label: '聞き取った結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '音からボタンを当てる',
+            steps: [
+              { title: '鳴らす', message: 'ボタンを押して音を聞こう。同じ行や同じ列のボタンは、どこが似ている？', values: { key: '5', noise: 0, len: 205 } },
+              { title: '分ける', message: '下の棒グラフで、どの 2 つの高さが強い？ 「9」ではどう変わる？', values: { key: '9', noise: 0, len: 205 } },
+              { title: '雑音', message: '雑音を大きくした。正しく聞き取れるか予想しよう。', values: { key: '9', noise: 2, len: 205, answer: 'hide' } },
+              { title: '確かめる', message: '雑音の中でも 2 つの高さは目立つ？ 番号をダイヤルして何個正しいか見よう。', values: { noise: 2, answer: 'show', dial: '0312345678' } },
+              { title: '短く聞く', message: '聞く長さを短くした。行どうしの区別はつく？', values: { key: '8', noise: 0.5, len: 60 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'mojibake',
+      title: '文字化けを起こしてみる',
+      path: '/simulations/mojibake/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'text', label: '変換する文', type: 'text', default: '' },
+          { key: 'enc', label: '保存する方式', type: 'select', default: '', choices: [['', 'そのまま'], ['utf-8', 'UTF-8'], ['shift_jis', 'Shift_JIS'], ['euc-jp', 'EUC-JP']] },
+          { key: 'dec', label: '読む方式', type: 'select', default: '', choices: [['', 'そのまま'], ['utf-8', 'UTF-8'], ['shift_jis', 'Shift_JIS'], ['euc-jp', 'EUC-JP'], ['windows-1252', '欧米用（Latin-1）']] },
+          { key: 'answer', label: '読んだ結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '文字化けのしくみ',
+            steps: [
+              { title: '同じ方式', message: 'UTF-8 で保存して UTF-8 で読むと？ ひらがな 1 文字は何バイト？', values: { text: 'こんにちは', enc: 'utf-8', dec: 'utf-8' } },
+              { title: '取りちがえる', message: 'UTF-8 で保存したものを Shift_JIS で読むと、何文字に見える？ 予想しよう。', values: { enc: 'utf-8', dec: 'shift_jis', answer: 'hide' } },
+              { title: '確かめる', message: '15 バイトを 2 バイトずつ区切ったので 8 文字前後に。区切りのずれを下で見よう。', values: { enc: 'utf-8', dec: 'shift_jis', answer: 'show' } },
+              { title: '直せない化け方', message: '逆に Shift_JIS で保存して UTF-8 で読むと、なぜ直せない？', values: { enc: 'shift_jis', dec: 'utf-8' } },
+              { title: 'なぞとき', message: '右下の文字化けは、どう取りちがえた？ 組み合わせを選んで直そう。', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'nim-xor',
+      title: '石取りゲームの必勝法（2 進数と XOR）',
+      path: '/simulations/nim-xor/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'piles', label: '山の石の数（例：3 4 5）', type: 'text', default: '' },
+          { key: 'first', label: '先手', type: 'select', default: '', choices: [['', 'そのまま'], ['human', 'あなた'], ['cpu', 'コンピュータ']] },
+          { key: 'hint', label: '勝てる手を教える', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '教える'], ['off', '教えない']] },
+          { key: 'hintLock', label: '「勝てる手」のチェックを押せないようにする', type: 'bool', default: false },
+          { key: 'binHide', label: '2 進数の表を隠す', type: 'bool', default: false },
+          { key: 'answer', label: '1 の数と XOR（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '必勝法を見つける',
+            steps: [
+              { title: '対戦', message: '表を隠した。コンピュータと何回か対戦しよう。勝てるかな？', values: { piles: '3 4 5', first: 'human', hint: 'off', hintLock: true, binHide: true } },
+              { title: '2 進数', message: '石の数を 2 進数で書いた。各けたの 1 の数を数えると？', values: { piles: '3 4 5', answer: 'hide' } },
+              { title: '確かめる', message: '奇数のけたがある。どこを取ればすべて偶数になる？', values: { piles: '3 4 5', answer: 'show' } },
+              { title: '後手の勝ち', message: '1・2・3 の山であなたが先。必ず負けるのはなぜ？', values: { piles: '1 2 3', first: 'human' } },
+              { title: '勝ちにいく', message: '勝てる手を教えてもらいながら、コンピュータに勝とう。', values: { piles: '5 7 9', first: 'human', hint: 'on' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

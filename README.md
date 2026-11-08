@@ -696,6 +696,9 @@ simulations/
   morse-code/               モールス信号を打つ（情報 発展）
   emoji-grapheme/           絵文字は何文字？（情報 発展）
   minimax-tictactoe/        負けない三目並べ（ミニマックス法）（情報 発展）
+  dtmf-tones/               電話のピポパ（DTMF）（情報 発展）
+  mojibake/                 文字化けを起こしてみる（情報 発展）
+  nim-xor/                  石取りゲームの必勝法（2 進数と XOR）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
