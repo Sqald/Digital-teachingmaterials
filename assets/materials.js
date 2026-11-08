@@ -17978,5 +17978,78 @@
           },
         ],
     },
+    {
+      id: 'line-coding',
+      title: '0 と 1 を電気でどう送る',
+      path: '/simulations/line-coding/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'ex', label: '送るビット', type: 'select', default: '', choices: [['', 'そのまま'], ['alt', '1 と 0 が交互'], ['zeros', '0 が長く続く'], ['ones', '1 が長く続く'], ['byte', '文字 A と B']] },
+          { key: 'enc', label: '符号', type: 'select', default: '', choices: [['', 'そのまま'], ['nrz', 'NRZ'], ['nrzi', 'NRZI'], ['man', 'マンチェスタ']] },
+          { key: 'drift', label: '時計のずれ', type: 'number', default: '', unit: '%' },
+          { key: 'sync', label: '変わった所で合わせ直す', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '合わせ直す'], ['off', '合わせ直さない']] },
+          { key: 'answer', label: '受け取ったビット（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '時計がずれても読めるか',
+            steps: [
+              { title: '交互', message: '1 と 0 が交互。時計が 8% ずれていても読める？', values: { ex: 'alt', enc: 'nrz', drift: 8, sync: 'on' } },
+              { title: '0 が続く', message: '0 が 14 個続く。正しく読めるか予想しよう。', values: { ex: 'zeros', enc: 'nrz', drift: 8, answer: 'hide' } },
+              { title: '確かめる', message: '1 個多く（少なく）読んでしまった。計算で理由を確かめよう。', values: { ex: 'zeros', enc: 'nrz', drift: 8, answer: 'show' } },
+              { title: 'マンチェスタ', message: 'マンチェスタ符号にすると？ 電圧の変化の回数も見よう。', values: { ex: 'zeros', enc: 'man', drift: 8 } },
+              { title: 'NRZI', message: 'NRZI では、1 が続くのと 0 が続くのとどちらが困る？', values: { ex: 'ones', enc: 'nrzi', drift: 8 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'unix-time',
+      title: 'コンピュータの時計（UNIX 時間）',
+      path: '/simulations/unix-time/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 't', label: '時刻（UNIX 時間・秒）', type: 'number', default: '' },
+          { key: 'tz', label: '時間帯', type: 'select', default: '', choices: [['', 'そのまま'], ['jst', '日本'], ['utc', '世界標準時'], ['cn', '中国'], ['in', 'インド'], ['br', 'ブラジリア'], ['hi', 'ハワイ']] },
+          { key: 'answer', label: '日付への変換（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '秒で数える時計',
+            steps: [
+              { title: '今', message: '今の UNIX 時間。どんどん増えている。1 日で何増える？', values: { tz: 'jst' } },
+              { title: '0 秒', message: '0 秒は日本時間で何時？ 予想しよう。', values: { t: 0, answer: 'hide' } },
+              { title: '確かめる', message: '日本は世界標準時より 9 時間進んでいるので、朝 9 時。', values: { t: 0, answer: 'show' } },
+              { title: '2038 年', message: '2038 年の直前から「＋1 秒」を何回か押そう。32 ビットではどうなる？', values: { t: 2147483645 } },
+              { title: '自分の秒', message: '自分の誕生日を入れて、10 億秒の日を調べよう。', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'l-system',
+      title: '植物を文字の書きかえで描く（L-system）',
+      path: '/simulations/l-system/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'pre', label: 'お手本', type: 'select', default: '', choices: [['', 'そのまま'], ['tree', '木'], ['bush', 'しげみ'], ['weed', '草'], ['koch', 'コッホ曲線'], ['sier', 'シェルピンスキー'], ['dragon', 'ドラゴン曲線']] },
+          { key: 'n', label: 'くり返す回数', type: 'number', default: '' },
+          { key: 'angle', label: '回る角度', type: 'number', default: '', unit: '°' },
+          { key: 'jit', label: 'ゆらぎ', type: 'number', default: '', unit: '°' },
+          { key: 'answer', label: '文字の数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '書きかえで育つ',
+            steps: [
+              { title: '1 回', message: 'F を F[+F]F[-F]F に 1 回書きかえた。文字どおりにカメが動くとこの形。', values: { pre: 'tree', n: 1, jit: 0 } },
+              { title: '増え方', message: '4 回書きかえると、線（F）は何本？ 予想しよう。', values: { pre: 'tree', n: 4, answer: 'hide' } },
+              { title: '確かめる', message: '1 回で 5 倍。5 × 5 × 5 × 5 ＝ 625 本。', values: { pre: 'tree', n: 4, answer: 'show' } },
+              { title: '自然らしく', message: 'ゆらぎを入れると本物の木らしくなる。角度も変えてみよう。', values: { pre: 'weed', jit: 8 } },
+              { title: '自分の植物', message: 'きまりを書きかえて、自分だけの植物を作ろう。', values: {} },
+            ],
+          },
+        ],
+    },
   ];
 })();

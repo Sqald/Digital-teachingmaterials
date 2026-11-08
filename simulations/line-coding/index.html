@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0 と 1 を電気でどう送る | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>0 と 1 を電気でどう送る</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="bitsIn" style="flex:1;min-width:12em" aria-label="送るビット（0 と 1）"><select id="exSel" aria-label="例"></select></div>
+      <div class="row"><span class="seg" id="encSeg"><button data-v="nrz" class="active">NRZ（高い＝1）</button><button data-v="nrzi">NRZI（変わる＝1）</button><button data-v="man">マンチェスタ</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="送った電圧の波形と、受け手が読んだ位置（▼）"></canvas></div>
+      <div class="readout"><div class="mono" id="txOut"></div><div class="mono" id="rxOut"></div></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">受け手の時計</div>
+        <div class="slider"><span class="name">時計のずれ</span><input type="range" id="dR" min="-15" max="15" step="0.5" data-snap="0,5,-5,10" aria-label="受け手の時計のずれ（パーセント）"><span class="val" id="dV"></span></div>
+        <label class="check"><input type="checkbox" id="syncC" checked> 電圧が変わった所で時計を合わせ直す</label>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">受け取れた</span><span class="v" id="sOk"></span></div><div class="stat"><span class="k">電圧の変化</span><span class="v" id="sTr"></span></div><div class="stat"><span class="k">平均の電圧</span><span class="v" id="sDc"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>NRZ：1 は高い電圧、0 は低い電圧。わかりやすいが、同じビットが続くと電圧が変わらない。</li>
+          <li>受け手は自分の時計で「1 ビット分の時間」をはかって読む。時計が少しずれていても、電圧が変わるたびに合わせ直せば読める。</li>
+          <li>でも 0 が長く続くと合わせ直せず、ずれがたまって 1 ビット多く（少なく）読んでしまう。</li>
+          <li>マンチェスタ符号は、ビットの真ん中で必ず電圧を変える（0 は下がる、1 は上がる）。いつでも合わせ直せるが、変化の回数が 2 倍になり、速い回線が必要になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コンピュータの時計（UNIX 時間） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 5; }
+    .big { font-family: ui-monospace, monospace; font-size: 2rem; font-weight: 700; word-break: break-all; }
+    .bits32 { display: grid; grid-template-columns: repeat(32, 1fr); gap: 1px; }
+    .bits32 span { font-family: ui-monospace, monospace; font-size: 0.75rem; text-align: center; padding: 2px 0; background: #eef0f2; border-radius: 2px; }
+    .bits32 span.one { background: #1f7ad1; color: #fff; }
+    .bits32 span.sign { outline: 2px solid #c0392b; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>コンピュータの時計（UNIX 時間）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="now" class="active">今</button><button data-v="set">好きな時刻</button></span><input class="text mono" id="tIn" style="width:11em" aria-label="UNIX 時間（秒）"><select id="tzSel" aria-label="時間帯"></select></div>
+      <div class="readout"><div class="big" id="sec"></div><div id="date"></div></div>
+      <div class="label">32 ビットの整数（左はしの赤いわくは「マイナス」の印）で入れると</div>
+      <div class="bits32" id="b32"></div>
+      <div class="readout" id="i32"></div>
+      <div class="row"><button class="btn" data-jump="0">0 秒</button><button class="btn" data-jump="1000000000">10 億秒</button><button class="btn" data-jump="1234567890">1234567890</button><button class="btn" data-jump="2147483640">2038 年の直前</button><button class="btn" data-step="1">＋1 秒</button><button class="btn" data-step="86400">＋1 日</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">日付から秒へ</div>
+        <div class="row"><input class="text" type="date" id="dIn" aria-label="日付"><input class="text" type="time" id="hIn" step="1" aria-label="時刻"></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">生まれてから何秒？</div>
+        <div class="row"><input class="text" type="date" id="bIn" aria-label="生年月日"></div>
+        <div class="readout" id="born"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>コンピュータは日付を「年・月・日」ではなく、1970 年 1 月 1 日 0 時（世界標準時）からの秒数で数えることが多い（UNIX 時間）。</li>
+          <li>1 つの数なので、くらべたり引き算したりが簡単。表示するときに、国ごとの時間帯に直す。日本は世界標準時より 9 時間進んでいる。</li>
+          <li>32 ビットの整数で数えると、最大は 2,147,483,647。2038 年 1 月 19 日に 1 秒足すとあふれて、1901 年にもどってしまう（2038 年問題）。</li>
+          <li>今の多くのシステムは 64 ビットで数えるので、あと 2,900 億年くらい大丈夫。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

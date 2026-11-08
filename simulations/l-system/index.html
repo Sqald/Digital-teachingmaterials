@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>植物を文字の書きかえで描く（L-system） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>植物を文字の書きかえで描く（L-system）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本"></select><button class="btn" id="rndBtn">ゆらぎを変える</button></div>
+      <div class="stage" style="max-width:520px;margin:0 auto"><canvas id="cv" aria-label="カメが描いた図形"></canvas></div>
+      <div class="row"><span class="name" style="font-weight:700">はじめ</span><input class="text mono" id="axIn" style="width:6em" aria-label="はじめの文字"><span class="name" style="font-weight:700">きまり</span><input class="text mono" id="ruleIn" style="flex:1;min-width:12em" aria-label="書きかえのきまり（例：F=FF, X=F[+X]F）"></div>
+      <div class="note">F・G＝前に進んで線を引く、f＝線を引かずに進む、＋＝左に回る、−＝右に回る、[＝今の場所を覚える、]＝覚えた場所にもどる。きまりは「文字=書きかえ後」をコンマで区切る。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">くり返しと角度</div>
+        <div class="slider"><span class="name">くり返す回数</span><input type="range" id="nR" min="0" max="8" step="1" data-int aria-label="書きかえをくり返す回数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">回る角度</span><input type="range" id="aR" min="5" max="120" step="0.5" data-snap="22.5,25,60,90" aria-label="回る角度（度）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">ゆらぎ</span><input type="range" id="jR" min="0" max="20" step="1" data-int aria-label="角度のゆらぎ（度）"><span class="val" id="jV"></span></div>
+      </div>
+      <div class="panel"><div class="label">文字の長さ</div><div class="dt-wrap"><table class="dt" id="tb"></table></div><div class="readout mono" id="str" style="font-size:0.8rem;word-break:break-all;max-height:6em;overflow:auto"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>L-system は、文字の並びを決まった規則で何度も書きかえる方法。生物学者のリンデンマイヤーが植物の成長を表すために考えた。</li>
+          <li>書きかえたあとの文字を、カメ（タートル）への命令として読むと絵が描ける。</li>
+          <li>[ と ] で「枝分かれしてもどる」ことができる。これはスタック（積み重ね）で覚えている。</li>
+          <li>少ないきまりでも、くり返すと文字の数は何倍にも増え、自然に近い複雑な形になる（自己相似・フラクタル）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

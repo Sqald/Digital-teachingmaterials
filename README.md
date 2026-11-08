@@ -723,6 +723,9 @@ simulations/
   eew-alert/                緊急地震速報が間に合うしくみ（情報 発展）
   keyboard-layout/          キーボードの配列をくらべる（情報 発展）
   seam-carving/             画像を賢く縮める（シームカービング）（情報 発展）
+  line-coding/              0 と 1 を電気でどう送る（情報 発展）
+  unix-time/                コンピュータの時計（UNIX 時間）（情報 発展）
+  l-system/                 植物を文字の書きかえで描く（L-system）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
