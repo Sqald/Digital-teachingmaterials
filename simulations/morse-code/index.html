@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>モールス信号を打つ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .key { width: 100%; min-height: 120px; font-size: 1.3rem; font-weight: 700; border-radius: 16px; border: 2px solid var(--accent); background: #eef5fc; color: #1f2933; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+    .key.on { background: #ffd34d; border-color: #e2a400; }
+    .lamp { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #d8dde3; vertical-align: middle; margin-right: 8px; }
+    .lamp.on { background: #ffd34d; box-shadow: 0 0 14px #ffb800; }
+    .mtable { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.2em, 1fr)); gap: 2px 8px; font-size: 0.92rem; }
+    .mtable b { display: inline-block; width: 1.2em; }
+    .mtable > span { white-space: nowrap; }
+    .bigtext { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.08em; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>モールス信号を打つ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="key" class="active">自分で打つ</button><button data-v="send">文を送る</button><button data-v="quiz">聞き取りクイズ</button></span></div>
+      <div id="keyBox">
+        <button class="key" id="key" aria-label="モールスのキー。押している長さで、短い点か長い線になる">ここを押す（短く＝・　長く＝－）<br><span class="note">パソコンならスペースキーでも打てる</span></button>
+        <div class="row"><button class="btn" id="clearBtn">打ったものを消す</button><button class="btn" id="bsBtn">最後の 1 回を消す</button></div>
+        <div class="readout"><div class="mono" id="keySym"></div><div class="bigtext" id="keyText"></div></div>
+      </div>
+      <div id="sendBox" hidden>
+        <div class="row"><input class="text" id="sendIn" style="flex:1;min-width:12em" aria-label="送る文（英字と数字）"><button class="btn primary" id="playBtn">光と音で送る</button><button class="btn" id="stopBtn">止める</button></div>
+        <div class="readout"><span class="lamp" id="lamp"></span><span class="mono" id="sendSym"></span></div>
+      </div>
+      <div id="quizBox" hidden>
+        <div class="row"><button class="btn primary" id="qNew">問題を出す</button><button class="btn" id="qPlay">もう一度聞く</button><span class="lamp" id="qLamp"></span></div>
+        <div class="row"><input class="text" id="qIn" style="width:10em" aria-label="聞き取った答え"><button class="btn" id="qCheck">答え合わせ</button><button class="btn" id="qShow">答えを見る</button></div>
+        <div class="readout" id="qOut"></div>
+      </div>
+      <div class="stage"><canvas id="cv" aria-label="押した長さと間を表す時間の図"></canvas></div>
+      <div class="label">記号を書いて読む（点は . 線は - 、文字の区切りは空白、単語の区切りは /）</div>
+      <div class="row"><input class="text mono" id="symIn" style="flex:1;min-width:12em" aria-label="モールス記号"><span class="readout bigtext" id="symOut" style="margin:0"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">速さ</div>
+        <div class="slider"><span class="name">1 単位</span><input type="range" id="uR" min="40" max="400" step="10" data-snap="60,100,120,200" aria-label="1 単位の長さ（ミリ秒）"><span class="val" id="uV"></span></div>
+        <div class="note" id="wpm"></div>
+        <label class="check"><input type="checkbox" id="autoC" checked> 打った長さに自動で合わせる</label>
+        <label class="check"><input type="checkbox" id="soundC" checked> 音を出す</label>
+      </div>
+      <div class="panel"><div class="label">時間の計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel" id="tblPanel"><div class="label">モールス符号の表</div><div class="mtable" id="tbl"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>・（短点）が 1 単位、－（長点）が 3 単位。記号の間は 1、文字の間は 3、単語の間は 7 単位あける。</li>
+          <li>よく使う文字ほど短い。英語で一番多い E は「・」、2 番目の T は「－」だけ。ハフマン符号と同じ考え。</li>
+          <li>長さで区別するので、打つ速さがちがっても読める。間の長さもデータの一部。</li>
+          <li>光・音・電気、何で送ってもよい。1844 年の電信から、今の無線まで使われている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

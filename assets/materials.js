@@ -17239,5 +17239,81 @@
           },
         ],
     },
+    {
+      id: 'morse-code',
+      title: 'モールス信号を打つ',
+      path: '/simulations/morse-code/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'mode', label: '使い方', type: 'select', default: '', choices: [['', 'そのまま'], ['key', '自分で打つ'], ['send', '文を送る'], ['quiz', '聞き取りクイズ']] },
+          { key: 'unit', label: '1 単位の長さ', type: 'number', default: '', unit: 'ミリ秒' },
+          { key: 'auto', label: '打った長さに自動で合わせる', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '合わせる'], ['off', '合わせない']] },
+          { key: 'text', label: '送る文', type: 'text', default: '' },
+          { key: 'sym', label: '読む記号', type: 'text', default: '' },
+          { key: 'clear', label: '打ったものを消してから始める', type: 'bool', default: false },
+          { key: 'tableHide', label: '符号の表を隠す', type: 'bool', default: false },
+          { key: 'answer', label: '記号を読んだ答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '打って、送って、聞き取る',
+            steps: [
+              { title: 'SOS を打つ', message: '表を見ながら SOS（・・・ －－－ ・・・）を打とう。コンピュータは読めたかな？', values: { mode: 'key', clear: true } },
+              { title: '読んでみる', message: '下の記号は何と読む？ 表を見て考えよう。', values: { mode: 'key', sym: '.... . .-.. .-.. ---', answer: 'hide' } },
+              { title: '確かめる', message: 'HELLO だった。E は ・ だけ。よく使う文字ほど短いのはなぜ？', values: { sym: '.... . .-.. .-.. ---', answer: 'show' } },
+              { title: '送る時間', message: '自分の名前を送ると何秒かかる？ 計算して確かめよう。', values: { mode: 'send', text: 'SOS' } },
+              { title: '聞き取りクイズ', message: '表を隠した。音だけで単語を当てよう。遅くすると聞き取れる？', values: { mode: 'quiz', tableHide: true, unit: 160 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'emoji-grapheme',
+      title: '絵文字は何文字？',
+      path: '/simulations/emoji-grapheme/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'ex', label: '例', type: 'select', default: '', choices: [['', 'そのまま'], ['family', '家族'], ['flag', '日本の国旗'], ['skin', '肌の色を変えた手'], ['rainbow', '虹の旗'], ['key', 'キーキャップ'], ['kanji', '𠮷野家'], ['dakuten', '「が」の 2 つの作り方'], ['abc', 'ふつうの文字'], ['cook', '料理をする人']] },
+          { key: 'text', label: '調べる文字', type: 'text', default: '' },
+          { key: 'answer', label: '数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '絵文字をばらしてみる',
+            steps: [
+              { title: '予想', message: '家族の絵文字は何文字？ 何バイト？ 予想しよう。', values: { ex: 'family', answer: 'hide' } },
+              { title: '確かめる', message: '7 文字で 25 バイト！ 下でどんな文字がつながっているか見よう。', values: { ex: 'family', answer: 'show' } },
+              { title: 'ばらす', message: '「最後の 1 文字を消す」を何回か押すと、絵はどう変わる？', values: { ex: 'family' } },
+              { title: '国旗', message: '国旗は 2 つの「地域の文字」。J と P を足して作ってみよう。', values: { text: '' } },
+              { title: '同じに見える', message: '右下の 2 つの「が」はちがう文字列。検索するとどうなる？', values: { ex: 'dakuten' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'minimax-tictactoe',
+      title: '負けない三目並べ（ミニマックス法）',
+      path: '/simulations/minimax-tictactoe/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'first', label: '先手', type: 'select', default: '', choices: [['', 'そのまま'], ['human', 'あなた'], ['cpu', 'コンピュータ']] },
+          { key: 'depth', label: '読む深さ', type: 'number', default: '', unit: '手' },
+          { key: 'depthLock', label: '読む深さを変えられないようにする', type: 'bool', default: false },
+          { key: 'ab', label: 'αβ法', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'ev', label: 'マスに結果を出す', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '出す'], ['off', '出さない']] },
+          { key: 'answer', label: 'コンピュータの読み（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '全部読む相手に勝てる？',
+            steps: [
+              { title: '対戦', message: '全部読むコンピュータと対戦しよう。勝てるかな？', values: { depth: 9, first: 'human', ev: 'off' } },
+              { title: '浅く読む', message: '2 手先までしか読まない相手。勝つ方法を探そう。', values: { depth: 2, first: 'human' } },
+              { title: '結果を見る', message: '各マスに「最善を続けたら最後どうなるか」を出した。最初の一手はどこでも引き分け？', values: { depth: 9, ev: 'on' } },
+              { title: '量をくらべる', message: 'コンピュータが先で、αβ法なし・ありの「調べた局面」をくらべよう。', values: { depth: 9, first: 'cpu', ab: 'off', ev: 'off' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

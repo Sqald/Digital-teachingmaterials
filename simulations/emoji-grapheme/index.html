@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>絵文字は何文字？ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .emo { font-size: 3.4rem; line-height: 1.2; min-height: 1.3em; text-align: center; word-break: break-all; }
+    .cps { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cp { border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; text-align: center; min-width: 4.6em; background: #fff; }
+    .cp .g { font-size: 1.7rem; line-height: 1.3; min-height: 1.3em; }
+    .cp .u { font-family: ui-monospace, monospace; font-size: 0.8rem; color: #5b6672; }
+    .cp .n { font-size: 0.78rem; }
+    .cp.join { background: #fff4d6; }
+    .cp.mod { background: #eaf4e2; }
+    .gbox { border: 2px dashed #1f7ad1; border-radius: 12px; padding: 6px; margin: 4px 0; }
+    .addrow button { font-size: 1.3rem; min-width: 2.4em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>絵文字は何文字？</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="exSel" aria-label="例"></select><input class="text" id="tIn" style="flex:1;min-width:10em" aria-label="調べる文字（自分で書いてもよい）"></div>
+      <div class="emo" id="show" aria-live="polite"></div>
+      <div class="label">組み立てる（押すと最後に足される）</div>
+      <div class="row addrow" id="adds"></div>
+      <div class="row"><button class="btn" id="popBtn">最後の 1 文字を消す</button><button class="btn" id="clrBtn">全部消す</button></div>
+      <div class="label">見た目のまとまりごとに、中の文字（コードポイント）を見る</div>
+      <div id="parts"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">数え方で変わる「文字数」</div>
+        <div class="stats"><div class="stat"><span class="k">見た目の数</span><span class="v" id="sG"></span></div><div class="stat"><span class="k">文字（コードポイント）</span><span class="v" id="sC"></span></div><div class="stat"><span class="k">UTF-16 の単位</span><span class="v" id="sU"></span></div><div class="stat"><span class="k">UTF-8 のバイト</span><span class="v" id="sB"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">同じに見える？</div>
+        <div class="row"><input class="text" id="cA" style="width:6em" aria-label="くらべる文字 A"><input class="text" id="cB" style="width:6em" aria-label="くらべる文字 B"></div>
+        <div class="readout" id="cmp"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>コンピュータの「文字」は番号（コードポイント）。Unicode では世界中の文字と絵文字に番号がついている。</li>
+          <li>いくつかの文字をつなぐと 1 つの絵に見える。つなぐ見えない文字（ZWJ）や、肌の色を変える文字がある。</li>
+          <li>同じ文字でも、保存の方式（UTF-8・UTF-16）で使う量がちがう。文字数の数え方はアプリでちがうことがある。</li>
+          <li>見た目が同じでも中身がちがうと、検索で見つからないことがある。正規化（そろえること）で解決する。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
