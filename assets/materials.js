@@ -18419,5 +18419,81 @@
           },
         ],
     },
+    {
+      id: 'cell-handover',
+      title: 'スマホの基地局の切りかえ',
+      path: '/simulations/cell-handover/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'h', label: '差のゆとり', type: 'number', default: '', unit: 'dB' },
+          { key: 'w', label: '待つ時間', type: 'number', default: '', unit: '秒' },
+          { key: 'sig', label: '電波のゆらぎ', type: 'number', default: '', unit: 'dB' },
+          { key: 'answer', label: 'つないでいる基地局と回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '切れない電話のひみつ',
+            steps: [
+              { title: '走らせる', message: '「走らせる」を押そう。つないでいる基地局はどう変わる？', values: { h: 3, w: 0.5, sig: 4 } },
+              { title: 'すぐ切りかえる', message: 'ゆとり 0・待つ時間 0。何回切りかえるか予想しよう。', values: { h: 0, w: 0, sig: 6, answer: 'hide' } },
+              { title: '確かめる', message: '行ったり来たりが何回もおきた。', values: { h: 0, w: 0, sig: 6, answer: 'show' } },
+              { title: '工夫', message: 'ゆとりと待つ時間を少しずつ大きくして、行ったり来たりを 0 にしよう。', values: { h: 3, w: 0.5, sig: 6 } },
+              { title: '大きすぎ', message: 'ゆとり 10 dB だと？ 「弱いまま」の時間を見よう。', values: { h: 10, w: 2, sig: 6 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'noise-cancel',
+      title: 'ノイズキャンセリング',
+      path: '/simulations/noise-cancel/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'src', label: '周りの音', type: 'select', default: '', choices: [['', 'そのまま'], ['engine', 'エンジン'], ['voice', '人の声のような音'], ['hiss', 'ざわざわ']] },
+          { key: 'd', label: '遅れ', type: 'number', default: '', unit: 'ms' },
+          { key: 'g', label: '大きさ（1＝同じ）', type: 'number', default: '' },
+          { key: 'answer', label: '消え方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '反対の波で消す',
+            steps: [
+              { title: 'ぴったり', message: '遅れ 0・大きさ 1 なら、耳に届く音はどうなる？', values: { src: 'engine', d: 0, g: 1 } },
+              { title: '少し遅れる', message: '0.3 ミリ秒遅れると、エンジンの音は消える？ 予想しよう。', values: { src: 'engine', d: 0.3, g: 1, answer: 'hide' } },
+              { title: '確かめる', message: '低い音はよく消える。でも 1000 Hz は？', values: { d: 0.3, answer: 'show' } },
+              { title: '人の声', message: '人の声のような音だと、消え方はどうちがう？ 聞きくらべよう。', values: { src: 'voice', d: 0.3 } },
+              { title: '大きさのずれ', message: '大きさが 1 からずれると、遅れ 0 でもどれだけ残る？', values: { src: 'engine', d: 0, g: 0.9 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: '3d-render',
+      title: '3DCG のしくみ',
+      path: '/simulations/3d-render/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'obj', label: '形', type: 'select', default: '', choices: [['', 'そのまま'], ['cube', '立方体'], ['pyr', '四角すい'], ['house', '家']] },
+          { key: 'mode', label: '描き方', type: 'select', default: '', choices: [['', 'そのまま'], ['pts', '頂点だけ'], ['wire', '線'], ['flat', '面をぬる'], ['lit', '光を当てる']] },
+          { key: 'yaw', label: '横の回転', type: 'number', default: '', unit: '°' },
+          { key: 'pitch', label: 'たての回転', type: 'number', default: '', unit: '°' },
+          { key: 'd', label: 'カメラの距離', type: 'number', default: '' },
+          { key: 'light', label: '光の向き', type: 'number', default: '', unit: '°' },
+          { key: 'sort', label: '奥から順にぬる', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+          { key: 'cull', label: '裏の面をぬらない', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+          { key: 'answer', label: '頂点の計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '3D の画面ができるまで',
+            steps: [
+              { title: '頂点', message: '立方体の 8 つの頂点だけ。ドラッグで回してみよう。', values: { obj: 'cube', mode: 'pts', yaw: 30, pitch: 20, d: 6 } },
+              { title: '線と遠近', message: '線でつないだ。カメラを近づけると、形はどう見える？', values: { mode: 'wire', d: 3 } },
+              { title: '順番', message: '奥から順にぬらないとどうなる？ 予想してから見よう。', values: { mode: 'flat', d: 6, sort: 'off', cull: 'off', obj: 'house' } },
+              { title: '光', message: '光の向きを動かそう。面の明るさは何で決まる？', values: { mode: 'lit', sort: 'on', cull: 'on', obj: 'house' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

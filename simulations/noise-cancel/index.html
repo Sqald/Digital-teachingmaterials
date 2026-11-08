@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ノイズキャンセリング | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ノイズキャンセリング</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="srcSel" aria-label="周りの音"></select><button class="btn" id="playN">そのまま聞く</button><button class="btn primary" id="playR">キャンセルして聞く</button></div>
+      <div class="stage"><canvas id="cv" aria-label="上：周りの音（青）と打ち消す音（オレンジ）、中：耳に届く音（緑）、下：高さごとの消え方"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">イヤホンの性能</div>
+        <div class="slider"><span class="name">遅れ</span><input type="range" id="dR" min="0" max="2" step="0.01" data-snap="0,0.1,0.5,1" aria-label="打ち消す音が出るまでの遅れ（ミリ秒）"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">大きさのずれ</span><input type="range" id="gR" min="0.5" max="1.5" step="0.01" data-snap="1,0.9,1.1" aria-label="打ち消す音の大きさ（1 ならちょうど同じ）"><span class="val" id="gV"></span></div>
+      </div>
+      <div class="panel"><div class="label">消え方</div>
+        <div class="stats"><div class="stat"><span class="k">全体の音</span><span class="v" id="sAll"></span></div><div class="stat"><span class="k">100 Hz</span><span class="v" id="s100"></span></div><div class="stat"><span class="k">1000 Hz</span><span class="v" id="s1k"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>音は空気のふるえ（波）。山と谷がちょうど反対の波を重ねると、足し算でゼロになって音が消える。</li>
+          <li>イヤホンはマイクで周りの音を聞き、計算して反対の波を作ってスピーカーから出す（アクティブノイズキャンセリング）。</li>
+          <li>計算や音が届くのに少し時間がかかると、波がずれる。低い音（波が長い）は少しずれても消えるが、高い音（波が短い）はずれが大きく効いて消えない。逆に大きくなることもある。</li>
+          <li>だから、電車や飛行機の「ゴー」という低い音はよく消え、人の声や高い音は残る。高い音は耳のふた（イヤーピース）でさえぎる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

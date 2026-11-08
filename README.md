@@ -741,6 +741,9 @@ simulations/
   beamforming/              電波をねらって飛ばす（ビームフォーミング）（情報 発展）
   bayer-sensor/             カメラのセンサーと色（情報 発展）
   bezier-font/              文字の形をつくる曲線（ベジェ曲線）（情報 発展）
+  cell-handover/            スマホの基地局の切りかえ（情報 発展）
+  noise-cancel/             ノイズキャンセリング（情報 発展）
+  3d-render/                3DCG のしくみ（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

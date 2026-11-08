@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スマホの基地局の切りかえ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>スマホの基地局の切りかえ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：地図と電車の道、基地局。下：基地局ごとの電波の強さの時間変化と、つないでいる基地局"></canvas></div>
+      <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="0" max="60" step="0.1" data-snap="15,30,45" aria-label="時刻（秒）"><span class="val" id="tV"></span></div>
+      <div class="row"><button class="btn primary" id="playBtn">走らせる</button><button class="btn" id="seedBtn">電波のゆらぎを変える</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">切りかえのルール</div>
+        <div class="slider"><span class="name">差のゆとり</span><input type="range" id="hR" min="0" max="10" step="0.5" data-snap="0,3,5" aria-label="となりがどれだけ強ければ切りかえるか（dB）"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">待つ時間</span><input type="range" id="wR" min="0" max="3" step="0.1" data-snap="0,0.5,1" aria-label="強い状態が続くのを待つ時間（秒）"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">電波のゆらぎ</span><input type="range" id="sR" min="0" max="10" step="0.5" data-snap="0,4,8" aria-label="建物などによる電波のゆらぎの大きさ（dB）"><span class="val" id="sV"></span></div>
+      </div>
+      <div class="panel"><div class="label">1 分間の結果</div>
+        <div class="stats"><div class="stat"><span class="k">切りかえ</span><span class="v" id="sHo"></span></div><div class="stat"><span class="k">行ったり来たり</span><span class="v" id="sPp"></span></div><div class="stat"><span class="k">弱いまま</span><span class="v" id="sWeak"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>スマホは、つないでいる基地局のほかに、まわりの基地局の電波の強さもいつも測っている。</li>
+          <li>となりの基地局のほうが強くなったら、通話を続けたまま切りかえる（ハンドオーバー）。</li>
+          <li>電波は建物などでゆらぐので、少し強くなっただけで切りかえると、行ったり来たり（ピンポン）がおきる。</li>
+          <li>「差のゆとり」と「待つ時間」を決めて、はっきり強いときだけ切りかえる。大きすぎると、切りかえがおくれて弱いままになる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
