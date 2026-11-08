@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲームのすり抜けバグ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ゲームのすり抜けバグ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="弾とかべ。うすい丸は各コマの弾の位置"></canvas></div>
+      <div class="row"><button class="btn primary" id="shootBtn">1 発うつ</button><button class="btn" id="manyBtn">1,000 発うってくらべる</button><span class="seg" id="modeSeg"><button data-v="point" class="active">その場で重なりを調べる</button><button data-v="sub">コマを細かく分ける</button><button data-v="sweep">通った線で調べる</button></span></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">ゲームの設定</div>
+        <div class="slider"><span class="name">弾の速さ</span><input type="range" id="vR" min="100" max="6000" step="50" data-snap="600,1200,3000" aria-label="弾の速さ（ピクセル／秒）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">コマ数</span><input type="range" id="fpsR" min="10" max="240" step="1" data-int data-snap="30,60,120" aria-label="1 秒のコマ数（fps）"><span class="val" id="fpsV"></span></div>
+        <div class="slider"><span class="name">かべの厚さ</span><input type="range" id="wR" min="2" max="60" step="1" data-int data-snap="10,20" aria-label="かべの厚さ（ピクセル）"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">分ける数</span><input type="range" id="subR" min="1" max="20" step="1" data-int aria-label="1 コマを何回に分けて調べるか"><span class="val" id="subV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算</div>
+        <div class="stats"><div class="stat"><span class="k">1 コマで進む</span><span class="v" id="sStep"></span></div><div class="stat"><span class="k">当たった割合</span><span class="v" id="sHit"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ゲームは 1 秒に 30〜120 回くらい画面をかきかえる。弾は、そのたびに「速さ ÷ コマ数」だけ位置を飛ばして動く。</li>
+          <li>その場で重なりを調べる方法だと、1 コマで進む距離が「かべの厚さ＋弾の大きさ」より長いと、かべをまたいでしまう。</li>
+          <li>直し方：コマを細かく分けて調べる（計算が増える）か、前の位置から今の位置までの線がかべを横切ったか調べる（連続的な当たり判定）。</li>
+          <li>コンピュータの世界は、時間も位置も「とびとび」。速い動きほど、とびとびの影響が大きい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

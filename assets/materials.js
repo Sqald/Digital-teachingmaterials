@@ -17610,5 +17610,76 @@
           },
         ],
     },
+    {
+      id: 'qam-constellation',
+      title: 'Wi-Fi が速いわけ（QAM）',
+      path: '/simulations/qam-constellation/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'M', label: '方式', type: 'select', default: '', choices: [['', 'そのまま'], ['2', 'BPSK'], ['4', 'QPSK'], ['16', '16QAM'], ['64', '64QAM'], ['256', '256QAM']] },
+          { key: 'snr', label: 'SN 比', type: 'number', default: '', unit: 'dB' },
+          { key: 'tx', label: '送る文', type: 'text', default: '' },
+          { key: 'answer', label: '誤り率と受け取った文（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '速さとまちがいのかね合い',
+            steps: [
+              { title: '点の数', message: 'QPSK は 4 つの点で 2 ビット。16QAM は何ビット？ 点の上のビットを見よう。', values: { M: '4', snr: 25 } },
+              { title: '速くする', message: '同じ電波の状態で 256QAM にした。文は正しく届くか予想しよう。', values: { M: '256', snr: 20, answer: 'hide' } },
+              { title: '確かめる', message: '点がつまっていて、まちがいだらけ。', values: { M: '256', snr: 20, answer: 'show' } },
+              { title: '自動で選ぶ', message: 'SN 比を下げていくと、Wi-Fi はどの方式を選ぶ？ 右下を見よう。', values: { M: '16', snr: 30 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'synthesizer',
+      title: 'シンセサイザーで音をつくる',
+      path: '/simulations/synthesizer/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'preset', label: 'お手本の音色', type: 'select', default: '', choices: [['', 'そのまま'], ['piano', 'ピアノ風'], ['organ', 'オルガン風'], ['bass', 'ベース'], ['chip', 'ゲーム機の音'], ['strings', 'ストリングス風'], ['flute', 'ふえ風']] },
+          { key: 'wave', label: '波の形', type: 'select', default: '', choices: [['', 'そのまま'], ['sine', '正弦波'], ['square', '矩形波'], ['sawtooth', 'のこぎり波'], ['triangle', '三角波']] },
+          { key: 'fc', label: 'フィルタの境目', type: 'number', default: '', unit: 'Hz' },
+        ],
+        samples: [
+          {
+            title: '音色を作る',
+            steps: [
+              { title: '波の形', message: '4 つの波の形で同じ音をひきくらべよう。倍音の図はどうちがう？', values: { wave: 'sine', fc: 12000 } },
+              { title: 'フィルタ', message: 'のこぎり波の境目を 500 Hz にした。音はどう変わった？', values: { wave: 'sawtooth', fc: 500 } },
+              { title: '楽器らしさ', message: 'ピアノ風とオルガン風をくらべよう。ADSR のどこがちがう？', values: { preset: 'piano' } },
+              { title: '自分の音', message: 'ゲーム機の音から始めて、自分だけの音を作ろう。', values: { preset: 'chip' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'game-tunneling',
+      title: 'ゲームのすり抜けバグ',
+      path: '/simulations/game-tunneling/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'mode', label: '当たり判定の方法', type: 'select', default: '', choices: [['', 'そのまま'], ['point', 'その場で重なり'], ['sub', 'コマを細かく分ける'], ['sweep', '通った線で調べる']] },
+          { key: 'v', label: '弾の速さ', type: 'number', default: '', unit: 'px/秒' },
+          { key: 'fps', label: '1 秒のコマ数', type: 'number', default: '', unit: 'fps' },
+          { key: 'w', label: 'かべの厚さ', type: 'number', default: '', unit: 'px' },
+          { key: 'sub', label: '分ける数', type: 'number', default: '' },
+          { key: 'answer', label: '当たった割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'すり抜けを直す',
+            steps: [
+              { title: 'ゆっくり', message: '速さ 400 で何発かうとう。うすい丸がコマごとの位置。', values: { mode: 'point', v: 400, fps: 30, w: 10 } },
+              { title: '速い弾', message: '速さ 3000。1,000 発うつと何 % 当たる？ 予想しよう。', values: { mode: 'point', v: 3000, fps: 30, w: 10, answer: 'hide' } },
+              { title: '確かめる', message: '18 ÷ 100 ＝ 18% しか当たらない。理論と実験をくらべよう。', values: { mode: 'point', v: 3000, fps: 30, answer: 'show' } },
+              { title: 'コマ数を上げる', message: '120 fps にすると？ それでもすり抜ける速さは？', values: { fps: 120 } },
+              { title: '直す', message: '「通った線で調べる」にすると、どんなに速くても当たる。', values: { mode: 'sweep', v: 6000, fps: 30 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

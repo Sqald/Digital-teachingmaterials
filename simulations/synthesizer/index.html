@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>シンセサイザーで音をつくる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    .kb { position: relative; height: 150px; user-select: none; -webkit-user-select: none; touch-action: none; }
+    .kb .w, .kb .b { position: absolute; top: 0; border: 1px solid #1f2933; border-radius: 0 0 6px 6px; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font-size: 0.75rem; padding-bottom: 6px; box-sizing: border-box; }
+    .kb .w { background: #fff; height: 100%; color: #5b6672; z-index: 1; }
+    .kb .b { background: #1f2933; height: 62%; color: #c4ccd4; z-index: 2; }
+    .kb .on { background: #ffd34d !important; color: #1f2933; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>シンセサイザーで音をつくる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本の音色"></select><span class="seg" id="waveSeg"><button data-v="sine">正弦波</button><button data-v="square">矩形波</button><button data-v="sawtooth" class="active">のこぎり波</button><button data-v="triangle">三角波</button></span></div>
+      <div class="kb" id="kb" aria-label="鍵盤"></div>
+      <div class="note">パソコンのキー A W S E D F T G Y H U J K でもひける。Z と X でオクターブを上げ下げ。</div>
+      <div class="stage"><canvas id="cv" aria-label="左は波の形、真ん中は倍音の強さ、右は音の大きさの時間変化"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">音の大きさの変化（ADSR）</div>
+        <div class="slider"><span class="name">立ち上がり</span><input type="range" id="aR" min="0" max="1" step="0.01" data-snap="0,0.05" aria-label="アタック（秒）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">減っていく</span><input type="range" id="dR" min="0" max="2" step="0.01" data-snap="0.2,0.5" aria-label="ディケイ（秒）"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">続く大きさ</span><input type="range" id="sR" min="0" max="1" step="0.01" data-snap="0,0.5,1" aria-label="サステイン（0〜1）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">余韻</span><input type="range" id="rR" min="0" max="3" step="0.01" data-snap="0.1,0.5,1" aria-label="リリース（秒）"><span class="val" id="rV"></span></div>
+      </div>
+      <div class="panel"><div class="label">フィルタ（高い音をけずる）</div>
+        <div class="slider"><span class="name">境目</span><input type="range" id="fR" min="100" max="12000" step="10" data-snap="500,1000,2000,8000" aria-label="カットオフ周波数（Hz）"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">強調</span><input type="range" id="qR" min="0.5" max="15" step="0.1" data-snap="0.7,5" aria-label="レゾナンス（Q）"><span class="val" id="qV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>音の高さは 1 秒の振動の回数（周波数）。ラ（A4）は 440 Hz。1 オクターブ上がると 2 倍、半音は 2 の 12 乗根倍（約 1.059 倍）。</li>
+          <li>波の形がちがうと、ふくまれる倍音（2 倍・3 倍…の高さの音）の強さがちがい、音色が変わる。</li>
+          <li>音は時間とともに大きさが変わる。立ち上がり・減り方・続く大きさ・余韻（ADSR）で、楽器らしさが決まる。</li>
+          <li>フィルタで高い倍音をけずると、こもった音になる。全部が数とプログラムで作れる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

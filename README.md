@@ -708,6 +708,9 @@ simulations/
   satellite-latency/        衛星と海底ケーブルの遅れ（情報 発展）
   kana-kanji/               かな漢字変換のしくみ（情報 発展）
   steganography/            画像に秘密の文章をかくす（情報 発展）
+  qam-constellation/        Wi-Fi が速いわけ（QAM）（情報 発展）
+  synthesizer/              シンセサイザーで音をつくる（情報 発展）
+  game-tunneling/           ゲームのすり抜けバグ（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
