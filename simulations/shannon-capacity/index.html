@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通信の速さの限界（シャノン） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>通信の速さの限界（シャノン）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" id="pre"></div>
+      <div class="stage"><canvas id="cv" aria-label="左：SN 比と限界の速さ。右：帯域幅と限界の速さ"></canvas></div>
+      <label class="check"><input type="checkbox" id="fixC"> 帯域幅を広げると雑音も増える（信号の強さは同じ）</label>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">帯域幅</span><input type="range" id="bR" min="-3" max="2.6" step="0.01" data-snap="0,1,2" aria-label="帯域幅（10 の何乗 MHz）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">SN 比</span><input type="range" id="sR" min="-10" max="40" step="0.5" data-snap="0,10,20,30" aria-label="信号と雑音の比（dB）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">アンテナの組</span><input type="range" id="mR" min="1" max="8" step="1" data-int aria-label="同時に送る流れの数（MIMO）"><span class="val" id="mV"></span></div>
+      </div>
+      <div class="panel"><div class="label">限界の速さ</div>
+        <div class="stats"><div class="stat"><span class="k">通信路容量 C</span><span class="v" id="sC"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>シャノンの定理：雑音のある通信路で、まちがいなく送れる速さの限界 C ＝ B × log₂(1 ＋ S/N)。B は帯域幅（Hz）、S/N は信号と雑音の強さの比。</li>
+          <li>帯域幅を 2 倍にすると限界も約 2 倍。SN 比を 2 倍にしても限界は少ししか増えない（log だから）。</li>
+          <li>だから 5G や Wi-Fi は、使う周波数の幅を広げ、アンテナを増やして同時にいくつもの流れを送る（MIMO）。</li>
+          <li>昔の電話回線のモデムは 3 kHz ほどの幅しかなく、限界は 3 万数千ビット／秒。実際に 33.6 kbps のモデムが使われていた。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

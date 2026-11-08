@@ -18196,5 +18196,77 @@
           },
         ],
     },
+    {
+      id: 'shannon-capacity',
+      title: '通信の速さの限界（シャノン）',
+      path: '/simulations/shannon-capacity/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'B', label: '帯域幅', type: 'number', default: '', unit: 'MHz' },
+          { key: 'snr', label: 'SN 比', type: 'number', default: '', unit: 'dB' },
+          { key: 'm', label: 'アンテナの組（MIMO）', type: 'number', default: '' },
+          { key: 'fix', label: '帯域幅を広げると雑音も増える', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '増える'], ['off', '増えない']] },
+          { key: 'answer', label: '限界の速さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '速さの限界を決めるもの',
+            steps: [
+              { title: '電話回線', message: '幅 3 kHz・SN 比 35 dB の電話回線。限界は何ビット／秒？ 予想しよう。', values: { B: 0.003, snr: 35, m: 1, answer: 'hide' } },
+              { title: '確かめる', message: '約 35 kbps。昔のモデムの 33.6 kbps はほぼ限界だった。', values: { B: 0.003, snr: 35, answer: 'show' } },
+              { title: 'どちらが効く？', message: '4G の条件で、SN 比を 2 倍（＋3 dB）にするのと、幅を 2 倍にするのはどちらが速くなる？', values: { B: 20, snr: 20, m: 1 } },
+              { title: '5G', message: '幅を広げ、アンテナを増やすと？', values: { B: 100, snr: 20, m: 4 } },
+              { title: '広げすぎ', message: '信号の強さが同じだと、幅を広げても速さはどこかで頭打ちになる。右のグラフを見よう。', values: { fix: 'on', B: 20, snr: 20, m: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'spell-correct',
+      title: '打ちまちがいを直す（編集距離）',
+      path: '/simulations/spell-correct/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'a', label: '打った言葉', type: 'text', default: '' },
+          { key: 'b', label: 'くらべる言葉', type: 'text', default: '' },
+          { key: 'tr', label: '入れかえを 1 回と数える', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '数える'], ['off', '数えない']] },
+          { key: 'answer', label: '表と距離（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '何文字直せば同じ？',
+            steps: [
+              { title: '予想', message: 'kitten を sitting にするには、最少で何回直す？ 表をうめて考えよう。', values: { a: 'kitten', b: 'sitting', tr: 'off', answer: 'hide' } },
+              { title: '確かめる', message: '3 回。オレンジの道が直し方。', values: { a: 'kitten', b: 'sitting', answer: 'show' } },
+              { title: 'もしかして', message: 'recieve と打った。「もしかして」の候補は？', values: { a: 'recieve', b: 'receive' } },
+              { title: '入れかえ', message: '入れかえを 1 回と数えると、距離はどう変わる？', values: { a: 'recieve', b: 'receive', tr: 'on' } },
+              { title: '自分で', message: 'わざとまちがえた英単語を打って、正しく直るか試そう。', values: { a: 'freind' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'zero-knowledge',
+      title: '答えを見せずに知っていると証明する',
+      path: '/simulations/zero-knowledge/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'mode', label: 'たとえ', type: 'select', default: '', choices: [['', 'そのまま'], ['cave', 'ほら穴'], ['graph', '色ぬり']] },
+          { key: 'know', label: '証明する人', type: 'select', default: '', choices: [['', 'そのまま'], ['yes', '本当に知っている'], ['no', 'うそつき']] },
+          { key: 'answer', label: 'ごまかせる確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '見せずに証明する',
+            steps: [
+              { title: '知っている人', message: '何回たのんでも、ペギーは言った方から出てくる。でも合い言葉は見ていない。', values: { mode: 'cave', know: 'yes' } },
+              { title: 'うそつき', message: '合い言葉を知らないうそつき。1 回目はごまかせることもある。何回で見破れる？', values: { mode: 'cave', know: 'no', answer: 'hide' } },
+              { title: '確率', message: '20 回続けてごまかせる確率は？', values: { mode: 'cave', know: 'no', answer: 'show' } },
+              { title: '色ぬり', message: '色ぬりの証明。線を押して両はしを開けてもらおう。全体の色はわかる？', values: { mode: 'graph', know: 'yes' } },
+              { title: 'うその色ぬり', message: '1 本だけ同じ色の線がある。見破るまで何回かかる？', values: { mode: 'graph', know: 'no' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

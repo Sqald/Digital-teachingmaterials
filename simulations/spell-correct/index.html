@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>打ちまちがいを直す（編集距離） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .dp td, .dp th { text-align: center; font-family: ui-monospace, monospace; padding: 3px 6px; min-width: 1.8em; }
+    .dp td.path { background: #fde2d6; font-weight: 700; }
+    .dp td.end { background: #e2703a; color: #fff; }
+    .sugs button { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>打ちまちがいを直す（編集距離）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="aIn" style="width:9em" aria-label="打った言葉"><span>→</span><input class="text mono" id="bIn" style="width:9em" aria-label="くらべる言葉"><label class="check"><input type="checkbox" id="trC"> となりの入れかえも 1 回と数える</label></div>
+      <div class="dt-wrap"><table class="dt dp" id="dp"></table></div>
+      <div class="readout" id="ops"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">編集距離</div>
+        <div class="stats"><div class="stat"><span class="k">直す回数</span><span class="v" id="sD"></span></div><div class="stat"><span class="k">計算したマス</span><span class="v" id="sCells"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">もしかして（辞書 <span id="dictN"></span> 語から）</div><div class="row sugs" id="sugs"></div><div class="note">押すと右の言葉に入る。</div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>編集距離：1 文字を「消す」「入れる」「別の文字にかえる」を何回すれば、もう一方の言葉になるかの最小の回数。</li>
+          <li>表の (i, j) マスに「前から i 文字と j 文字の距離」を入れる。左・上・左上のマスから 1 つずつ決まる（動的計画法）。</li>
+          <li>打った言葉と辞書の全部の言葉の距離を計算し、近い言葉をよく使う順に「もしかして」として出す。</li>
+          <li>キーボードでとなりのキーや、文字の入れかえ（teh → the）はよく起きるので、実際の修正ではまちがいの起きやすさも考える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

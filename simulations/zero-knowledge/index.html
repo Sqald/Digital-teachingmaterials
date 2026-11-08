@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>答えを見せずに知っていると証明する | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>答えを見せずに知っていると証明する</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="cave" class="active">ほら穴</button><button data-v="graph">色ぬり（3 色）</button></span><span class="seg" id="knowSeg"><button data-v="1" class="active">本当に知っている人</button><button data-v="0">うそつき</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="ほら穴、または色ぬりのグラフ"></canvas></div>
+      <div class="row" id="caveRow"><span>あなた（確かめる人）：</span><button class="btn" data-ask="A">A から出てきて</button><button class="btn" data-ask="B">B から出てきて</button></div>
+      <div class="row" id="graphRow" hidden><span>線を押すか：</span><button class="btn" id="edgeBtn">ランダムな線を調べる</button></div>
+      <div class="row"><button class="btn primary" id="autoBtn">20 回自動で調べる</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">記録</div>
+        <div class="stats"><div class="stat"><span class="k">調べた回数</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">見破った</span><span class="v" id="sCaught"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel" id="commitPanel" hidden><div class="label">ふうとう（ハッシュで約束する）</div><div class="readout mono" id="commit" style="font-size:0.78rem;word-break:break-all"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ほら穴の奥には合い言葉で開くとびらがある。ペギーは A か B のどちらかの道から奥に入り、あなたは見ていない。あなたが「A から出てきて」と言う。</li>
+          <li>合い言葉を知っていれば、とびらを通ってどちらからでも出られる。知らなければ、たまたま入った道を言われたときしか出られない（確率 1/2）。</li>
+          <li>1 回なら運でごまかせるが、20 回続けて成功する確率は 1/2 を 20 回かけた約 100 万分の 1。合い言葉は 1 度も見せていない。</li>
+          <li>色ぬりでは、色をかくしたまま「ふうとう」（ハッシュ）に入れて約束し、選ばれた線の両はしだけ開ける。毎回色をまぜかえるので、全体の色はわからない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/cryptokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

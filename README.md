@@ -732,6 +732,9 @@ simulations/
   interleave-burst/         傷があっても再生できる（インターリーブ）（情報 発展）
   music-fingerprint/        流れている曲を当てるしくみ（情報 発展）
   lights-out/               ライツアウトを解く（情報 発展）
+  shannon-capacity/         通信の速さの限界（シャノン）（情報 発展）
+  spell-correct/            打ちまちがいを直す（編集距離）（情報 発展）
+  zero-knowledge/           答えを見せずに知っていると証明する（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
