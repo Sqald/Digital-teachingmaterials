@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時間割を色ぬりで作る（グラフ彩色） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>時間割を色ぬりで作る（グラフ彩色）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><button class="btn primary" id="greedyBtn">順番にぬる（貪欲法）</button><button class="btn" id="degBtn">線の多い順にぬる</button><button class="btn" id="bestBtn">最少の色数を探す</button><button class="btn" id="clrBtn">色を消す</button></div>
+      <div class="stage"><canvas id="cv" aria-label="科目の点と、ぶつかる組の線。点を押すと色が変わる"></canvas></div>
+      <div class="readout" id="msg"></div>
+      <div class="label">生徒の選んだ科目</div>
+      <div class="dt-wrap"><table class="dt" id="stu"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">時間割</div><div class="readout" id="tt"></div>
+        <div class="stats"><div class="stat"><span class="k">使った時間（色）</span><span class="v" id="sK"></span></div><div class="stat"><span class="k">ぶつかり</span><span class="v" id="sC"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>科目を点、同じ生徒が受ける 2 つの科目を線で結ぶ（グラフ）。線で結ばれた科目は同じ時間にできない。</li>
+          <li>「となりの点と同じ色にしない」ように色をぬる（グラフ彩色）。色の数＝テストの時間の数。</li>
+          <li>順番に「使える一番小さい色」をぬる方法（貪欲法）は速いが、順番によって色の数が増えることがある。線の多い点から先にぬると、うまくいきやすい。</li>
+          <li>最少の色の数を確実に求めるには、全部の組み合わせを調べる必要がある（とても難しい問題の 1 つ）。地図のぬり分けや電波のチャネル決めにも使われる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

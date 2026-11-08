@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>データはトラックで運ぶほうが速い？ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>データはトラックで運ぶほうが速い？</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" id="pre"></div>
+      <div class="stage"><canvas id="cv" aria-label="データの量とかかる時間のグラフ。青は回線、オレンジは運ぶ"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">データの量</span><input type="range" id="sR" min="-3" max="6" step="0.01" data-snap="0,3" aria-label="データの量（10 の何乗 GB）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">回線の速さ</span><input type="range" id="bR" min="0" max="4" step="0.01" data-snap="1,2,3" aria-label="回線の速さ（10 の何乗 Mbps）"><span class="val" id="bV"></span></div>
+        <div class="row"><select id="carSel" aria-label="運び方"></select></div>
+        <div class="slider"><span class="name">記録装置の速さ</span><input type="range" id="cR" min="0.1" max="7" step="0.1" data-snap="0.5,1,3" aria-label="書きこみ・読み出しの速さ（GB/秒）"><span class="val" id="cV"></span></div>
+      </div>
+      <div class="panel"><div class="label">どちらが速い？</div>
+        <div class="stats"><div class="stat"><span class="k">回線で送る</span><span class="v" id="sNet"></span></div><div class="stat"><span class="k">運ぶ</span><span class="v" id="sCar"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>回線で送る時間 ＝ データの量 ÷ 回線の速さ。量が 2 倍なら時間も 2 倍。</li>
+          <li>運ぶ時間 ＝ 記録装置に書きこむ ＋ 移動 ＋ 読み出す。移動の時間は量が増えても変わらない（たくさん積めば同じ）。</li>
+          <li>だから少ない量では回線、とても多い量では運ぶほうが速くなる。実際に、何十ペタバイトもトラックで運ぶサービスがある。</li>
+          <li>ただし運ぶと「すぐに」は届かない（遅れが大きい）。速さには、1 秒に運べる量（帯域幅）と、届くまでの時間（遅延）の 2 つがある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

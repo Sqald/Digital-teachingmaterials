@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>いっしょに買われる物を探す（アソシエーション分析） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .rc { display: flex; flex-wrap: wrap; gap: 4px; max-height: 9em; overflow: auto; }
+    .rc span { border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 0.82rem; background: #fff; }
+    .rc span.hit { background: #fff4ec; border-color: #e2703a; }
+    .items button.on { background: #ffd34d; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>いっしょに買われる物を探す（アソシエーション分析）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="sortSeg"><button data-v="lift" class="active">リフト順</button><button data-v="conf">信頼度順</button><button data-v="sup">支持度順</button></span></div>
+      <div class="slider"><span class="name">最低の支持度</span><input type="range" id="mR" min="0" max="30" step="1" data-int data-snap="5,10" aria-label="ルールとして残す最低の支持度（%）"><span class="val" id="mV"></span></div>
+      <div class="dt-wrap"><table class="dt" id="rules"></table></div>
+      <div class="label">レシート（押したルールに当てはまるものに色）</div>
+      <div class="rc" id="rc"></div>
+      <div class="label">自分のレシートを足す</div>
+      <div class="row items" id="items"></div>
+      <div class="row"><button class="btn" id="addBtn">このレシートを足す</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">選んだルールの計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">3 つの数の意味</div><div class="readout" style="font-size:0.9rem">支持度：全体のうち、A と B を両方買ったレシートの割合（よくある組み合わせか）<br>信頼度：A を買った人のうち、B も買った割合<br>リフト：信頼度 ÷ B を買う人の割合。1 より大きいと「A を買うと B を買いやすくなる」</div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>レシートの記録から、いっしょに買われやすい物の組み合わせ（アソシエーションルール）を見つける。「A を買う人は B も買う」。</li>
+          <li>信頼度が高くても、B がもともとみんなが買う物なら、A とは関係がない。だから B を買う人の割合でわったリフトを見る。</li>
+          <li>リフトが 1 より大きい組み合わせは、売り場を近くに置く、セットで売る、おすすめに出す、などに使われる。</li>
+          <li>ただし「いっしょに買われる」は、どちらが原因かは教えてくれない（相関と因果はちがう）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

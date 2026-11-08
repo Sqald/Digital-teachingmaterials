@@ -18495,5 +18495,74 @@
           },
         ],
     },
+    {
+      id: 'sneakernet',
+      title: 'データはトラックで運ぶほうが速い？',
+      path: '/simulations/sneakernet/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'GB', label: 'データの量', type: 'number', default: '', unit: 'GB' },
+          { key: 'Mbps', label: '回線の速さ', type: 'number', default: '', unit: 'Mbps' },
+          { key: 'car', label: '運び方', type: 'select', default: '', choices: [['', 'そのまま'], ['walk', '歩いて'], ['bike', '自転車'], ['car', '車'], ['plane', '飛行機'], ['pigeon', '伝書バト']] },
+          { key: 'copy', label: '記録装置の速さ', type: 'number', default: '', unit: 'GB/秒' },
+          { key: 'answer', label: 'かかる時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '運ぶのと送るの、どちらが速い？',
+            steps: [
+              { title: '映画 1 本', message: '4 GB の映画を 100 Mbps で送るのと、車で 2 時間運ぶのはどちらが速い？', values: { GB: 4, Mbps: 100, car: 'car', copy: 1 } },
+              { title: '1 TB', message: '1 TB ならどうなる？ 予想しよう。', values: { GB: 1000, answer: 'hide' } },
+              { title: '確かめる', message: '運ぶほうが速い！ 逆転する量はいくつ？', values: { GB: 1000, answer: 'show' } },
+              { title: '伝書バト', message: '伝書バトに 4 GB の SD カードを持たせると、遅い回線（4 Mbps）に勝てる？', values: { GB: 4, Mbps: 4, car: 'pigeon' } },
+              { title: '速い回線', message: '10 Gbps の回線なら、逆転する量はどう変わる？', values: { Mbps: 10000, car: 'car' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'market-basket',
+      title: 'いっしょに買われる物を探す（アソシエーション分析）',
+      path: '/simulations/market-basket/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'sort', label: '並べ方', type: 'select', default: '', choices: [['', 'そのまま'], ['lift', 'リフト順'], ['conf', '信頼度順'], ['sup', '支持度順']] },
+          { key: 'min', label: '最低の支持度', type: 'number', default: '', unit: '%' },
+          { key: 'rule', label: '計算を見るルール（例：パン→牛乳）', type: 'text', default: '' },
+          { key: 'reset', label: '足したレシートを消す', type: 'bool', default: false },
+          { key: 'answer', label: '信頼度とリフト（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '本当に関係がある組み合わせ',
+            steps: [
+              { title: 'レシート', message: '60 枚のレシート。いっしょに買われやすい組み合わせは何だと思う？', values: { reset: true, answer: 'hide', sort: 'sup' } },
+              { title: '信頼度', message: '信頼度順に並べた。「〜 → お茶」が多いのはなぜ？', values: { sort: 'conf', answer: 'show' } },
+              { title: 'リフト', message: 'リフト順にすると？ パン → 牛乳の計算を見よう。', values: { sort: 'lift', rule: 'パン→牛乳' } },
+              { title: '少なすぎる組', message: '最低の支持度を 0% にすると、どんなルールが上に来る？ 信用できる？', values: { min: 0 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'graph-coloring',
+      title: '時間割を色ぬりで作る（グラフ彩色）',
+      path: '/simulations/graph-coloring/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'start', label: 'はじめの状態', type: 'select', default: '', choices: [['', 'そのまま'], ['clear', '色なし'], ['greedy', '順番にぬる'], ['deg', '線の多い順にぬる'], ['best', '最少の色数']] },
+        ],
+        samples: [
+          {
+            title: 'ぶつからない時間割',
+            steps: [
+              { title: '手でぬる', message: '点を押して色（時間）をぬろう。赤い線が出ないように、なるべく少ない色で。', values: { start: 'clear' } },
+              { title: '順番にぬる', message: '表の順番に、使える一番小さい色をぬると何色？', values: { start: 'greedy' } },
+              { title: '線の多い順', message: '線の多い科目から先にぬると？', values: { start: 'deg' } },
+              { title: '最少', message: '全部調べると、最少は何色？ 自分の答えとくらべよう。', values: { start: 'best' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

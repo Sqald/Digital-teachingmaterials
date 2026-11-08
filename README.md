@@ -744,6 +744,9 @@ simulations/
   cell-handover/            スマホの基地局の切りかえ（情報 発展）
   noise-cancel/             ノイズキャンセリング（情報 発展）
   3d-render/                3DCG のしくみ（情報 発展）
+  sneakernet/               データはトラックで運ぶほうが速い？（情報 発展）
+  market-basket/            いっしょに買われる物を探す（アソシエーション分析）（情報 発展）
+  graph-coloring/           時間割を色ぬりで作る（グラフ彩色）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
