@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>強さのレーティング（イロレーティング） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>強さのレーティング（イロレーティング）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="aSel" aria-label="選手 A"></select><span>対</span><select id="bSel" aria-label="選手 B"></select><button class="btn" data-r="1">A の勝ち</button><button class="btn" data-r="0.5">引き分け</button><button class="btn" data-r="0">B の勝ち</button></div>
+      <div class="row"><button class="btn primary" id="autoBtn">本当の強さで 100 試合</button><button class="btn" id="resetBtn">レートを 1500 にもどす</button><label class="check"><input type="checkbox" id="trueC"> 本当の強さを見せる</label></div>
+      <div class="stage"><canvas id="cv" aria-label="レートの移り変わりのグラフ"></canvas></div>
+      <div class="dt-wrap"><table class="dt" id="tb"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">1 試合の計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">設定</div>
+        <div class="slider"><span class="name">K（動く大きさ）</span><input type="range" id="kR" min="4" max="64" step="1" data-int data-snap="16,32" aria-label="K の値"><span class="val" id="kV"></span></div>
+      </div>
+      <div class="panel"><div class="label">レートの差と勝つ確率</div><div class="readout" id="tbl2"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>勝つ見こみ（期待値）を、レートの差から計算する：E ＝ 1 ÷ (1 ＋ 10<sup>(相手 − 自分) ÷ 400</sup>)。差が 400 なら約 91%。</li>
+          <li>試合のあと、レートを K ×（結果 − 見こみ）だけ動かす。勝ちは 1、引き分けは 0.5、負けは 0。</li>
+          <li>見こみどおりの結果ならあまり動かず、番狂わせほど大きく動く。2 人の増減は同じ大きさで、合計は変わらない。</li>
+          <li>試合を重ねると、本当の強さの順に並んでいく。K が大きいと速く動くが、ゆれも大きい。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

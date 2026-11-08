@@ -726,6 +726,9 @@ simulations/
   line-coding/              0 と 1 を電気でどう送る（情報 発展）
   unix-time/                コンピュータの時計（UNIX 時間）（情報 発展）
   l-system/                 植物を文字の書きかえで描く（L-system）（情報 発展）
+  fsk-modem/                音でデータを送る（モデム）（情報 発展）
+  image-upscale/            写真を拡大するとぼやける理由（情報 発展）
+  elo-rating/               強さのレーティング（イロレーティング）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

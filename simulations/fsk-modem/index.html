@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音でデータを送る（モデム） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>音でデータを送る（モデム）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text" id="txIn" style="flex:1;min-width:10em" aria-label="送る文（英数字）"><button class="btn primary" id="playBtn">音で鳴らす</button></div>
+      <div class="row"><span class="seg" id="baudSeg"><button data-v="75">75 ボー</button><button data-v="300" class="active">300 ボー</button><button data-v="1200">1200 ボー</button><button data-v="4800">4800 ボー</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="上は音の波形（はじめの 12 ビット）、下は 1 ビットごとの低い音と高い音の強さ"></canvas></div>
+      <div class="readout"><div class="note">受け取った文（まちがった文字は色つき）</div><div class="mono" id="rx" style="font-size:1.2rem"></div></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">雑音</div>
+        <div class="slider"><span class="name">雑音</span><input type="range" id="nR" min="0" max="4" step="0.05" data-snap="0,1,2" aria-label="雑音の大きさ（音の大きさとの比）"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">ビットのまちがい</span><span class="v" id="sBer"></span></div><div class="stat"><span class="k">送る時間</span><span class="v" id="sTime"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>FSK：1 は 1200 Hz（低い音）、0 は 2200 Hz（高い音）のように、ビットを音の高さで表す。</li>
+          <li>1 文字は 8 ビット。前に「はじめ（0）」、後に「おわり（1）」をつけて 10 ビットで送る。</li>
+          <li>受け手は 1 ビット分の時間ごとに、2 つの高さの音のどちらが強いかを調べる。</li>
+          <li>1 秒に送るビットを増やすと、1 ビットの時間が短くなり、音の高さを聞き分けにくくなる。速さと確かさのかね合い。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

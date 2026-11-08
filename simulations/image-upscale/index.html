@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写真を拡大するとぼやける理由 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .quad figure { margin: 0; text-align: center; }
+    .quad canvas { width: 100%; height: auto; image-rendering: pixelated; border-radius: 6px; background: #eee; cursor: crosshair; }
+    .quad figcaption { font-size: 0.8rem; color: #5b6672; }
+    @media (max-width: 560px) { .quad { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>写真を拡大するとぼやける理由</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="srcSel" aria-label="もとの画像"></select><span class="seg" id="modeSeg"><button data-v="up" class="active">小さい画像を拡大</button><button data-v="round">縮めてからもどす</button></span></div>
+      <div class="quad">
+        <figure><canvas id="c0" aria-label="もとの画像"></canvas><figcaption id="cap0">もとの画像</figcaption></figure>
+        <figure><canvas id="c1" aria-label="最近傍法で拡大"></canvas><figcaption>いちばん近い画素（最近傍）</figcaption></figure>
+        <figure><canvas id="c2" aria-label="線形補間で拡大"></canvas><figcaption>まわり 4 つの平均（線形）</figcaption></figure>
+        <figure><canvas id="c3" aria-label="3 次補間で拡大"></canvas><figcaption>まわり 16 個（3 次）</figcaption></figure>
+      </div>
+      <div class="slider"><span class="name">倍率</span><input type="range" id="sR" min="2" max="12" step="1" data-int data-snap="4,8" aria-label="拡大の倍率"><span class="val" id="sV"></span></div>
+      <div class="note">右の 3 つの画像を押すと、その画素の計算が右に出る。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">押した画素の計算（線形）</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">元の画像とのちがい（縮めてからもどすとき）</div>
+        <div class="stats"><div class="stat"><span class="k">最近傍</span><span class="v" id="e1"></span></div><div class="stat"><span class="k">線形</span><span class="v" id="e2"></span></div><div class="stat"><span class="k">3 次</span><span class="v" id="e3"></span></div></div>
+        <div class="readout" id="emsg"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>画像を拡大すると画素の数が増える。新しい画素の色は、もとの画素から「推測」して作るしかない。</li>
+          <li>いちばん近い画素の色を使う（最近傍）とカクカク、まわりの画素の重み付き平均（線形・3 次）にするとなめらかだが、ぼやける。</li>
+          <li>一度縮めて失った細かい情報は、どの方法でももとにはもどらない。拡大は「それらしく見せる」だけ。</li>
+          <li>最近は AI でもっともらしい細部を描き足す方法（超解像）もあるが、それも「推測」で、本当の写真とはちがうことがある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

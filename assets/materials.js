@@ -18051,5 +18051,76 @@
           },
         ],
     },
+    {
+      id: 'fsk-modem',
+      title: '音でデータを送る（モデム）',
+      path: '/simulations/fsk-modem/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'tx', label: '送る文', type: 'text', default: '' },
+          { key: 'baud', label: '速さ（ボー＝1 秒のビット数）', type: 'select', default: '', choices: [['', 'そのまま'], ['75', '75'], ['300', '300'], ['1200', '1200'], ['4800', '4800']] },
+          { key: 'noise', label: '雑音', type: 'number', default: '' },
+          { key: 'answer', label: '受け取った文（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '音でデータを送る',
+            steps: [
+              { title: '聞く', message: '「音で鳴らす」を押そう。高い音と低い音が聞き分けられる？', values: { tx: 'HELLO', baud: '75', noise: 0 } },
+              { title: '速くする', message: '300 ボーにすると、送る時間は何秒？', values: { baud: '300' } },
+              { title: '雑音', message: '雑音 1.5、4800 ボーで送ると、文は正しく届く？ 予想しよう。', values: { baud: '4800', noise: 1.5, answer: 'hide' } },
+              { title: '確かめる', message: 'まちがいが出た。300 ボーにもどすと？', values: { baud: '4800', noise: 1.5, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'image-upscale',
+      title: '写真を拡大するとぼやける理由',
+      path: '/simulations/image-upscale/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'src', label: 'もとの画像', type: 'select', default: '', choices: [['', 'そのまま'], ['face', 'ドット絵の顔'], ['text', '文字 ABC'], ['scene', '風景']] },
+          { key: 'mode', label: 'やり方', type: 'select', default: '', choices: [['', 'そのまま'], ['up', '小さい画像を拡大'], ['round', '縮めてからもどす']] },
+          { key: 's', label: '倍率', type: 'number', default: '' },
+          { key: 'answer', label: 'ちがいの数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ない画素をどう作る？',
+            steps: [
+              { title: 'ドット絵', message: 'ドット絵の顔を 6 倍に。3 つの方法の見た目はどうちがう？', values: { src: 'face', mode: 'up', s: 6 } },
+              { title: '計算', message: '線形の画像を押して、まわり 4 つの重み付き平均の計算を見よう。', values: { src: 'face', mode: 'up', s: 6 } },
+              { title: 'もどせる？', message: '風景を 4 分の 1 に縮めてからもどす。一番もとに近いのは？ 予想しよう。', values: { src: 'scene', mode: 'round', s: 4, answer: 'hide' } },
+              { title: '確かめる', message: 'どれも 0 にはならない。縮めたときに情報が消えたから。', values: { src: 'scene', mode: 'round', s: 4, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'elo-rating',
+      title: '強さのレーティング（イロレーティング）',
+      path: '/simulations/elo-rating/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'reset', label: 'レートを 1500 にもどす', type: 'bool', default: false },
+          { key: 'K', label: 'K', type: 'number', default: '' },
+          { key: 'auto', label: '自動で試合をする数（100 の倍数）', type: 'number', default: '' },
+          { key: 'showTrue', label: '本当の強さ', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '見せない']] },
+          { key: 'answer', label: 'レートの値と計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '試合で強さがわかる',
+            steps: [
+              { title: '1 試合', message: 'みんな 1500。ソラがカイに勝つと、どれだけ上がる？', values: { reset: true, K: 32 } },
+              { title: '番狂わせ', message: '強い人に勝ったときと、弱い人に勝ったとき、どちらが大きく上がる？ 試そう。', values: {} },
+              { title: '予想', message: '本当の強さで 300 試合。順位は本当の強さの順になる？ 予想しよう。', values: { reset: true, auto: 300, answer: 'hide' } },
+              { title: '確かめる', message: '本当の強さ（点線）と比べよう。', values: { answer: 'show', showTrue: 'on' } },
+              { title: 'K', message: 'K を 64 にしてやり直すと、グラフのゆれはどうなる？', values: { reset: true, K: 64, auto: 300 } },
+            ],
+          },
+        ],
+    },
   ];
 })();
