@@ -738,6 +738,9 @@ simulations/
   freq-hopping/             周波数ホッピング（Bluetooth）（情報 発展）
   search-index/             検索エンジンのしくみ（転置索引）（情報 発展）
   genetic-algorithm/        進化で答えを探す（遺伝的アルゴリズム）（情報 発展）
+  beamforming/              電波をねらって飛ばす（ビームフォーミング）（情報 発展）
+  bayer-sensor/             カメラのセンサーと色（情報 発展）
+  bezier-font/              文字の形をつくる曲線（ベジェ曲線）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

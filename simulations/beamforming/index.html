@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>電波をねらって飛ばす（ビームフォーミング） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>電波をねらって飛ばす（ビームフォーミング）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="左はしにアンテナの列。色は電波の強さ。青いスマホはドラッグで動かせる"></canvas></div>
+      <div class="row"><label class="check"><input type="checkbox" id="autoC" checked> スマホの方向に自動で向ける</label><label class="check"><input type="checkbox" id="waveC"> 波を動かして見る</label></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">アンテナ</div>
+        <div class="slider"><span class="name">本数</span><input type="range" id="nR" min="1" max="16" step="1" data-int data-snap="4,8" aria-label="アンテナの本数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">間かく</span><input type="range" id="dR" min="0.25" max="1.5" step="0.05" data-snap="0.5,1" aria-label="アンテナの間かく（波長の何倍か）"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">向ける角度</span><input type="range" id="aR" min="-80" max="80" step="1" data-snap="0,30,-30" aria-label="電波を向ける角度（度）"><span class="val" id="aV"></span></div>
+      </div>
+      <div class="panel"><div class="label">スマホに届く強さ</div>
+        <div class="stats"><div class="stat"><span class="k">1 本のときとくらべて</span><span class="v" id="sG"></span></div><div class="stat"><span class="k">スマホの方向</span><span class="v" id="sDir"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>アンテナ 1 本だと、電波はまわりに広がる。何本も並べて同じ波を出すと、場所によって波が強め合ったり弱め合ったりする（干渉）。</li>
+          <li>となりのアンテナから出す波のタイミング（位相）を少しずつずらすと、強め合う方向を変えられる。アンテナを動かさずに、電波の向きを変えられる。</li>
+          <li>N 本そろうと、ねらった方向の強さは 1 本のときの N 倍（N² の電力を N 本で分けるので、全体で N 倍）。ほかの方向にはむだに飛ばない。</li>
+          <li>間かくが波長より広いと、ねらっていない方向にも強い所（グレーティングローブ）ができる。5G では小さなアンテナを何十本も並べる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

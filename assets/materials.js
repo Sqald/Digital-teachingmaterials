@@ -18343,5 +18343,81 @@
           },
         ],
     },
+    {
+      id: 'beamforming',
+      title: '電波をねらって飛ばす（ビームフォーミング）',
+      path: '/simulations/beamforming/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'n', label: 'アンテナの本数', type: 'number', default: '' },
+          { key: 'd', label: '間かく（波長の何倍）', type: 'number', default: '' },
+          { key: 'a', label: '向ける角度（自動をやめる）', type: 'number', default: '', unit: '°' },
+          { key: 'auto', label: 'スマホに自動で向ける', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '向ける']] },
+          { key: 'answer', label: '強さの図と計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '電波の向きを変える',
+            steps: [
+              { title: '1 本', message: 'アンテナ 1 本。電波はどう広がる？', values: { n: 1, d: 0.5, a: 0 } },
+              { title: '8 本', message: '8 本を同じタイミングで鳴らすと、どこが強くなる？ 予想しよう。', values: { n: 8, a: 0, answer: 'hide' } },
+              { title: '確かめる', message: '正面に細く強いビーム。', values: { n: 8, a: 0, answer: 'show' } },
+              { title: 'ねらう', message: 'スマホに自動で向ける。スマホをドラッグしてみよう。', values: { n: 8, auto: 'on' } },
+              { title: '広すぎる間かく', message: '間かくを 1 波長にすると？', values: { n: 8, d: 1, auto: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'bayer-sensor',
+      title: 'カメラのセンサーと色',
+      path: '/simulations/bayer-sensor/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'view', label: 'センサーの値の見せ方', type: 'select', default: '', choices: [['', 'そのまま'], ['raw', '色つき'], ['gray', '明るさだけ']] },
+          { key: 'dem', label: '色の補い方', type: 'select', default: '', choices: [['', 'そのまま'], ['near', 'となりを借りる'], ['lin', 'まわりの平均']] },
+          { key: 'z', label: '拡大の倍率', type: 'number', default: '' },
+          { key: 'pick', label: '調べる画素（例：70 20）', type: 'text', default: '' },
+          { key: 'answer', label: '補った写真（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '1 画素 1 色から写真へ',
+            steps: [
+              { title: '測った値', message: 'センサーが測った明るさだけの画像。色はわかる？', values: { view: 'gray', z: 3, answer: 'hide' } },
+              { title: 'フィルタ', message: 'どの画素がどの色を測っているか、色つきで見よう。拡大すると？', values: { view: 'raw', z: 6 } },
+              { title: '色を補う', message: 'まわりの平均で残りの色を補った。画素を押して計算を見よう。', values: { view: 'raw', dem: 'lin', z: 3, answer: 'show' } },
+              { title: '偽色', message: '白黒のしま（右上）を押してみよう。ないはずの色が出ている？', values: { pick: '70 20', z: 4 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'bezier-font',
+      title: '文字の形をつくる曲線（ベジェ曲線）',
+      path: '/simulations/bezier-font/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'mode', label: '見るもの', type: 'select', default: '', choices: [['', 'そのまま'], ['one', '曲線 1 本'], ['glyph', '文字の輪郭']] },
+          { key: 'pre', label: '形のお手本', type: 'select', default: '', choices: [['', 'そのまま'], ['arch', 'アーチ'], ['s', 'S 字'], ['loop', '輪'], ['line', 'まっすぐ']] },
+          { key: 't', label: 't', type: 'number', default: '' },
+          { key: 'ras', label: 'ドット絵をかさねる', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'かさねる'], ['off', 'かさねない']] },
+          { key: 'res', label: 'ドット絵の細かさ', type: 'number', default: '' },
+          { key: 'reset', label: '文字の形をもどす', type: 'bool', default: false },
+          { key: 'answer', label: '作り方と計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '曲線で形を覚える',
+            steps: [
+              { title: '4 つの点', message: 'オレンジの点をドラッグしよう。曲線は P1・P2 を通る？', values: { mode: 'one', pre: 'arch', t: 0.5 } },
+              { title: '作り方', message: 't を 0 から 1 まで動かそう。赤い点はどこを通る？ 予想してから開こう。', values: { t: 0.3, answer: 'hide' } },
+              { title: '確かめる', message: '点の間を t：(1−t) に分ける作業を 3 回。式で計算しても同じ。', values: { t: 0.3, answer: 'show' } },
+              { title: '文字', message: '文字の輪郭も同じ曲線の組み合わせ。点を動かして形を変えよう。', values: { mode: 'glyph', reset: true, ras: 'off' } },
+              { title: 'ドット絵', message: 'ドット絵（16×16）とくらべよう。細かくするには画素がいくつ必要？', values: { mode: 'glyph', ras: 'on', res: 16 } },
+            ],
+          },
+        ],
+    },
   ];
 })();
