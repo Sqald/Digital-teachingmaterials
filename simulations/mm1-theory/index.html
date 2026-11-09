@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>待ち行列の理論（M/M/1） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>待ち行列の理論（M/M/1）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="横が利用率、たてが平均の待ち時間（処理時間の何倍か）。線が公式、点が実験の結果"></canvas></div>
+      <div class="row"><button class="btn primary" id="runBtn">この条件で実験（2 万人）</button><button class="btn" id="sweepBtn">いろいろな利用率で実験</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">1 時間に来る人 λ</span><input type="range" id="lamR" min="1" max="59" step="0.5" data-snap="30,45,54" aria-label="平均到着率（人/時）"><span class="val" id="lamV"></span></div>
+        <div class="slider"><span class="name">1 時間に処理できる人 μ</span><input type="range" id="muR" min="2" max="120" step="1" data-snap="60" aria-label="平均サービス率（人/時）"><span class="val" id="muV"></span></div>
+      </div>
+      <div class="panel"><div class="label">公式と実験</div>
+        <div class="stats"><div class="stat"><span class="k">利用率 ρ</span><span class="v" id="sR"></span></div><div class="stat"><span class="k">平均の待ち時間（公式）</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">実験</span><span class="v" id="sE"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>M/M/1：お客さんの来かたがランダム（ポアソン到着）、処理時間もランダム（指数分布）、窓口が 1 つの待ち行列。</li>
+          <li>利用率 ρ ＝ λ ÷ μ（来る速さ ÷ 処理の速さ）。窓口がいそがしい時間の割合。1 以上だと、行列はどこまでものびる。</li>
+          <li>平均の待ち時間 Wq ＝ ρ ÷ (1 − ρ) × 平均の処理時間。平均の行列の長さ Lq ＝ ρ² ÷ (1 − ρ)。</li>
+          <li>ρ ＝ 0.5 なら待ち時間は処理時間の 1 倍、0.8 なら 4 倍、0.9 なら 9 倍、0.95 なら 19 倍。だから、窓口やサーバの利用率は 7〜8 割くらいにおさえる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

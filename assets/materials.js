@@ -20709,5 +20709,73 @@
           },
         ],
     },
+    {
+      id: 'control-chart',
+      title: '管理図で異常を見つける',
+      path: '/simulations/control-chart/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'sc', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['stable', '安定'], ['shift', '平均がずれる'], ['trend', 'だんだんずれる'], ['spike', '1 回だけはずれる']] },
+          { key: 'k', label: '何 σ にする', type: 'number', default: '' },
+          { key: 'answer', label: '異常のサイン（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ばらつきと異常を見分ける',
+            steps: [
+              { title: '安定', message: '安定しているときの管理図。点は上下にばらつくが、限界の中にある。', values: { sc: 'stable' } },
+              { title: '予想', message: 'このデータは、何日目から異常が始まった？', values: { sc: 'shift', answer: 'hide' } },
+              { title: '確かめる', message: '限界の中でも、片側に続けばサイン。', values: { answer: 'show' } },
+              { title: 'だんだん', message: 'だんだんずれる場合は？', values: { sc: 'trend' } },
+              { title: '2σ にすると', message: '限界をせまくすると、ふつうのばらつきまで異常と判定してしまう。', values: { sc: 'stable', k: 2 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'product-mix',
+      title: '生産計画と線形計画法',
+      path: '/simulations/product-mix/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'pre', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['bread', 'パン屋'], ['toy', 'おもちゃ工場']] },
+          { key: 'int', label: '整数だけ', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'はい'], ['off', 'いいえ']] },
+          { key: 'answer', label: '一番よい作り方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分でさがす）']] },
+        ],
+        samples: [
+          {
+            title: '利益が一番大きい作り方',
+            steps: [
+              { title: 'さがす', message: 'グラフを押して、作れる範囲の中で利益が大きい所をさがそう。', values: { pre: 'bread', answer: 'hide' } },
+              { title: '確かめる', message: '一番よいのは角（頂点）。オレンジの線（同じ利益）をずらすとわかる。', values: { answer: 'show' } },
+              { title: '整数', message: '1 個単位で作るなら？', values: { int: 'on' } },
+              { title: '工場', message: 'おもちゃ工場。表を書きかえて、条件をゆるめると利益はどれだけふえる？', values: { pre: 'toy', int: 'off' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'mm1-theory',
+      title: '待ち行列の理論（M/M/1）',
+      path: '/simulations/mm1-theory/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'lam', label: '1 時間に来る人 λ', type: 'number', default: '' },
+          { key: 'mu', label: '1 時間に処理できる人 μ', type: 'number', default: '' },
+          { key: 'run', label: '実験しておく', type: 'bool', default: false },
+          { key: 'answer', label: '待ち時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: 'いそがしいと待ち時間は急にのびる',
+            steps: [
+              { title: '計算', message: '1 時間に 45 人来て、60 人処理できる。利用率と平均の待ち時間を計算しよう。', values: { lam: 45, mu: 60, answer: 'hide' } },
+              { title: '確かめる', message: 'ρ ＝ 0.75、待ち時間は 3 分。実験でも確かめよう。', values: { run: true, answer: 'show' } },
+              { title: '少しふえると', message: '54 人来ると（ρ ＝ 0.9）？ 1 割ふえただけで待ち時間は何倍？', values: { lam: 54, run: true } },
+              { title: '曲線', message: '「いろいろな利用率で実験」で、公式の曲線と実験の点をくらべよう。', values: {} },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -837,6 +837,9 @@ simulations/
   financial-statements/     損益計算書と貸借対照表（情報 発展）
   depreciation/             減価償却（定額法と定率法）（情報 発展）
   decision-criteria/        将来が読めないときの決め方（情報 発展）
+  control-chart/            管理図で異常を見つける（情報 発展）
+  product-mix/              生産計画と線形計画法（情報 発展）
+  mm1-theory/               待ち行列の理論（M/M/1）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

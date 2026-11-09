@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生産計画と線形計画法 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .lp td input { width: 5.5em; }
+    .lp td, .lp th { text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>生産計画と線形計画法</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本"></select></div>
+      <div class="dt-wrap"><table class="dt lp" id="lp"></table></div>
+      <div class="stage" style="max-width:520px;margin:0 auto"><canvas id="cv" aria-label="横があんパン、たてがメロンパンの数。青い範囲が作れる組み合わせ。オレンジの点線が同じ利益の線、点を押すとその作り方の利益を見る"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">今の作り方（グラフを押しても変わる）</div>
+        <div class="slider"><span class="name">製品 1</span><input type="range" id="xR" min="0" max="100" step="0.1" data-snap="0" aria-label="製品 1 の数"><span class="val" id="xV"></span></div>
+        <div class="slider"><span class="name">製品 2</span><input type="range" id="yR" min="0" max="100" step="0.1" data-snap="0" aria-label="製品 2 の数"><span class="val" id="yV"></span></div>
+        <label class="check"><input type="checkbox" id="intC"> 整数だけ（1 個単位で作る）</label>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">今の利益</span><span class="v" id="sP"></span></div><div class="stat"><span class="k">一番大きい利益</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">そのときの数</span><span class="v mono" id="sX"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>線形計画法：数の制限（制約条件）を不等式で表し、その中で利益など（目的関数）を一番大きく（小さく）する組み合わせを求める方法。</li>
+          <li>製品 1 を x 個、製品 2 を y 個作るとき、「小麦粉の量 × x ＋ … ≦ 使える小麦粉」のような不等式が、作れる範囲（多角形）を決める。</li>
+          <li>利益 ＝ もうけ 1 × x ＋ もうけ 2 × y が同じになる点を結ぶと直線になる。この直線を利益が大きくなる向きにずらしていくと、最後に範囲にふれるのは角（頂点）。だから頂点の利益をくらべればよい。</li>
+          <li>実際には 0.5 個は作れないので、整数のときは頂点の近くの整数の点をさがす。条件をゆるめると利益がどれだけふえるかも、計画の参考になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
