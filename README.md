@@ -759,6 +759,9 @@ simulations/
   page-load-waterfall/      ページの表示が遅い理由（情報 発展）
   rain-probability/         降水確率 30% の意味（情報 発展）
   rotor-cipher/             回転する暗号機（情報 発展）
+  data-usage/               動画 1 時間で何ギガ？（情報 発展）
+  vowel-formant/            声の「あいうえお」をつくる（情報 発展）
+  sudoku-backtrack/         数独を解くプログラム（バックトラック）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

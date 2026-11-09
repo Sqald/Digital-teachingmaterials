@@ -18851,5 +18851,76 @@
           },
         ],
     },
+    {
+      id: 'data-usage',
+      title: '動画 1 時間で何ギガ？',
+      path: '/simulations/data-usage/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'q', label: '動画の画質', type: 'select', default: '', choices: [['', 'そのまま'], ['360p', '360p'], ['720p', '720p'], ['1080p', '1080p'], ['4K', '4K']] },
+          { key: 'video', label: '動画を見る時間（1 日）', type: 'number', default: '', unit: '時間' },
+          { key: 'wifi', label: 'Wi-Fi で使う割合', type: 'number', default: '', unit: '%' },
+          { key: 'plan', label: 'プランの上限', type: 'number', default: '', unit: 'GB' },
+          { key: 'answer', label: 'データ量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ギガが足りない！をふせぐ',
+            steps: [
+              { title: '予想', message: '1080p の動画を 1 時間見ると何 GB？ 予想しよう。', values: { q: '1080p', video: 1, wifi: 0, plan: 7, answer: 'hide' } },
+              { title: '計算', message: '速さ × 時間 で計算できる。表の「1 時間で」を見よう。', values: { answer: 'show' } },
+              { title: '自分の 1 日', message: '自分がふだん使う時間に変えて、1 か月で上限をこえるか調べよう。', values: { q: '720p', wifi: 0 } },
+              { title: '工夫', message: '画質を下げる・Wi-Fi を使う、どちらがよく効く？', values: { wifi: 60 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'vowel-formant',
+      title: '声の「あいうえお」をつくる',
+      path: '/simulations/vowel-formant/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'vowel', label: '母音', type: 'select', default: '', choices: [['', 'そのまま'], ['あ', 'あ'], ['い', 'い'], ['う', 'う'], ['え', 'え'], ['お', 'お']] },
+          { key: 'f0', label: '声の高さ', type: 'number', default: '', unit: 'Hz' },
+          { key: 'answer', label: '母音の地図と近い母音（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ひびきで母音が決まる',
+            steps: [
+              { title: 'あいうえお', message: '5 つのボタンを押して聞こう。オレンジの点はどこに動く？', values: { f0: 130 } },
+              { title: '口を開く', message: '自分で「い」→「あ」と言ってみよう。口の開きと F1 の関係は？', values: { vowel: 'い' } },
+              { title: '地図なし', message: '地図をかくした。点を動かして「う」を作れるかな？', values: { answer: 'hide' } },
+              { title: '高い声', message: '女性の声（高さ 230 Hz）でも「あ」に聞こえる？ 倍音の間かくを見よう。', values: { f0: 230, vowel: 'あ', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'sudoku-backtrack',
+      title: '数独を解くプログラム（バックトラック）',
+      path: '/simulations/sudoku-backtrack/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'pz', label: '問題', type: 'select', default: '', choices: [['', 'そのまま'], ['easy', 'やさしい'], ['mid', 'ふつう'], ['hard', 'むずかしい']] },
+          { key: 'ord', label: 'マスの選び方', type: 'select', default: '', choices: [['', 'そのまま'], ['naive', '左上から順に'], ['mrv', '候補が少ないマスから']] },
+          { key: 'cand', label: '候補を出す', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '出す'], ['off', '出さない']] },
+          { key: 'solve', label: '解いておく', type: 'bool', default: false },
+          { key: 'answer', label: '回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '入れてみて、だめならもどる',
+            steps: [
+              { title: '自分で', message: 'マスを押して数を入れてみよう。候補を出すと考えやすい？', values: { pz: 'easy', cand: 'on' } },
+              { title: 'ゆっくり', message: '「ゆっくり解く」で、コンピュータが入れてはもどる様子を見よう。', values: { pz: 'easy', cand: 'off', ord: 'naive' } },
+              { title: '予想', message: 'むずかしい問題を左上から順に解くと、何回数を入れる？', values: { pz: 'hard', ord: 'naive', solve: true, answer: 'hide' } },
+              { title: '確かめる', message: '何万回も入れなおしている。', values: { pz: 'hard', ord: 'naive', solve: true, answer: 'show' } },
+              { title: '工夫', message: '候補が少ないマスから入れると、何回に減る？', values: { pz: 'hard', ord: 'mrv', solve: true } },
+            ],
+          },
+        ],
+    },
   ];
 })();

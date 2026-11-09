@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数独を解くプログラム（バックトラック） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .sd { display: grid; grid-template-columns: repeat(9, 1fr); max-width: 420px; margin: 6px auto; border: 3px solid #1f2933; }
+    .sd button { aspect-ratio: 1; border: 1px solid #c4ccd4; background: #fff; font-size: 1.2rem; font-weight: 700; padding: 0; cursor: pointer; color: #1f7ad1; position: relative; }
+    .sd button.given { color: #1f2933; cursor: default; }
+    .sd button.bad { background: #fde2d6; }
+    .sd button.now { background: #ffd34d; }
+    .sd button:nth-child(3n) { border-right: 2px solid #1f2933; }
+    .sd button.r3 { border-bottom: 2px solid #1f2933; }
+    .sd button .cand { position: absolute; inset: 1px; font-size: 0.5rem; font-weight: 400; color: #9aa5b1; display: grid; grid-template-columns: repeat(3, 1fr); line-height: 1; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>数独を解くプログラム（バックトラック）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="pzSel" aria-label="問題"></select><span class="seg" id="ordSeg"><button data-v="naive" class="active">左上から順に</button><button data-v="mrv">候補が少ないマスから</button></span></div>
+      <div class="sd" id="grid"></div>
+      <div class="row"><button class="btn primary" id="solveBtn">解く</button><button class="btn" id="animBtn">ゆっくり解く</button><button class="btn" id="clrBtn">自分で入れた数を消す</button><label class="check"><input type="checkbox" id="candC"> 候補を小さく出す</label></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">数えた回数</div>
+        <div class="stats"><div class="stat"><span class="k">数を入れた</span><span class="v" id="sPut"></span></div><div class="stat"><span class="k">もどった</span><span class="v" id="sBack"></span></div><div class="stat"><span class="k">空きマス</span><span class="v" id="sEmpty"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>バックトラック：空いたマスに、置ける数を小さい順に入れてみる。次のマスで置ける数がなくなったら、1 つ前のマスにもどって次の数をためす。</li>
+          <li>全部の入れ方を順に試すと、9 の 50 乗以上になり終わらない。でも、ルールに合わない数はすぐにやめるので、実際はずっと少ない回数で解ける。</li>
+          <li>どのマスから入れるかで回数が大きく変わる。候補が一番少ないマスから入れると、まちがいに早く気づける。</li>
+          <li>パズル、時間割、経路さがしなど、「条件を満たす組み合わせを探す」問題で広く使われる考え方。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

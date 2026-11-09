@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>声の「あいうえお」をつくる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>声の「あいうえお」をつくる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" id="vbtn"></div>
+      <div class="stage" style="max-width:460px;margin:0 auto"><canvas id="cv" aria-label="母音の地図。横は 2 つ目のひびき（F2）、たては 1 つ目のひびき（F1）。点をドラッグすると声が変わる"></canvas></div>
+      <div class="row"><button class="btn primary" id="playBtn">この声を出す</button><button class="btn" id="quizBtn">クイズ：何の母音？</button><span id="quizOut"></span></div>
+      <div class="stage" style="aspect-ratio: 16 / 5"><canvas id="cv2" aria-label="声にふくまれる高さの強さ（スペクトル）"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">声の設定</div>
+        <div class="slider"><span class="name">声の高さ</span><input type="range" id="f0R" min="80" max="350" step="1" data-snap="120,220" aria-label="声の高さ（Hz）"><span class="val" id="f0V"></span></div>
+        <div class="slider"><span class="name">F1</span><input type="range" id="f1R" min="200" max="1000" step="5" aria-label="1 つ目のひびきの高さ（Hz）"><span class="val" id="f1V"></span></div>
+        <div class="slider"><span class="name">F2</span><input type="range" id="f2R" min="600" max="2800" step="10" aria-label="2 つ目のひびきの高さ（Hz）"><span class="val" id="f2V"></span></div>
+      </div>
+      <div class="panel"><div class="label">近い母音</div><div class="readout" id="near"></div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>声のもとは、のどのひだ（声帯）がふるえて出る「ブー」という音。ふるえの回数が声の高さ（F0）で、たくさんの倍音をふくむ。</li>
+          <li>その音が口やのどを通るとき、形によって特定の高さがよくひびく（共鳴）。強くひびく高さをフォルマントという。</li>
+          <li>1 つ目のひびき（F1）は口の開き方、2 つ目（F2）は舌の前後の位置で変わる。「あ」は口を大きく開くので F1 が高く、「い」は舌が前なので F2 が高い。</li>
+          <li>音声合成や音声認識は、このフォルマントを使って声を作ったり聞き分けたりしている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
