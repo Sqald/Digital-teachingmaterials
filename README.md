@@ -786,6 +786,9 @@ simulations/
   karnaugh-map/             カルノー図で論理式を簡単に（情報 発展）
   bit-mask/                 ビット演算とマスク（情報 発展）
   ieee754/                  浮動小数点数の形式（IEEE 754）（情報 発展）
+  rpn-stack/                逆ポーランド記法とスタック（情報 発展）
+  regex-automaton/          正規表現とオートマトン（情報 発展）
+  entropy/                  情報量とエントロピー（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>逆ポーランド記法とスタック | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .stk { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; align-items: flex-end; min-height: 12em; }
+    .stk .col { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; min-width: 6em; }
+    .stk .col .it { border: 2px solid #1f2933; border-radius: 6px; padding: 4px 10px; min-width: 4em; text-align: center; font: 700 1rem ui-monospace, monospace; background: #e1eefb; }
+    .stk .col .it.op { background: #ffe6d5; }
+    .stk .col .it.new { box-shadow: 0 0 0 3px #e2703a; }
+    .stk .col .nm { order: -1; font-size: 0.8rem; color: #5b6672; margin-top: 4px; }
+    .toks { font: 1.05rem ui-monospace, monospace; display: flex; flex-wrap: wrap; gap: 4px; }
+    .toks span { padding: 2px 6px; border-radius: 4px; background: #f2f4f6; }
+    .toks span.done { color: #9aa5b1; }
+    .toks span.now { background: #e2703a; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>逆ポーランド記法とスタック</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="name" style="font-weight:700">式</span><input class="text mono" id="exIn" style="flex:1;min-width:10em" aria-label="ふつうの書き方の式"><button class="btn primary" id="goBtn">変換して計算</button></div>
+      <div class="row" id="pre"></div>
+      <div class="label" id="phase"></div>
+      <div class="toks" id="toks"></div>
+      <div class="stk" id="stk"></div>
+      <div class="readout" id="act"></div>
+      <div class="slider"><span class="name">手順</span><input type="range" id="kR" min="0" max="1" step="1" data-int aria-label="手順の番号"><span class="val" id="kV"></span></div>
+      <div class="row"><button class="btn" id="prevBtn">◀ 1 手もどる</button><button class="btn primary" id="nextBtn">1 手進む ▶</button><button class="btn" id="endBtn">最後まで</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">逆ポーランド記法</span><span class="v mono" id="sR" style="font-size:1rem"></span></div><div class="stat"><span class="k">答え</span><span class="v" id="sV"></span></div><div class="stat"><span class="k">スタックの最大の高さ</span><span class="v" id="sD"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>逆ポーランド記法（後置記法）は、演算子を 2 つの数のあとに書く。「3 ＋ 4」は「3 4 ＋」。かっこがなくても、計算の順番が 1 通りに決まる。</li>
+          <li>計算：左から読み、数ならスタックに積む。演算子なら上の 2 つを取り出して計算し、結果を積む。最後に 1 つ残ったものが答え。</li>
+          <li>変換：数はそのまま出力へ。演算子は、スタックの上に自分より先に計算すべき（強い）演算子があれば先に出力へ移してから積む。「(」は積み、「)」が来たら「(」まで出力へ移す。</li>
+          <li>人の書き方（中置記法）をコンピュータが計算しやすい形に直すのは、プログラムの翻訳（コンパイラ）の大事な仕事の 1 つ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

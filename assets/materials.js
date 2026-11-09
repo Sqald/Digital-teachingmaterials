@@ -19486,5 +19486,75 @@
           },
         ],
     },
+    {
+      id: 'rpn-stack',
+      title: '逆ポーランド記法とスタック',
+      path: '/simulations/rpn-stack/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'ex', label: '式', type: 'text', default: '' },
+          { key: 'at', label: '手順', type: 'select', default: '', choices: [['', 'はじめ'], ['calc', '計算の始まり'], ['end', '最後']] },
+          { key: 'answer', label: '変換の結果と答え（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'かっこのいらない書き方',
+            steps: [
+              { title: '計算', message: '「3 4 2 × ＋」をスタックで計算しよう。1 手ずつ進める。', values: { ex: '3 + 4 * 2', at: 'calc' } },
+              { title: '予想', message: '「(3 ＋ 4) × 2」を逆ポーランド記法にすると？ 予想しよう。', values: { ex: '(3 + 4) * 2', answer: 'hide' } },
+              { title: '確かめる', message: '1 手ずつ変換を進めよう。「)」で何が起きる？', values: { answer: 'show' } },
+              { title: '順番', message: '10 − 4 − 3 と 2 ^ 3 ^ 2。同じ強さの演算子が続くとき、どちらから計算する？', values: { ex: '2 ^ 3 ^ 2', at: 'end' } },
+              { title: '自分で', message: '自分で式を入れて、スタックの最大の高さを調べよう。', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'regex-automaton',
+      title: '正規表現とオートマトン',
+      path: '/simulations/regex-automaton/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 're', label: 'パターン', type: 'text', default: '' },
+          { key: 's', label: '流す文字列', type: 'text', default: '' },
+          { key: 'k', label: '読んだ文字数', type: 'number', default: '' },
+          { key: 'answer', label: '合う・合わない（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'パターンを機械にする',
+            steps: [
+              { title: 'ab*c', message: '「ab*c」の図。b の矢印が自分にもどっているのはなぜ？ abbbc を 1 文字ずつ流そう。', values: { re: 'ab*c', s: 'abbbc', k: 0 } },
+              { title: '予想', message: '「(a|b)*abb」に「babb」は合う？ 図をたどって予想しよう。', values: { re: '(a|b)*abb', s: 'babb', k: 0, answer: 'hide' } },
+              { title: '確かめる', message: '1 文字ずつ状態を確かめよう。下のまとめて試すらんも見よう。', values: { answer: 'show' } },
+              { title: '郵便番号', message: '郵便番号のチェック。入力フォームではこうして形を確かめている。', values: { re: '[0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]' } },
+              { title: '自分で', message: '自分でパターンを作り、合う例・合わない例を試そう。', values: { re: '-?(0|[1-9][0-9]*)' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'entropy',
+      title: '情報量とエントロピー',
+      path: '/simulations/entropy/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: 'お手本（1 コイン・2 いかさまコイン・3 サイコロ・4 天気・5 砂漠の天気）', type: 'number', default: '' },
+          { key: 'text', label: '調べる文章', type: 'text', default: '' },
+          { key: 'answer', label: 'エントロピーと符号（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'おどろきの平均',
+            steps: [
+              { title: 'コイン', message: 'コインの表・裏は 1 ビットで伝えられる。いかさまコインなら？ 予想しよう。', values: { pre: 2, answer: 'hide' } },
+              { title: '確かめる', message: 'かたよると平均の情報量は小さくなる。右の曲線も見よう。', values: { pre: 2, answer: 'show' } },
+              { title: '天気', message: '晴れ 1/2・くもり 1/4・雨と雪 1/8 ずつ。ハフマン符号は H とぴったり同じになる。', values: { pre: 4 } },
+              { title: '砂漠', message: 'ほとんど晴れの砂漠。毎日の天気は何ビットで伝えられる？', values: { pre: 5 } },
+              { title: '文章', message: '自分の文章を入れて、どこまで短くできるか調べよう。', values: { text: 'すもももももももものうち' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
