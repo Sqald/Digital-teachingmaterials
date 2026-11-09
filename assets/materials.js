@@ -18635,5 +18635,78 @@
           },
         ],
     },
+    {
+      id: 'mesh-flooding',
+      title: '基地局なしで届ける（メッシュ）',
+      path: '/simulations/mesh-flooding/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'n', label: '人数', type: 'number', default: '' },
+          { key: 'r', label: '電波の届く距離', type: 'number', default: '', unit: '%' },
+          { key: 'ttl', label: 'TTL', type: 'number', default: '', unit: '回' },
+          { key: 'p', label: '送り直す確率', type: 'number', default: '' },
+          { key: 'dup', label: '同じメッセージは 1 回だけ', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+          { key: 'run', label: '最後まで進めておく', type: 'bool', default: false },
+          { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'バケツリレーで届ける',
+            steps: [
+              { title: 'リレー', message: '「1 回リレーする」を何回か押そう。メッセージはどう広がる？', values: { n: 60, r: 20, ttl: 10, p: 1, dup: 'on' } },
+              { title: 'あふれる', message: '受け取るたびに送り直すと、送信は何回になる？ 予想しよう。', values: { dup: 'off', run: true, answer: 'hide' } },
+              { title: '確かめる', message: '電波がうめつくされた（ブロードキャストストーム）。', values: { dup: 'off', run: true, answer: 'show' } },
+              { title: 'TTL', message: '1 回だけ送り直す方法で、TTL を小さくすると届く？', values: { dup: 'on', ttl: 3, run: true } },
+              { title: '確率', message: '送り直す確率を 0.6 にしても届く？ 送信の回数は？', values: { dup: 'on', ttl: 10, p: 0.6, run: true } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'web-tracking',
+      title: 'ネット広告の追跡（サードパーティ Cookie）',
+      path: '/simulations/web-tracking/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'reset', label: 'Cookie と記録を全部消してから始める', type: 'bool', default: false },
+          { key: 'block', label: 'サードパーティ Cookie', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'ブロック'], ['off', '許可']] },
+          { key: 'answer', label: '広告と広告会社の記録（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '広告があなたを追いかける',
+            steps: [
+              { title: '見て回る', message: '料理のサイトを 2 回見てから、ニュースのサイトへ行こう。どんな広告が出る？', values: { reset: true, block: 'off', answer: 'hide' } },
+              { title: 'しくみ', message: '広告会社への通信と、データベースを見よう。何がわかっている？', values: { answer: 'show' } },
+              { title: 'ブロック', message: 'サードパーティ Cookie をブロックして、同じように見て回ると？', values: { reset: true, block: 'on' } },
+              { title: '話し合い', message: '便利な面とこわい面は？ 自分のブラウザの設定も見てみよう。', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'small-world',
+      title: '6 人たどれば世界中（スモールワールド）',
+      path: '/simulations/small-world/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'p', label: '遠くへ変える割合（0〜1）', type: 'number', default: '' },
+          { key: 'n', label: '人数', type: 'number', default: '' },
+          { key: 'k', label: '近所の友達', type: 'number', default: '' },
+          { key: 'pair', label: '反対側の 2 人をえらんでおく', type: 'bool', default: false },
+          { key: 'answer', label: '距離と割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '少しの遠い友達で世界がせまくなる',
+            steps: [
+              { title: '近所だけ', message: '60 人が近所の 4 人とだけ友達。反対側の人まで何人たどる？', values: { p: 0.0001, n: 60, k: 4, pair: true } },
+              { title: '予想', message: '線の 5% だけを遠くの人にかえると、平均の距離はどうなる？', values: { p: 0.05, pair: true, answer: 'hide' } },
+              { title: '確かめる', message: '平均の距離はぐっと短くなったが、友達どうしも友達の割合はあまり変わらない。', values: { p: 0.05, answer: 'show' } },
+              { title: 'グラフ', message: '右のグラフで、2 つの線が下がり始める所はどこ？', values: { p: 0.01 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

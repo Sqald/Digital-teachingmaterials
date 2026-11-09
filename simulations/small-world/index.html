@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6 人たどれば世界中（スモールワールド） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>6 人たどれば世界中（スモールワールド）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="円に並んだ人と友達の線。オレンジは遠くの友達。2 人を押すと道を示す"></canvas></div>
+      <div class="row"><button class="btn" id="newBtn">つなぎ直す（別の乱数）</button><span class="note">点を 2 つ押すと、その 2 人をつなぐ一番短い道が出る。</span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">つながり方</div>
+        <div class="slider"><span class="name">人数</span><input type="range" id="nR" min="20" max="200" step="10" data-int data-snap="60,100" aria-label="人数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">近所の友達</span><input type="range" id="kR" min="2" max="10" step="2" data-int data-snap="4" aria-label="1 人の近所の友達の数"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">遠くへ変える割合</span><input type="range" id="pR" min="-4" max="0" step="0.05" data-snap="-2,-1" aria-label="友達の線を遠くの人に変える確率（10 の何乗）"><span class="val" id="pV"></span></div>
+      </div>
+      <div class="panel"><div class="label">ネットワークの数</div>
+        <div class="stats"><div class="stat"><span class="k">平均の距離</span><span class="v" id="sL"></span></div><div class="stat"><span class="k">友達どうしも友達</span><span class="v" id="sC"></span></div><div class="stat"><span class="k">遠くの友達</span><span class="v" id="sF"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>近所の人とだけ友達のつながり（輪）では、反対側の人まで何人もたどる必要がある。でも「友達の友達どうしも友達」が多い。</li>
+          <li>線のいくつかをでたらめに遠くの人へつなぎかえると、平均の距離が急に短くなる。ほんの数 % で十分。</li>
+          <li>それでも「友達どうしも友達」の多さはあまり変わらない。これをスモールワールドという。</li>
+          <li>世界の人も、ウェブのリンクも、脳の神経も、こういうつながり方をしている。うわさや情報があっという間に広がる理由の 1 つ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
