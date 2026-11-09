@@ -18991,5 +18991,76 @@
           },
         ],
     },
+    {
+      id: 'tone-curve',
+      title: '写真アプリの色調整',
+      path: '/simulations/tone-curve/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'pre', label: 'カーブ', type: 'select', default: '', choices: [['', 'そのまま'], ['id', 'まっすぐ'], ['bright', '明るく'], ['dark', '暗く'], ['s', 'コントラスト強く'], ['flat', 'ねむい感じ'], ['inv', '白黒反転'], ['over', '明るくしすぎ']] },
+          { key: 'answer', label: '数と色（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'カーブとヒストグラム',
+            steps: [
+              { title: 'まっすぐ', message: 'カーブがまっすぐなら写真は変わらない。ヒストグラムを見よう。', values: { pre: 'id' } },
+              { title: '明るく', message: '真ん中の点を上げると？ ヒストグラムはどちらへ動く？', values: { pre: 'bright' } },
+              { title: '予想', message: '明るくしすぎると、空はどうなる？ 予想しよう。', values: { pre: 'over', answer: 'hide' } },
+              { title: '確かめる', message: '赤い所は白くとんだ所。使われた明るさの種類も見よう。', values: { pre: 'over', answer: 'show' } },
+              { title: '反転', message: '白黒反転のカーブは、どんな形？', values: { pre: 'inv' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'sound-direction',
+      title: '音の来る方向を知る',
+      path: '/simulations/sound-direction/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'th', label: '話す人の方向', type: 'number', default: '', unit: '°' },
+          { key: 'd', label: 'マイクの間かく', type: 'number', default: '', unit: 'cm' },
+          { key: 'fs', label: 'サンプリング', type: 'number', default: '', unit: 'Hz' },
+          { key: 'noise', label: '雑音', type: 'number', default: '' },
+          { key: 'answer', label: '計算した方向（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '時間のずれから方向を出す',
+            steps: [
+              { title: '予想', message: '30° の方向から話しかけた。マイク 10 cm で、時間のずれは何 μ秒？', values: { th: 30, d: 10, fs: 48000, noise: 0.3, answer: 'hide' } },
+              { title: '確かめる', message: '一番よく重なるずれから、方向を計算できた。', values: { answer: 'show' } },
+              { title: '動かす', message: 'オレンジの人をドラッグして、いろいろな方向で試そう。', values: {} },
+              { title: '測る回数', message: 'サンプリングを 8 kHz にすると、角度の計算はどうなる？', values: { th: 30, fs: 8000 } },
+              { title: '前と後ろ', message: '点線の方向は何？ 2 つのマイクだけで前と後ろを区別できる？', values: { fs: 48000 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'rhythm-timing',
+      title: '音ゲーの判定とタイミング',
+      path: '/simulations/rhythm-timing/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'bpm', label: 'テンポ', type: 'number', default: '' },
+          { key: 'off', label: '遅れの調整', type: 'number', default: '', unit: 'ms' },
+          { key: 'perf', label: 'PERFECT の幅', type: 'number', default: '', unit: 'ms' },
+          { key: 'answer', label: '判定の数と平均（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ずれを測って調整する',
+            steps: [
+              { title: 'やってみる', message: 'スタートを押して 16 回たたこう。PERFECT は何回？', values: { bpm: 120, off: 0, perf: 30 } },
+              { title: 'ずれのかたより', message: 'ヒストグラムは 0 の左右どちらにかたよった？ 予想しよう。', values: { answer: 'hide' } },
+              { title: '確かめる', message: '平均のずれとばらつきを見よう。', values: { answer: 'show' } },
+              { title: '調整', message: '遅れの調整を「おすすめ」の値にして、もう一度やろう。', values: {} },
+              { title: 'きびしさ', message: 'PERFECT の幅を ±15 ms にすると？ ばらつきが大事になる。', values: { perf: 15 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音の来る方向を知る | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>音の来る方向を知る</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上から見た図。2 つのマイクと音の出る所（オレンジ）。オレンジはドラッグで動かせる"></canvas></div>
+      <div class="stage" style="aspect-ratio: 16 / 5"><canvas id="cv2" aria-label="2 つのマイクの音の波と、ずらしてくらべたときの重なり具合"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">マイク</div>
+        <div class="slider"><span class="name">マイクの間かく</span><input type="range" id="dR" min="2" max="40" step="0.5" data-snap="5,10,20" aria-label="2 つのマイクの間かく（cm）"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">サンプリング</span><input type="range" id="fR" min="8000" max="96000" step="1000" data-snap="16000,48000" aria-label="1 秒に測る回数（Hz）"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">雑音</span><input type="range" id="nR" min="0" max="2" step="0.05" data-snap="0,0.5,1" aria-label="雑音の大きさ"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算</div>
+        <div class="stats"><div class="stat"><span class="k">本当の方向</span><span class="v" id="sT"></span></div><div class="stat"><span class="k">計算した方向</span><span class="v" id="sE"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>音は 1 秒に約 340 m 進む。マイクが 10 cm はなれていると、横から来た音は、遠い方のマイクに約 0.0003 秒おくれて届く。</li>
+          <li>2 つのマイクの音を少しずつずらしながら重ねて、一番よく重なるずれ（相互相関）を探すと、時間のずれ Δt がわかる。</li>
+          <li>Δt ＝ 間かく × sin（角度）÷ 音の速さ、なので、角度 ＝ arcsin（340 × Δt ÷ 間かく）。</li>
+          <li>1 秒に測る回数が少ないと、ずれをこまかく測れず、角度が大まかになる。2 つのマイクだけでは「前」と「後ろ」の区別がつかない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

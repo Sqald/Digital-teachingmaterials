@@ -765,6 +765,9 @@ simulations/
   open-wifi-sniff/          暗号化なしの Wi-Fi で見えるもの（情報 発展）
   image-similar/            似た画像を探す（知覚ハッシュ）（情報 発展）
   vigenere-break/           ヴィジュネル暗号を解読する（情報 発展）
+  tone-curve/               写真アプリの色調整（情報 発展）
+  sound-direction/          音の来る方向を知る（情報 発展）
+  rhythm-timing/            音ゲーの判定とタイミング（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

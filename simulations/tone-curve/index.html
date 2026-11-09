@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写真アプリの色調整 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pair figure { margin: 0; text-align: center; }
+    .pair canvas { width: 100%; height: auto; border-radius: 6px; }
+    .pair figcaption { font-size: 0.82rem; color: #5b6672; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>写真アプリの色調整</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" id="pre"></div>
+      <div class="pair"><figure><canvas id="cA" width="240" height="160" aria-label="もとの写真"></canvas><figcaption>もとの写真</figcaption></figure><figure><canvas id="cB" width="240" height="160" aria-label="調整した写真"></canvas><figcaption>調整した写真（赤＝白くとんだ、青＝黒くつぶれた）</figcaption></figure></div>
+      <div class="row"><label class="check"><input type="checkbox" id="clipC" checked> とんだ・つぶれた所に色をつける</label><label class="btn" for="fileIn">自分の写真を使う</label><input type="file" id="fileIn" accept="image/*" hidden></div>
+      <div class="stage" style="aspect-ratio: 16 / 5"><canvas id="hist" aria-label="明るさのヒストグラム。灰色がもと、青が調整後"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">トーンカーブ（点をドラッグ）</div>
+        <div class="stage" style="max-width:300px;margin:0 auto"><canvas id="cv" aria-label="トーンカーブ。横がもとの明るさ、たてが新しい明るさ。3 つの点を動かせる"></canvas></div>
+      </div>
+      <div class="panel"><div class="label">数</div>
+        <div class="stats"><div class="stat"><span class="k">白くとんだ</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">黒くつぶれた</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">使われた明るさ</span><span class="v" id="sL"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>写真の画素の明るさは 0（黒）〜 255（白）の数。トーンカーブは「もとの明るさ x を新しい明るさ y にする」グラフ。</li>
+          <li>まっすぐ（y ＝ x）なら変わらない。上にふくらませると明るく、S 字にすると暗い所はより暗く・明るい所はより明るく（コントラストが強く）なる。</li>
+          <li>ヒストグラムは、明るさごとの画素の数のグラフ。右にかたよると明るい写真。</li>
+          <li>カーブで 255 より上になる所は全部 255（白くとぶ）になり、ちがっていた明るさが同じになってしまう。一度とんだ情報は、元にもどせない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
