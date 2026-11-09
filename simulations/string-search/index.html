@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字列の探索（力まかせ法と BM 法） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .ss { font: 0.95rem/1.5 ui-monospace, monospace; white-space: pre; overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; max-height: 20em; }
+    .ss .m { background: #dcf1e5; color: #23885b; font-weight: 700; } .ss .x { background: #fbe3e0; color: #c0392b; font-weight: 700; } .ss .u { color: #9aa5b1; } .ss .hit { background: #1f7ad1; color: #fff; }
+    .shift td, .shift th { font-family: ui-monospace, monospace; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>文字列の探索（力まかせ法と BM 法）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="name" style="font-weight:700">文章</span><input class="text mono" id="tIn" style="flex:1;min-width:10em" aria-label="文章"></div>
+      <div class="row"><span class="name" style="font-weight:700">探す言葉</span><input class="text mono" id="pIn" style="width:10em" aria-label="探す言葉"><span class="seg" id="algSeg"><button data-v="naive">力まかせ法</button><button data-v="bm" class="active">BM 法</button></span></div>
+      <div class="row" id="pre"></div>
+      <div class="ss" id="ss" aria-label="比べたようす。緑は合った文字、赤は合わなかった文字"></div>
+      <div class="slider"><span class="name">何回目の比べ</span><input type="range" id="kR" min="0" max="1" step="1" data-int aria-label="何回目の位置合わせまで見せるか"><span class="val" id="kV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">BM 法のずらす表</div>
+        <div class="dt-wrap"><table class="dt shift" id="shift"></table></div>
+        <div class="readout" id="shiftNote" style="font-size:0.8rem"></div>
+      </div>
+      <div class="panel"><div class="label">比べた回数</div>
+        <div class="stats"><div class="stat"><span class="k">力まかせ法</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">BM 法</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">見つかった場所</span><span class="v" id="sF"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>力まかせ法：言葉を文章の先頭に重ね、前から 1 文字ずつ比べる。ちがったら 1 文字右へずらして、また前から比べる。</li>
+          <li>BM 法：言葉の「最後の文字」から前へ比べる。合わなかったら、そのとき文章の側の、言葉の最後の位置にある文字を見る。その文字が言葉の中になければ、言葉の長さぶん一気に飛ばせる。</li>
+          <li>言葉の中にあるなら、その文字が言葉の最後から何文字目にあるかだけずらす。この「ずらす表」は、探す前に言葉だけから作っておける。</li>
+          <li>言葉が長く、文字の種類が多いほど、BM 法は速い。エディタの検索などで使われている。ここでは BM 法を簡単にした方法（ホースプール法）を使う。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

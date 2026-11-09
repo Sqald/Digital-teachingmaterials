@@ -19847,5 +19847,76 @@
           },
         ],
     },
+    {
+      id: 'dynamic-programming',
+      title: '動的計画法（ナップサック問題）',
+      path: '/simulations/dynamic-programming/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: '荷物', type: 'select', default: '', choices: [['', 'そのまま'], ['camp', 'キャンプ'], ['trap', '貪欲法が失敗する例'], ['small', '3 つだけ']] },
+          { key: 'W', label: '入る重さ', type: 'number', default: '' },
+          { key: 'fill', label: '表', type: 'select', default: '', choices: [['', '空'], ['row', '1 行目だけ'], ['all', '全部うめる']] },
+          { key: 'answer', label: '表の値と答え（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '表をうめて最適な組み合わせ',
+            steps: [
+              { title: '1 行目', message: '3 つだけの荷物で、1 行目（りんごだけ）をうめよう。', values: { pre: 'small', fill: 'row' } },
+              { title: '自分で', message: '2 行目のマスを、入れる・入れないの大きいほうで自分で計算しよう。', values: { answer: 'hide' } },
+              { title: '確かめる', message: '最後までうめて、右下から逆にたどろう。', values: { fill: 'all', answer: 'show' } },
+              { title: 'キャンプ', message: 'キャンプの荷物。総当たりなら何通り？ 表は何マス？', values: { pre: 'camp', fill: 'all' } },
+              { title: '貪欲法', message: '価値÷重さの大きい順に入れると、一番よい答えになる？', values: { pre: 'trap', fill: 'all' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'string-search',
+      title: '文字列の探索（力まかせ法と BM 法）',
+      path: '/simulations/string-search/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: '例（1 英語・2 日本語・3 力まかせ法が苦手・4 BM 法が苦手・5 遺伝子）', type: 'number', default: '' },
+          { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['naive', '力まかせ法'], ['bm', 'BM 法']] },
+          { key: 'at', label: '比べ', type: 'select', default: '', choices: [['', '最後まで'], ['start', 'はじめから']] },
+          { key: 'answer', label: '回数とずらす表（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '一気に飛ばして探す',
+            steps: [
+              { title: '力まかせ法', message: 'EXAMPLE を 1 文字ずつずらして探す。スライダーで 1 回ずつ見よう。', values: { pre: 1, alg: 'naive', at: 'start' } },
+              { title: '予想', message: 'BM 法のずらす表を作ろう。E・X・A・M・P・L はそれぞれ何文字ずらす？', values: { alg: 'bm', at: 'start', answer: 'hide' } },
+              { title: '確かめる', message: '後ろから比べて、一気に飛ばすようすを見よう。比べた回数は？', values: { answer: 'show' } },
+              { title: '苦手な例', message: 'AAAA…B の中から AAAAB を探すと？ 力まかせ法は苦手。BM 法にも苦手な例（4）がある。', values: { pre: 3 } },
+              { title: '自分で', message: '自分の文章と言葉で、2 つの方法をくらべよう。', values: { pre: 2 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'greedy-change',
+      title: '貪欲法とおつり',
+      path: '/simulations/greedy-change/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'coins', label: '硬貨（空白で区切る）', type: 'text', default: '' },
+          { key: 'a', label: 'おつり', type: 'number', default: '', unit: '円' },
+          { key: 'answer', label: '一番少ない枚数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '目先の一番は全体の一番？',
+            steps: [
+              { title: '日本', message: '日本の硬貨で 768 円のおつり。大きい硬貨から使うと何枚？', values: { coins: '1 5 10 50 100 500', a: 768 } },
+              { title: '予想', message: '1・3・4 円玉の国で 6 円。貪欲法は何枚？ 本当の一番少ない枚数は？', values: { coins: '1 3 4', a: 6, answer: 'hide' } },
+              { title: '確かめる', message: '3＋3 の 2 枚ですむ！ 失敗する金額をほかにもさがそう。', values: { answer: 'show' } },
+              { title: '1・7・10', message: '1・7・10 円玉では、どの金額で失敗する？', values: { coins: '1 7 10', a: 14 } },
+              { title: '自分で', message: '自分で硬貨を考えて、貪欲法でうまくいく組み合わせを作ろう。', values: {} },
+            ],
+          },
+        ],
+    },
   ];
 })();

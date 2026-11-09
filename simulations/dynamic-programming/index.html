@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>動的計画法（ナップサック問題） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .dpt { border-collapse: collapse; font: 0.8rem ui-monospace, monospace; margin: 0 auto; }
+    .dpt td, .dpt th { border: 1px solid #e6e9ed; padding: 2px 4px; text-align: center; min-width: 1.8em; }
+    .dpt th { background: #f2f4f6; font-weight: 600; }
+    .dpt td.now { background: #e2703a; color: #fff; font-weight: 700; }
+    .dpt td.src { background: #e1eefb; font-weight: 700; }
+    .dpt td.path { outline: 2px solid #23885b; outline-offset: -2px; }
+    .dpt td.empty { color: #e6e9ed; }
+    .items td input { width: 4em; }
+    .items td input[data-f="0"] { width: 7em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>動的計画法（ナップサック問題）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本の荷物"></select></div>
+      <div class="dt-wrap"><table class="dt items" id="items"></table></div>
+      <div class="label">表：「i 番目までの荷物で、重さ w まで」の一番大きい価値</div>
+      <div class="dt-wrap"><table class="dpt" id="dp"></table></div>
+      <div class="readout" id="msg"></div>
+      <div class="slider"><span class="name">うめたマス</span><input type="range" id="kR" min="0" max="1" step="1" data-int aria-label="表をうめた数"><span class="val" id="kV"></span></div>
+      <div class="row"><button class="btn" id="prevBtn">◀</button><button class="btn primary" id="nextBtn">1 マス ▶</button><button class="btn" id="rowBtn">1 行 ▶▶</button><button class="btn" id="endBtn">最後まで</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">リュック</div>
+        <div class="slider"><span class="name">入る重さ</span><input type="range" id="wR" min="1" max="15" step="1" data-int data-snap="5,10" aria-label="リュックに入る重さ"><span class="val" id="wV"></span></div>
+      </div>
+      <div class="panel"><div class="label">答え</div>
+        <div class="stats"><div class="stat"><span class="k">一番大きい価値</span><span class="v" id="sV"></span></div><div class="stat"><span class="k">選ぶ荷物</span><span class="v" id="sI" style="font-size:0.95rem"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>全部の組み合わせをためすと、荷物 n 個で 2ⁿ 通り。30 個なら 10 億通りをこえる。</li>
+          <li>動的計画法：大きな問題を小さな問題に分け、小さな問題の答えを表にためて、何度も使い回す。</li>
+          <li>表のマス（i, w）は「1〜i 番目の荷物だけを使い、重さ w までで作れる一番大きい価値」。i 番目を入れない（すぐ上のマス）か、入れる（上の行で重さ w − 重さ i のマス ＋ 価値 i）の大きいほう。</li>
+          <li>最後のマスが答え。どの荷物を選んだかは、表を右下から逆にたどるとわかる。手間は「荷物の数 × 重さ」マスぶんだけ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

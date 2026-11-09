@@ -801,6 +801,9 @@ simulations/
   linked-list/              連結リストと配列（情報 発展）
   tree-traversal/           木のなぞり方（情報 発展）
   quicksort-pivot/          クイックソートと基準値（情報 発展）
+  dynamic-programming/      動的計画法（ナップサック問題）（情報 発展）
+  string-search/            文字列の探索（力まかせ法と BM 法）（情報 発展）
+  greedy-change/            貪欲法とおつり（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
