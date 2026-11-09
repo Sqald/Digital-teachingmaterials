@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パレート図と ABC 分析 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .pa td input { width: 6em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>パレート図と ABC 分析</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本のデータ"></select></div>
+      <div class="stage"><canvas id="cv" aria-label="パレート図。棒は大きい順の値、オレンジの線は累積の割合。色が A・B・C の区分"></canvas></div>
+      <div class="label">データ（名前と値。1 行に 1 つ、「パン 52000」のように）</div>
+      <textarea class="text mono" id="dIn" rows="5" style="width:100%" aria-label="データ"></textarea>
+      <div class="row"><button class="btn" id="dBtn">このデータで作る</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">区分のさかい目</div>
+        <div class="slider"><span class="name">A の上限</span><input type="range" id="aR" min="50" max="90" step="1" data-int data-snap="70,80" aria-label="A 区分の累積割合の上限（%）"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">B の上限</span><input type="range" id="bR" min="80" max="99" step="1" data-int data-snap="90,95" aria-label="B 区分の累積割合の上限（%）"><span class="val" id="bV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">A（重点）</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">B</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">C</span><span class="v" id="sC"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>パレート図：項目を値の大きい順に棒グラフにならべ、その上に累積の割合（上から順に足した値 ÷ 全体）の折れ線を重ねる。</li>
+          <li>上位のわずかな項目で、全体の大部分をしめることが多い（パレートの法則、80 対 20 の法則などとよばれる）。</li>
+          <li>ABC 分析：累積の割合で、70% まで（または 80%）を A、90%（または 95%）までを B、残りを C に分ける。A を重点的に管理し、C は手間をかけすぎないようにする。</li>
+          <li>売上だけでなく、不良品の原因・問い合わせの種類など、「どこから手をつけるか」を決めるときに使える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>経済的発注量と発注点 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>経済的発注量と発注点</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：1 回に注文する量と、1 年の費用（発注費用・保管費用・合計）のグラフ。下：在庫の量の変化（のこぎりの形）と発注点"></canvas></div>
+      <div class="slider"><span class="name">1 回の注文量 Q</span><input type="range" id="qR" min="10" max="2000" step="1" data-int aria-label="1 回に注文する量"><span class="val" id="qV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">1 年に売れる数 D</span><input type="range" id="dR" min="100" max="20000" step="100" data-snap="3600,10000" aria-label="1 年の需要"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">1 回の発注費用 S</span><input type="range" id="sR" min="100" max="20000" step="100" data-snap="2000,5000" aria-label="1 回の発注費用（円）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">1 個 1 年の保管費用 H</span><input type="range" id="hR" min="1" max="500" step="1" data-snap="40,100" aria-label="1 個を 1 年保管する費用（円）"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">届くまでの日数</span><input type="range" id="lR" min="0" max="30" step="1" data-int data-snap="5,10" aria-label="調達期間（日）"><span class="val" id="lV"></span></div>
+        <div class="slider"><span class="name">安全在庫</span><input type="range" id="ssR" min="0" max="500" step="1" data-int data-snap="20,50" aria-label="安全在庫"><span class="val" id="ssV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算</div>
+        <div class="stats"><div class="stat"><span class="k">経済的発注量</span><span class="v" id="sE"></span></div><div class="stat"><span class="k">今の Q の費用</span><span class="v" id="sC"></span></div><div class="stat"><span class="k">発注点</span><span class="v" id="sR2"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>発注費用：注文 1 回ごとにかかる手間やお金。1 年の発注費用 ＝ (D ÷ Q) × S。たくさんまとめて注文すると回数がへる。</li>
+          <li>保管費用：在庫を置いておくお金。在庫は Q から 0 まで減っていくので、平均は Q ÷ 2。1 年の保管費用 ＝ (Q ÷ 2) × H。</li>
+          <li>2 つの合計が一番小さくなるのは、発注費用と保管費用が等しくなる Q。経済的発注量 EOQ ＝ √(2DS ÷ H)。</li>
+          <li>発注点：在庫がこの量まで減ったら注文する。発注点 ＝ 1 日に売れる数 × 届くまでの日数 ＋ 安全在庫（急に売れたときのための余分）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

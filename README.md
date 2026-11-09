@@ -831,6 +831,9 @@ simulations/
   earned-value/             アーンドバリュー（EVM）で進み具合を見る（情報 発展）
   project-crashing/         工期短縮（クラッシング）（情報 発展）
   sla-downtime/             SLA と止まってよい時間（情報 発展）
+  break-even/               損益分岐点（情報 発展）
+  eoq-order/                経済的発注量と発注点（情報 発展）
+  pareto-abc/               パレート図と ABC 分析（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

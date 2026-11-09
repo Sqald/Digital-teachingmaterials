@@ -20565,5 +20565,80 @@
           },
         ],
     },
+    {
+      id: 'break-even',
+      title: '損益分岐点',
+      path: '/simulations/break-even/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'pre', label: 'お手本', type: 'select', default: '', choices: [['', 'そのまま'], ['crepe', 'クレープ'], ['app', 'アプリ'], ['cafe', 'カフェ']] },
+          { key: 'p', label: '1 個の値段', type: 'number', default: '', unit: '円' },
+          { key: 'v', label: '1 個の変動費', type: 'number', default: '', unit: '円' },
+          { key: 'f', label: '固定費', type: 'number', default: '', unit: '円' },
+          { key: 'q', label: '売った数', type: 'number', default: '' },
+          { key: 'answer', label: '損益分岐点と利益（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '何個売れば赤字にならない？',
+            steps: [
+              { title: '計算', message: 'クレープ 1 枚 400 円、材料費 150 円、機械代 5 万円。何枚売れば赤字にならない？', values: { pre: 'crepe', answer: 'hide' } },
+              { title: '確かめる', message: '200 枚。グラフの交わる点を確かめよう。', values: { answer: 'show' } },
+              { title: '値上げ', message: '500 円にすると、損益分岐点は？', values: { p: 500 } },
+              { title: 'アプリ', message: 'アプリは固定費が大きく変動費が小さい。損益分岐点をこえるともうけが急にふえる。', values: { pre: 'app' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'eoq-order',
+      title: '経済的発注量と発注点',
+      path: '/simulations/eoq-order/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'D', label: '1 年に売れる数', type: 'number', default: '' },
+          { key: 'S', label: '1 回の発注費用', type: 'number', default: '', unit: '円' },
+          { key: 'H', label: '1 個 1 年の保管費用', type: 'number', default: '', unit: '円' },
+          { key: 'Q', label: '1 回の注文量', type: 'number', default: '' },
+          { key: 'L', label: '届くまでの日数', type: 'number', default: '' },
+          { key: 'ss', label: '安全在庫', type: 'number', default: '' },
+          { key: 'answer', label: 'EOQ と発注点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: 'ちょうどよい注文の量',
+            steps: [
+              { title: 'さがす', message: '1 回の注文量を動かして、合計の費用が一番小さくなる所をさがそう。', values: { D: 3600, S: 2000, H: 40, Q: 100 } },
+              { title: '予想', message: 'EOQ ＝ √(2DS ÷ H) で計算すると？', values: { answer: 'hide' } },
+              { title: '確かめる', message: '600 個。そのとき発注費用と保管費用は同じになっている。', values: { Q: 600, answer: 'show' } },
+              { title: '発注点', message: '届くまで 5 日、安全在庫 20 個。在庫がいくつになったら注文する？', values: { L: 5, ss: 20 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'pareto-abc',
+      title: 'パレート図と ABC 分析',
+      path: '/simulations/pareto-abc/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'pre', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['shop', '売店'], ['defect', '不良品の原因'], ['equal', 'かたよりがない']] },
+          { key: 'a', label: 'A の上限（%）', type: 'number', default: '' },
+          { key: 'b', label: 'B の上限（%）', type: 'number', default: '' },
+          { key: 'answer', label: '区分と累積の割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'どこから手をつける？',
+            steps: [
+              { title: '予想', message: '売店の 12 品目。売上の 70% は何品目でしめている？', values: { pre: 'shop', a: 70, b: 90, answer: 'hide' } },
+              { title: '確かめる', message: '上位の 3 品目で、大部分をしめている。', values: { answer: 'show' } },
+              { title: '不良品', message: '不良品の原因。どれを先に直すと効果が大きい？', values: { pre: 'defect' } },
+              { title: 'かたよりなし', message: '全部同じだと、パレート図はどうなる？', values: { pre: 'equal' } },
+              { title: '自分のデータ', message: '自分で集めたデータ（おこづかいの使い道など）を入れて分析しよう。', values: {} },
+            ],
+          },
+        ],
+    },
   ];
 })();
