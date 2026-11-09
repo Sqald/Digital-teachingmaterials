@@ -828,6 +828,9 @@ simulations/
   coverage-test/            命令網羅と分岐網羅（情報 発展）
   function-point/           ファンクションポイント法（情報 発展）
   reliability-growth/       バグの累積と信頼度成長曲線（情報 発展）
+  earned-value/             アーンドバリュー（EVM）で進み具合を見る（情報 発展）
+  project-crashing/         工期短縮（クラッシング）（情報 発展）
+  sla-downtime/             SLA と止まってよい時間（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

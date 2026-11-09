@@ -20499,5 +20499,71 @@
           },
         ],
     },
+    {
+      id: 'earned-value',
+      title: 'アーンドバリュー（EVM）で進み具合を見る',
+      path: '/simulations/earned-value/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'pre', label: 'お手本', type: 'select', default: '', choices: [['', 'そのまま'], ['late', '遅れていて使いすぎ'], ['ok', '順調'], ['fastExp', '早いが高い']] },
+          { key: 'w', label: '今の週', type: 'number', default: '' },
+          { key: 'answer', label: 'PV・EV と判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '3 本の線で見る',
+            steps: [
+              { title: '計算', message: '5 週目の終わり。PV と EV を表から計算しよう。', values: { pre: 'late', answer: 'hide' } },
+              { title: '確かめる', message: '遅れていて、使いすぎ。完成までにいくらかかりそう？', values: { answer: 'show' } },
+              { title: '順調', message: '順調なプロジェクトとくらべよう。', values: { pre: 'ok' } },
+              { title: '早いが高い', message: '予定より進んでいるのに、問題はない？', values: { pre: 'fastExp' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'project-crashing',
+      title: '工期短縮（クラッシング）',
+      path: '/simulations/project-crashing/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'cut', label: '縮めておく日数', type: 'number', default: '' },
+          { key: 'answer', label: 'クリティカルパスと費用（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '安く早く終わらせる',
+            steps: [
+              { title: '予想', message: 'クリティカルパスはどれ？ 1 日縮めるならどの作業？', values: { cut: 0, answer: 'hide' } },
+              { title: '1 日', message: '一番安い作業を 1 日縮めた。', values: { cut: 1, answer: 'show' } },
+              { title: '2 本の道', message: 'もう 1 日縮めると？ 2 本の道が同じ長さになった。', values: { cut: 2 } },
+              { title: '3 日', message: '3 日縮めるのにかかる費用は？', values: { cut: 3 } },
+              { title: '限界', message: 'どこまで縮められる？ 費用はどう増える？', values: { cut: 8 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'sla-downtime',
+      title: 'SLA と止まってよい時間',
+      path: '/simulations/sla-downtime/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'n', label: '9 の数（3 なら 99.9%）', type: 'number', default: '' },
+          { key: 'inc', label: '今月の障害（分、空白で区切る）', type: 'text', default: '' },
+          { key: 'answer', label: '止まってよい時間と判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '9 が 1 つふえると',
+            steps: [
+              { title: '予想', message: '99.9% のサービスは、1 年に何時間まで止まってよい？', values: { n: 3, answer: 'hide' } },
+              { title: '確かめる', message: '8.76 時間。99.99% なら？', values: { answer: 'show' } },
+              { title: '今月', message: '今月 3 回、合計 45 分止まった。99.9% の SLA は守れた？', values: { inc: '12 25 8' } },
+              { title: 'きびしい約束', message: '99.99% の約束だったら？ 返金はいくら？', values: { n: 4 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLA と止まってよい時間 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .dt2 td input { width: 5em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>SLA と止まってよい時間</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="slider"><span class="name">稼働率（9 の数）</span><input type="range" id="nR" min="1" max="5" step="0.01" data-snap="2,3,4,5,2.30103" aria-label="稼働率の 9 の数"><span class="val" id="nV"></span></div>
+      <div class="stage"><canvas id="cv" aria-label="稼働率ごとに、1 年に止まってよい時間の棒グラフ（たては対数）"></canvas></div>
+      <div class="label">今月の障害の記録（止まった分数）</div>
+      <div class="dt-wrap"><table class="dt dt2" id="inc"></table></div>
+      <div class="row"><button class="btn" id="addBtn">障害を足す</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">止まってよい時間</div>
+        <div class="stats"><div class="stat"><span class="k">1 年</span><span class="v" id="sY"></span></div><div class="stat"><span class="k">1 か月（30 日）</span><span class="v" id="sM"></span></div><div class="stat"><span class="k">1 週間</span><span class="v" id="sW"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">今月の判定</div>
+        <div class="stats"><div class="stat"><span class="k">実際の稼働率</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">SLA</span><span class="v" id="sOk"></span></div><div class="stat"><span class="k">返金</span><span class="v" id="sR"></span></div></div>
+        <div class="slider"><span class="name">月の料金</span><input type="range" id="feeR" min="1" max="100" step="1" data-snap="10,50" aria-label="月の料金（万円）"><span class="val" id="feeV"></span></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>SLA（サービスレベル合意）：サービスを提供する側と使う側で、「稼働率○○% 以上」などの品質を約束すること。守れなかったら料金の一部を返す、などの決まりもつける。</li>
+          <li>止まってよい時間 ＝ 期間 × (1 − 稼働率)。1 年は 365 × 24 ＝ 8,760 時間。99.9% なら 8,760 × 0.001 ＝ 8.76 時間。</li>
+          <li>9 が 1 つふえるたびに、止まってよい時間は 10 分の 1。99.999%（ファイブナイン）だと 1 年で約 5 分しか止められない。点検のための停止もできない。</li>
+          <li>実際の稼働率 ＝ (期間 − 止まった時間) ÷ 期間。高い稼働率を約束するほど、予備の機械や人のための費用がかかる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
