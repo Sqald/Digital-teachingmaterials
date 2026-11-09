@@ -20288,5 +20288,76 @@
           },
         ],
     },
+    {
+      id: 'db-index',
+      title: 'データベースのインデックス（B+ 木）',
+      path: '/simulations/db-index/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'n', label: '行の数', type: 'number', default: '' },
+          { key: 'm', label: '1 ノードの数', type: 'number', default: '' },
+          { key: 'find', label: '探しておく番号', type: 'number', default: '' },
+          { key: 'answer', label: '探す手間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '数回で見つける',
+            steps: [
+              { title: '木を見る', message: '30 行のインデックス。根から葉へ、どう下りる？ 番号を入れて探そう。', values: { n: 30, m: 4 } },
+              { title: '予想', message: '60 行にすると、木の高さは何段になる？', values: { n: 60, m: 4, answer: 'hide' } },
+              { title: '確かめる', message: '行が 2 倍でも、高さはほとんど変わらない。', values: { answer: 'show' } },
+              { title: '範囲', message: '「範囲で探す」で、葉を横にたどるようすを見よう。', values: {} },
+              { title: '100 万行', message: '1 ノードの数を変えて、100 万行のときの高さを計算しよう。', values: { m: 8 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'db-recovery',
+      title: 'ログからの障害回復',
+      path: '/simulations/db-recovery/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: 'お手本', type: 'select', default: '', choices: [['', 'そのまま'], ['exam', '試験によく出る形'], ['long', '長いトランザクション']] },
+          { key: 'kind', label: '障害', type: 'select', default: '', choices: [['', 'そのまま'], ['sys', 'システム障害'], ['media', '媒体障害']] },
+          { key: 'cp', label: 'チェックポイントの時刻（0 はなし）', type: 'number', default: '' },
+          { key: 'f', label: '障害の時刻', type: 'number', default: '' },
+          { key: 'answer', label: '回復のしかた（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'やり直す・取り消す',
+            steps: [
+              { title: '予想', message: 'T1〜T4 は、障害のあとそれぞれどうする？ 何もしない・ロールフォワード・ロールバックに分けよう。', values: { pre: 'exam', kind: 'sys', answer: 'hide' } },
+              { title: '確かめる', message: 'ログの色と、回復した値が正しい値と同じかを確かめよう。', values: { answer: 'show' } },
+              { title: 'チェックポイント', message: 'チェックポイントを動かすと、分け方はどう変わる？', values: { cp: 10 } },
+              { title: '媒体障害', message: 'ディスクがこわれたら？ バックアップから何をやり直す？', values: { kind: 'media', cp: 6 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'er-to-table',
+      title: 'E-R 図から表をつくる',
+      path: '/simulations/er-to-table/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'sc', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['class', 'クラスと生徒'], ['club', '生徒と部活'], ['locker', '生徒とロッカー'], ['order', '注文と商品']] },
+          { key: 'fk', label: '外部キーを置く所', type: 'select', default: '', choices: [['', 'そのまま'], ['auto', '正しい置き方'], ['a', '左の表'], ['b', '右の表'], ['mid', '関連の表']] },
+          { key: 'answer', label: '判定と正しい置き方（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '外部キーをどこに置く？',
+            steps: [
+              { title: '1 対 多', message: 'クラスと生徒。外部キーをクラスの表に置くと？', values: { sc: 'class', fk: 'a', answer: 'hide' } },
+              { title: '確かめる', message: '1 つのマスに生徒番号がいくつも入ってしまう。生徒の表に置くと？', values: { fk: 'b', answer: 'show' } },
+              { title: '多 対 多', message: '生徒と部活。どちらの表に置いても問題が出る？', values: { sc: 'club', fk: 'a' } },
+              { title: '関連の表', message: '関連の表を作ると解決する。', values: { fk: 'mid' } },
+              { title: '注文', message: '注文と商品。「数量」はどの表に入る？', values: { sc: 'order', fk: 'auto' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

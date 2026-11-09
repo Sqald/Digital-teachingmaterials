@@ -819,6 +819,9 @@ simulations/
   mtbf-bathtub/             故障の起こり方（MTBF・MTTR）（情報 発展）
   load-balancer/            ロードバランサの振り分け（情報 発展）
   mapreduce/                MapReduce で分けて集める（情報 発展）
+  db-index/                 データベースのインデックス（B+ 木）（情報 発展）
+  db-recovery/              ログからの障害回復（情報 発展）
+  er-to-table/              E-R 図から表をつくる（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
