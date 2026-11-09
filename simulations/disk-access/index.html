@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ハードディスクのアクセス時間 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ハードディスクのアクセス時間</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上から見たディスク。オレンジは読みたいデータ、青いヘッドがトラックへ動き、データが回ってくるのを待って読む"></canvas></div>
+      <div class="row"><button class="btn primary" id="goBtn">1 回読む（ゆっくり）</button><button class="btn" id="manyBtn">1,000 回ためす</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">ディスクの性能</div>
+        <div class="slider"><span class="name">回転数</span><input type="range" id="rpmR" min="3000" max="15000" step="100" data-snap="5400,6000,7200,10000" aria-label="1 分間の回転数"><span class="val" id="rpmV"></span></div>
+        <div class="slider"><span class="name">平均シーク時間</span><input type="range" id="skR" min="1" max="20" step="0.5" data-snap="5,10" aria-label="平均シーク時間（ミリ秒）"><span class="val" id="skV"></span></div>
+        <div class="slider"><span class="name">1 トラックの容量</span><input type="range" id="trR" min="10" max="2000" step="10" data-snap="20,100,500" aria-label="1 トラックの容量（KB）"><span class="val" id="trV"></span></div>
+        <div class="slider"><span class="name">読むデータ</span><input type="range" id="dR" min="1" max="2000" step="1" data-snap="4,10,100" aria-label="読むデータの大きさ（KB）"><span class="val" id="dV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算</div>
+        <div class="stats"><div class="stat"><span class="k">平均回転待ち</span><span class="v" id="sL"></span></div><div class="stat"><span class="k">転送時間</span><span class="v" id="sX"></span></div><div class="stat"><span class="k">平均アクセス時間</span><span class="v" id="sA"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 回転の時間 ＝ 60 秒 ÷ 1 分間の回転数。6,000 回転なら 60 ÷ 6000 ＝ 0.01 秒 ＝ 10 ミリ秒。</li>
+          <li>回転待ち：読みたい場所がヘッドの下に来るまでの時間。すぐ来ることも、ほぼ 1 回転待つこともあるので、平均は半回転ぶん。</li>
+          <li>転送時間：1 回転で 1 トラックぶん読めるので、読むデータ ÷ 1 トラックの容量 × 1 回転の時間。</li>
+          <li>アクセス時間 ＝ シーク時間 ＋ 回転待ち ＋ 転送時間。小さいデータをたくさん読むときは、シークと回転待ちが大部分になる。SSD は回転がないので、この待ち時間がほとんどない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

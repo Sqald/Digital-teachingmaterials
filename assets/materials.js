@@ -20139,5 +20139,78 @@
           },
         ],
     },
+    {
+      id: 'dining-philosophers',
+      title: '食事する哲学者とデッドロック',
+      path: '/simulations/dining-philosophers/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'm', label: '取り方', type: 'select', default: '', choices: [['', 'そのまま'], ['naive', '左から'], ['order', '番号の小さいほうから'], ['seat', '4 人まで']] },
+          { key: 'go', label: '進めておく', type: 'select', default: '', choices: [['', 'はじめ'], ['left', '全員が左を取る'], ['run', '400 歩動かす']] },
+          { key: 'answer', label: 'デッドロックの判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '永遠に待つ',
+            steps: [
+              { title: '動かす', message: '「自動で動かす」。うまく食べられている？', values: { m: 'naive' } },
+              { title: '予想', message: '全員が同時に左のフォークを取ったら、どうなる？', values: { m: 'naive', go: 'left', answer: 'hide' } },
+              { title: '確かめる', message: 'デッドロック。待ちの輪を確かめよう。', values: { answer: 'show' } },
+              { title: '番号順', message: '番号の小さいフォークから取ると？ 同じように「全員が左を取る」を押そう。', values: { m: 'order', go: 'left' } },
+              { title: '4 人まで', message: '同時に 4 人までにすると？ 長く動かしても止まらない？', values: { m: 'seat', go: 'run' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'raid-parity',
+      title: 'RAID とパリティ',
+      path: '/simulations/raid-parity/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'lv', label: 'RAID', type: 'select', default: '', choices: [['', 'そのまま'], ['0', 'RAID 0'], ['1', 'RAID 1'], ['5', 'RAID 5']] },
+          { key: 'n', label: 'ディスクの台数', type: 'number', default: '' },
+          { key: 'data', label: 'しまうデータ', type: 'text', default: '' },
+          { key: 'dead', label: 'こわすディスク（番号、空白で区切る）', type: 'text', default: '' },
+          { key: 'answer', label: '読み出しと復元（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'こわれても読める？',
+            steps: [
+              { title: 'RAID 0', message: 'データを 4 台に分けた。ディスク 2 がこわれると？', values: { lv: '0', n: 4, dead: '2' } },
+              { title: 'RAID 5', message: '各行にパリティ（P）がある。パリティの場所が行ごとにずれているのを確かめよう。', values: { lv: '5', n: 4, dead: '' } },
+              { title: '予想', message: 'ディスク 3 がこわれた。読み出せる？', values: { dead: '3', answer: 'hide' } },
+              { title: '確かめる', message: 'のこりの XOR で復元できた。行を押して計算を確かめよう。', values: { answer: 'show' } },
+              { title: '2 台', message: '2 台こわれたら？ 使える容量もくらべよう。', values: { dead: '2 3' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'disk-access',
+      title: 'ハードディスクのアクセス時間',
+      path: '/simulations/disk-access/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'rpm', label: '回転数（回転/分）', type: 'number', default: '' },
+          { key: 'sk', label: '平均シーク時間', type: 'number', default: '', unit: 'ms' },
+          { key: 'tr', label: '1 トラックの容量', type: 'number', default: '', unit: 'KB' },
+          { key: 'd', label: '読むデータ', type: 'number', default: '', unit: 'KB' },
+          { key: 'answer', label: '計算の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: 'どこに時間がかかる？',
+            steps: [
+              { title: '1 回読む', message: '「1 回読む」で、シーク・回転待ち・転送を見よう。', values: { rpm: 6000, sk: 10, tr: 20, d: 4 } },
+              { title: '計算', message: '6,000 回転・シーク 10 ms・トラック 20 KB で 4 KB 読む時間を計算しよう。', values: { answer: 'hide' } },
+              { title: '確かめる', message: '10 ＋ 5 ＋ 2 ＝ 17 ms。「1,000 回ためす」で回転待ちの平均も確かめよう。', values: { answer: 'show' } },
+              { title: '速い回転', message: '回転数を 2 倍にすると、どの時間が短くなる？', values: { rpm: 12000 } },
+              { title: '大きいデータ', message: '1,000 KB を読むと、どの時間が一番長い？', values: { rpm: 6000, d: 1000, tr: 500 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -813,6 +813,9 @@ simulations/
   page-replacement/         仮想記憶とページ置き換え（情報 発展）
   process-scheduling/       プロセスのスケジューリング（情報 発展）
   memory-allocation/        メモリの割り当てと断片化（情報 発展）
+  dining-philosophers/      食事する哲学者とデッドロック（情報 発展）
+  raid-parity/              RAID とパリティ（情報 発展）
+  disk-access/              ハードディスクのアクセス時間（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
