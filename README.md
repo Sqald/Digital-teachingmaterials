@@ -777,6 +777,9 @@ simulations/
   a11y-reader/              画面読み上げで見るウェブ（情報 発展）
   home-automation/          スマートホームのルールを作る（情報 発展）
   bloom-filter/             「たぶんある」を速く調べる（ブルームフィルタ）（情報 発展）
+  chatbot-rules/            自分でチャットボットを作る（情報 発展）
+  mandelbrot/               マンデルブロ集合をさがす（情報 発展）
+  benford-law/              数字の先頭は 1 が多い（ベンフォードの法則）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

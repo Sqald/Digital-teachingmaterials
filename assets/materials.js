@@ -19273,5 +19273,75 @@
           },
         ],
     },
+    {
+      id: 'chatbot-rules',
+      title: '自分でチャットボットを作る',
+      path: '/simulations/chatbot-rules/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'pre', label: 'ルール', type: 'select', default: '', choices: [['', 'そのまま'], ['simple', 'あいさつだけ'], ['more', 'いろいろ'], ['better', '順番と否定を工夫']] },
+          { key: 'say', label: '話しかけておく言葉（/ で区切る）', type: 'text', default: '' },
+          { key: 'answer', label: '使ったルールとテストの結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ルールで会話するロボット',
+            steps: [
+              { title: '話しかける', message: 'あいさつだけのボット。いろいろ話しかけてみよう。', values: { pre: 'simple', say: 'こんにちは/今日の天気は？/好きな食べ物は？' } },
+              { title: 'ルールを増やす', message: 'ルールを増やした。「ネコが好き」と言うと？ ＊ のしくみを見よう。', values: { pre: 'more', say: 'ネコが好き/きみの名前は？' } },
+              { title: '予想', message: '「天気じゃなくて時間を教えて」と言うと、どう答える？', values: { pre: 'more', say: '天気じゃなくて時間を教えて', answer: 'hide' } },
+              { title: '確かめる', message: 'キーワードだけ見ると、まちがえる。テストの 12 問の結果も見よう。', values: { answer: 'show' } },
+              { title: '工夫する', message: '順番と否定を工夫したルール。自分でもルールを直して 12 問全部 ○ をめざそう。', values: { pre: 'better', say: '天気じゃなくて時間を教えて/ピーマンが好きじゃない' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'mandelbrot',
+      title: 'マンデルブロ集合をさがす',
+      path: '/simulations/mandelbrot/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'place', label: '場所', type: 'select', default: '', choices: [['', 'そのまま'], ['0', '全体'], ['1', 'タツノオトシゴの谷'], ['2', '小さなマンデルブロ'], ['3', 'うずまき'], ['4', 'ぞうの谷']] },
+          { key: 'n', label: 'くり返しの上限', type: 'number', default: '' },
+          { key: 'c', label: '調べる点 c（例：-1, 0）', type: 'text', default: '' },
+          { key: 'answer', label: 'くり返しの結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'くり返しから生まれる模様',
+            steps: [
+              { title: '予想', message: 'c ＝ 1 のとき、0 → 1 → 2 → … と z はどうなる？ 予想しよう。', values: { place: '0', c: '1, 0', answer: 'hide' } },
+              { title: '確かめる', message: '3 回目で 2 をこえた。c ＝ −1 ならどうなる？ 自分で入れてみよう。', values: { c: '1, 0', answer: 'show' } },
+              { title: '拡大', message: 'ふちを押して拡大しよう。どこまで拡大しても模様が続く？', values: { place: '1', n: 200 } },
+              { title: '小さな自分', message: '全体とそっくりな、小さなマンデルブロ。くり返しの上限を変えると？', values: { place: '2', n: 300 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'benford-law',
+      title: '数字の先頭は 1 が多い（ベンフォードの法則）',
+      path: '/simulations/benford-law/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'data', label: '調べる数', type: 'select', default: '', choices: [['', 'そのまま'], ['pow2', '2 のべき乗'], ['fib', 'フィボナッチ数'], ['town', '町の人口'], ['price', 'お店の値段'], ['uni', '一様な乱数'], ['tall', '身長'], ['user', '自分で入れた数']] },
+          { key: 'pos', label: 'けた', type: 'select', default: '', choices: [['', 'そのまま'], ['1', '先頭'], ['2', '2 けた目']] },
+          { key: 'nums', label: '入れておく数（空白で区切る）', type: 'text', default: '' },
+          { key: 'answer', label: '割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '1 が多いのはなぜ？',
+            steps: [
+              { title: '予想', message: '2 の 1 乗〜1000 乗。先頭の数字は 1〜9 が同じくらい？ 予想しよう。', values: { data: 'pow2', pos: '1', answer: 'hide' } },
+              { title: '確かめる', message: '1 が約 30%！ オレンジの点（法則）とくらべよう。', values: { answer: 'show' } },
+              { title: '町の人口', message: 'かけ算でふえる量も同じ形になる。', values: { data: 'town' } },
+              { title: '合わないもの', message: '一様な乱数や身長はどう？ 当てはまらない理由を考えよう。', values: { data: 'tall' } },
+              { title: '見ぬく', message: '「それらしい金額」を頭の中で 30 個考えて入れてみよう。法則に合う？', values: { data: 'user' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
