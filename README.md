@@ -822,6 +822,9 @@ simulations/
   db-index/                 データベースのインデックス（B+ 木）（情報 発展）
   db-recovery/              ログからの障害回復（情報 発展）
   er-to-table/              E-R 図から表をつくる（情報 発展）
+  outer-join/               内部結合と外部結合（情報 発展）
+  two-phase-commit/         2 相コミット（情報 発展）
+  git-graph/                バージョン管理（Git）のしくみ（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

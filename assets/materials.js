@@ -20359,5 +20359,75 @@
           },
         ],
     },
+    {
+      id: 'outer-join',
+      title: '内部結合と外部結合',
+      path: '/simulations/outer-join/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'j', label: '結合', type: 'select', default: '', choices: [['', 'そのまま'], ['inner', '内部結合'], ['left', '左外部結合'], ['right', '右外部結合'], ['full', '完全外部結合']] },
+          { key: 'answer', label: '結果の表（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '消える行と NULL',
+            steps: [
+              { title: '予想', message: '内部結合すると何行になる？ そらさんは？ S9 の将棋は？', values: { j: 'inner', answer: 'hide' } },
+              { title: '確かめる', message: 'あおいさんは 2 行。そらさんと将棋は消えた。', values: { answer: 'show' } },
+              { title: '左外部結合', message: '左外部結合では、そらさんはどうなる？', values: { j: 'left' } },
+              { title: '右・完全', message: '右外部結合・完全外部結合もくらべよう。', values: { j: 'full' } },
+              { title: '自分で', message: '表を書きかえて、結果の行の数を予想してから確かめよう。', values: { j: 'left' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'two-phase-commit',
+      title: '2 相コミット',
+      path: '/simulations/two-phase-commit/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['2pc', '2 相コミット'], ['1pc', 'すぐ確定']] },
+          { key: 'votes', label: '3 台の返事（yes・no・down を空白で区切る）', type: 'text', default: '' },
+          { key: 'crash', label: '調整役がこわれる', type: 'select', default: '', choices: [['', 'こわれない'], ['on', 'こわれる']] },
+          { key: 'at', label: '手順', type: 'select', default: '', choices: [['', '最後まで'], ['start', 'はじめから']] },
+          { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '最後まで隠す']] },
+        ],
+        samples: [
+          {
+            title: '全部そろえて確定する',
+            steps: [
+              { title: '全員はい', message: '全員が準備できたとき。1 つずつ進めて、2 つの相を確かめよう。', values: { mode: '2pc', votes: 'yes yes yes', at: 'start' } },
+              { title: '予想', message: '銀行 B が「いいえ（残高不足）」と答えたら、銀行 A はどうなる？', values: { votes: 'yes no yes', at: 'start', answer: 'hide' } },
+              { title: '確かめる', message: '全員取り消しにそろった。', values: { at: '', answer: 'show' } },
+              { title: 'すぐ確定', message: '2 相にせず、すぐ確定すると？', values: { mode: '1pc', votes: 'yes down yes' } },
+              { title: 'ブロッキング', message: '投票のあと調整役がこわれたら？', values: { mode: '2pc', votes: 'yes yes yes', crash: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'git-graph',
+      title: 'バージョン管理（Git）のしくみ',
+      path: '/simulations/git-graph/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'sc', label: '流れを実行しておく', type: 'select', default: '', choices: [['', 'しない'], ['ff', '早送りマージ'], ['merge', 'マージコミット'], ['conflict', 'コンフリクト']] },
+          { key: 'reset', label: 'はじめから', type: 'bool', default: false },
+          { key: 'answer', label: '記録のまとめ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '分けて作業して合流する',
+            steps: [
+              { title: 'コミット', message: '2 行目を変えてコミットしよう。丸がふえる。', values: { reset: true } },
+              { title: 'ブランチ', message: 'feature ブランチを作って移り、コミットしよう。main の名札は動く？', values: {} },
+              { title: '早送り', message: 'main に移って feature をマージすると？', values: { sc: 'ff' } },
+              { title: 'マージコミット', message: 'main でも別の行を変えていたら？ 親が 2 つのコミットができる。', values: { sc: 'merge' } },
+              { title: 'コンフリクト', message: '同じ行を両方で変えると？ どちらにするか選ぼう。', values: { sc: 'conflict' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

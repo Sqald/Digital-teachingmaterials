@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>バージョン管理（Git）のしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 5; }
+    .files td, .files th { font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    .cmdlog { font: 0.85rem ui-monospace, monospace; background: #1f2933; color: #e6e9ed; border-radius: 8px; padding: 6px 10px; max-height: 9em; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>バージョン管理（Git）のしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="コミットの図。丸がコミット、色がブランチ。HEAD は今いる所"></canvas></div>
+      <div class="row"><span class="name">ファイルの</span><select id="lineSel" aria-label="変える行"><option value="0">1 行目</option><option value="1">2 行目</option><option value="2">3 行目</option></select><span>を</span><input class="text" id="valIn" style="width:8em" aria-label="新しい内容"><button class="btn primary" id="commitBtn">変えてコミット</button></div>
+      <div class="row"><input class="text mono" id="brIn" style="width:7em" aria-label="ブランチ名"><button class="btn" id="branchBtn">branch（作る）</button><select id="swSel" aria-label="切りかえるブランチ"></select><button class="btn" id="switchBtn">switch（移る）</button><button class="btn" id="mergeBtn">merge（取りこむ）</button></div>
+      <div class="row" id="conf"></div>
+      <div class="cmdlog" id="cmdlog"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">今のファイル（HEAD）</div><div class="dt-wrap"><table class="dt files" id="files"></table></div><div class="readout" id="head" style="font-size:0.85rem"></div></div>
+      <div class="panel"><div class="label">記録</div>
+        <div class="stats"><div class="stat"><span class="k">コミット</span><span class="v" id="sC"></span></div><div class="stat"><span class="k">ブランチ</span><span class="v" id="sB"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>コミット：ファイルのその時の状態を、前のコミット（親）とつなげて記録する。いつでも前の状態にもどれる。</li>
+          <li>ブランチ：コミットを指す名札。新しいブランチを作って移ると、main をこわさずに別の作業を進められる。HEAD は「今いるブランチ」。</li>
+          <li>マージ：別のブランチの変更を取りこむ。相手が自分の先にまっすぐ続いているだけなら名札を進めるだけ（早送り）。両方が進んでいたら、親が 2 つのマージコミットを作る。</li>
+          <li>両方のブランチで同じ行をちがう内容に変えていると、どちらにするか自動で決められない（コンフリクト）。人が選んでからコミットする。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

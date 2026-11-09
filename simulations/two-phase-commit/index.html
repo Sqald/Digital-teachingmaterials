@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2 相コミット | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>2 相コミット</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="2pc" class="active">2 相コミット</button><button data-v="1pc">すぐ確定（1 相）</button></span></div>
+      <div class="row" id="ctl"></div>
+      <div class="stage"><canvas id="cv" aria-label="横がサーバ（調整役と参加者）、下へ時間が進む。矢印がメッセージ"></canvas></div>
+      <div class="slider"><span class="name">手順</span><input type="range" id="kR" min="0" max="1" step="1" data-int aria-label="何番目のメッセージまで"><span class="val" id="kV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">参加者の状態</span><span class="v" id="sS" style="font-size:0.95rem"></span></div><div class="stat"><span class="k">そろっている？</span><span class="v" id="sOk"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 つの仕事（トランザクション）が、いくつものサーバのデータを変えるとき、全部のサーバで「確定」か「取り消し」をそろえないと、お金が消えたり増えたりする。</li>
+          <li>第 1 相（準備）：調整役が全員に「確定できる？」と聞く。参加者は、確定できるように準備してログに書いてから「はい」、できなければ「いいえ」と答える。</li>
+          <li>第 2 相（確定）：全員が「はい」なら「確定せよ」、1 人でも「いいえ」や返事がなければ「取り消せ」と全員に送る。</li>
+          <li>「はい」と答えたあと、調整役からの命令が来ないと、参加者は勝手に確定も取り消しもできず待ち続ける（ブロッキング）。2 相コミットの弱点。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

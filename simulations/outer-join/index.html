@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内部結合と外部結合 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 5; }
+    .jt { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+    .jt table { border-collapse: collapse; font-size: 0.85rem; }
+    .jt td, .jt th { border: 1px solid #e6e9ed; padding: 2px 6px; text-align: center; }
+    .jt th { background: #f2f4f6; }
+    .jt td input { width: 4.5em; font-size: 0.85rem; }
+    .jt td.null { color: #c0392b; font-style: italic; background: #fbe3e0; }
+    .jt tr.only td { background: #fff4ec; }
+    .jt h4 { margin: 4px 0; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>内部結合と外部結合</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="jSeg"><button data-v="inner" class="active">内部結合（INNER）</button><button data-v="left">左外部結合（LEFT）</button><button data-v="right">右外部結合（RIGHT）</button><button data-v="full">完全外部結合（FULL）</button></span></div>
+      <div class="jt"><div><h4>生徒（左の表）</h4><table id="ta"></table></div><div><h4>部活の登録（右の表）</h4><table id="tb"></table></div></div>
+      <div class="row"><button class="btn" id="addA">生徒を足す</button><button class="btn" id="addB">登録を足す</button></div>
+      <div class="readout mono" id="sql" style="font-size:0.85rem"></div>
+      <div class="label">結果</div>
+      <div class="jt"><table id="tr"></table></div>
+      <div class="stage"><canvas id="cv" aria-label="ベン図。色のついた所が、結果に残る行"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">結果の行</div>
+        <div class="stats"><div class="stat"><span class="k">行の数</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">NULL のある行</span><span class="v" id="sNull"></span></div><div class="stat"><span class="k">消えた行</span><span class="v" id="sGone"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>結合：2 つの表の行を、共通の列（ここでは生徒番号）の値が同じものどうしでつなげる。</li>
+          <li>内部結合：両方の表に相手がいる行だけが残る。部活に入っていない生徒や、名簿にない生徒番号の登録は消える。</li>
+          <li>左外部結合：左の表の行は全部残す。相手がいなければ、右の列は NULL（値なし）になる。右外部結合はその反対。完全外部結合は両方とも全部残す。</li>
+          <li>1 人が 2 つの部活に入っていると、その生徒の行は 2 行になる。「部活に入っていない生徒を探す」には、左外部結合して右が NULL の行を選ぶ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
