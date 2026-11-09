@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プロセスのスケジューリング | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 3.2; }
+    .ps td input { width: 4em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>プロセスのスケジューリング</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="fcfs" class="active">来た順</button><button data-v="sjf">短い順</button><button data-v="srt">残りが短い順（横取り）</button><button data-v="rr">ラウンドロビン</button><button data-v="prio">優先度順</button></span></div>
+      <div class="dt-wrap"><table class="dt ps" id="ps"></table></div>
+      <div class="row"><button class="btn" id="addBtn">プロセスを足す</button><select id="preSel" aria-label="お手本"></select></div>
+      <div class="stage"><canvas id="cv" aria-label="ガントチャート。横が時間、色の帯がそのとき CPU を使っているプロセス"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">設定</div>
+        <div class="slider"><span class="name">交代する時間<br>（タイムクォンタム）</span><input type="range" id="qR" min="1" max="10" step="1" data-int data-snap="2,4" aria-label="ラウンドロビンのタイムクォンタム"><span class="val" id="qV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">平均の待ち時間</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">平均ターンアラウンド</span><span class="v" id="sT"></span></div><div class="stat"><span class="k">交代した回数</span><span class="v" id="sC"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>来た順（FCFS）：来た順に最後まで実行する。長い仕事が先に来ると、あとの短い仕事が長く待つ。</li>
+          <li>短い順（SJF）：実行時間が短いものから。平均の待ち時間は一番短くなるが、長い仕事がいつまでも後回しになることがある。残りが短い順（SRT）は、もっと短い仕事が来たら途中で交代する。</li>
+          <li>ラウンドロビン：決まった時間（タイムクォンタム）ずつ順番に交代する。みんなが少しずつ進むので、反応が速い。交代が多すぎると、切りかえの手間がふえる。</li>
+          <li>ターンアラウンドタイム ＝ 終わった時刻 − 来た時刻。待ち時間 ＝ ターンアラウンドタイム − 実行時間。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

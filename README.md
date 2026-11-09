@@ -810,6 +810,9 @@ simulations/
   cache-memory/             キャッシュメモリ（情報 発展）
   cpu-pipeline/             パイプライン処理（情報 発展）
   cpu-performance/          CPU の性能計算（CPI・MIPS）（情報 発展）
+  page-replacement/         仮想記憶とページ置き換え（情報 発展）
+  process-scheduling/       プロセスのスケジューリング（情報 発展）
+  memory-allocation/        メモリの割り当てと断片化（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

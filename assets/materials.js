@@ -20066,5 +20066,78 @@
           },
         ],
     },
+    {
+      id: 'page-replacement',
+      title: '仮想記憶とページ置き換え',
+      path: '/simulations/page-replacement/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['fifo', 'FIFO'], ['lru', 'LRU'], ['opt', '最適']] },
+          { key: 'ref', label: '参照の並び', type: 'select', default: '', choices: [['', 'そのまま'], ['exam', '試験によく出る形'], ['loc', '同じページをよく使う'], ['scan', '順番に読むくり返し']] },
+          { key: 'F', label: 'ページ枠の数', type: 'number', default: '' },
+          { key: 'at', label: '参照', type: 'select', default: '', choices: [['', '最後まで'], ['start', 'はじめから']] },
+          { key: 'answer', label: 'フォールトと中身（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で表を作る）']] },
+        ],
+        samples: [
+          {
+            title: 'どのページを追い出す？',
+            steps: [
+              { title: 'FIFO', message: '枠 3 つ、FIFO。1 回ずつ進めて、表を自分でも書こう。', values: { alg: 'fifo', ref: 'exam', F: 3, at: 'start', answer: 'hide' } },
+              { title: '確かめる', message: 'ページフォールトは何回？', values: { at: '', answer: 'show' } },
+              { title: 'LRU と最適', message: 'LRU と最適ではどうなる？', values: { alg: 'lru' } },
+              { title: '枠をふやす', message: 'FIFO で枠を 4 つにすると？ 下のグラフも見よう。', values: { alg: 'fifo', F: 4 } },
+              { title: '自分で', message: '自分で参照の並びを入れて、3 つの方法をくらべよう。', values: { ref: 'loc', F: 3 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'process-scheduling',
+      title: 'プロセスのスケジューリング',
+      path: '/simulations/process-scheduling/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['fcfs', '来た順'], ['sjf', '短い順'], ['srt', '残りが短い順'], ['rr', 'ラウンドロビン'], ['prio', '優先度順']] },
+          { key: 'pre', label: 'プロセス', type: 'select', default: '', choices: [['', 'そのまま'], ['exam', '試験によく出る形'], ['long', '長い仕事が先頭'], ['same', '全部同時に来る']] },
+          { key: 'q', label: 'タイムクォンタム', type: 'number', default: '' },
+          { key: 'answer', label: 'ガントチャートと時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分でかく）']] },
+        ],
+        samples: [
+          {
+            title: 'どの順で実行する？',
+            steps: [
+              { title: '来た順', message: '来た順に実行する。ガントチャートと待ち時間を見よう。', values: { alg: 'fcfs', pre: 'long' } },
+              { title: '予想', message: '短い順にすると、平均の待ち時間はどうなる？ ガントチャートをかいてみよう。', values: { alg: 'sjf', answer: 'hide' } },
+              { title: '確かめる', message: '平均の待ち時間がぐっと短くなった。', values: { answer: 'show' } },
+              { title: '交代', message: 'ラウンドロビン。タイムクォンタムを変えると、交代の回数と待ち時間は？', values: { alg: 'rr', q: 2 } },
+              { title: '試験', message: '試験の形で、5 つの方法の平均ターンアラウンドタイムをくらべよう。', values: { pre: 'exam', alg: 'srt' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'memory-allocation',
+      title: 'メモリの割り当てと断片化',
+      path: '/simulations/memory-allocation/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'alg', label: '方法', type: 'select', default: '', choices: [['', 'そのまま'], ['first', 'ファーストフィット'], ['best', 'ベストフィット'], ['worst', 'ワーストフィット']] },
+          { key: 'sc', label: '流れを実行しておく', type: 'select', default: '', choices: [['', 'しない'], ['mix', '借りて返すのくり返し'], ['small', '小さいのをたくさん'], ['exam', '試験の形']] },
+          { key: 'reset', label: 'はじめから', type: 'bool', default: false },
+          { key: 'answer', label: '空きの大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'すき間だらけになる',
+            steps: [
+              { title: '借りる・返す', message: '大きさを入れて割り当て、箱を押して返そう。空きはどうなる？', values: { alg: 'first', reset: true } },
+              { title: '予想', message: '試験の形の流れ。最後の 70 KB は割り当てられる？', values: { alg: 'first', sc: 'exam', answer: 'hide' } },
+              { title: '確かめる', message: '空きの合計は足りるのに、続いた空きが足りない。', values: { answer: 'show' } },
+              { title: '方法をくらべる', message: 'ベストフィットとワーストフィットでも同じ流れを試そう。', values: { alg: 'best', sc: 'exam' } },
+              { title: 'つめる', message: '「つめる」で空きを 1 つにまとめると？', values: {} },
+            ],
+          },
+        ],
+    },
   ];
 })();

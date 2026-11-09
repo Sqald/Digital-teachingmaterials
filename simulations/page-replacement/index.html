@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>仮想記憶とページ置き換え | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 5; }
+    .pg { border-collapse: collapse; font: 0.85rem ui-monospace, monospace; }
+    .pg td, .pg th { border: 1px solid #e6e9ed; min-width: 1.9em; height: 1.7em; text-align: center; padding: 0 2px; }
+    .pg th { background: #f2f4f6; }
+    .pg td.f { background: #fbe3e0; } .pg td.in { background: #ffe6d5; font-weight: 700; } .pg td.cur { outline: 2px solid #e2703a; outline-offset: -2px; }
+    .pg td.fault { color: #c0392b; font-weight: 700; } .pg td.hit { color: #23885b; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>仮想記憶とページ置き換え</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="fifo" class="active">FIFO</button><button data-v="lru">LRU</button><button data-v="opt">最適（OPT）</button></span><select id="refSel" aria-label="参照の並び"></select></div>
+      <div class="row"><input class="text mono" id="refIn" style="flex:1;min-width:10em" aria-label="参照するページ番号の並び"></div>
+      <div class="dt-wrap"><table class="pg" id="pg" aria-label="ページ枠の中身の変化。赤い列はページフォールト"></table></div>
+      <div class="slider"><span class="name">何回目まで</span><input type="range" id="kR" min="0" max="1" step="1" data-int aria-label="何回目の参照まで"><span class="val" id="kV"></span></div>
+      <div class="readout" id="msg"></div>
+      <div class="stage"><canvas id="cv" aria-label="ページ枠の数と、3 つの方法のページフォールトの回数"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">主記憶</div>
+        <div class="slider"><span class="name">ページ枠の数</span><input type="range" id="fR" min="1" max="7" step="1" data-int data-snap="3,4" aria-label="ページ枠の数"><span class="val" id="fV"></span></div>
+      </div>
+      <div class="panel"><div class="label">ページフォールト</div>
+        <div class="stats"><div class="stat"><span class="k">FIFO</span><span class="v" id="sF"></span></div><div class="stat"><span class="k">LRU</span><span class="v" id="sL"></span></div><div class="stat"><span class="k">最適</span><span class="v" id="sO"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>仮想記憶：プログラムをページに分け、使うページだけを主記憶のページ枠に入れる。入っていないページを使おうとするとページフォールトが起き、ハードディスクなどから読みこむ（とても時間がかかる）。</li>
+          <li>FIFO：一番先に入ったページを追い出す。LRU：一番長く使っていないページを追い出す。最適（OPT）：これから一番長く使わないページを追い出す（未来がわかれば一番よいが、実際にはわからない）。</li>
+          <li>LRU は、最近使ったものはまた使うという性質を利用していて、最適に近い。</li>
+          <li>FIFO では、ページ枠をふやしたのに、ページフォールトがふえることがある（ベラディの異常）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
