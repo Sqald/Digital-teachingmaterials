@@ -834,6 +834,9 @@ simulations/
   break-even/               損益分岐点（情報 発展）
   eoq-order/                経済的発注量と発注点（情報 発展）
   pareto-abc/               パレート図と ABC 分析（情報 発展）
+  financial-statements/     損益計算書と貸借対照表（情報 発展）
+  depreciation/             減価償却（定額法と定率法）（情報 発展）
+  decision-criteria/        将来が読めないときの決め方（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

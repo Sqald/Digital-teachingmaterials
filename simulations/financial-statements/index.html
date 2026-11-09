@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>損益計算書と貸借対照表 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>損益計算書と貸借対照表</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本の会社"></select></div>
+      <div class="stage"><canvas id="cv" aria-label="左：損益計算書を売上から利益まで段階的に引いていく図。右：貸借対照表の左（資産）と右（負債・純資産）"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">損益計算書（万円）</div>
+        <div class="slider"><span class="name">売上高</span><input type="range" id="salesR" min="0" max="2000" step="10" aria-label="売上高"><span class="val" id="salesV"></span></div>
+        <div class="slider"><span class="name">売上原価</span><input type="range" id="cogsR" min="0" max="2000" step="10" aria-label="売上原価"><span class="val" id="cogsV"></span></div>
+        <div class="slider"><span class="name">販売費・一般管理費</span><input type="range" id="sgaR" min="0" max="1000" step="10" aria-label="販売費及び一般管理費"><span class="val" id="sgaV"></span></div>
+        <div class="slider"><span class="name">営業外（収益−費用）</span><input type="range" id="nonR" min="-200" max="200" step="5" data-snap="0" aria-label="営業外損益"><span class="val" id="nonV"></span></div>
+        <div class="slider"><span class="name">特別（利益−損失）</span><input type="range" id="extR" min="-300" max="300" step="5" data-snap="0" aria-label="特別損益"><span class="val" id="extV"></span></div>
+      </div>
+      <div class="panel"><div class="label">貸借対照表（万円）</div>
+        <div class="slider"><span class="name">流動資産</span><input type="range" id="caR" min="0" max="3000" step="10" aria-label="流動資産"><span class="val" id="caV"></span></div>
+        <div class="slider"><span class="name">固定資産</span><input type="range" id="faR" min="0" max="3000" step="10" aria-label="固定資産"><span class="val" id="faV"></span></div>
+        <div class="slider"><span class="name">流動負債</span><input type="range" id="clR" min="0" max="3000" step="10" aria-label="流動負債"><span class="val" id="clV"></span></div>
+        <div class="slider"><span class="name">固定負債</span><input type="range" id="flR" min="0" max="3000" step="10" aria-label="固定負債"><span class="val" id="flV"></span></div>
+      </div>
+      <div class="panel"><div class="label">利益と指標</div>
+        <div class="stats"><div class="stat"><span class="k">営業利益</span><span class="v" id="sO"></span></div><div class="stat"><span class="k">当期純利益</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">自己資本比率</span><span class="v" id="sE"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>損益計算書：売上高 − 売上原価 ＝ 売上総利益（あらり）。− 販売費・一般管理費 ＝ 営業利益（本業のもうけ）。± 営業外（利息など）＝ 経常利益。± 特別（土地を売ったなど）＝ 税引前当期純利益。− 税金 ＝ 当期純利益。</li>
+          <li>貸借対照表：左に資産（お金・建物など）、右に負債（返すお金）と純資産（返さなくてよいお金）。左の合計 ＝ 右の合計 なので、バランスシートとよぶ。</li>
+          <li>純資産 ＝ 資産 − 負債。自己資本比率 ＝ 純資産 ÷ 資産。高いほど借金にたよっていない。</li>
+          <li>流動比率 ＝ 流動資産 ÷ 流動負債（1 年以内に払える力）。ROE ＝ 当期純利益 ÷ 純資産（もとでに対するもうけ）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

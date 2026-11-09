@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>減価償却（定額法と定率法） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    .dp td, .dp th { text-align: right; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>減価償却（定額法と定率法）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="横が年、たてが帳簿の価値。青が定額法、オレンジが定率法。下の棒はその年の償却費"></canvas></div>
+      <div class="dt-wrap"><table class="dt dp" id="dp"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">資産</div>
+        <div class="slider"><span class="name">取得価額</span><input type="range" id="cR" min="10" max="2000" step="10" data-snap="500,1000" aria-label="取得価額（万円）"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">耐用年数</span><input type="range" id="nR" min="2" max="20" step="1" data-int data-snap="5,10" aria-label="耐用年数"><span class="val" id="nV"></span></div>
+        <div class="slider"><span class="name">残存価額</span><input type="range" id="rR" min="0" max="20" step="1" data-int data-snap="0,10" aria-label="残存価額（取得価額の %）"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">定率法の償却率</span><input type="range" id="kR" min="0.05" max="0.8" step="0.001" aria-label="定率法の償却率"><span class="val" id="kV"></span></div>
+        <label class="check"><input type="checkbox" id="autoC" checked> 償却率を 2 ÷ 耐用年数 にする（200% 定率法）</label>
+      </div>
+      <div class="panel"><div class="label">計算</div>
+        <div class="stats"><div class="stat"><span class="k">定額法 1 年目</span><span class="v" id="sS"></span></div><div class="stat"><span class="k">定率法 1 年目</span><span class="v" id="sD"></span></div><div class="stat"><span class="k">3 年目の帳簿の差</span><span class="v" id="sG"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>減価償却：建物や機械は何年も使うので、買ったお金を使う年数（耐用年数）にわけて、毎年の費用にする。帳簿の価値（帳簿価額）は年々へる。</li>
+          <li>定額法：毎年の償却費 ＝ (取得価額 − 残存価額) ÷ 耐用年数。毎年同じ額。</li>
+          <li>定率法：毎年の償却費 ＝ 期首の帳簿価額 × 償却率。はじめの年ほど多く、だんだん少なくなる。</li>
+          <li>どちらでも、全部の年の償却費の合計は同じ（取得価額 − 残存価額）。定率法は早く費用にできるので、はじめの年の利益は小さく（税金も少なく）なる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

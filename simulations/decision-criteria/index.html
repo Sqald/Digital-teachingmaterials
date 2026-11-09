@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>将来が読めないときの決め方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 5; }
+    .pm td input { width: 4em; }
+    .pm td, .pm th { text-align: center; }
+    .pm td.min { background: #fbe3e0; } .pm td.max { background: #dcf1e5; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>将来が読めないときの決め方</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="dt-wrap"><table class="dt pm" id="pm"></table></div>
+      <div class="row"><button class="btn" id="addA">選択肢を足す</button><select id="preSel" aria-label="お手本"></select></div>
+      <div class="stage"><canvas id="cv" aria-label="決め方ごとに選ばれる選択肢"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">確率と楽観の度合い</div>
+        <div id="probs"></div>
+        <div class="slider"><span class="name">楽観の度合い α</span><input type="range" id="alR" min="0" max="1" step="0.01" data-snap="0.5" aria-label="ハーヴィッツの楽観係数"><span class="val" id="alV"></span></div>
+      </div>
+      <div class="panel"><div class="label">決め方と選ぶもの</div>
+        <div class="dt-wrap"><table class="dt" id="res"></table></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>マクシミン：それぞれの選択肢の「一番悪い結果」を見て、それが一番よいものを選ぶ。慎重（悲観的）な決め方。</li>
+          <li>マクシマックス：それぞれの「一番よい結果」が一番大きいものを選ぶ。大胆（楽観的）な決め方。ハーヴィッツ：一番よい結果 × α ＋ 一番悪い結果 × (1 − α) で、その間をとる。</li>
+          <li>ミニマックス・リグレット：その状態で一番よい選択肢との差（後悔）を表にし、一番大きい後悔が一番小さいものを選ぶ。</li>
+          <li>期待値：状態の確率がわかるときは、結果 × 確率 の合計（平均）が一番大きいものを選ぶ。どの決め方を使うかで、選ぶものが変わる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

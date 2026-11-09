@@ -20640,5 +20640,74 @@
           },
         ],
     },
+    {
+      id: 'financial-statements',
+      title: '損益計算書と貸借対照表',
+      path: '/simulations/financial-statements/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'pre', label: '会社', type: 'select', default: '', choices: [['', 'そのまま'], ['good', 'もうかっている雑貨店'], ['loan', '借金の多い工場'], ['loss', '土地を売った会社']] },
+          { key: 'sales', label: '売上高（万円）', type: 'number', default: '' },
+          { key: 'sga', label: '販管費（万円）', type: 'number', default: '' },
+          { key: 'answer', label: '利益と指標（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '5 つの利益とバランスシート',
+            steps: [
+              { title: '計算', message: '売上 1,200、原価 700、販管費 300、営業外 −10。5 つの利益を計算しよう。', values: { pre: 'good', answer: 'hide' } },
+              { title: '確かめる', message: '段階的に引いていくと、最後に当期純利益が残る。', values: { answer: 'show' } },
+              { title: '借金', message: '借金の多い工場。自己資本比率は？', values: { pre: 'loan' } },
+              { title: '特別利益', message: '本業は赤字なのに、当期純利益は黒字。なぜ？', values: { pre: 'loss' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'depreciation',
+      title: '減価償却（定額法と定率法）',
+      path: '/simulations/depreciation/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'c', label: '取得価額（万円）', type: 'number', default: '' },
+          { key: 'n', label: '耐用年数', type: 'number', default: '' },
+          { key: 'r', label: '残存価額（%）', type: 'number', default: '' },
+          { key: 'k', label: '定率法の償却率', type: 'number', default: '' },
+          { key: 'answer', label: '償却費と帳簿の価値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '少しずつ費用にする',
+            steps: [
+              { title: '定額法', message: '500 万円の機械、耐用年数 5 年、残存価額 10%。定額法の毎年の償却費は？', values: { c: 500, n: 5, r: 10, answer: 'hide' } },
+              { title: '確かめる', message: '90 万円ずつ。定率法とくらべよう。', values: { answer: 'show' } },
+              { title: '償却率', message: '定率法の償却率を 0.369 にすると？（昔の制度の 5 年の率）', values: { k: 0.369 } },
+              { title: '残存 0', message: '残存価額を 0 にすると、どちらも最後に 0 になる。', values: { r: 0 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'decision-criteria',
+      title: '将来が読めないときの決め方',
+      path: '/simulations/decision-criteria/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'pre', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['fes', '文化祭の出し物'], ['invest', 'お金の使い道']] },
+          { key: 'al', label: '楽観の度合い α（0〜1）', type: 'number', default: '' },
+          { key: 'answer', label: '選ぶもの（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '決め方で答えが変わる',
+            steps: [
+              { title: '予想', message: '慎重な人（マクシミン）と大胆な人（マクシマックス）は、それぞれどれを選ぶ？', values: { pre: 'fes', answer: 'hide' } },
+              { title: '確かめる', message: '後悔の表と期待値も見よう。', values: { answer: 'show' } },
+              { title: '楽観の度合い', message: 'α を 0 から 1 まで動かすと、どこで選ぶものが変わる？', values: { al: 0.2 } },
+              { title: 'お金の使い道', message: '株・債券・預金。あなたならどの決め方を使う？', values: { pre: 'invest' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
