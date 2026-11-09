@@ -19773,5 +19773,79 @@
           },
         ],
     },
+    {
+      id: 'linked-list',
+      title: '連結リストと配列',
+      path: '/simulations/linked-list/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'reset', label: 'はじめにもどす', type: 'bool', default: false },
+          { key: 'op', label: '操作', type: 'select', default: '', choices: [['', 'なし'], ['ins', '入れる'], ['del', '消す'], ['get', 'k 番目を見る']] },
+          { key: 'v', label: '入れるデータ', type: 'text', default: '' },
+          { key: 'after', label: 'この後ろに（消すときは消すデータ）', type: 'text', default: '' },
+          { key: 'k', label: '何番目', type: 'number', default: '' },
+          { key: 'answer', label: '手間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '入れる・消す・見るの手間',
+            steps: [
+              { title: '表を読む', message: '番地の表を先頭からたどって、順番を確かめよう。', values: { reset: true } },
+              { title: '予想', message: '「か」を「い」の後ろに入れる。表のどこが書きかわる？', values: { reset: true, op: 'ins', v: 'か', after: 'い', answer: 'hide' } },
+              { title: '確かめる', message: '配列は 3 個ずらした。連結リストはポインタ 2 か所。', values: { answer: 'show' } },
+              { title: '消す', message: '「う」を消すと、どの番地の「次」が変わる？', values: { op: 'del', after: 'う' } },
+              { title: '見る', message: '4 番目を見る手間は？', values: { op: 'get', k: 4 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'tree-traversal',
+      title: '木のなぞり方',
+      path: '/simulations/tree-traversal/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'tree', label: '木', type: 'select', default: '', choices: [['', 'そのまま'], ['abc', 'アルファベット'], ['expr', '数式 (a＋b)×(c−d)'], ['expr2', '数式 a＋b×c−d'], ['bst', '二分探索木']] },
+          { key: 'ord', label: 'なぞり方', type: 'select', default: '', choices: [['', 'そのまま'], ['pre', '前順'], ['in', '中順'], ['post', '後順'], ['level', '段ごと']] },
+          { key: 'tour', label: 'なぞる線', type: 'select', default: '', choices: [['', '見せない'], ['full', '全部見せる']] },
+          { key: 'answer', label: '正しい順番（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '全部押すまで隠す']] },
+        ],
+        samples: [
+          {
+            title: 'なぞる線で答える',
+            steps: [
+              { title: '前順', message: '前順に節を押そう。自分 → 左 → 右。', values: { tree: 'abc', ord: 'pre', answer: 'hide' } },
+              { title: 'なぞる線', message: '木のまわりをなぞる線。節の左側を通るときに書くと前順になる。', values: { ord: 'pre', tour: 'full', answer: 'show' } },
+              { title: '後順', message: '後順は、どこを通るときに書く？ 押して答えよう。', values: { ord: 'post', answer: 'hide' } },
+              { title: '数式の木', message: '数式の木の後順は？ 逆ポーランド記法と同じになる。', values: { tree: 'expr', ord: 'post', answer: 'show' } },
+              { title: '二分探索木', message: '二分探索木を中順になぞると？', values: { tree: 'bst', ord: 'in' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'quicksort-pivot',
+      title: 'クイックソートと基準値',
+      path: '/simulations/quicksort-pivot/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pv', label: '基準値の選び方', type: 'select', default: '', choices: [['', 'そのまま'], ['first', '先頭'], ['mid', '真ん中'], ['med3', '3 つの中央値'], ['rand', 'ランダム']] },
+          { key: 'data', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['rand', 'ばらばら'], ['sorted', '小さい順'], ['rev', '大きい順'], ['few', '同じ数が多い']] },
+          { key: 'n', label: '個数', type: 'number', default: '' },
+          { key: 'answer', label: '分け方と回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '基準値で速さが変わる',
+            steps: [
+              { title: 'ばらばら', message: '先頭を基準値にして、ばらばらのデータを並べる。分け方の木を見よう。', values: { pv: 'first', data: 'rand', n: 32 } },
+              { title: '予想', message: '同じ方法で、もともと小さい順のデータを並べると？', values: { data: 'sorted', answer: 'hide' } },
+              { title: '確かめる', message: '毎回 1 個しか分かれない。比べた回数を n(n−1)÷2 とくらべよう。', values: { answer: 'show' } },
+              { title: '選び方', message: '基準値を「3 つの中央値」にすると？', values: { pv: 'med3' } },
+              { title: '同じ数', message: '同じ数が多いデータでは？ どの選び方でもおそくなるわけを考えよう。', values: { data: 'few', n: 128 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

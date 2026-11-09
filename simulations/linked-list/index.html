@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>連結リストと配列 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    .mem td, .mem th { font-family: ui-monospace, monospace; text-align: center; }
+    .mem tr.hit td { background: #fff4ec; }
+    .mem tr.chg td.p { background: #ffe6d5; font-weight: 700; }
+    .mem tr.free td { color: #c4ccd4; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>連結リストと配列</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text" id="vIn" style="width:5em" aria-label="入れるデータ"><span>を</span><input class="text" id="aIn" style="width:5em" aria-label="この後ろに"><span>の後ろに</span><button class="btn primary" id="insBtn">入れる</button><button class="btn" id="delBtn">「後ろに」のデータを消す</button></div>
+      <div class="row"><span class="name">先頭から</span><input type="number" class="text mono" id="kIn" style="width:4em" min="1" aria-label="何番目"><span>番目を</span><button class="btn" id="getBtn">見る</button><button class="btn" id="resetBtn">はじめにもどす</button></div>
+      <div class="stage"><canvas id="cv" aria-label="上：配列（となりどうしにならぶ）。下：連結リスト（メモリのばらばらの番地にあり、矢印で次をさす）"></canvas></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">メモリの中の連結リスト</div>
+        <div class="dt-wrap"><table class="dt mem" id="mem"></table></div>
+        <div class="readout mono" id="head" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">最後の操作の手間</div>
+        <div class="stats"><div class="stat"><span class="k">配列</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">連結リスト</span><span class="v" id="sL"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>配列：データがメモリにとなりどうしでならぶ。k 番目の場所は計算ですぐわかる（1 回）。でも、とちゅうに入れたり消したりするには、後ろのデータを全部ずらす必要がある。</li>
+          <li>連結リスト：データはメモリのばらばらの番地にあってよい。それぞれが「次のデータの番地（ポインタ）」を持つ。入れる・消すは、ポインタを 1〜2 か所つけかえるだけ。</li>
+          <li>でも k 番目を見るには、先頭からポインタを k 回たどるしかない。入れる場所を探すのにもたどる手間がかかる。</li>
+          <li>どちらがよいかは、よく使う操作で決まる。試験では、番地・データ・ポインタの表でポインタの書きかえを答える問題がよく出る。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

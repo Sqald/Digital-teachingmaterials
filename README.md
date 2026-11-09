@@ -798,6 +798,9 @@ simulations/
   hash-table/               ハッシュ表と衝突（情報 発展）
   binary-search-tree/       二分探索木（情報 発展）
   heap-tree/                ヒープとヒープソート（情報 発展）
+  linked-list/              連結リストと配列（情報 発展）
+  tree-traversal/           木のなぞり方（情報 発展）
+  quicksort-pivot/          クイックソートと基準値（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
