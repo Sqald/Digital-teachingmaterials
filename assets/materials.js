@@ -19991,5 +19991,80 @@
           },
         ],
     },
+    {
+      id: 'cache-memory',
+      title: 'キャッシュメモリ',
+      path: '/simulations/cache-memory/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'map', label: '置き方', type: 'select', default: '', choices: [['', 'そのまま'], ['direct', 'ダイレクトマップ'], ['set2', '2 ウェイ'], ['full', 'フルアソシアティブ']] },
+          { key: 'L', label: '行の数', type: 'select', default: '', choices: [['', 'そのまま'], ['4', '4'], ['8', '8']] },
+          { key: 'pat', label: 'アクセスの並び', type: 'select', default: '', choices: [['', 'そのまま'], ['loop', '小さいくり返し'], ['seq', '順番に読む'], ['conflict', 'ぶつかる並び'], ['big', '大きなくり返し'], ['mix', 'ふつうのプログラム風']] },
+          { key: 'tc', label: 'キャッシュの時間', type: 'number', default: '', unit: 'ns' },
+          { key: 'tm', label: '主記憶の時間', type: 'number', default: '', unit: 'ns' },
+          { key: 'at', label: 'アクセス', type: 'select', default: '', choices: [['', '最後まで'], ['start', 'はじめから']] },
+          { key: 'answer', label: 'ヒット・ミスと時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'くり返し使うと速い',
+            steps: [
+              { title: '1 回ずつ', message: '0〜3 を何度も使う。1 回ずつ進めて、ヒットとミスを見よう。', values: { map: 'set2', L: '4', pat: 'loop', at: 'start' } },
+              { title: '予想', message: '順番に読むだけ（くり返しなし）だと、ヒット率は？', values: { pat: 'seq', answer: 'hide' } },
+              { title: '確かめる', message: '一度も使い直さないので、全部ミス。', values: { answer: 'show' } },
+              { title: 'ぶつかる', message: '0・4・8 をくり返す。ダイレクトマップとフルアソシアティブでくらべよう。', values: { pat: 'conflict', map: 'direct' } },
+              { title: '計算', message: 'ヒット率 0.9、キャッシュ 10 ns、主記憶 100 ns の実効アクセス時間は？', values: { pat: 'mix', map: 'full', L: '8', tc: 10, tm: 100 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'cpu-pipeline',
+      title: 'パイプライン処理',
+      path: '/simulations/cpu-pipeline/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: 'プログラム', type: 'select', default: '', choices: [['', 'そのまま'], ['indep', '依存のない命令'], ['dep', '結果をすぐ使う'], ['branch', '分岐がある']] },
+          { key: 'fwd', label: 'フォワーディング', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'bp', label: '分岐予測', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'answer', label: '時間の図とクロック数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '流れ作業とハザード',
+            steps: [
+              { title: '理想', message: '依存のない 6 命令。何クロックで終わる？ 5 ＋ (6 − 1) と同じ？', values: { pre: 'indep', fwd: 'off', bp: 'off' } },
+              { title: '予想', message: '結果をすぐ使う命令が続くと、どこで止まる？', values: { pre: 'dep', answer: 'hide' } },
+              { title: '確かめる', message: '前の命令の WB を待っている。', values: { answer: 'show' } },
+              { title: '近道', message: 'フォワーディングをつけると、待ちはどれだけへる？', values: { fwd: 'on' } },
+              { title: '分岐', message: '分岐があると？ 分岐予測もためそう。', values: { pre: 'branch', fwd: 'on', bp: 'off' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'cpu-performance',
+      title: 'CPU の性能計算（CPI・MIPS）',
+      path: '/simulations/cpu-performance/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: 'お手本', type: 'select', default: '', choices: [['', 'そのまま'], ['exam', '試験によく出る形'], ['vs', 'クロックが速いのにおそい？'], ['game', 'ゲーム風']] },
+          { key: 'fa', label: 'CPU A の周波数', type: 'number', default: '', unit: 'GHz' },
+          { key: 'fb', label: 'CPU B の周波数', type: 'number', default: '', unit: 'GHz' },
+          { key: 'answer', label: '計算の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '性能を数で比べる',
+            steps: [
+              { title: '計算', message: '1 GHz、演算 50%（4 クロック）・メモリ 30%（8）・分岐 20%（5）。平均 CPI と MIPS を計算しよう。', values: { pre: 'exam', answer: 'hide' } },
+              { title: '確かめる', message: '平均 CPI 5.4、MIPS は約 185。', values: { answer: 'show' } },
+              { title: '予想', message: 'A は 1.5 GHz、B は 3 GHz。B のほうが速い？', values: { pre: 'vs', answer: 'hide' } },
+              { title: '確かめる', message: 'CPI がちがうと、周波数だけでは決まらない。', values: { answer: 'show' } },
+              { title: 'プログラムで変わる', message: 'ゲーム風のプログラムでは？ 割合を変えて、どちらが速いか調べよう。', values: { pre: 'game' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

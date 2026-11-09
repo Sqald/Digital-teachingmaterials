@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU の性能計算（CPI・MIPS） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .mix td input { width: 4.5em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>CPU の性能計算（CPI・MIPS）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本"></select></div>
+      <div class="dt-wrap"><table class="dt mix" id="mix"></table></div>
+      <div class="stage"><canvas id="cv" aria-label="命令の種類ごとの、平均 CPI への寄与の積み上げ棒グラフ（CPU A と CPU B）"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">クロック周波数とプログラム</div>
+        <div class="slider"><span class="name">CPU A</span><input type="range" id="faR" min="0.1" max="5" step="0.1" data-snap="1,2,3" aria-label="CPU A のクロック周波数（GHz）"><span class="val" id="faV"></span></div>
+        <div class="slider"><span class="name">CPU B</span><input type="range" id="fbR" min="0.1" max="5" step="0.1" data-snap="1,2,3" aria-label="CPU B のクロック周波数（GHz）"><span class="val" id="fbV"></span></div>
+        <div class="slider"><span class="name">命令の数</span><input type="range" id="nR" min="1" max="1000" step="1" data-snap="100,500" aria-label="プログラムの命令数（百万）"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">平均 CPI（A／B）</span><span class="v" id="sC"></span></div><div class="stat"><span class="k">MIPS（A／B）</span><span class="v" id="sM"></span></div><div class="stat"><span class="k">実行時間（A／B）</span><span class="v" id="sT"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>クロック周波数：1 秒間にクロック（時計の合図）が何回あるか。2 GHz なら 1 秒に 20 億回、1 クロックは 0.5 ナノ秒。</li>
+          <li>CPI（1 命令あたりのクロック数）：命令の種類によってちがう。平均 CPI ＝ Σ（その命令の割合 × その命令の CPI）。</li>
+          <li>MIPS（1 秒に何百万命令実行できるか）＝ クロック周波数（MHz）÷ 平均 CPI。実行時間 ＝ 命令数 × 平均 CPI ÷ クロック周波数。</li>
+          <li>クロックが速くても、CPI が大きければおそいことがある。性能は、実際に使うプログラムの命令の割合で決まる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

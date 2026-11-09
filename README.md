@@ -807,6 +807,9 @@ simulations/
   fe-pseudocode/            試験の擬似言語を動かす（情報 発展）
   parse-tree/               構文解析と BNF（情報 発展）
   garbage-collection/       メモリの後始末（ガベージコレクション）（情報 発展）
+  cache-memory/             キャッシュメモリ（情報 発展）
+  cpu-pipeline/             パイプライン処理（情報 発展）
+  cpu-performance/          CPU の性能計算（CPI・MIPS）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>パイプライン処理 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .prog td, .prog th { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>パイプライン処理</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本のプログラム"></select><label class="check"><input type="checkbox" id="fwdC"> フォワーディング（結果を近道で渡す）</label><label class="check"><input type="checkbox" id="bpC"> 分岐予測（当たるとする）</label></div>
+      <div class="stage"><canvas id="cv" aria-label="横が時間（クロック）、たてが命令。色の箱が段階、灰色の「待」は止まって待っている所"></canvas></div>
+      <div class="dt-wrap"><table class="dt prog" id="prog"></table></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">クロック数</div>
+        <div class="stats"><div class="stat"><span class="k">パイプラインなし</span><span class="v" id="sNo"></span></div><div class="stat"><span class="k">パイプライン</span><span class="v" id="sP"></span></div><div class="stat"><span class="k">待った回数</span><span class="v" id="sS"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">計算ツール（理想のとき）</div>
+        <div class="slider"><span class="name">段数 k</span><input type="range" id="kR" min="2" max="10" step="1" data-int data-snap="5" aria-label="パイプラインの段数"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">命令数 n</span><input type="range" id="nR" min="1" max="1000" step="1" data-int data-snap="10,100" aria-label="命令の数"><span class="val" id="nV"></span></div>
+        <div class="readout calc" id="tool" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>命令は「IF：取り出す → ID：解読してレジスタを読む → EX：計算する → MEM：メモリを読み書き → WB：結果をレジスタに書く」の順に進む。1 段に 1 クロックかかる。</li>
+          <li>パイプラインでは、1 つ目の命令が ID に進んだら、2 つ目の命令の IF を始める。流れが止まらなければ、k 段・n 命令で k ＋ (n − 1) クロックで終わる。</li>
+          <li>前の命令の結果を使う命令は、結果がレジスタに書かれるまで待つ（データハザード）。計算が終わった結果を近道で渡す（フォワーディング）と、待ちがへる。</li>
+          <li>分岐命令でジャンプすると、先に取り出した命令がむだになる（制御ハザード）。分岐先を予測して先に取り出す工夫がある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
