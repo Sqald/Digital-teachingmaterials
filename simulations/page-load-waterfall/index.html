@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ページの表示が遅い理由 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 11; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ページの表示が遅い理由</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="protoSeg"><button data-v="h1" class="active">HTTP/1.1（同時に 6 本まで）</button><button data-v="h2">HTTP/2（1 本でまとめて）</button></span><label class="check"><input type="checkbox" id="spriteC"> 小さな画像を 1 つにまとめる</label></div>
+      <div class="stage"><canvas id="cv" aria-label="ファイルごとの読みこみの時間の図（ウォーターフォール）"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">回線</div>
+        <div class="slider"><span class="name">往復の時間</span><input type="range" id="rR" min="5" max="300" step="1" data-snap="20,50,100,200" aria-label="往復の時間 RTT（ミリ秒）"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">回線の速さ</span><input type="range" id="bR" min="1" max="100" step="1" data-snap="5,20,50" aria-label="回線の速さ（Mbps）"><span class="val" id="bV"></span></div>
+        <div class="slider"><span class="name">画像の数</span><input type="range" id="nR" min="0" max="40" step="1" data-int data-snap="12,24" aria-label="小さな画像の数"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">全部そろうまで</span><span class="v" id="sT"></span></div><div class="stat"><span class="k">ファイルの数</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">データ量</span><span class="v" id="sB"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ブラウザは、まず HTML を受け取り、その中に書いてある CSS・プログラム・画像を見つけて、また取りに行く。CSS の中にはフォントが書いてある。</li>
+          <li>1 つのファイルを取るのに、少なくとも 1 往復（RTT）かかる。新しく接続するときは、あいさつと暗号の準備にさらに 2 往復くらいかかる。</li>
+          <li>HTTP/1.1 は 1 本の接続で 1 つずつしか取れないので、ブラウザは同時に 6 本まで接続を作る。ファイルが多いと順番待ちになる。</li>
+          <li>HTTP/2 は 1 本の接続でたくさんのファイルを同時に取れる。往復の時間が長いほど、この差が大きくなる。小さな画像を 1 つにまとめる工夫もある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

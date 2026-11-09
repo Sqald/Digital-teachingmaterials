@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>降水確率 30% の意味 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>降水確率 30% の意味</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="fcSel" aria-label="予報の出し方"></select></div>
+      <div class="stage" style="max-width:440px;margin:0 auto"><canvas id="cv" aria-label="予報の確率（横）と、実際に雨がふった割合（たて）。点線にのっていれば正直な予報"></canvas></div>
+      <div class="label">予報が 30% だった日</div>
+      <div class="readout" id="days"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">予報の自信</div>
+        <div class="slider"><span class="name">自信の強さ</span><input type="range" id="kR" min="0.2" max="4" step="0.05" data-snap="1" aria-label="確率をどれだけ 0% や 100% によせるか（1 がそのまま）"><span class="val" id="kV"></span></div>
+      </div>
+      <div class="panel"><div class="label">1 年分の成績</div>
+        <div class="stats"><div class="stat"><span class="k">点数（ブライアースコア）</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">雨の日</span><span class="v" id="sR"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>降水確率 30% は「その地域で 1 mm 以上の雨がふる見こみ」。同じ予報の日をたくさん集めると、そのうち約 30% の日に雨がふる、という意味。</li>
+          <li>だから 1 日だけで「当たった・はずれた」とは言えない。たくさんの日で、予報の確率と実際の割合がそろっているかを見る。</li>
+          <li>よい予報かどうかは、ブライアースコア ＝（予報の確率 − 結果（雨 1・なし 0））² の平均で点数にできる。0 に近いほどよい。</li>
+          <li>いつも同じ確率を出すと、割合は合っていても点数はよくない。自信をもちすぎ（0% や 100% ばかり）も、もたなすぎも点数が悪くなる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

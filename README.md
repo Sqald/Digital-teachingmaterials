@@ -756,6 +756,9 @@ simulations/
   jitter-buffer/            ビデオ通話がとぎれる理由（情報 発展）
   pedometer/                歩数計のしくみ（情報 発展）
   maze-generator/           迷路を自動でつくる（情報 発展）
+  page-load-waterfall/      ページの表示が遅い理由（情報 発展）
+  rain-probability/         降水確率 30% の意味（情報 発展）
+  rotor-cipher/             回転する暗号機（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

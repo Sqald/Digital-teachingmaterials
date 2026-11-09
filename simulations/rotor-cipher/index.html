@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回転する暗号機 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .kb { display: flex; flex-wrap: wrap; gap: 4px; max-width: 560px; }
+    .kb button { width: 2.4em; font-family: ui-monospace, monospace; font-weight: 700; }
+    .lamps { display: flex; flex-wrap: wrap; gap: 4px; max-width: 560px; }
+    .lamps span { width: 2.2em; height: 2.2em; border-radius: 50%; background: #e6e9ed; display: inline-flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-weight: 700; color: #9aa5b1; }
+    .lamps span.on { background: #ffd34d; color: #1f2933; box-shadow: 0 0 10px #ffd34d; }
+    .tape { font-family: ui-monospace, monospace; font-size: 1.2rem; letter-spacing: 0.15em; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>回転する暗号機</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="name" style="font-weight:700">円板の位置</span><select id="p0" aria-label="左の円板"></select><select id="p1" aria-label="真ん中の円板"></select><select id="p2" aria-label="右の円板"></select><button class="btn" id="resetBtn">この位置にもどす</button></div>
+      <div class="stage"><canvas id="cv" aria-label="3 枚の円板と反射板を通る電気の道"></canvas></div>
+      <div class="label">ランプ（光った文字が暗号）</div>
+      <div class="lamps" id="lamps"></div>
+      <div class="label">キー（パソコンのキーボードでも打てる）</div>
+      <div class="kb" id="kb"></div>
+      <div class="readout"><div class="note">打った文字</div><div class="tape" id="inT"></div><div class="note">出てきた文字</div><div class="tape" id="outT"></div></div>
+      <div class="row"><input class="text mono" id="msgIn" style="flex:1;min-width:10em" aria-label="まとめて打つ文（英字）"><button class="btn primary" id="typeBtn">まとめて打つ</button><button class="btn" id="clrBtn">記録を消す</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">しくみ</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">出てきた文字の数</div><div class="stage" style="aspect-ratio: 16 / 7"><canvas id="cv2" aria-label="暗号の文字の出てきた回数"></canvas></div><div class="note" id="freqNote"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>キーを押すと電気が 3 枚の円板（ローター）を通るたびに別の文字に入れかわり、反射板で折り返して、また 3 枚を通ってもどり、ランプが光る。</li>
+          <li>キーを押すたびに右の円板が 1 つ回る。1 周すると真ん中が 1 つ回る（時計のくり上がりと同じ）。だから同じ文字を打っても毎回ちがう暗号になる。</li>
+          <li>反射板のおかげで、同じ位置から暗号を打つと元の文にもどる（暗号と復号が同じ操作）。でも「ある文字が自分自身になることはない」という弱点ができた。</li>
+          <li>円板の位置は 26×26×26 ＝ 17,576 通り。実際のエニグマは配線の組み合わせも加えて、ずっと多かったが、弱点と運用のミスから解読された。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -18779,5 +18779,77 @@
           },
         ],
     },
+    {
+      id: 'page-load-waterfall',
+      title: 'ページの表示が遅い理由',
+      path: '/simulations/page-load-waterfall/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'proto', label: 'しくみ', type: 'select', default: '', choices: [['', 'そのまま'], ['h1', 'HTTP/1.1'], ['h2', 'HTTP/2']] },
+          { key: 'rtt', label: '往復の時間', type: 'number', default: '', unit: 'ms' },
+          { key: 'bw', label: '回線の速さ', type: 'number', default: '', unit: 'Mbps' },
+          { key: 'n', label: '小さな画像の数', type: 'number', default: '' },
+          { key: 'sprite', label: '画像をまとめる', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'まとめる'], ['off', 'まとめない']] },
+          { key: 'answer', label: 'かかる時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ファイルの数と往復の時間',
+            steps: [
+              { title: '滝の図', message: 'HTML のあとに何が始まる？ フォントはいつ取りに行く？', values: { proto: 'h1', rtt: 100, bw: 20, n: 12, sprite: 'off' } },
+              { title: '画像を増やす', message: '画像を 40 個にすると、何秒かかる？ 予想しよう。', values: { n: 40, answer: 'hide' } },
+              { title: '確かめる', message: 'データ量はあまり変わらないのに、時間はのびた。順番待ちを見よう。', values: { n: 40, answer: 'show' } },
+              { title: 'HTTP/2', message: 'HTTP/2 にすると？', values: { proto: 'h2', n: 40 } },
+              { title: '速い回線', message: '回線を 100 Mbps にしても速くならないのはなぜ？ 往復の時間を 20 ms にすると？', values: { proto: 'h1', n: 40, bw: 100 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'rain-probability',
+      title: '降水確率 30% の意味',
+      path: '/simulations/rain-probability/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'fc', label: '予報の出し方', type: 'select', default: '', choices: [['', 'そのまま'], ['good', 'よい予報'], ['clim', 'いつも同じ'], ['coin', 'でたらめ'], ['sure', '0% か 100% だけ']] },
+          { key: 'k', label: '自信の強さ（1 がそのまま）', type: 'number', default: '' },
+          { key: 'answer', label: '割合と点数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '確率の予報を確かめる',
+            steps: [
+              { title: '30% の日', message: '予報が 30% の日は何日あった？ そのうち雨は何日だと思う？', values: { fc: 'good', k: 1, answer: 'hide' } },
+              { title: '確かめる', message: '点が点線の近くにある＝予報の確率どおりに雨がふっている。', values: { answer: 'show' } },
+              { title: '自信をもちすぎ', message: '自信の強さを 3 にすると、点と点数はどうなる？', values: { k: 3 } },
+              { title: 'いつも同じ', message: 'いつも同じ確率を出す予報。割合は合っている？ 点数は？', values: { fc: 'clim', k: 1 } },
+              { title: 'ふるかふらないか', message: '「ふる」「ふらない」だけで言い切る予報の点数は？', values: { fc: 'sure', k: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'rotor-cipher',
+      title: '回転する暗号機',
+      path: '/simulations/rotor-cipher/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'key', label: '円板のはじめの位置（例：KQA）', type: 'text', default: '' },
+          { key: 'clear', label: '記録を消してから始める', type: 'bool', default: false },
+          { key: 'msg', label: 'まとめて打つ文', type: 'text', default: '' },
+          { key: 'answer', label: '暗号の文字（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '毎回ちがう暗号',
+            steps: [
+              { title: '同じ文字', message: 'A を 5 回打とう。暗号は毎回同じ？ 予想してから開こう。', values: { key: 'AAA', clear: true, answer: 'hide' } },
+              { title: '確かめる', message: '円板が回るので、毎回ちがう。電気の道を見よう。', values: { answer: 'show' } },
+              { title: 'もどす', message: '「HELLO」を暗号にしてから、円板をもどして暗号の文字を打つと？', values: { key: 'KQA', clear: true, msg: 'HELLO' } },
+              { title: '弱点', message: '長い文を打って、打った文字と同じ文字が出るか調べよう。', values: { clear: true, msg: 'ATTACKATDAWNATTHEBRIDGE' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
