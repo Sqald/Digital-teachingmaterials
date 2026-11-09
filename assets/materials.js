@@ -20777,5 +20777,75 @@
           },
         ],
     },
+    {
+      id: 'dev-process',
+      title: 'ウォーターフォールとアジャイル',
+      path: '/simulations/dev-process/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'c', label: '仕様の変更の数', type: 'number', default: '' },
+          { key: 'f', label: '機能の数', type: 'number', default: '' },
+          { key: 'o', label: '打ち合わせの手間（%）', type: 'number', default: '' },
+          { key: 'answer', label: 'かかった日数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '変更に強いのはどっち？',
+            steps: [
+              { title: '変更なし', message: '仕様の変更が 0 件なら、どちらが早く終わる？', values: { c: 0, o: 15, answer: 'hide' } },
+              { title: '確かめる', message: '変更がなければ、打ち合わせの手間のないウォーターフォールが早い。', values: { answer: 'show' } },
+              { title: '変更あり', message: '変更が 5 件出たら？', values: { c: 5 } },
+              { title: '使える日', message: '最初の機能が使えるのはいつ？ 下のグラフを見よう。', values: { c: 3 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'cloud-models',
+      title: 'クラウドの種類と費用',
+      path: '/simulations/cloud-models/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'm', label: '形', type: 'select', default: '', choices: [['', 'そのまま'], ['onp', 'オンプレミス'], ['iaas', 'IaaS'], ['paas', 'PaaS'], ['saas', 'SaaS']] },
+          { key: 'a', label: 'ふだんの台数', type: 'number', default: '' },
+          { key: 'p', label: '一番いそがしい時の台数', type: 'number', default: '' },
+          { key: 'd', label: 'いそがしい日（1 か月）', type: 'number', default: '' },
+          { key: 'mon', label: 'くらべる月数', type: 'number', default: '' },
+          { key: 'answer', label: '費用（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'だれが管理し、いくらかかる？',
+            steps: [
+              { title: '分担', message: '4 つの形で、自分で管理する所（青）をくらべよう。', values: { m: 'paas' } },
+              { title: '予想', message: '文化祭のチケット販売のように、1 か月に 3 日だけ 10 台必要。買うのと借りるのはどちらが安い？', values: { m: 'iaas', a: 2, p: 10, d: 3, answer: 'hide' } },
+              { title: '確かめる', message: '一番いそがしい時に合わせて買うと、ふだんはむだになる。', values: { answer: 'show' } },
+              { title: 'いつも同じ', message: '毎日 10 台を 5 年使い続けるなら？', values: { a: 10, p: 10, mon: 60 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'ppm-swot',
+      title: 'SWOT 分析と PPM',
+      path: '/simulations/ppm-swot/',
+      tag: '情報 発展・応用情報',
+      options: [
+          { key: 'pre', label: '題材', type: 'select', default: '', choices: [['', 'そのまま'], ['club', 'クレープ屋'], ['shop', '町の本屋']] },
+          { key: 'tab', label: '分析', type: 'select', default: '', choices: [['', 'そのまま'], ['swot', 'SWOT'], ['ppm', 'PPM']] },
+          { key: 'answer', label: '作戦と区分（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（考えてから開く）']] },
+        ],
+        samples: [
+          {
+            title: '書き出して作戦を立てる',
+            steps: [
+              { title: 'SWOT', message: '文化祭のクレープ屋。4 つの箱を確かめ、自分でも項目を足そう。', values: { pre: 'club', tab: 'swot', answer: 'hide' } },
+              { title: 'クロス SWOT', message: '組み合わせると、どんな作戦ができる？', values: { answer: 'show' } },
+              { title: 'PPM', message: '4 つの商品はどの区分？ 円を動かして、区分が変わるか確かめよう。', values: { tab: 'ppm' } },
+              { title: '本屋', message: '町の本屋なら？ SWOT と PPM の両方で考えよう。', values: { pre: 'shop' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

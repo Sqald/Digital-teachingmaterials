@@ -840,6 +840,9 @@ simulations/
   control-chart/            管理図で異常を見つける（情報 発展）
   product-mix/              生産計画と線形計画法（情報 発展）
   mm1-theory/               待ち行列の理論（M/M/1）（情報 発展）
+  dev-process/              ウォーターフォールとアジャイル（情報 発展）
+  cloud-models/             クラウドの種類と費用（情報 発展）
+  ppm-swot/                 SWOT 分析と PPM（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

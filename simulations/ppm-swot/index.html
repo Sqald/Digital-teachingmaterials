@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWOT 分析と PPM | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; }
+    .sw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .sw .q { border: 2px solid var(--line); border-radius: 8px; padding: 6px; background: #fff; min-height: 6em; }
+    .sw .q h4 { margin: 0 0 4px; font-size: 0.85rem; }
+    .sw .q div { font-size: 0.85rem; padding: 2px 0; display: flex; gap: 4px; align-items: center; }
+    .sw .q select { font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>SWOT 分析と PPM</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="tabSeg"><button data-v="swot" class="active">SWOT 分析</button><button data-v="ppm">PPM</button></span><select id="preSel" aria-label="お手本"></select></div>
+      <div id="swotBox">
+        <div class="row"><input class="text" id="itIn" style="flex:1;min-width:8em" aria-label="書き出す項目"><select id="itSel" aria-label="入れる所"><option value="S">強み（S）</option><option value="W">弱み（W）</option><option value="O">機会（O）</option><option value="T">脅威（T）</option></select><button class="btn" id="itBtn">足す</button></div>
+        <div class="sw" id="sw"></div>
+      </div>
+      <div id="ppmBox" style="display:none">
+        <div class="stage" style="max-width:520px;margin:0 auto"><canvas id="cv" aria-label="PPM。横が相対的な市場シェア（左が大きい）、たてが市場の成長率。円をドラッグして動かせる。円の大きさは売上"></canvas></div>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label" id="resLabel">作戦（クロス SWOT）</div>
+        <div class="readout" id="res" style="font-size:0.9rem"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>SWOT 分析：内部の強み（Strength）・弱み（Weakness）と、外部の機会（Opportunity）・脅威（Threat）を書き出す。内部は自分で変えられること、外部は自分では変えられない世の中の変化。</li>
+          <li>クロス SWOT：組み合わせて作戦を考える。強み × 機会 → 強みを生かしてチャンスをつかむ。強み × 脅威 → 強みでおそれをかわす。弱み × 機会 → 弱みを直してチャンスを生かす。弱み × 脅威 → 最悪をさける。</li>
+          <li>PPM（プロダクト・ポートフォリオ・マネジメント）：市場の成長率とシェアで商品を 4 つに分ける。花形（成長・シェア大）、金のなる木（成長小・シェア大）、問題児（成長・シェア小）、負け犬（成長小・シェア小）。</li>
+          <li>金のなる木でかせいだお金を、問題児に投資して花形に育てる、負け犬からは手を引く、などの作戦を考える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

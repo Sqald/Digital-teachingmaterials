@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クラウドの種類と費用 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>クラウドの種類と費用</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="mSeg"><button data-v="onp">オンプレミス</button><button data-v="iaas" class="active">IaaS</button><button data-v="paas">PaaS</button><button data-v="saas">SaaS</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="上：4 つの形で、だれが管理するかの積み木（青＝自分、灰色＝クラウドの会社）。下：月ごとの費用の合計の線"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">使い方</div>
+        <div class="slider"><span class="name">ふだん使うサーバ</span><input type="range" id="aR" min="1" max="20" step="1" data-int data-snap="2,5" aria-label="ふだん必要なサーバの台数"><span class="val" id="aV"></span></div>
+        <div class="slider"><span class="name">一番いそがしい時</span><input type="range" id="pR" min="1" max="50" step="1" data-int data-snap="10,20" aria-label="一番いそがしいときに必要な台数"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">いそがしい日<br>（1 か月の）</span><input type="range" id="dR" min="0" max="30" step="1" data-int data-snap="3" aria-label="1 か月のうち、いそがしい日数"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">くらべる期間</span><input type="range" id="mR" min="6" max="60" step="1" data-int data-snap="12,36" aria-label="くらべる月数"><span class="val" id="mV"></span></div>
+      </div>
+      <div class="panel"><div class="label">費用（期間の合計）</div>
+        <div class="stats"><div class="stat"><span class="k">オンプレミス</span><span class="v" id="sO"></span></div><div class="stat"><span class="k">IaaS</span><span class="v" id="sI"></span></div><div class="stat"><span class="k">安いのは</span><span class="v" id="sB"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>オンプレミス：サーバを自分で買って、建物・電気・管理も全部自分。自由にできるが、はじめに大きなお金がかかり、一番いそがしい時に合わせて台数をそろえる必要がある。</li>
+          <li>IaaS：サーバやネットワークなどの機械をクラウドから借りる。OS から上は自分で管理する。PaaS：OS やデータベースなど動かす土台まで借り、自分のプログラムとデータだけ管理する。SaaS：メールや表計算など、できたサービスをそのまま使う。</li>
+          <li>クラウドは使った分だけ払う（従量課金）ので、いそがしい日だけ台数をふやせる。ふだんと一番いそがしい時の差が大きいほど、クラウドが得になりやすい。</li>
+          <li>ずっと同じ量を何年も使うなら、買ったほうが安いこともある。費用だけでなく、管理の手間や安全性もくらべて選ぶ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

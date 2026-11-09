@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ウォーターフォールとアジャイル | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ウォーターフォールとアジャイル</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：ウォーターフォールとアジャイルの進め方の時間の図。下：使える機能の数の時間変化"></canvas></div>
+      <div class="row"><button class="btn" id="newBtn">別の変更の起こり方</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">プロジェクト</div>
+        <div class="slider"><span class="name">仕様の変更の数</span><input type="range" id="cR" min="0" max="8" step="1" data-int data-snap="0,3" aria-label="とちゅうで出る仕様の変更の数"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">機能の数</span><input type="range" id="fR" min="4" max="16" step="1" data-int data-snap="10" aria-label="作る機能の数"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">アジャイルの<br>打ち合わせの手間</span><input type="range" id="oR" min="0" max="40" step="1" data-int data-snap="15" aria-label="アジャイルで毎回かかる計画・ふりかえりの手間（%）"><span class="val" id="oV"></span></div>
+      </div>
+      <div class="panel"><div class="label">くらべる</div>
+        <div class="stats"><div class="stat"><span class="k">ウォーターフォール</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">アジャイル</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">最初に使える日</span><span class="v" id="sF" style="font-size:0.95rem"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ウォーターフォール：要件定義 → 設計 → 実装 → テストを、上から水が落ちるように順番に進める。計画を立てやすく、大きなシステムに向く。でも完成するまで動くものが見られず、あとの工程で変更が出ると、前の工程からやり直すので手間が大きい。</li>
+          <li>アジャイル：2 週間くらいの短い期間（スプリント）ごとに、優先度の高い機能から作って動かして見せる。変更は次のスプリントで取り入れやすい。毎回の計画やふりかえりの手間がかかる。</li>
+          <li>変更が少なく、はじめから決まっている仕事はウォーターフォール、変更が多い・使う人の意見を聞きながら作る仕事はアジャイルが向く。</li>
+          <li>どちらが正しいではなく、仕事の性質に合わせて選ぶ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
