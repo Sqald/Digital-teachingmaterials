@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>エレベーターの賢い動かし方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>エレベーターの賢い動かし方</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="fcfs">呼ばれた順に 1 人ずつ</button><button data-v="sstf">一番近い階へ</button><button data-v="scan" class="active">同じ向きでついでに止まる</button></span><select id="patSel" aria-label="人の来かた"></select></div>
+      <div class="stage"><canvas id="cv" aria-label="左にエレベーターのかご、各階で待っている人。右は待ち時間のグラフ"></canvas></div>
+      <div class="slider"><span class="name">時刻</span><input type="range" id="tR" min="0" max="600" step="1" data-int data-snap="120,300" aria-label="時刻（秒）"><span class="val" id="tV"></span></div>
+      <div class="row"><button class="btn primary" id="playBtn">動かす</button><button class="btn" id="newBtn">別の人の来かた</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">10 分間の結果</div>
+        <div class="stats"><div class="stat"><span class="k">平均の待ち時間</span><span class="v" id="sAvg"></span></div><div class="stat"><span class="k">一番長い待ち</span><span class="v" id="sMax"></span></div><div class="stat"><span class="k">運んだ人</span><span class="v" id="sN"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">設定</div>
+        <div class="slider"><span class="name">来る人の多さ</span><input type="range" id="rR" min="1" max="12" step="1" data-int data-snap="4,8" aria-label="1 分間に来る人の数"><span class="val" id="rV"></span></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>エレベーターのかごは 1 つ。あちこちの階でボタンが押される。どの順番で回るかで、待ち時間が大きく変わる。</li>
+          <li>呼ばれた順に 1 人ずつ運ぶのは公平そうだが、行ったり来たりのむだが多い。</li>
+          <li>一番近い階へ行く方法は速いが、遠い階の人がずっと待たされることがある（後回しにされる）。</li>
+          <li>同じ向きに進みながら、とちゅうの階でついでに止まり、はしまで行ったら向きを変える（エレベーター法）。むだが少なく、待ちすぎる人も出にくい。コンピュータのディスクの読み出しにも同じ考えが使われる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

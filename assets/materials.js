@@ -19134,5 +19134,78 @@
           },
         ],
     },
+    {
+      id: 'elevator',
+      title: 'エレベーターの賢い動かし方',
+      path: '/simulations/elevator/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'alg', label: '動かし方', type: 'select', default: '', choices: [['', 'そのまま'], ['fcfs', '呼ばれた順に 1 人ずつ'], ['sstf', '一番近い階へ'], ['scan', '同じ向きでついでに止まる']] },
+          { key: 'pat', label: '人の来かた', type: 'select', default: '', choices: [['', 'そのまま'], ['normal', 'いろいろ'], ['morning', '朝'], ['evening', '夕方']] },
+          { key: 'rate', label: '1 分間に来る人', type: 'number', default: '' },
+          { key: 'answer', label: '待ち時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'みんなの待ち時間を短く',
+            steps: [
+              { title: '呼ばれた順', message: '呼ばれた順に 1 人ずつ運ぶ。「動かす」で見よう。', values: { alg: 'fcfs', pat: 'normal', rate: 6 } },
+              { title: '予想', message: '「ついでに止まる」方法だと、平均の待ち時間はどうなる？', values: { alg: 'scan', answer: 'hide' } },
+              { title: '確かめる', message: '平均の待ち時間をくらべよう。', values: { alg: 'scan', answer: 'show' } },
+              { title: '一番近い階', message: '一番近い階へ行く方法は？ 一番長い待ちに注目しよう。', values: { alg: 'sstf', rate: 10 } },
+              { title: '朝', message: '朝のように 1 階から上へ行く人が多いと？', values: { pat: 'morning' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'shuffle-bias',
+      title: 'シャッフルのかたより',
+      path: '/simulations/shuffle-bias/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'alg', label: 'シャッフルの方法', type: 'select', default: '', choices: [['', 'そのまま'], ['fy', '正しいシャッフル'], ['naive', '毎回どこかと入れかえる'], ['sort', 'でたらめな比べ方で並べかえ']] },
+          { key: 'n', label: 'カードの枚数', type: 'select', default: '', choices: [['', 'そのまま'], ['3', '3 枚'], ['4', '4 枚'], ['8', '8 枚']] },
+          { key: 'k', label: '試す回数', type: 'number', default: '' },
+          { key: 'answer', label: '回数とかたより（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'まちがったシャッフルを見つける',
+            steps: [
+              { title: '正しい', message: '3 枚のカードを 6 万回シャッフル。6 通りの並びは同じくらい出る？', values: { alg: 'fy', n: '3', k: 60000 } },
+              { title: '予想', message: '「毎回どこかと入れかえる」方法でも同じ？ 予想しよう。', values: { alg: 'naive', answer: 'hide' } },
+              { title: '確かめる', message: 'かたよりがある！ 27 通りを 6 通りに分ける理由を考えよう。', values: { alg: 'naive', answer: 'show' } },
+              { title: '8 枚', message: '8 枚で、カードが最後にどこへ行くかの表を見よう。', values: { alg: 'naive', n: '8' } },
+              { title: '並べかえ', message: 'でたらめな比べ方で並べかえる方法はどう？', values: { alg: 'sort', n: '8' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'flood-fill',
+      title: 'お絵かきの塗りつぶし',
+      path: '/simulations/flood-fill/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'ord', label: '入れ物', type: 'select', default: '', choices: [['', 'そのまま'], ['queue', 'キュー'], ['stack', 'スタック']] },
+          { key: 'nb', label: 'となり', type: 'select', default: '', choices: [['', 'そのまま'], ['4', '上下左右'], ['8', 'ななめも']] },
+          { key: 'reset', label: '絵をもどす', type: 'bool', default: false },
+          { key: 'at', label: '塗っておく場所（例：12 20）', type: 'text', default: '' },
+          { key: 'answer', label: '数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '広がり方をくらべる',
+            steps: [
+              { title: 'キュー', message: '家の中を押そう。塗り方はどう広がる？', values: { ord: 'queue', nb: '4', reset: true } },
+              { title: 'スタック', message: 'スタックにして同じ所を押すと？ 塗る所はちがう？', values: { ord: 'stack' } },
+              { title: '予想', message: 'ななめもとなりとみなして、右の丸の中を押すと？', values: { ord: 'queue', nb: '8', answer: 'hide' } },
+              { title: '確かめる', message: 'ななめのすき間から外へもれた！', values: { nb: '8', answer: 'show', at: '31 14' } },
+              { title: '自分の絵', message: '「線をかく」で自分の絵をかいて、塗ってみよう。', values: { nb: '4' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

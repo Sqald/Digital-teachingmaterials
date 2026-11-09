@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>シャッフルのかたより | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>シャッフルのかたより</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="fy" class="active">正しいシャッフル</button><button data-v="naive">毎回どこかと入れかえる</button><button data-v="sort">でたらめな比べ方で並べかえ</button></span></div>
+      <div class="row"><span class="seg" id="nSeg"><button data-v="3" class="active">3 枚</button><button data-v="4">4 枚</button><button data-v="8">8 枚</button></span><button class="btn primary" id="runBtn">試す</button></div>
+      <div class="stage"><canvas id="cv" aria-label="並び方ごとの出た回数、または、カードが最後にどの位置に来たかの表"></canvas></div>
+      <div class="label">プログラム</div>
+      <pre class="readout mono" id="code" style="font-size:0.85rem;white-space:pre-wrap"></pre>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">試す回数</div>
+        <div class="slider"><span class="name">回数</span><input type="range" id="kR" min="1000" max="200000" step="1000" data-int data-snap="10000,60000" aria-label="シャッフルする回数"><span class="val" id="kV"></span></div>
+      </div>
+      <div class="panel"><div class="label">かたより</div>
+        <div class="stats"><div class="stat"><span class="k">一番多い ÷ 一番少ない</span><span class="v" id="sR"></span></div><div class="stat"><span class="k">カイ二乗</span><span class="v" id="sC"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>正しいシャッフル（フィッシャー・イェーツ法）：後ろから 1 枚ずつ、「まだ決まっていないカードの中から」1 枚を選んで入れかえる。並び方は全部同じ確率になる。</li>
+          <li>「毎回どこかと入れかえる」：どのカードも、全体のどこかと入れかえる。一見よさそうだが、3 枚なら入れかえ方が 3×3×3 ＝ 27 通りで、並び方 6 通りに等しく分けられない。</li>
+          <li>並び方の数（n!）で割り切れないので、出やすい並びと出にくい並びができてしまう。</li>
+          <li>たくさん試して数え、期待される回数とのずれ（カイ二乗）で、プログラムのまちがいを見つけることができる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

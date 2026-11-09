@@ -771,6 +771,9 @@ simulations/
   display-ppi/              画面の細かさ（ppi）と見る距離（情報 発展）
   robot-vacuum/             ロボット掃除機の動き方（情報 発展）
   pid-drone/                ドローンを安定させる（PID 制御）（情報 発展）
+  elevator/                 エレベーターの賢い動かし方（情報 発展）
+  shuffle-bias/             シャッフルのかたより（情報 発展）
+  flood-fill/               お絵かきの塗りつぶし（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
