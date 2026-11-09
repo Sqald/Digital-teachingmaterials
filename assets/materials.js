@@ -19062,5 +19062,77 @@
           },
         ],
     },
+    {
+      id: 'display-ppi',
+      title: '画面の細かさ（ppi）と見る距離',
+      path: '/simulations/display-ppi/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'pre', label: '画面（1 スマホ・2 タブレット・3 PC・4 PC 4K・5 TV 4K・6 TV フル HD・7 昔のゲーム機）', type: 'number', default: '' },
+          { key: 'd', label: '見る距離', type: 'number', default: '', unit: 'cm' },
+          { key: 'a', label: '視力', type: 'number', default: '' },
+          { key: 'answer', label: '計算の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '画素が見えない距離',
+            steps: [
+              { title: 'スマホ', message: 'スマホは何 cm はなれると、画素が見えなくなる？ 予想しよう。', values: { pre: 1, a: 1, answer: 'hide' } },
+              { title: '確かめる', message: 'ppi と、画素 1 つの大きさを計算しよう。', values: { pre: 1, answer: 'show' } },
+              { title: 'テレビ', message: '55 インチのテレビを 2 m で見ると、4K とフル HD のちがいはわかる？', values: { pre: 5, d: 200 } },
+              { title: '昔のゲーム機', message: '昔のゲーム機の画面だと？ 粒の見える絵（ドット絵）が生まれたわけ。', values: { pre: 7 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'robot-vacuum',
+      title: 'ロボット掃除機の動き方',
+      path: '/simulations/robot-vacuum/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'alg', label: '動き方', type: 'select', default: '', choices: [['', 'そのまま'], ['random', 'ぶつかったら向きを変える'], ['spiral', 'うずまき＋ランダム'], ['lane', '地図を作って往復']] },
+          { key: 'room', label: '部屋', type: 'select', default: '', choices: [['', 'そのまま'], ['empty', '家具なし'], ['living', 'リビング'], ['kids', '子ども部屋']] },
+          { key: 'T', label: '電池の時間（歩）', type: 'number', default: '' },
+          { key: 'run', label: '最後まで進めておく', type: 'bool', default: false },
+          { key: 'answer', label: 'そうじできた割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '動き方でそうじの速さが変わる',
+            steps: [
+              { title: 'ランダム', message: 'ぶつかったら向きを変える方法。「そうじする」を押して見よう。', values: { alg: 'random', room: 'living', T: 4000 } },
+              { title: '予想', message: '同じ時間で、地図を作って往復する方法は何 % そうじできる？', values: { alg: 'lane', run: true, answer: 'hide' } },
+              { title: '確かめる', message: 'むだが少なく、広くそうじできた。グラフの上がり方もくらべよう。', values: { alg: 'lane', run: true, answer: 'show' } },
+              { title: '部屋を変える', message: '子ども部屋だと、どの方法がよい？', values: { room: 'kids', alg: 'spiral', run: true } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'pid-drone',
+      title: 'ドローンを安定させる（PID 制御）',
+      path: '/simulations/pid-drone/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'p', label: 'P', type: 'number', default: '' },
+          { key: 'i', label: 'I', type: 'number', default: '' },
+          { key: 'd', label: 'D', type: 'number', default: '' },
+          { key: 'wind', label: '突風', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし']] },
+          { key: 'answer', label: 'グラフと結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '3 つの力で安定させる',
+            steps: [
+              { title: 'P だけ', message: 'P だけで 5 m をめざす。ぴったり 5 m で止まると思う？', values: { p: 6, i: 0, d: 0, wind: 'off', answer: 'hide' } },
+              { title: '確かめる', message: 'ゆれて、しかも少し下で止まった。計算でわけを確かめよう。', values: { answer: 'show' } },
+              { title: 'D を足す', message: 'D を足すと、ゆれはどうなる？', values: { p: 6, i: 0, d: 4 } },
+              { title: 'I を足す', message: 'I を足すと、最後のずれはどうなる？', values: { p: 6, i: 2, d: 4 } },
+              { title: '突風', message: '突風がふいても、もとの高さにもどれる？ 自分でゲインを調整しよう。', values: { wind: 'on' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

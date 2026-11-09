@@ -768,6 +768,9 @@ simulations/
   tone-curve/               写真アプリの色調整（情報 発展）
   sound-direction/          音の来る方向を知る（情報 発展）
   rhythm-timing/            音ゲーの判定とタイミング（情報 発展）
+  display-ppi/              画面の細かさ（ppi）と見る距離（情報 発展）
+  robot-vacuum/             ロボット掃除機の動き方（情報 発展）
+  pid-drone/                ドローンを安定させる（PID 制御）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

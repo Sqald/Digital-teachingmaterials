@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ロボット掃除機の動き方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 10 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ロボット掃除機の動き方</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="random" class="active">ぶつかったら向きを変える</button><button data-v="spiral">うずまき＋ランダム</button><button data-v="lane">地図を作って往復</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="部屋の地図。青い所がそうじできた所、茶色は家具"></canvas></div>
+      <div class="row"><select id="roomSel" aria-label="部屋"></select><button class="btn primary" id="playBtn">そうじする</button><button class="btn" id="ffBtn">最後まで</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="stage" style="aspect-ratio: 16 / 5"><canvas id="cv2" aria-label="時間とそうじできた割合のグラフ"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">設定</div>
+        <div class="slider"><span class="name">電池の時間</span><input type="range" id="tR" min="500" max="8000" step="100" data-snap="2000,4000" aria-label="動ける時間（歩数）"><span class="val" id="tV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">そうじできた</span><span class="v" id="sCov"></span></div><div class="stat"><span class="k">同じ所を通った</span><span class="v" id="sRep"></span></div><div class="stat"><span class="k">時間</span><span class="v" id="sT"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ぶつかったら向きを変える方法は、センサーが少なくて安い。でも同じ所を何度も通り、すみやせまい所が残りやすい。</li>
+          <li>うずまきから始めると、広い所をむらなくそうじできる。そのあとはランダムに動く。</li>
+          <li>カメラやレーザーで部屋の地図を作る（SLAM）と、通った所を覚えて往復で動ける。むだが少なく、短い時間で広くそうじできる。</li>
+          <li>どの方法がよいかは、部屋の形・家具・電池の時間・ねだん（センサーやコンピュータ）とのかね合いで決まる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>画面の細かさ（ppi）と見る距離 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>画面の細かさ（ppi）と見る距離</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" id="pre"></div>
+      <div class="stage"><canvas id="cv" aria-label="左：見る距離から見た画素の大きさ（目の細かさとくらべる）。右：見る距離と、画素が見えるかどうかのグラフ"></canvas></div>
+      <div class="row"><span class="name" style="font-weight:700">画素の数</span><input class="text mono" id="wIn" style="width:5em" inputmode="numeric" aria-label="横の画素数"><span>×</span><input class="text mono" id="hIn" style="width:5em" inputmode="numeric" aria-label="たての画素数"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">画面と見る人</div>
+        <div class="slider"><span class="name">画面の大きさ</span><input type="range" id="sR" min="4" max="85" step="0.1" data-snap="6.1,11,24,55" aria-label="画面の対角線の長さ（インチ）"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">見る距離</span><input type="range" id="dR" min="10" max="400" step="1" data-snap="30,60,200" aria-label="見る距離（cm）"><span class="val" id="dV"></span></div>
+        <div class="slider"><span class="name">視力</span><input type="range" id="aR" min="0.3" max="2" step="0.1" data-snap="1,1.5" aria-label="視力"><span class="val" id="aV"></span></div>
+      </div>
+      <div class="panel"><div class="label">計算</div>
+        <div class="stats"><div class="stat"><span class="k">ppi</span><span class="v" id="sP"></span></div><div class="stat"><span class="k">粒が見えなくなる距離</span><span class="v" id="sD"></span></div><div class="stat"><span class="k">今の距離では</span><span class="v" id="sNow"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ppi（pixels per inch）は、1 インチ（2.54 cm）の中に並ぶ画素の数。対角線の画素数 ÷ 画面の対角線の長さ（インチ）で計算できる。</li>
+          <li>視力 1.0 の人は、角度 1 分（1 度の 60 分の 1）の大きさまで見分けられる。それより小さい点は、つながって見える。</li>
+          <li>1 つの画素が目に見える角度 ＝ 画素の大きさ ÷ 距離（とても小さい角度なので）。距離が遠いほど、画素は小さく見える。</li>
+          <li>だから、遠くから見るテレビは ppi が小さくても粒が見えない。画素を増やしても、見えなければ意味がない（データ量だけ増える）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
