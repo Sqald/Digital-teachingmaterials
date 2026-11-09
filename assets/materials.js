@@ -20429,5 +20429,75 @@
           },
         ],
     },
+    {
+      id: 'coverage-test',
+      title: '命令網羅と分岐網羅',
+      path: '/simulations/coverage-test/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'prg', label: 'プログラム', type: 'select', default: '', choices: [['', 'そのまま'], ['sign', '正・負・0'], ['grade', '点数から合否'], ['sum', '1 から n までの和']] },
+          { key: 'tests', label: 'テストのデータ（/ で区切る。例：95 12 / 50 3）', type: 'text', default: '' },
+          { key: 'answer', label: '網羅率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'テストをいくつ作ればよい？',
+            steps: [
+              { title: '1 つのテスト', message: '点 95・出席 12 のテスト 1 つ。通った行と分かれ道を見よう。', values: { prg: 'grade', tests: '95 12' } },
+              { title: '予想', message: 'このテストだけで、命令網羅と分岐網羅は何 % ？', values: { answer: 'hide' } },
+              { title: '確かめる', message: '命令網羅は 100%、でも分岐網羅は 50%。偽の道を通っていない。', values: { answer: 'show' } },
+              { title: '足す', message: 'テストを 1 つ足して、分岐網羅 100% にしよう。', values: { tests: '95 12 / 50 3' } },
+              { title: 'くり返し', message: 'while のある 1 から n までの和。どんな n を選べば両方 100%？', values: { prg: 'sum', tests: '3' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'function-point',
+      title: 'ファンクションポイント法',
+      path: '/simulations/function-point/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: 'お手本', type: 'select', default: '', choices: [['', 'そのまま'], ['lib', '図書館'], ['shop', 'ネットショップ'], ['small', 'アンケート']] },
+          { key: 'vaf', label: '調整係数', type: 'number', default: '' },
+          { key: 'prod', label: '1 人月で作れる FP', type: 'number', default: '' },
+          { key: 'answer', label: '見積もり（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '機能を数えて見積もる',
+            steps: [
+              { title: '数える', message: '図書館の貸し出しシステム。どんな入力・出力・ファイルがある？ 表の数を確かめよう。', values: { pre: 'lib', answer: 'hide' } },
+              { title: '計算', message: '数 × 重み を全部足すと？', values: { answer: 'show' } },
+              { title: '補正', message: 'むずかしさの補正を 1.2 にすると？ 工数は？', values: { vaf: 1.2 } },
+              { title: 'くらべる', message: 'ネットショップはどれくらいの大きさ？', values: { pre: 'shop' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'reliability-growth',
+      title: 'バグの累積と信頼度成長曲線',
+      path: '/simulations/reliability-growth/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'd', label: 'テストした日数', type: 'number', default: '' },
+          { key: 'n', label: '作りこんだバグ（本当の数）', type: 'number', default: '' },
+          { key: 'shape', label: '曲線', type: 'select', default: '', choices: [['', 'そのまま'], ['logi', 'ロジスティック'], ['gomp', 'ゴンペルツ'], ['exp', '指数形']] },
+          { key: 'truth', label: '本当の数', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+          { key: 'answer', label: '曲線と予想（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '残りのバグを予想する',
+            steps: [
+              { title: '記録', message: '25 日間テストした。バグの累計の点を見て、全部で何個あると思う？', values: { d: 25, truth: 'off', answer: 'hide' } },
+              { title: '当てはめ', message: 'S 字の曲線を当てはめた。平らになる高さが予想。', values: { answer: 'show' } },
+              { title: '早すぎる予想', message: '10 日目で予想すると？ 予想はあてになる？', values: { d: 10 } },
+              { title: '答え合わせ', message: '40 日目の予想と、本当の数をくらべよう。', values: { d: 40, truth: 'on' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -825,6 +825,9 @@ simulations/
   outer-join/               内部結合と外部結合（情報 発展）
   two-phase-commit/         2 相コミット（情報 発展）
   git-graph/                バージョン管理（Git）のしくみ（情報 発展）
+  coverage-test/            命令網羅と分岐網羅（情報 発展）
+  function-point/           ファンクションポイント法（情報 発展）
+  reliability-growth/       バグの累積と信頼度成長曲線（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ファンクションポイント法 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .fp td input { width: 3.6em; }
+    .fp td, .fp th { text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ファンクションポイント法</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本"></select></div>
+      <div class="dt-wrap"><table class="dt fp" id="fp"></table></div>
+      <div class="stage"><canvas id="cv" aria-label="機能の種類ごとのファンクションポイントの内訳の棒グラフ"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">補正と工数</div>
+        <div class="slider"><span class="name">むずかしさの補正<br>（調整係数）</span><input type="range" id="vafR" min="0.65" max="1.35" step="0.01" data-snap="1" aria-label="調整係数"><span class="val" id="vafV"></span></div>
+        <div class="slider"><span class="name">1 人月で作れる FP</span><input type="range" id="prodR" min="5" max="40" step="1" data-int data-snap="10,20" aria-label="生産性（1 人月あたりの FP）"><span class="val" id="prodV"></span></div>
+      </div>
+      <div class="panel"><div class="label">見積もり</div>
+        <div class="stats"><div class="stat"><span class="k">未調整 FP</span><span class="v" id="sU"></span></div><div class="stat"><span class="k">調整後 FP</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">工数</span><span class="v" id="sE"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ファンクションポイント（FP）法：システムの機能を 5 種類に分けて数える。外部入力（画面から登録など）・外部出力（帳票など）・外部照会（検索して表示）・内部論理ファイル（自分で持つデータ）・外部インタフェースファイル（ほかのシステムのデータ）。</li>
+          <li>それぞれ「やさしい・ふつう・むずかしい」で重み（点数）が決まっている。数 × 重み を全部足すと未調整 FP。</li>
+          <li>システム全体のむずかしさ（処理の複雑さ・性能の要求など）で調整係数（0.65〜1.35）をかけると調整後 FP。</li>
+          <li>FP ÷ 1 人月で作れる FP ＝ 工数（人月）。画面を見ながら、作る前に大きさを見積もれる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
