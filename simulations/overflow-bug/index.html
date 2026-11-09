@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ゲームの桁あふれバグ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .bits8 { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .bits8 button { width: 2.2em; height: 2.6em; font: 700 1.1rem ui-monospace, monospace; border-radius: 6px; border: 2px solid #c4ccd4; background: #fff; cursor: pointer; }
+    .bits8 button.on { background: #1f2933; color: #6fcf97; border-color: #1f2933; }
+    .bits8 .w { display: block; font: 0.6rem sans-serif; color: #9aa5b1; text-align: center; }
+    .bits8 .gap { width: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ゲームの桁あふれバグ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="bitSeg"><button data-v="8" class="active">8 ビット</button><button data-v="16">16 ビット</button><button data-v="32">32 ビット</button></span><span class="seg" id="sgnSeg"><button data-v="u" class="active">0 以上だけ</button><button data-v="s">マイナスもあり（2 の補数）</button></span></div>
+      <div class="bits8" id="bits"></div>
+      <div class="row" style="justify-content:center"><button class="btn" data-add="-10">−10</button><button class="btn" data-add="-1">−1</button><button class="btn primary" data-add="1">＋1</button><button class="btn" data-add="10">＋10</button><button class="btn" data-add="100">＋100</button></div>
+      <div class="stage"><canvas id="cv" aria-label="ゲームの画面：コインの数と体力のバー、数が 1 周するようすの円"></canvas></div>
+      <div class="slider"><span class="name">値</span><input type="range" id="vR" min="0" max="255" step="1" data-int aria-label="記憶している 2 進数の値"><span class="val" id="vV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">同じビットの読み方</div>
+        <div class="stats"><div class="stat"><span class="k">0 以上として</span><span class="v" id="sU"></span></div><div class="stat"><span class="k">マイナスありとして</span><span class="v" id="sS"></span></div><div class="stat"><span class="k">あふれた回数</span><span class="v" id="sO"></span></div></div>
+        <div class="readout calc mono" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>コンピュータは数を、決まった数のビット（0 と 1 のけた）でおぼえる。8 ビットなら 0〜255 の 256 通りしかない。</li>
+          <li>255（1111 1111）に 1 を足すと 1 0000 0000 になるが、9 けた目を入れる場所がないので消え、0 になる（桁あふれ・オーバーフロー）。0 から 1 を引くと、反対に 255 になる。</li>
+          <li>マイナスも使うとき（2 の補数）は、一番上のビットが 1 なら負の数と決める。すると 127 の次が −128 になる。</li>
+          <li>昔のゲームでは、メモリを節約するために 8 ビットや 16 ビットの数をよく使い、こうしたバグが起きた。今でも 32 ビットの時刻があふれる「2038 年問題」などがある。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

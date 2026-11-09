@@ -780,6 +780,9 @@ simulations/
   chatbot-rules/            自分でチャットボットを作る（情報 発展）
   mandelbrot/               マンデルブロ集合をさがす（情報 発展）
   benford-law/              数字の先頭は 1 が多い（ベンフォードの法則）（情報 発展）
+  voting-methods/           選び方で勝者が変わる（投票の方法）（情報 発展）
+  overflow-bug/             ゲームの桁あふれバグ（情報 発展）
+  easing-animation/         アニメーションの動き（イージング）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

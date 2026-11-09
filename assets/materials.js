@@ -19343,5 +19343,76 @@
           },
         ],
     },
+    {
+      id: 'voting-methods',
+      title: '選び方で勝者が変わる（投票の方法）',
+      path: '/simulations/voting-methods/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'pre', label: '投票', type: 'select', default: '', choices: [['', 'そのまま'], ['five', '5 つの方法で 5 つの勝者'], ['agree', '好みが近い'], ['split', '票が割れる']] },
+          { key: 'answer', label: '勝者と得点（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '決め方を決めるのはだれ？',
+            steps: [
+              { title: '予想', message: '55 人の投票用紙。多数決ならどれが勝つ？ ほかの方法でも同じ？', values: { pre: 'five', answer: 'hide' } },
+              { title: '確かめる', message: '5 つの方法で、勝者が全部ちがう！ それぞれの計算を確かめよう。', values: { pre: 'five', answer: 'show' } },
+              { title: 'にた案', message: 'にた案（劇とカフェ）が 2 つあると票が割れる。多数決はどうなる？', values: { pre: 'split' } },
+              { title: '好みが近い', message: 'みんなの好みが近いと、方法による差は？', values: { pre: 'agree' } },
+              { title: '自分で', message: '人数や順位を変えて、多数決の勝者が変わるぎりぎりをさがそう。', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'overflow-bug',
+      title: 'ゲームの桁あふれバグ',
+      path: '/simulations/overflow-bug/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'bits', label: 'ビット数', type: 'select', default: '', choices: [['', 'そのまま'], ['8', '8'], ['16', '16'], ['32', '32']] },
+          { key: 'sgn', label: '読み方', type: 'select', default: '', choices: [['', 'そのまま'], ['u', '0 以上だけ'], ['s', 'マイナスもあり']] },
+          { key: 'v', label: '値（ビットの並び を 0 以上の数で）', type: 'number', default: '' },
+          { key: 'add', label: '最後に足す数', type: 'number', default: '' },
+          { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '255 の次は？',
+            steps: [
+              { title: '予想', message: 'コイン 255 枚。あと 1 枚取ると何枚になる？', values: { bits: '8', sgn: 'u', v: 255, add: 1, answer: 'hide' } },
+              { title: '確かめる', message: '0 枚になった！ 筆算で 9 けた目がどうなったか見よう。', values: { answer: 'show' } },
+              { title: '体力', message: '体力 0 からダメージ 1。どうなる？', values: { v: 0, add: -1 } },
+              { title: 'マイナスあり', message: 'マイナスもある読み方で、127 に 1 を足すと？', values: { sgn: 's', v: 127, add: 1 } },
+              { title: '2038 年', message: '32 ビット・マイナスありの最大は？ 1970 年からの秒数をこれでおぼえると、2038 年にあふれる。', values: { bits: '32', sgn: 's', v: 2147483647 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'easing-animation',
+      title: 'アニメーションの動き（イージング）',
+      path: '/simulations/easing-animation/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'pre', label: '動き（1 一定・2 だんだん速く・3 だんだんゆっくり・4 ゆっくり速くゆっくり・5 行きすぎ・6 はずむ）', type: 'number', default: '' },
+          { key: 'dur', label: 'かかる時間', type: 'number', default: '', unit: '秒' },
+          { key: 't', label: '時刻（0〜1）', type: 'number', default: '' },
+          { key: 'answer', label: 'ボールの位置と数字（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'グラフで動きを作る',
+            steps: [
+              { title: '一定', message: '一定の速さ。グラフはまっすぐ。', values: { pre: 1, t: 0.5 } },
+              { title: '予想', message: 'このグラフだと、ボールはどう動く？ 0.1 秒ごとの位置を予想しよう。', values: { pre: 3, t: 0.5, answer: 'hide' } },
+              { title: '確かめる', message: '最初は速く、だんだんゆっくり。うすい点の間かくを見よう。', values: { answer: 'show' } },
+              { title: '行きすぎ', message: 'グラフが 1 をこえると？', values: { pre: 5 } },
+              { title: '自分で', message: 'オレンジの点を動かして、気持ちのよい動きを作ろう。CSS の書き方も見よう。', values: { pre: 4 } },
+            ],
+          },
+        ],
+    },
   ];
 })();
