@@ -18922,5 +18922,74 @@
           },
         ],
     },
+    {
+      id: 'open-wifi-sniff',
+      title: '暗号化なしの Wi-Fi で見えるもの',
+      path: '/simulations/open-wifi-sniff/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'wifi', label: 'Wi-Fi の暗号化', type: 'select', default: '', choices: [['', 'そのまま'], ['open', 'なし'], ['wpa', 'WPA2/WPA3']] },
+          { key: 'prot', label: '3 人の守り方', type: 'select', default: '', choices: [['', 'そのまま'], ['http', '全員 HTTP'], ['https', '全員 HTTPS'], ['vpn', '全員 VPN'], ['mix', 'HTTP・HTTPS・VPN']] },
+          { key: 'answer', label: '見える内容（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'フリー Wi-Fi の危険と守り方',
+            steps: [
+              { title: '予想', message: 'パスワードなしの Wi-Fi で、3 人が HTTP・HTTPS・VPN を使っている。何が見える？', values: { wifi: 'open', prot: 'mix', answer: 'hide' } },
+              { title: '確かめる', message: 'A さんのパスワードが丸見え。B さんは？ C さんは？', values: { answer: 'show' } },
+              { title: '全員 HTTPS', message: '全員が HTTPS なら、何が残る？', values: { prot: 'https' } },
+              { title: 'Wi-Fi の暗号化', message: 'Wi-Fi を WPA2/WPA3 にすると、外からは？', values: { wifi: 'wpa', prot: 'http' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'image-similar',
+      title: '似た画像を探す（知覚ハッシュ）',
+      path: '/simulations/image-similar/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'alg', label: '計算のしかた', type: 'select', default: '', choices: [['', 'そのまま'], ['a', 'aHash'], ['d', 'dHash']] },
+          { key: 'th', label: 'しきい値', type: 'number', default: '', unit: 'ビット' },
+          { key: 'answer', label: 'ちがいの数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '同じ写真を見つける',
+            steps: [
+              { title: '予想', message: 'もとの写真と、小さくした・明るくした写真。ちがいはいくつだと思う？', values: { alg: 'a', th: 10, answer: 'hide' } },
+              { title: '確かめる', message: '小さくしても明るくしても、64 ビットのほとんどが同じ。', values: { answer: 'show' } },
+              { title: '苦手', message: '左右反転はどう？ ふつうのハッシュ（SHA-256）とくらべよう。', values: {} },
+              { title: 'dHash', message: 'となりとの比較にすると、明るくした写真や文字入りはどうなる？', values: { alg: 'd' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'vigenere-break',
+      title: 'ヴィジュネル暗号を解読する',
+      path: '/simulations/vigenere-break/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'key', label: '秘密の鍵', type: 'text', default: '' },
+          { key: 'L', label: 'ためす鍵の長さ', type: 'number', default: '' },
+          { key: 'reset', label: '見つけた鍵を A にもどす', type: 'bool', default: false },
+          { key: 'auto', label: '頻度分析で自動で決めておく', type: 'bool', default: false },
+          { key: 'answer', label: 'IC のグラフと値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '鍵の長さ → 鍵の文字',
+            steps: [
+              { title: '暗号文', message: '鍵がわからない暗号文。シーザー暗号のように文字を数えて解ける？', values: { key: 'LEMON', L: 1, reset: true } },
+              { title: '鍵の長さ', message: 'グラフで、英語らしいかたより（0.066）に近い長さはどれ？ 予想しよう。', values: { L: 1, answer: 'hide' } },
+              { title: '確かめる', message: '5 と 10 が高い。鍵は 5 文字らしい。', values: { L: 5, answer: 'show' } },
+              { title: '1 文字ずつ', message: '1 文字目の列の青い棒が灰色の英語の形に合うように、▲▼で鍵を決めよう。', values: { L: 5, reset: true } },
+              { title: '自動', message: '頻度分析で自動で決めると？ 鍵を変えて試そう。', values: { L: 5, auto: true } },
+            ],
+          },
+        ],
+    },
   ];
 })();

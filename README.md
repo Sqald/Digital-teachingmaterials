@@ -762,6 +762,9 @@ simulations/
   data-usage/               動画 1 時間で何ギガ？（情報 発展）
   vowel-formant/            声の「あいうえお」をつくる（情報 発展）
   sudoku-backtrack/         数独を解くプログラム（バックトラック）（情報 発展）
+  open-wifi-sniff/          暗号化なしの Wi-Fi で見えるもの（情報 発展）
+  image-similar/            似た画像を探す（知覚ハッシュ）（情報 発展）
+  vigenere-break/           ヴィジュネル暗号を解読する（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

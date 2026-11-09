@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>似た画像を探す（知覚ハッシュ） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .card2 { border: 2px solid var(--line); border-radius: 10px; padding: 6px; text-align: center; background: #fff; cursor: pointer; font: inherit; }
+    .card2.sel { border-color: #e2703a; }
+    .card2 canvas { width: 100%; height: auto; border-radius: 6px; }
+    .card2 .bits { display: grid; grid-template-columns: repeat(8, 1fr); width: 64px; margin: 4px auto; border: 1px solid #c4ccd4; }
+    .card2 .bits span { aspect-ratio: 1; }
+    .card2 .d { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>似た画像を探す（知覚ハッシュ）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="a" class="active">平均との比較（aHash）</button><button data-v="d">となりとの比較（dHash）</button></span><label class="btn" for="fileIn">自分の画像を足す</label><input type="file" id="fileIn" accept="image/*" hidden></div>
+      <div class="note">押した画像を「もと」にして、ほかの画像とのちがい（64 ビットのうち、ちがうビットの数）を出す。</div>
+      <div class="gal" id="gal"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">似ているとみなす</div>
+        <div class="slider"><span class="name">しきい値</span><input type="range" id="tR" min="0" max="32" step="1" data-int data-snap="10" aria-label="ちがうビットがいくつまでなら似ているとするか"><span class="val" id="tV"></span></div>
+        <div class="readout" id="msg"></div>
+      </div>
+      <div class="panel"><div class="label">計算</div><div class="readout calc" id="calc"></div></div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>画像を 8×8 に縮めて白黒にすると、細かいちがい（大きさ・圧縮・少しの明るさ）が消えて、だいたいの形だけが残る。</li>
+          <li>aHash：64 個の画素の平均より明るければ 1、暗ければ 0。dHash：右どなりより明るければ 1。どちらも 64 ビットの「指紋」になる。</li>
+          <li>2 枚の指紋で、ちがうビットの数（ハミング距離）が小さければ似た画像。同じ写真の転載や、ちがう大きさの写真を探すのに使える。</li>
+          <li>ふつうのハッシュ（SHA-256）は 1 画素ちがうだけで全部変わるので、「まったく同じファイルか」しかわからない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/cryptokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
