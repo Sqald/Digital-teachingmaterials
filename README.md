@@ -795,6 +795,9 @@ simulations/
   sampling-aliasing/        標本化定理とエイリアシング（情報 発展）
   turing-machine/           チューリングマシン（情報 発展）
   spam-filter/              スパムフィルタ（ベイズの定理）（情報 発展）
+  hash-table/               ハッシュ表と衝突（情報 発展）
+  binary-search-tree/       二分探索木（情報 発展）
+  heap-tree/                ヒープとヒープソート（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

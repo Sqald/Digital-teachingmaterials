@@ -19702,5 +19702,76 @@
           },
         ],
     },
+    {
+      id: 'hash-table',
+      title: 'ハッシュ表と衝突',
+      path: '/simulations/hash-table/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'mode', label: 'しまい方', type: 'select', default: '', choices: [['', 'そのまま'], ['chain', 'チェイン法'], ['open', 'オープンアドレス法']] },
+          { key: 'm', label: '表の大きさ', type: 'number', default: '' },
+          { key: 'keys', label: 'しまっておく番号（空白で区切る）', type: 'text', default: '' },
+          { key: 'answer', label: '探す手間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '一発で見つける表',
+            steps: [
+              { title: 'しまう', message: '37 をしまうと、何番に入る？ 計算してから「しまう」を押そう。', values: { mode: 'chain', m: 11, keys: '15 22 31 4 26' } },
+              { title: '衝突', message: '26 と 15 は同じ 4 番。チェイン法ではつなげてしまう。', values: {} },
+              { title: '予想', message: 'オープンアドレス法で表が 9 割うまると、探す手間は？', values: { mode: 'open', keys: '15 22 31 4 26 37 48 59 70 81', answer: 'hide' } },
+              { title: '確かめる', message: '理論の曲線と実際の点をくらべよう。', values: { answer: 'show' } },
+              { title: '表を大きく', message: '表の大きさを 31 にすると？', values: { m: 31 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'binary-search-tree',
+      title: '二分探索木',
+      path: '/simulations/binary-search-tree/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'keys', label: '入れておく数（入れる順、空白で区切る）', type: 'text', default: '' },
+          { key: 'find', label: '探しておく数', type: 'number', default: '' },
+          { key: 'answer', label: '高さと手間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '入れる順で木の形が変わる',
+            steps: [
+              { title: '探す', message: '60 を探すと何回比べる？ 道すじを見よう。', values: { keys: '50 30 70 20 40 60 80', find: 60 } },
+              { title: '予想', message: '同じ 7 個を小さい順に入れると、木の形と高さは？', values: { keys: '20 30 40 50 60 70 80', answer: 'hide' } },
+              { title: '確かめる', message: '1 本の列になった。80 を探すと何回？', values: { keys: '20 30 40 50 60 70 80', find: 80, answer: 'show' } },
+              { title: '15 個', message: '「ばらばらの順」と「小さい順」をくらべよう。', values: {} },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'heap-tree',
+      title: 'ヒープとヒープソート',
+      path: '/simulations/heap-tree/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'arr', label: '配列（空白で区切る）', type: 'text', default: '' },
+          { key: 'op', label: '操作', type: 'select', default: '', choices: [['', 'なし'], ['push', '入れる'], ['pop', '取り出す'], ['make', 'ヒープを作る'], ['sort', 'ヒープソート']] },
+          { key: 'x', label: '入れる数', type: 'number', default: '' },
+          { key: 'at', label: '手順', type: 'select', default: '', choices: [['', 'はじめ'], ['end', '最後']] },
+          { key: 'answer', label: '比べた所と回数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '親は子より大きい',
+            steps: [
+              { title: 'ヒープ', message: '木と配列は同じデータ。i 番の子は何番？ 確かめよう。', values: { arr: '9 7 8 2 5 6 3' } },
+              { title: '予想', message: '10 を入れると、どこまで上がる？', values: { arr: '9 7 8 2 5 6 3', op: 'push', x: 10, answer: 'hide' } },
+              { title: '確かめる', message: '1 手ずつ進めよう。', values: { answer: 'show' } },
+              { title: '取り出す', message: '一番大きい数を取り出すと、木はどう直る？', values: { arr: '10 9 8 7 5 6 3 2', op: 'pop' } },
+              { title: 'ソート', message: 'ヒープソート。後ろから並べ終わっていくようすを見よう。', values: { arr: '5 3 9 1 7 2 8 6', op: 'sort' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

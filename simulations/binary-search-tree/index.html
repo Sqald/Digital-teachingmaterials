@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>二分探索木 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>二分探索木</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="kIn" style="width:6em" inputmode="numeric" aria-label="数"><button class="btn primary" id="insBtn">入れる</button><button class="btn" id="findBtn">探す</button><button class="btn" id="delBtn">消す</button></div>
+      <div class="row"><button class="btn" id="rndBtn">ばらばらの順に 15 個</button><button class="btn" id="sortBtn">小さい順に 15 個</button><button class="btn" id="clrBtn">空にする</button></div>
+      <div class="stage"><canvas id="cv" aria-label="二分探索木。オレンジは最後に探した道すじ"></canvas></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">木の形</div>
+        <div class="stats"><div class="stat"><span class="k">数の個数</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">高さ（段の数）</span><span class="v" id="sH"></span></div><div class="stat"><span class="k">見つけるまで平均</span><span class="v" id="sAvg"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>二分探索木：どの節（ノード）も、左の子孫は全部自分より小さく、右の子孫は全部自分より大きい。</li>
+          <li>探すとき：根から始めて、さがす数が小さければ左、大きければ右へ進む。1 回比べるごとに、残りの候補がおよそ半分になる。</li>
+          <li>木がバランスよく広がっていれば、n 個の中から約 log₂ n 回で見つかる。1000 個でも 10 回くらい。</li>
+          <li>小さい順に入れると、右にだけのびた 1 本の列になり、端から順に探すのと同じ（n 回）になってしまう。これを防ぐため、形を自動で整える木（AVL 木・赤黒木など）が使われる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

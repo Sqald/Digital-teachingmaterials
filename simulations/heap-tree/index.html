@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ヒープとヒープソート | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ヒープとヒープソート</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="kIn" style="width:5em" inputmode="numeric" aria-label="入れる数"><button class="btn" id="pushBtn">入れる</button><button class="btn" id="popBtn">一番大きいのを取り出す</button><button class="btn" id="mkBtn">ばらばらの配列からヒープを作る</button><button class="btn" id="sortBtn">ヒープソート</button></div>
+      <div class="stage"><canvas id="cv" aria-label="上はヒープの木、下は同じデータの配列。オレンジは比べている所、灰色は並べ終わった所"></canvas></div>
+      <div class="readout" id="msg"></div>
+      <div class="slider"><span class="name">手順</span><input type="range" id="kR" min="0" max="1" step="1" data-int aria-label="手順の番号"><span class="val" id="kV"></span></div>
+      <div class="row"><button class="btn" id="prevBtn">◀ もどる</button><button class="btn primary" id="nextBtn">1 手進む ▶</button><button class="btn" id="endBtn">最後まで</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">数えた手間</div>
+        <div class="stats"><div class="stat"><span class="k">比べた回数</span><span class="v" id="sC"></span></div><div class="stat"><span class="k">入れかえた回数</span><span class="v" id="sW"></span></div><div class="stat"><span class="k">ヒープの数</span><span class="v" id="sN"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ヒープ（ここでは最大ヒープ）：どの親も、自分の子より大きい（か等しい）木。だから一番大きい数はいつも根にある。左から順につまった木なので、配列に段ごとに入れられる。i 番の子は 2i＋1 番と 2i＋2 番、親は (i−1)÷2 番（切り捨て）。</li>
+          <li>入れる：配列の最後に置き、親より大きければ入れかえて上へ上がる（木の高さぶん、約 log₂ n 回まで）。</li>
+          <li>取り出す：根（一番大きい数）を取り、最後の数を根に移して、大きいほうの子と入れかえながら下へ下がる。</li>
+          <li>ヒープソート：ヒープを作り、一番大きい数を取り出して配列の後ろに置くことをくり返す。n 個を約 n log₂ n 回で並べかえられる。順番待ち（優先度つきキュー）にも使われる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
