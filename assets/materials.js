@@ -20847,5 +20847,76 @@
           },
         ],
     },
+    {
+      id: 'coffee-cooling',
+      title: 'コーヒーの冷め方',
+      path: '/simulations/coffee-cooling/',
+      tag: '理科 発展・身近な物理',
+      options: [
+          { key: 'k', label: '冷えやすさ k', type: 'number', default: '' },
+          { key: 'w', label: 'ミルクの割合（%）', type: 'number', default: '' },
+          { key: 'td', label: '飲む時刻（分）', type: 'number', default: '' },
+          { key: 'mt', label: 'あとで入れる時刻（分）', type: 'number', default: '' },
+          { key: 'fit', label: '測ったデータから k を求めておく', type: 'bool', default: false },
+          { key: 'answer', label: '温度の変化（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ミルクはいつ入れる？',
+            steps: [
+              { title: '予想', message: '10 分後に飲む。早く冷ましたいなら、ミルクは先？ 飲む直前？', values: { td: 10, mt: 10, answer: 'hide' } },
+              { title: '確かめる', message: '2 本の線をくらべよう。差がつくのはどの時間？', values: { answer: 'show' } },
+              { title: '入れる時刻', message: 'ミルクを入れる時刻を 0 分から 10 分まで動かすと？', values: { mt: 5 } },
+              { title: '測る', message: '温度計でお茶の温度を 2 分ごとに測って入れ、冷えやすさ k を求めよう。', values: { fit: true } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'car-braking',
+      title: '車が止まるまでの距離',
+      path: '/simulations/car-braking/',
+      tag: '理科 発展・身近な物理',
+      options: [
+          { key: 'v', label: '速さ（km/h）', type: 'number', default: '' },
+          { key: 'tr', label: '気づくまでの時間（秒）', type: 'number', default: '' },
+          { key: 'road', label: '路面', type: 'select', default: '', choices: [['', 'そのまま'], ['dry', 'かわいた道'], ['wet', '雨'], ['snow', '雪'], ['ice', '氷']] },
+          { key: 'answer', label: '距離（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で計算する）']] },
+        ],
+        samples: [
+          {
+            title: '速さと止まる距離',
+            steps: [
+              { title: '40 km/h', message: '40 km/h で走る車。止まるまでに何 m 進む？ 計算してから開こう。', values: { v: 40, tr: 0.75, road: 'dry', answer: 'hide' } },
+              { title: '確かめる', message: '「急ブレーキ！」で動きを見よう。', values: { answer: 'show' } },
+              { title: '2 倍の速さ', message: '80 km/h だと？ 制動距離は何倍？', values: { v: 80 } },
+              { title: '雨・雪', message: '雨や雪の道では？', values: { road: 'snow', v: 40 } },
+              { title: 'よそ見', message: 'スマホを見ていて、気づくのが 2 秒おくれたら？', values: { road: 'dry', v: 40, tr: 2 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'beats-tuning',
+      title: 'うなりで音をそろえる',
+      path: '/simulations/beats-tuning/',
+      tag: '理科 発展・身近な物理',
+      options: [
+          { key: 'f1', label: '基準の音（Hz）', type: 'number', default: '' },
+          { key: 'f2', label: '合わせる音（Hz）', type: 'number', default: '' },
+          { key: 'answer', label: 'うなりの数と f₂（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（耳で合わせる）']] },
+        ],
+        samples: [
+          {
+            title: '耳で音をそろえる',
+            steps: [
+              { title: '聞く', message: '440 Hz と 443 Hz を鳴らそう。「ウォン、ウォン」は 1 秒に何回？', values: { f1: 440, f2: 443, answer: 'hide' } },
+              { title: '確かめる', message: '1 秒に 3 回。波のグラフでも確かめよう。', values: { answer: 'show' } },
+              { title: '近づける', message: '441 Hz にすると、うなりはどうなる？', values: { f2: 441 } },
+              { title: '練習', message: '「チューニングの練習」を押し、うなりが消えるように f₂ を動かそう。', values: { answer: 'hide' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>うなりで音をそろえる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>うなりで音をそろえる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：2 つの音の波（青・緑）。下：2 つを足した波と、ゆっくり変わる大きさ（うなり、オレンジ）"></canvas></div>
+      <div class="row"><button class="btn primary" id="playBtn">2 つの音を鳴らす</button><button class="btn" id="stopBtn">止める</button><button class="btn" id="newBtn">チューニングの練習（ずれた音）</button></div>
+      <div class="readout" id="note" style="font-size:0.85rem">音は小さめで鳴らします。音量に気をつけて、イヤホンのときは特に小さくしよう。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">2 つの音</div>
+        <div class="slider"><span class="name">基準の音 f₁</span><input type="range" id="f1R" min="200" max="1000" step="0.1" data-snap="440" aria-label="基準の音の周波数（Hz）"><span class="val" id="f1V"></span></div>
+        <div class="slider"><span class="name">合わせる音 f₂</span><input type="range" id="f2R" min="200" max="1000" step="0.1" data-snap="440" aria-label="合わせる音の周波数（Hz）"><span class="val" id="f2V"></span></div>
+        <div class="slider"><span class="name">音量</span><input type="range" id="gR" min="0" max="0.3" step="0.01" data-snap="0.1" aria-label="音量"><span class="val" id="gV"></span></div>
+      </div>
+      <div class="panel"><div class="label">うなり</div>
+        <div class="stats"><div class="stat"><span class="k">1 秒のうなりの数</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">うなり 1 回の時間</span><span class="v" id="sT"></span></div><div class="stat"><span class="k">チューニング</span><span class="v" id="sJ"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>音は空気のふるえ（波）。1 秒にふるえる回数が周波数（Hz）で、大きいほど高い音。ラの音は 440 Hz。</li>
+          <li>少しちがう 2 つの音を重ねると、山と山がそろう時（大きくなる）と、山と谷が重なる時（打ち消しあって小さくなる）が、くり返しやってくる。これがうなり。</li>
+          <li>1 秒間のうなりの数 ＝ |f₁ − f₂|。440 Hz と 443 Hz なら、1 秒に 3 回「ウォン」と鳴る。</li>
+          <li>楽器のチューニングでは、基準の音と自分の楽器の音を同時に鳴らし、うなりがゆっくりになって消えるように合わせる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コーヒーの冷め方 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>コーヒーの冷め方</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="横が時間、たてが温度。オレンジは「ミルクを先に入れる」、青は「あとで入れる」。点線は部屋の温度"></canvas></div>
+      <div class="slider"><span class="name">あとで入れる時刻</span><input type="range" id="mtR" min="0" max="30" step="0.1" data-snap="0,10" aria-label="あとで入れる場合に、ミルクを入れる時刻（分）"><span class="val" id="mtV"></span></div>
+      <div class="label">自分で測った温度（「分 温度」を 1 行ずつ。例：0 85）</div>
+      <textarea class="text mono" id="dIn" rows="3" style="width:100%" aria-label="測った時刻と温度"></textarea>
+      <div class="row"><button class="btn" id="fitBtn">測ったデータから冷え方を求める</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">コーヒーの温度</span><input type="range" id="t0R" min="50" max="100" step="1" data-snap="90" aria-label="入れたてのコーヒーの温度（℃）"><span class="val" id="t0V"></span></div>
+        <div class="slider"><span class="name">ミルクの温度</span><input type="range" id="tmR" min="0" max="40" step="1" data-snap="5" aria-label="ミルクの温度（℃）"><span class="val" id="tmV"></span></div>
+        <div class="slider"><span class="name">ミルクの量</span><input type="range" id="wR" min="0" max="50" step="1" data-snap="20" aria-label="ミルクの割合（%）"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">部屋の温度</span><input type="range" id="taR" min="0" max="35" step="1" data-snap="20" aria-label="部屋の温度（℃）"><span class="val" id="taV"></span></div>
+        <div class="slider"><span class="name">冷えやすさ k</span><input type="range" id="kR" min="0.005" max="0.15" step="0.001" data-snap="0.03,0.06" aria-label="冷えやすさの定数（1 分あたり）"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">飲む時刻</span><input type="range" id="tdR" min="1" max="30" step="0.1" data-snap="10" aria-label="飲む時刻（分）"><span class="val" id="tdV"></span></div>
+      </div>
+      <div class="panel"><div class="label">飲むときの温度</div>
+        <div class="stats"><div class="stat"><span class="k">先に入れる</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">あとで入れる</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">冷めているのは</span><span class="v" id="sW"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>熱いものは、まわりとの温度の差が大きいほど速く冷める。温度の差は、時間とともに同じ割合でへっていく（ニュートンの冷却の法則）：温度 ＝ 部屋の温度 ＋ (はじめの温度 − 部屋の温度) × e^(−kt)。</li>
+          <li>k は冷えやすさ。カップの形・ふた・量で変わる。紙コップより保温マグのほうが k が小さい。</li>
+          <li>ミルクを先に入れると、コーヒーの温度が下がり、部屋との差が小さくなるので、そのあとはゆっくり冷める。あとで入れると、熱いうちは差が大きいので速く冷め、最後にミルクでさらに下がる。</li>
+          <li>だから「早く冷ましたいならミルクはあとで」になる。まぜたあとの温度は、熱の量のつり合い（量 × 温度 の平均）で決まる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

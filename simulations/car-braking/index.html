@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>車が止まるまでの距離 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>車が止まるまでの距離</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：道路を走る車と、空走距離（オレンジ）・制動距離（赤）。下：速さと止まるまでの距離のグラフ（路面ごと）"></canvas></div>
+      <div class="row"><button class="btn primary" id="goBtn">急ブレーキ！</button><span class="seg" id="roadSeg"><button data-v="dry" class="active">かわいた道</button><button data-v="wet">雨の道</button><button data-v="snow">雪の道</button><button data-v="ice">こおった道</button></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">速さ</span><input type="range" id="vR" min="10" max="120" step="1" data-snap="30,40,60,100" aria-label="速さ（km/h）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">気づくまでの時間</span><input type="range" id="trR" min="0.3" max="3" step="0.05" data-snap="0.75,1.5" aria-label="危険に気づいてからブレーキがきくまでの時間（秒）"><span class="val" id="trV"></span></div>
+        <div class="slider"><span class="name">道路の摩擦 μ</span><input type="range" id="muR" min="0.05" max="1" step="0.01" data-snap="0.1,0.3,0.5,0.7" aria-label="タイヤと道路の動摩擦係数"><span class="val" id="muV"></span></div>
+      </div>
+      <div class="panel"><div class="label">止まるまでの距離</div>
+        <div class="stats"><div class="stat"><span class="k">空走距離</span><span class="v" id="sR"></span></div><div class="stat"><span class="k">制動距離</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">合計（停止距離）</span><span class="v" id="sS"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>空走距離：危ないと気づいてから足がブレーキをふみ、きき始めるまで（ふつう 0.75 秒くらい）に、車はそのままの速さで進む。空走距離 ＝ 速さ × 時間。スマホを見ていたりすると、この時間が長くなる。</li>
+          <li>制動距離：ブレーキがきいてから止まるまで。摩擦の力で一定の割合で減速するとき、制動距離 ＝ 速さ² ÷ (2 × μ × 重力加速度)。</li>
+          <li>制動距離は速さの 2 乗に比例する。速さが 2 倍になると 4 倍、3 倍になると 9 倍になる。</li>
+          <li>雨・雪・氷の道では摩擦（μ）が小さく、制動距離がぐんとのびる。だから速さを落とし、車間距離をとる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
