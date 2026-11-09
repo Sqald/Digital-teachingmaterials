@@ -774,6 +774,9 @@ simulations/
   elevator/                 エレベーターの賢い動かし方（情報 発展）
   shuffle-bias/             シャッフルのかたより（情報 発展）
   flood-fill/               お絵かきの塗りつぶし（情報 発展）
+  a11y-reader/              画面読み上げで見るウェブ（情報 発展）
+  home-automation/          スマートホームのルールを作る（情報 発展）
+  bloom-filter/             「たぶんある」を速く調べる（ブルームフィルタ）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

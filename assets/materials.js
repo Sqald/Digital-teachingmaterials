@@ -19207,5 +19207,71 @@
           },
         ],
     },
+    {
+      id: 'a11y-reader',
+      title: '画面読み上げで見るウェブ',
+      path: '/simulations/a11y-reader/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'mode', label: '読み方', type: 'select', default: '', choices: [['', 'そのまま'], ['all', '全部読む'], ['head', '見出しだけ'], ['link', 'リンクとボタンだけ']] },
+          { key: 'fix', label: '直し', type: 'select', default: '', choices: [['', 'そのまま'], ['none', '全部直さない'], ['all', '全部直す']] },
+          { key: 'answer', label: '聞こえる文と問題（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'だれでも使えるページ',
+            steps: [
+              { title: '聞いてみる', message: 'このページを読み上げると、どう聞こえると思う？', values: { fix: 'none', mode: 'all', answer: 'hide' } },
+              { title: '確かめる', message: '「画像」「リンク、ここ」…何のことかわかる？', values: { answer: 'show' } },
+              { title: '飛ばし読み', message: '見出しだけ・リンクだけで読むと？ 目の見えない人はこうしてページを探す。', values: { mode: 'link' } },
+              { title: '直す', message: '右の項目を 1 つずつ直して、聞こえ方がどう変わるか確かめよう。', values: { mode: 'all' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'home-automation',
+      title: 'スマートホームのルールを作る',
+      path: '/simulations/home-automation/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'pre', label: 'ルール', type: 'select', default: '', choices: [['', 'そのまま'], ['basic', '暑いとエアコン'], ['save', '省エネ'], ['clash', 'ぶつかる']] },
+          { key: 'answer', label: '結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'もし〜なら〜する',
+            steps: [
+              { title: '1 つのルール', message: '「暑いとエアコン」だけ。1 日で電気はどれだけ使う？ 予想しよう。', values: { pre: 'basic', answer: 'hide' } },
+              { title: '確かめる', message: 'だれもいない昼間もエアコンがついている。', values: { pre: 'basic', answer: 'show' } },
+              { title: '省エネ', message: '「だれもいないなら消す」を足した。電気と暑すぎた時間はどう変わった？', values: { pre: 'save' } },
+              { title: 'ぶつかり', message: 'このルールではどこでぶつかる？ ならべ方や条件を直そう。', values: { pre: 'clash' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'bloom-filter',
+      title: '「たぶんある」を速く調べる（ブルームフィルタ）',
+      path: '/simulations/bloom-filter/',
+      tag: '情報 発展・社会と数理',
+      options: [
+          { key: 'm', label: 'ビットの数', type: 'number', default: '' },
+          { key: 'k', label: 'ハッシュの数', type: 'number', default: '' },
+          { key: 'fill', label: '登録', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '危ないサイトの例 20 個'], ['off', '空にする']] },
+          { key: 'answer', label: '確率と判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '絶対にない・たぶんある',
+            steps: [
+              { title: '登録', message: '自分の名前を登録しよう。どのビットが 1 になった？', values: { m: 128, k: 3, fill: 'off' } },
+              { title: '調べる', message: '登録した言葉・していない言葉を調べよう。', values: {} },
+              { title: '予想', message: '20 個登録すると、登録していない言葉をまちがえる確率は？', values: { fill: 'on', answer: 'hide' } },
+              { title: '確かめる', message: '理論と実験をくらべよう。ビットの数やハッシュの数を変えると？', values: { answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

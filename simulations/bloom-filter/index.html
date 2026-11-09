@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>「たぶんある」を速く調べる（ブルームフィルタ） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 6; }
+    .bits { display: grid; grid-template-columns: repeat(32, 1fr); gap: 1px; }
+    @media (max-width: 600px) { .bits { grid-template-columns: repeat(16, 1fr); } }
+    .bits span { min-width: 0; overflow: hidden; aspect-ratio: 1; background: #eef0f2; font-size: 0.5rem; display: flex; align-items: center; justify-content: center; color: #9aa5b1; }
+    .bits span.on { background: #1f7ad1; color: #fff; }
+    .bits span.hit { outline: 2px solid #e2703a; z-index: 1; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>「たぶんある」を速く調べる（ブルームフィルタ）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="addIn" style="flex:1;min-width:10em" aria-label="登録する言葉"><button class="btn" id="addBtn">登録する</button><button class="btn" id="fillBtn">危ないサイトの例を 20 個登録</button><button class="btn" id="clrBtn">全部消す</button></div>
+      <div class="label">ビットの表</div>
+      <div class="bits" id="bits"></div>
+      <div class="row"><input class="text mono" id="qIn" style="flex:1;min-width:10em" aria-label="調べる言葉"><button class="btn primary" id="qBtn">調べる</button></div>
+      <div class="readout" id="qOut"></div>
+      <div class="stage"><canvas id="cv" aria-label="登録した数とまちがいの確率のグラフ"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">設定</div>
+        <div class="slider"><span class="name">ビットの数 m</span><input type="range" id="mR" min="32" max="512" step="32" data-int data-snap="128,256" aria-label="ビットの数"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">ハッシュの数 k</span><input type="range" id="kR" min="1" max="8" step="1" data-int aria-label="ハッシュ関数の数"><span class="val" id="kV"></span></div>
+      </div>
+      <div class="panel"><div class="label">まちがい（偽陽性）の確率</div>
+        <div class="stats"><div class="stat"><span class="k">登録した数</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">計算（理論）</span><span class="v" id="sT"></span></div><div class="stat"><span class="k">1,000 語で試すと</span><span class="v" id="sM"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>はじめは全部 0 のビットの表を用意する。言葉を登録するときは、k 個のハッシュ関数で k か所の番号を計算し、そこを 1 にする。</li>
+          <li>調べるときも同じ k か所を見る。1 か所でも 0 なら「絶対に登録されていない」。全部 1 なら「たぶん登録されている」。</li>
+          <li>ほかの言葉の 1 がたまたま重なると、登録していないのに「たぶんある」と出る（偽陽性）。でも、登録したのに「ない」と出ることはない。</li>
+          <li>表は小さくてすむので、ブラウザの危険なサイトの確認や、データベースの「先に調べる」などに使われる。確率は (1 − e^(−kn/m))^k で計算できる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

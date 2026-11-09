@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スマートホームのルールを作る | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .rules td { white-space: nowrap; }
+    .rules select, .rules input { font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>スマートホームのルールを作る</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="dt-wrap"><table class="dt rules" id="rules"></table></div>
+      <div class="row"><button class="btn" id="addBtn">ルールを足す</button><select id="preSel" aria-label="お手本のルール"></select></div>
+      <div class="stage"><canvas id="cv" aria-label="1 日の記録。上から温度、人がいるか、明るさ、エアコン、照明、カーテン。赤い印はルールがぶつかった時刻"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">1 日の結果</div>
+        <div class="stats"><div class="stat"><span class="k">電気の量</span><span class="v" id="sE"></span></div><div class="stat"><span class="k">暑すぎた時間</span><span class="v" id="sHot"></span></div><div class="stat"><span class="k">ぶつかり</span><span class="v" id="sC"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>スマートホームでは、センサー（温度・人がいるか・明るさ・時刻）の値を見て、家電（エアコン・照明・カーテン）を自動で動かす。</li>
+          <li>ルールは「もし〈条件〉なら〈動作〉する」。プログラムの if 文と同じ。センサーの値は 10 分ごとに調べる。</li>
+          <li>ルールが多くなると、同時に反対の動作（つける・消す）を命令してしまうことがある（ルールのぶつかり）。順番や優先度を決める必要がある。</li>
+          <li>快適さ（暑すぎない）と電気の量（省エネ）のかね合いを、数字で確かめながらルールを工夫しよう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
