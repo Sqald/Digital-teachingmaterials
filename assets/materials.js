@@ -18708,5 +18708,76 @@
           },
         ],
     },
+    {
+      id: 'jitter-buffer',
+      title: 'ビデオ通話がとぎれる理由',
+      path: '/simulations/jitter-buffer/',
+      tag: '情報 発展・通信',
+      options: [
+          { key: 'jit', label: 'ゆらぎ', type: 'number', default: '', unit: 'ms' },
+          { key: 'buf', label: 'ためる時間', type: 'number', default: '', unit: 'ms' },
+          { key: 'answer', label: 'とぎれる割合と遅れ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ためると遅れる',
+            steps: [
+              { title: 'ためない', message: 'ためずに再生すると、何 % とぎれる？ 予想しよう。', values: { jit: 30, buf: 0, answer: 'hide' } },
+              { title: '確かめる', message: '聞きくらべよう。おくれて届いた所が無音になる。', values: { jit: 30, buf: 0, answer: 'show' } },
+              { title: 'ためる', message: 'ためる時間を長くしていくと、とぎれる割合と遅れはどうなる？', values: { jit: 30, buf: 80 } },
+              { title: '回線が悪い', message: 'ゆらぎ 80 ms。とぎれず、遅れも 0.3 秒（片道 150 ms）以内にできる？', values: { jit: 80, buf: 80 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'pedometer',
+      title: '歩数計のしくみ',
+      path: '/simulations/pedometer/',
+      tag: '情報 発展・身近な技術',
+      options: [
+          { key: 'src', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['walk', '歩く'], ['mix', '止まる→歩く→走る'], ['shake', '歩く→手でふる'], ['train', '電車']] },
+          { key: 'th', label: 'しきい値', type: 'number', default: '', unit: 'g' },
+          { key: 'sm', label: 'なめらかさ（点）', type: 'number', default: '' },
+          { key: 'gap', label: '最短の間かく', type: 'number', default: '', unit: '秒' },
+          { key: 'answer', label: '数えた歩数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '波の山を数える',
+            steps: [
+              { title: '波を見る', message: '止まる・歩く・走るの加速度。どこが歩いている所？', values: { src: 'mix', th: 1.15, sm: 5, gap: 0.3, answer: 'hide' } },
+              { title: '数える', message: 'オレンジの点が数えた歩数。本当の歩数とくらべよう。', values: { answer: 'show' } },
+              { title: 'しきい値', message: 'しきい値を 1.02 にすると？ 1.5 にすると？', values: { th: 1.02 } },
+              { title: '手でふる', message: 'スマホを手でふると数えてしまう？ 最短の間かくを変えると防げる？', values: { src: 'shake', th: 1.15 } },
+              { title: '自分で測る', message: 'スマホなら「このスマホで測る」で自分の歩きを測ってみよう。', values: { src: 'walk' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'maze-generator',
+      title: '迷路を自動でつくる',
+      path: '/simulations/maze-generator/',
+      tag: '情報 発展・遊んで学ぶ',
+      options: [
+          { key: 'alg', label: '作り方', type: 'select', default: '', choices: [['', 'そのまま'], ['dfs', '穴をほり進める'], ['bar', '上か左をこわす'], ['kruskal', 'ランダムにかべをこわす']] },
+          { key: 'w', label: '横のマス', type: 'number', default: '' },
+          { key: 'h', label: 'たてのマス', type: 'number', default: '' },
+          { key: 'sol', label: '答えの道', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '見せない']] },
+          { key: 'answer', label: '行き止まりと答えの長さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '迷路の作り方で性格が変わる',
+            steps: [
+              { title: '作る', message: '「作るようすを見る」を押そう。どうやってかべをこわしている？', values: { alg: 'dfs', w: 15, h: 10, sol: 'off' } },
+              { title: '解く', message: '答えの道を見よう。スタートとゴールの道は何通り？', values: { sol: 'on' } },
+              { title: '予想', message: 'ランダムにかべをこわす方法だと、行き止まりは多い？ 少ない？', values: { alg: 'kruskal', answer: 'hide' } },
+              { title: 'くらべる', message: '3 つの作り方で、行き止まりの数と答えの長さをくらべよう。', values: { answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

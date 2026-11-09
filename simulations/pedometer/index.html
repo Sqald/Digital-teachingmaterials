@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>歩数計のしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>歩数計のしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="srcSel" aria-label="データ"></select><button class="btn" id="micBtn">このスマホで測る（10 秒）</button></div>
+      <div class="stage"><canvas id="cv" aria-label="加速度の大きさの波（灰色）と、なめらかにした波（青）。オレンジの点が数えた歩数、点線がしきい値"></canvas></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">数え方の設定</div>
+        <div class="slider"><span class="name">しきい値</span><input type="range" id="tR" min="0.95" max="1.6" step="0.01" data-snap="1.1,1.2" aria-label="山とみなす高さ（g）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">なめらかさ</span><input type="range" id="sR" min="1" max="15" step="1" data-int data-snap="5" aria-label="平均をとる点の数"><span class="val" id="sV"></span></div>
+        <div class="slider"><span class="name">最短の間かく</span><input type="range" id="gR" min="0.1" max="0.8" step="0.01" data-snap="0.25,0.3" aria-label="次の 1 歩までの最短の時間（秒）"><span class="val" id="gV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">数えた歩数</span><span class="v" id="sCount"></span></div><div class="stat"><span class="k">本当の歩数</span><span class="v" id="sTrue"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>加速度センサーは、スマホにかかる力（重力＋動き）を 1 秒に何十回も測る。止まっていると約 1 g（重力の分）。</li>
+          <li>歩くと、足が地面につくたびに大きくなり、波のように上下する。この波の「山」を数えると歩数になる。</li>
+          <li>こまかいふるえを消すため、何点かの平均をとってなめらかにする。山とみなす高さ（しきい値）と、次の 1 歩までの最短の時間を決める。</li>
+          <li>スマホを手でふっても山ができるので、まちがえて数えることがある。乗り物のゆれも同じ。設定のかね合いを考えよう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

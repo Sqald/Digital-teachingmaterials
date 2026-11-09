@@ -753,6 +753,9 @@ simulations/
   mesh-flooding/            基地局なしで届ける（メッシュ）（情報 発展）
   web-tracking/             ネット広告の追跡（サードパーティ Cookie）（情報 発展）
   small-world/              6 人たどれば世界中（スモールワールド）（情報 発展）
+  jitter-buffer/            ビデオ通話がとぎれる理由（情報 発展）
+  pedometer/                歩数計のしくみ（情報 発展）
+  maze-generator/           迷路を自動でつくる（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>迷路を自動でつくる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>迷路を自動でつくる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="dfs" class="active">穴をほり進める</button><button data-v="bar">上か左をこわす</button><button data-v="kruskal">ランダムにかべをこわす</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="迷路。オレンジはスタートからゴールまでの道"></canvas></div>
+      <div class="row"><button class="btn primary" id="genBtn">新しい迷路</button><button class="btn" id="animBtn">作るようすを見る</button><label class="check"><input type="checkbox" id="solC" checked> 答えの道を見せる</label></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">大きさ</div>
+        <div class="slider"><span class="name">横</span><input type="range" id="wR" min="5" max="40" step="1" data-int data-snap="15,25" aria-label="横のマスの数"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">たて</span><input type="range" id="hR" min="5" max="25" step="1" data-int data-snap="10,15" aria-label="たてのマスの数"><span class="val" id="hV"></span></div>
+      </div>
+      <div class="panel"><div class="label">迷路の性格</div>
+        <div class="stats"><div class="stat"><span class="k">通路</span><span class="v" id="sE"></span></div><div class="stat"><span class="k">行き止まり</span><span class="v" id="sD"></span></div><div class="stat"><span class="k">答えの長さ</span><span class="v" id="sL"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>マスとマスの間のかべをこわして通路を作る。どの 2 マスの間も、行き方がちょうど 1 通りになるようにする（輪ができない＝木の形）。</li>
+          <li>穴をほり進める（深さ優先探索）：まだ行っていないとなりへほり進み、行き止まったらもどる。長くくねくねした道になる。</li>
+          <li>上か左をこわす（二分木法）：各マスで、上か左のかべをランダムに 1 つこわす。とてもかんたんだが、上のはしと左のはしがまっすぐな通路になるかたよりがある。</li>
+          <li>ランダムにかべをこわす（クラスカル法）：かべをでたらめな順に見て、両側がまだつながっていなければこわす。短い行き止まりが多くなる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
