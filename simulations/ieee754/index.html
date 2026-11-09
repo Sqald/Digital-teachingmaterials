@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浮動小数点数の形式（IEEE 754） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .fb { display: flex; flex-wrap: wrap; gap: 2px; }
+    .fb button { width: 1.6em; height: 2.2em; font: 700 0.85rem ui-monospace, monospace; border-radius: 4px; border: 2px solid transparent; cursor: pointer; padding: 0; color: #1f2933; }
+    .fb button.s { background: #fbe3e0; } .fb button.e { background: #dcf1e5; } .fb button.f { background: #e1eefb; }
+    .fb button.on.s { background: #c0392b; color: #fff; } .fb button.on.e { background: #23885b; color: #fff; } .fb button.on.f { background: #1f7ad1; color: #fff; }
+    .fb .gap { width: 8px; }
+    .exact { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>浮動小数点数の形式（IEEE 754）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="fmtSeg"><button data-v="32" class="active">32 ビット（単精度）</button><button data-v="16">16 ビット（半精度）</button></span></div>
+      <div class="row"><span class="name" style="font-weight:700">数を入れる</span><input class="text mono" id="xIn" style="width:12em" inputmode="decimal" aria-label="小数を入れる"><button class="btn primary" id="xBtn">ビットにする</button></div>
+      <div class="row" id="pre"></div>
+      <div class="label">ビット（押すと 0 と 1 が入れかわる）　<span style="color:#c0392b">■符号</span>　<span style="color:#23885b">■指数</span>　<span style="color:#1f7ad1">■仮数</span></div>
+      <div class="fb" id="bits"></div>
+      <div class="readout mono" id="hex"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">ビットが表す数</div>
+        <div class="stats"><div class="stat"><span class="k">値</span><span class="v" id="sVal"></span></div><div class="stat"><span class="k">入れた数との差</span><span class="v" id="sErr"></span></div></div>
+        <div class="readout calc mono" id="calc" style="font-size:0.85rem"></div>
+        <div class="readout mono exact" id="exact" style="font-size:0.8rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>数を「符号 × 1.仮数 × 2 の（指数 − かたより）乗」の形でおぼえる。2 進数の指数表示（科学の 3.0 × 10⁸ と同じ考え）。</li>
+          <li>32 ビットでは、符号 1 ビット・指数 8 ビット（かたより 127）・仮数 23 ビット。先頭の「1.」は必ず 1 なので、おぼえずに省く。</li>
+          <li>0.1 のように 2 進数で割り切れない小数は、仮数のけたで切って丸めるので、本当に入っているのは少しずれた数になる。</li>
+          <li>指数のビットが全部 0 や全部 1 のときは特別：0・とても小さい数（非正規化数）・無限大・ＮａＮ（数ではない）を表す。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

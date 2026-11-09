@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>カルノー図で論理式を簡単に | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .km { border-collapse: collapse; margin: 6px auto; }
+    .km th { font: 600 0.85rem ui-monospace, monospace; color: #5b6672; padding: 4px 8px; }
+    .km td { width: 3.4em; height: 3em; border: 2px solid #c4ccd4; text-align: center; font: 700 1.2rem ui-monospace, monospace; cursor: pointer; position: relative; background: #fff; user-select: none; }
+    .km td.one { background: #eaf3fc; color: #1f7ad1; }
+    .km td.dc { color: #9aa5b1; }
+    .km td.sel { outline: 4px solid #e2703a; outline-offset: -4px; }
+    .km td .dots { position: absolute; left: 2px; bottom: 1px; display: flex; gap: 2px; }
+    .km td .dots i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+    .km .corner { font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>カルノー図で論理式を簡単に</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="nSeg"><button data-v="3">3 つの入力</button><button data-v="4" class="active">4 つの入力</button></span><span class="seg" id="modeSeg"><button data-v="val" class="active">値を変える</button><button data-v="sel">囲む</button></span><select id="preSel" aria-label="お手本の関数"></select></div>
+      <table class="km" id="km" aria-label="カルノー図"></table>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="grpBtn">選んだマスをグループにする</button><button class="btn" id="clrSelBtn">選ぶのをやめる</button><button class="btn" id="clrGrpBtn">グループを全部消す</button></div>
+      <div class="readout" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">自分で囲んだ式</div>
+        <div class="readout mono" id="mine" style="font-size:1.1rem"></div>
+        <div class="stats"><div class="stat"><span class="k">真理値表と</span><span class="v" id="sOk"></span></div><div class="stat"><span class="k">項・文字の数</span><span class="v" id="sCost"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">一番短い式（コンピュータが全部ためした）</div>
+        <div class="readout mono" id="best" style="font-size:1.1rem"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>カルノー図は真理値表を並べかえた表。となりのマスは、入力が 1 つだけちがうように並べてある（00 → 01 → 11 → 10）。</li>
+          <li>1 のマスを、となりどうしで 1・2・4・8 個の長方形に囲む。囲んだ中で値が変わらない入力だけが式に残る。はしとはし（上と下、左と右）もとなり。</li>
+          <li>大きく囲むほど文字が減り、少ない数の囲みで全部の 1 をおおうほど式が短くなる。重なってもよい。</li>
+          <li>「−」（どちらでもよい）のマスは、囲むのに使っても使わなくてもよい。短い式は、少ない部品の回路になる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

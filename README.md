@@ -783,6 +783,9 @@ simulations/
   voting-methods/           選び方で勝者が変わる（投票の方法）（情報 発展）
   overflow-bug/             ゲームの桁あふれバグ（情報 発展）
   easing-animation/         アニメーションの動き（イージング）（情報 発展）
+  karnaugh-map/             カルノー図で論理式を簡単に（情報 発展）
+  bit-mask/                 ビット演算とマスク（情報 発展）
+  ieee754/                  浮動小数点数の形式（IEEE 754）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

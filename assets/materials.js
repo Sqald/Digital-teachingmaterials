@@ -19414,5 +19414,77 @@
           },
         ],
     },
+    {
+      id: 'karnaugh-map',
+      title: 'カルノー図で論理式を簡単に',
+      path: '/simulations/karnaugh-map/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: '関数', type: 'select', default: '', choices: [['', 'そのまま'], ['maj', '多数決'], ['corner', '4 すみ'], ['seg', '7 セグメントの e'], ['xor', 'XOR']] },
+          { key: 'mode', label: '操作', type: 'select', default: '', choices: [['', 'そのまま'], ['val', '値を変える'], ['sel', '囲む']] },
+          { key: 'answer', label: '一番短い式（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（自分で囲んでから開く）']] },
+        ],
+        samples: [
+          {
+            title: '囲んで式を短くする',
+            steps: [
+              { title: '多数決', message: '3 つのうち 2 つ以上が 1 なら 1。1 のマスを 2 個ずつ囲もう。', values: { pre: 'maj', mode: 'sel', answer: 'hide' } },
+              { title: '確かめる', message: '自分の式と一番短い式をくらべよう。', values: { answer: 'show' } },
+              { title: '4 すみ', message: '4 すみのマスはとなりどうし？ 囲めるか試そう。', values: { pre: 'corner', mode: 'sel', answer: 'hide' } },
+              { title: 'どちらでもよい', message: '「−」を使うと、もっと大きく囲める。', values: { pre: 'seg', answer: 'show' } },
+              { title: 'XOR', message: 'XOR はどう囲んでも短くならない。なぜ？', values: { pre: 'xor' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'bit-mask',
+      title: 'ビット演算とマスク',
+      path: '/simulations/bit-mask/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'task', label: '課題（0 は自由）', type: 'number', default: '' },
+          { key: 'op', label: '演算', type: 'select', default: '', choices: [['', 'そのまま'], ['and', 'AND'], ['or', 'OR'], ['xor', 'XOR'], ['not', 'NOT'], ['shl', '左シフト'], ['shr', '右シフト']] },
+          { key: 'a', label: 'A の値', type: 'number', default: '' },
+          { key: 'b', label: 'マスク B の値（10 進）', type: 'number', default: '' },
+          { key: 'sh', label: 'ずらす数', type: 'number', default: '' },
+          { key: 'answer', label: '結果とチェック（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'マスクで一部のビットを操作',
+            steps: [
+              { title: 'AND', message: 'B ＝ 0000 1111 と AND すると、結果はどうなる？', values: { task: 0, op: 'and', a: 182, b: 15, answer: 'hide' } },
+              { title: '確かめる', message: '上の 4 ビットが消えて、下の 4 ビットだけ残った。', values: { answer: 'show' } },
+              { title: '課題 2', message: '一番上のビットを 1 にするには、どの演算とマスク？', values: { task: 2, op: 'and', b: 0 } },
+              { title: '大文字に', message: '小文字と大文字の文字コードは、どのビットがちがう？ 2 通りの答えをさがそう。', values: { task: 4, op: 'xor', b: 0 } },
+              { title: 'シフト', message: '4 倍・16 で割る は、シフトでできる。', values: { task: 5, op: 'shl', sh: 1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'ieee754',
+      title: '浮動小数点数の形式（IEEE 754）',
+      path: '/simulations/ieee754/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'fmt', label: '形式', type: 'select', default: '', choices: [['', 'そのまま'], ['32', '32 ビット'], ['16', '16 ビット']] },
+          { key: 'x', label: '入れる数（max・minn・mins も可）', type: 'text', default: '' },
+          { key: 'answer', label: '値と計算（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ビットで小数を表す',
+            steps: [
+              { title: '1', message: '1 はどんなビットになる？ 指数のかたより 127 に注目しよう。', values: { fmt: '32', x: '1' } },
+              { title: '予想', message: '−2.5 のビットから値を計算してみよう。', values: { x: '-2.5', answer: 'hide' } },
+              { title: '確かめる', message: '符号・指数・仮数の計算を確かめよう。', values: { answer: 'show' } },
+              { title: '0.1', message: '0.1 の中に本当に入っている数は？', values: { x: '0.1' } },
+              { title: '16 ビット', message: '16 ビットだと、ずれはどう変わる？ 16777217 や最大の数もためそう。', values: { fmt: '16', x: '0.1' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
