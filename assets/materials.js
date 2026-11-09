@@ -19630,5 +19630,77 @@
           },
         ],
     },
+    {
+      id: 'sampling-aliasing',
+      title: '標本化定理とエイリアシング',
+      path: '/simulations/sampling-aliasing/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'f', label: '波の周波数', type: 'number', default: '', unit: 'Hz' },
+          { key: 'fs', label: '1 秒に測る回数', type: 'number', default: '', unit: '回' },
+          { key: 'orig', label: 'もとの波', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '隠す']] },
+          { key: 'answer', label: '作り直した波（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '何回測れば足りる？',
+            steps: [
+              { title: '十分', message: '3 Hz の波を 1 秒に 10 回測る。点から作り直すと、もとの波になる。', values: { f: 3, fs: 10, orig: 'on' } },
+              { title: '予想', message: '9 Hz の波を 10 回で測ると？ 点だけを見て予想しよう。', values: { f: 9, fs: 10, orig: 'off', answer: 'hide' } },
+              { title: '確かめる', message: '1 Hz のおそい波に化けた！ もとの波も見よう。', values: { orig: 'on', answer: 'show' } },
+              { title: 'タイヤ', message: '1 秒に 23 回転するタイヤを 24 コマで写すと？「タイヤを回す」を押そう。', values: { f: 23, fs: 24 } },
+              { title: 'ぎりぎり', message: 'f をゆっくり上げて、どこから化け始めるかさがそう。', values: { f: 4, fs: 10 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'turing-machine',
+      title: 'チューリングマシン',
+      path: '/simulations/turing-machine/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: '機械', type: 'select', default: '', choices: [['', 'そのまま'], ['inc', '2 進数に 1 を足す'], ['add', '1 の数でたし算'], ['pal', '回文か調べる'], ['bb', 'ビジービーバー'], ['loop', '止まらない機械']] },
+          { key: 'tape', label: 'はじめのテープ', type: 'text', default: '' },
+          { key: 'run', label: '止まるまで進めておく', type: 'bool', default: false },
+          { key: 'answer', label: '最後のテープ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '止まるまで隠す']] },
+        ],
+        samples: [
+          {
+            title: '表だけで計算する機械',
+            steps: [
+              { title: '1 を足す', message: '1011 に 1 を足す機械。「1 歩」で、表のどの行が使われるか追おう。', values: { pre: 'inc', tape: '1011', answer: 'hide' } },
+              { title: 'くり上がり', message: '1111 だとどうなる？ 止まるまで動かそう。', values: { tape: '1111', answer: 'show' } },
+              { title: '回文', message: 'abba は回文？ abab は？ テープを変えて試そう。', values: { pre: 'pal', tape: 'abba' } },
+              { title: '止まらない', message: 'この機械は止まる？ 動かしたあと、どうやって「止まらない」と言い切れる？', values: { pre: 'loop' } },
+              { title: '自分で', message: '表を書きかえて、1 と 0 を入れかえる機械を作ろう。', values: { pre: 'bb' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'spam-filter',
+      title: 'スパムフィルタ（ベイズの定理）',
+      path: '/simulations/spam-filter/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'msg', label: '調べるメール', type: 'text', default: '' },
+          { key: 'data', label: '教えたメール', type: 'select', default: '', choices: [['', 'そのまま'], ['reset', 'はじめの 16 通'], ['few', '2 通だけ'], ['biased', '迷惑ばかり']] },
+          { key: 'th', label: 'さかい目（0.5〜0.99）', type: 'number', default: '' },
+          { key: 'answer', label: '判定と確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '確率で判定し、教えて賢くする',
+            steps: [
+              { title: '予想', message: 'このメールは迷惑？ どの言葉が決め手になると思う？', values: { data: 'reset', msg: '【当選】おめでとうございます！無料で賞品を受け取るにはクリック', answer: 'hide' } },
+              { title: '確かめる', message: '言葉ごとに、どちらへおしたかを見よう。ベイズの定理の計算も確かめよう。', values: { answer: 'show' } },
+              { title: 'まぎらわしい', message: '「おめでとう」は友だちのメールにもある。この文はどう判定される？', values: { msg: 'お誕生日おめでとう！プレゼントを用意したよ' } },
+              { title: '少ないデータ', message: '2 通だけ教えたら？ テスト用メールの正解の数をくらべよう。', values: { data: 'few' } },
+              { title: '教える', message: '自分でメールを書いて教え、テストの正解をふやそう。さかい目も動かそう。', values: { data: 'reset' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

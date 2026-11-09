@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>チューリングマシン | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .tape { display: flex; justify-content: center; gap: 2px; margin: 14px 0 4px; overflow: hidden; }
+    .tape span { width: 2.1em; height: 2.4em; border: 2px solid #1f2933; display: flex; align-items: center; justify-content: center; font: 700 1.1rem ui-monospace, monospace; background: #fff; flex: none; }
+    .tape span.head { background: #ffe6d5; box-shadow: 0 -10px 0 -4px #e2703a; }
+    .tape span.blank { color: #c4ccd4; }
+    .rules td, .rules th { font-family: ui-monospace, monospace; }
+    .rules tr.now td { background: #fff4ec; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>チューリングマシン</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row" id="pre"></div>
+      <div class="row"><span class="name" style="font-weight:700">テープ</span><input class="text mono" id="tIn" style="width:12em" aria-label="はじめのテープ"><button class="btn" id="loadBtn">テープをセット</button></div>
+      <div class="tape" id="tape"></div>
+      <div class="readout" id="now" style="text-align:center"></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="backBtn">◀ もどる</button><button class="btn primary" id="stepBtn">1 歩</button><button class="btn" id="runBtn">動かす</button><button class="btn" id="endBtn">止まるまで</button></div>
+      <div class="slider"><span class="name">速さ</span><input type="range" id="spR" min="1" max="30" step="1" data-int data-snap="5" aria-label="1 秒に進む歩数"><span class="val" id="spV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">表（状態 読む → 書く 動く 次の状態）</div>
+        <div class="dt-wrap"><table class="dt rules" id="rules"></table></div>
+        <textarea class="text mono" id="rIn" rows="6" style="width:100%;margin-top:6px" aria-label="表を書きかえる（1 行に 1 つ）"></textarea>
+        <div class="row"><button class="btn" id="rBtn">この表にする</button></div>
+        <div class="readout" id="rErr" style="font-size:0.8rem"></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">歩数</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">テープ</span><span class="v mono" id="sT"></span></div></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>テープはマスが並んだ記憶。ヘッドは 1 マスだけ読み書きでき、1 歩ごとに右か左へ 1 マス動く。空のマスは「_」。</li>
+          <li>機械は「今の状態」と「読んだ記号」の組み合わせで、表から 1 行を選び、書く記号・動く向き・次の状態を決める。合う行がなければ止まる。</li>
+          <li>この単純なしくみで、どんなコンピュータのプログラムとも同じ計算ができると考えられている（チューリングが 1936 年に考えた）。</li>
+          <li>ある表がいつか止まるかどうかを、いつでも正しく判定するプログラムは作れないことが証明されている（停止性問題）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>標本化定理とエイリアシング | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>標本化定理とエイリアシング</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：もとの波（灰色）と測った点（青）、点から作り直した波（オレンジ）。下：周波数のじく。右：回るタイヤを、同じ間かくで写したようす"></canvas></div>
+      <div class="row"><button class="btn primary" id="playBtn">タイヤを回す</button><label class="check"><input type="checkbox" id="origC" checked> もとの波を見せる</label></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">波と測り方</div>
+        <div class="slider"><span class="name">波の周波数 f</span><input type="range" id="fR" min="0.2" max="50" step="0.05" data-snap="1,2,3,5,10" aria-label="もとの波の周波数（Hz）"><span class="val" id="fV"></span></div>
+        <div class="slider"><span class="name">1 秒に測る回数 fs</span><input type="range" id="sR" min="1" max="40" step="0.1" data-snap="4,6,10,20" aria-label="標本化周波数（Hz）"><span class="val" id="sV"></span></div>
+      </div>
+      <div class="panel"><div class="label">見える波</div>
+        <div class="stats"><div class="stat"><span class="k">ナイキスト周波数 fs÷2</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">作り直した波</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">正しく再現</span><span class="v" id="sOk"></span></div></div>
+        <div class="readout calc" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>音や動きをコンピュータに取りこむときは、決まった間かくで値を測る（標本化）。1 秒に測る回数が標本化周波数 fs。</li>
+          <li>もとの波の周波数 f が fs の半分（ナイキスト周波数）より小さければ、測った点からもとの波を正しく作り直せる（標本化定理）。</li>
+          <li>f が fs の半分をこえると、測った点は、もっとおそい別の波にも同じように乗ってしまう。作り直すと、その別の波（エイリアス）になる。</li>
+          <li>だから CD は 44100 回／秒で測り、人に聞こえる 20000 Hz までを正しく残す。測る前に、高すぎる音をカットするフィルタも使う。動画のタイヤが逆回りに見えるのも同じしくみ。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

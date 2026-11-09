@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スパムフィルタ（ベイズの定理） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .mails { max-height: 16em; overflow: auto; font-size: 0.85rem; }
+    .mails div { display: flex; gap: 6px; align-items: center; padding: 3px 4px; border-bottom: 1px solid #eef0f2; }
+    .mails div span.t { flex: 1; }
+    .mails .lab { font-size: 0.7rem; padding: 1px 6px; border-radius: 8px; white-space: nowrap; }
+    .mails .lab.s { background: #fbe3e0; color: #c0392b; } .mails .lab.h { background: #dcf1e5; color: #23885b; }
+    .mails .res { font-size: 0.75rem; white-space: nowrap; }
+    .tok { display: inline-block; padding: 1px 5px; margin: 2px; border-radius: 4px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>スパムフィルタ（ベイズの定理）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">調べるメール</div>
+      <textarea class="text" id="mIn" rows="2" style="width:100%" aria-label="調べるメールの文"></textarea>
+      <div class="row"><button class="btn primary" id="chkBtn">判定する</button><button class="btn" id="asS">迷惑として教える</button><button class="btn" id="asH">ふつうとして教える</button></div>
+      <div class="readout" id="toks"></div>
+      <div class="stage" style="aspect-ratio: 16 / 6"><canvas id="cv" aria-label="言葉ごとに、判定を迷惑（右・赤）とふつう（左・緑）のどちらへおしたかの棒グラフ"></canvas></div>
+      <div class="label">教えたメール（押すと迷惑とふつうが入れかわる）</div>
+      <div class="mails" id="train"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">判定</div>
+        <div class="stats"><div class="stat"><span class="k">迷惑の確率</span><span class="v" id="sP"></span></div><div class="stat"><span class="k">判定</span><span class="v" id="sJ"></span></div></div>
+        <div class="slider"><span class="name">迷惑とするさかい目</span><input type="range" id="thR" min="0.5" max="0.99" step="0.01" data-snap="0.5,0.9" aria-label="迷惑と判定する確率のしきい値"><span class="val" id="thV"></span></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">教えていないテスト用メール 12 通</div>
+        <div class="stats"><div class="stat"><span class="k">正解</span><span class="v" id="sA"></span></div><div class="stat"><span class="k">迷惑の見のがし</span><span class="v" id="sFN"></span></div><div class="stat"><span class="k">ふつうを迷惑に</span><span class="v" id="sFP"></span></div></div>
+        <div class="mails" id="test"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ベイズの定理：P(迷惑｜言葉) ＝ P(言葉｜迷惑) × P(迷惑) ÷ P(言葉)。「迷惑メールにその言葉が出る割合」から「その言葉が出たときに迷惑である確率」を計算する。</li>
+          <li>言葉がたくさんあるときは、言葉どうしは関係なく出ると考えて（単純ベイズ）、言葉ごとの「迷惑：ふつう」の比をかけ合わせる。</li>
+          <li>教えたメールにない言葉は、どちらにも 1 回ずつ出たことにして計算する（0 になるのをふせぐ）。日本語は単語の切れ目がないので、ここでは 2 文字ずつ区切った言葉を使う。</li>
+          <li>ふつうのメールを迷惑にしてしまうと、大事な連絡を見のがす。だからさかい目は高めにすることが多い。教えるデータがかたよると、判定もかたよる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

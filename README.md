@@ -792,6 +792,9 @@ simulations/
   hamming-code/             ハミング符号（まちがいを直す符号）（情報 発展）
   crc-check/                CRC の計算（誤りを見つける割り算）（情報 発展）
   utf8-bytes/               UTF-8 のしくみ（情報 発展）
+  sampling-aliasing/        標本化定理とエイリアシング（情報 発展）
+  turing-machine/           チューリングマシン（情報 発展）
+  spam-filter/              スパムフィルタ（ベイズの定理）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
