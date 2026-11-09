@@ -19918,5 +19918,78 @@
           },
         ],
     },
+    {
+      id: 'fe-pseudocode',
+      title: '試験の擬似言語を動かす',
+      path: '/simulations/fe-pseudocode/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: 'プログラム', type: 'select', default: '', choices: [['', 'そのまま'], ['sum', '配列の合計'], ['max', '最大値'], ['fact', '階乗（再帰）'], ['gcd', '最大公約数'], ['sort', 'バブルソート'], ['bin', '2 進数のけたの数']] },
+          { key: 'call', label: '呼び出し（例：fact(5)）', type: 'text', default: '' },
+          { key: 'at', label: '手順', type: 'select', default: '', choices: [['', 'はじめ'], ['end', '最後']] },
+          { key: 'answer', label: '変数の値（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '最後まで隠す（トレース表を自分で作る）']] },
+        ],
+        samples: [
+          {
+            title: 'トレースして読む',
+            steps: [
+              { title: 'for', message: '配列の合計。1 行ずつ進めて、i と s の変化を表にしよう。', values: { pre: 'sum' } },
+              { title: '予想', message: 'gcd(48, 18) で x・y・r はどう変わる？ トレース表を作ってから進めよう。', values: { pre: 'gcd', answer: 'hide' } },
+              { title: '確かめる', message: '1 行ずつ答え合わせしよう。', values: { answer: 'show' } },
+              { title: '再帰', message: 'fact(4)。呼び出しが積み重なり、もどってくるようすを右で見よう。', values: { pre: 'fact', call: 'fact(4)' } },
+              { title: '書きかえる', message: 'プログラムを書きかえて、自分の関数を作ろう（下の「書きかえる」）。', values: { pre: 'sort' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'parse-tree',
+      title: '構文解析と BNF',
+      path: '/simulations/parse-tree/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'x', label: '式', type: 'text', default: '' },
+          { key: 'g', label: '文法', type: 'select', default: '', choices: [['', 'そのまま'], ['ok', '正しい文法'], ['right', '右から結合'], ['flat', '優先順位なし']] },
+          { key: 'view', label: '木', type: 'select', default: '', choices: [['', 'そのまま'], ['parse', '構文木'], ['ast', '簡単にした木']] },
+          { key: 'answer', label: '計算の結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '文法が計算の順番を決める',
+            steps: [
+              { title: '構文木', message: '2 ＋ 3 × 4 を文法に当てはめた木。どの規則を使ったか、上からたどろう。', values: { x: '2 + 3 * 4', g: 'ok', view: 'parse' } },
+              { title: '簡単にした木', message: '演算子と数だけの木にすると？ 後順になぞると逆ポーランド記法。', values: { view: 'ast' } },
+              { title: '予想', message: '「右から結合する文法」で 10 − 4 − 3 を読むと、答えは？', values: { x: '10 - 4 - 3', g: 'right', answer: 'hide' } },
+              { title: '確かめる', message: '10 − (4 − 3) ＝ 9 になってしまった。木の形をくらべよう。', values: { answer: 'show' } },
+              { title: '優先順位なし', message: '優先順位のない文法で 2 ＋ 3 × 4 は？', values: { x: '2 + 3 * 4', g: 'flat', view: 'parse' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'garbage-collection',
+      title: 'メモリの後始末（ガベージコレクション）',
+      path: '/simulations/garbage-collection/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: 'お手本', type: 'select', default: '', choices: [['', 'そのまま'], ['chain', 'くさり'], ['cycle', '輪になったデータ'], ['tree', '木']] },
+          { key: 'mode', label: '方式', type: 'select', default: '', choices: [['', 'そのまま'], ['rc', '参照カウント'], ['ms', 'マーク＆スイープ']] },
+          { key: 'cut', label: '切っておく矢印（例：aA は変数 a→A、AB は A→B）', type: 'text', default: '' },
+          { key: 'run', label: 'マーク＆スイープを実行しておく', type: 'bool', default: false },
+          { key: 'answer', label: 'ごみと数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ごみをどう見つける？',
+            steps: [
+              { title: '参照カウント', message: '変数 b から C への矢印を切ると、どれが片づく？', values: { pre: 'chain', mode: 'rc' } },
+              { title: '予想', message: '輪になったデータ。変数 a から A への矢印を切ると、B・C・D はどうなる？', values: { pre: 'cycle', mode: 'rc', answer: 'hide' } },
+              { title: '確かめる', message: '切ってみよう。B・C・D はごみなのに数が 0 にならない！', values: { pre: 'cycle', mode: 'rc', cut: 'aA', answer: 'show' } },
+              { title: 'マーク＆スイープ', message: '同じ状態でマーク＆スイープを実行すると？', values: { pre: 'cycle', mode: 'ms', cut: 'aA', run: true } },
+              { title: '自分で', message: '矢印をつないだり切ったりして、ごみを作ってみよう。', values: { pre: 'tree', mode: 'rc' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

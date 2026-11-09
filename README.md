@@ -804,6 +804,9 @@ simulations/
   dynamic-programming/      動的計画法（ナップサック問題）（情報 発展）
   string-search/            文字列の探索（力まかせ法と BM 法）（情報 発展）
   greedy-change/            貪欲法とおつり（情報 発展）
+  fe-pseudocode/            試験の擬似言語を動かす（情報 発展）
+  parse-tree/               構文解析と BNF（情報 発展）
+  garbage-collection/       メモリの後始末（ガベージコレクション）（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

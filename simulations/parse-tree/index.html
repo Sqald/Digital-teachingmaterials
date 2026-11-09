@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>構文解析と BNF | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .bnf { font: 0.85rem/1.6 ui-monospace, monospace; white-space: pre; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>構文解析と BNF</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="name" style="font-weight:700">式</span><input class="text mono" id="xIn" style="flex:1;min-width:8em" aria-label="式"><button class="btn primary" id="goBtn">木にする</button></div>
+      <div class="row" id="pre"></div>
+      <div class="row"><span class="seg" id="gSeg"><button data-v="ok" class="active">正しい文法</button><button data-v="right">右から結合する文法</button><button data-v="flat">優先順位のない文法</button></span><span class="seg" id="vSeg"><button data-v="parse" class="active">構文木</button><button data-v="ast">簡単にした木</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="構文木。青い四角は文法の記号、丸は数と演算子、緑の数はその部分の計算結果"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">文法（BNF）</div><div class="readout bnf" id="bnf"></div></div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">この文法での答え</span><span class="v" id="sV"></span></div><div class="stat"><span class="k">ふつうの答え</span><span class="v" id="sOk"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>BNF（バッカス・ナウア記法）は、文法を「記号 ::= 置きかえ方 | ほかの置きかえ方」の形で書く。&lt;式&gt; のように &lt; &gt; でかこんだものは、さらに置きかえる記号。</li>
+          <li>式を文法に当てはめて、どの規則を使ったかを木にしたものが構文木。木の下から計算すると、答えが出る。</li>
+          <li>「&lt;式&gt; ::= &lt;式&gt; ＋ &lt;項&gt;」と「&lt;項&gt; ::= &lt;項&gt; × &lt;因子&gt;」のように分けると、× が ＋ より先に計算され、同じ強さの演算子は左から計算される。</li>
+          <li>文法の書き方を変えると、同じ式でも木の形と答えが変わる。プログラミング言語の文法は、こうして正確に決められている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

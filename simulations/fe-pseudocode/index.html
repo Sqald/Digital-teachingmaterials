@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>試験の擬似言語を動かす | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .code { font: 0.9rem/1.55 ui-monospace, monospace; background: #1f2933; color: #e6e9ed; border-radius: 8px; padding: 6px 0; overflow-x: auto; }
+    .code div { white-space: pre; padding: 0 10px 0 0; }
+    .code div .ln { display: inline-block; width: 2.6em; text-align: right; color: #7b8794; margin-right: 10px; user-select: none; }
+    .code div.now { background: rgba(226,112,58,0.35); }
+    .code div.err { background: rgba(192,57,43,0.6); }
+    .frames { font: 0.85rem ui-monospace, monospace; }
+    .frames .fr { border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; margin-bottom: 4px; background: #fff; }
+    .frames .fr.top { border-color: #e2703a; }
+    .frames .fr .nm { font-weight: 700; color: #5b6672; }
+    .frames .chg { background: #ffe6d5; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>試験の擬似言語を動かす</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><select id="preSel" aria-label="お手本のプログラム"></select><span class="name">呼び出し</span><input class="text mono" id="callIn" style="flex:1;min-width:8em" aria-label="実行する呼び出し"><button class="btn primary" id="runBtn">実行</button></div>
+      <div class="code" id="code" aria-label="プログラム。オレンジの行が次に実行する行"></div>
+      <div class="slider"><span class="name">手順</span><input type="range" id="kR" min="0" max="1" step="1" data-int aria-label="実行した手順の数"><span class="val" id="kV"></span></div>
+      <div class="row"><button class="btn" id="prevBtn">◀ もどる</button><button class="btn primary" id="nextBtn">1 行進む ▶</button><button class="btn" id="endBtn">最後まで</button></div>
+      <details><summary>プログラムを書きかえる</summary><textarea class="text mono" id="src" rows="12" style="width:100%" aria-label="擬似言語のプログラム"></textarea><div class="row"><button class="btn" id="srcBtn">このプログラムにする</button></div></details>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">変数（呼び出しごと）</div><div class="frames" id="frames"></div></div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">戻り値</span><span class="v mono" id="sR"></span></div><div class="stat"><span class="k">実行した行</span><span class="v" id="sN"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>○ で始まる行が関数（手続）の宣言。「整数型: x ← 0」は変数を作って値を入れる。← は「右の値を左の変数に入れる」。</li>
+          <li>if (条件) … elseif … else … endif、while (条件) … endwhile、for (i を 1 から n まで 1 ずつ増やす) … endfor でくり返す。配列は {3, 1, 4} と書き、1 番目から数える。</li>
+          <li>× ÷ mod（あまり）、＝ ≠ ＜ ≦ ＞ ≧、and・or・not が使える。「a の要素数」で配列の大きさがわかる。</li>
+          <li>試験では、変数の値の変化を表にする（トレース）と解きやすい。関数が自分自身を呼ぶ（再帰）ときは、呼び出しごとに別の変数の組ができる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
