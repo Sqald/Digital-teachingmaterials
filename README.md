@@ -789,6 +789,9 @@ simulations/
   rpn-stack/                逆ポーランド記法とスタック（情報 発展）
   regex-automaton/          正規表現とオートマトン（情報 発展）
   entropy/                  情報量とエントロピー（情報 発展）
+  hamming-code/             ハミング符号（まちがいを直す符号）（情報 発展）
+  crc-check/                CRC の計算（誤りを見つける割り算）（情報 発展）
+  utf8-bytes/               UTF-8 のしくみ（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

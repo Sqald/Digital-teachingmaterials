@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UTF-8 のしくみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .ch { display: flex; flex-wrap: wrap; gap: 4px; }
+    .ch button { min-width: 2.4em; padding: 4px 6px; font-size: 1.1rem; border-radius: 6px; border: 2px solid #c4ccd4; background: #fff; cursor: pointer; }
+    .ch button.now { border-color: #e2703a; box-shadow: 0 0 0 2px #e2703a; }
+    .ch button small { display: block; font: 0.6rem ui-monospace, monospace; color: #5b6672; }
+    .u8 { font: 0.95rem/1.6 ui-monospace, monospace; overflow-x: auto; }
+    .u8 .fix { color: #e2703a; font-weight: 700; } .u8 .pay { color: #1f7ad1; font-weight: 700; } .u8 .pad { color: #9aa5b1; }
+    .bytes { display: flex; flex-wrap: wrap; gap: 4px; font: 0.9rem ui-monospace, monospace; }
+    .bytes span { padding: 3px 6px; border-radius: 4px; border: 1px solid #c4ccd4; }
+    .bytes .lead { background: #e1eefb; } .bytes .cont { background: #f2f4f6; } .bytes .err { background: #fbe3e0; color: #c0392b; border-color: #c0392b; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>UTF-8 のしくみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text" id="tIn" style="flex:1;min-width:10em" aria-label="文字"><button class="btn" data-t="Aあ€😀">例：A あ € 😀</button><button class="btn" data-t="é と é">例：é と é</button></div>
+      <div class="ch" id="chars"></div>
+      <div class="label">選んだ文字をバイトにする</div>
+      <div class="readout u8" id="u8"></div>
+      <div class="label">バイト列を読む（16 進、空白で区切る）</div>
+      <div class="row"><input class="text mono" id="hIn" style="flex:1;min-width:10em" aria-label="16 進のバイト列"><button class="btn" id="hBtn">読む</button><button class="btn" data-h="E3 81 82 41">例：正しい</button><button class="btn" data-h="E3 81 41 82">例：こわれた</button><button class="btn" data-h="C0 81">例：むだに長い</button></div>
+      <div class="bytes" id="dec"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">大きさ</div>
+        <div class="stats"><div class="stat"><span class="k">文字（コードポイント）</span><span class="v" id="sN"></span></div><div class="stat"><span class="k">UTF-8</span><span class="v" id="s8"></span></div><div class="stat"><span class="k">UTF-16</span><span class="v" id="s16"></span></div><div class="stat"><span class="k">UTF-32</span><span class="v" id="s32"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>文字には番号（コードポイント、U+0041 など）がついている。UTF-8 は、この番号の大きさによって 1〜4 バイトの型を選び、番号のビットを型の x の所へ流しこむ。</li>
+          <li>1 バイト：0xxxxxxx（U+007F まで、英数字は ASCII と同じ）。2 バイト：110xxxxx 10xxxxxx。3 バイト：1110xxxx 10xxxxxx 10xxxxxx（ひらがな・漢字の多く）。4 バイト：11110xxx と 10xxxxxx が 3 つ（絵文字など）。</li>
+          <li>先頭のバイトの 1 の数で「何バイトの文字か」がわかり、続きのバイトは必ず 10 で始まる。だから途中から読んでも、文字の切れ目が見つかる。</li>
+          <li>型に合わないバイト列はこわれている（文字化けの原因）。同じ文字をむだに長い型で書くことも禁止（安全のため）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

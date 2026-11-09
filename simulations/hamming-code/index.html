@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ハミング符号（まちがいを直す符号） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .cw { display: flex; gap: 4px; flex-wrap: wrap; align-items: flex-end; }
+    .cw .b { display: flex; flex-direction: column; align-items: center; }
+    .cw .b button { width: 2.3em; height: 2.5em; font: 700 1.05rem ui-monospace, monospace; border-radius: 6px; border: 2px solid #c4ccd4; background: #fff; cursor: pointer; padding: 0; }
+    .cw .b button.p { background: #fff4ec; }
+    .cw .b button.on { color: #fff; background: #1f2933; border-color: #1f2933; }
+    .cw .b button.p.on { background: #b4521f; border-color: #b4521f; }
+    .cw .b button.bad { box-shadow: 0 0 0 3px #c0392b; }
+    .cw .b span { font-size: 0.65rem; color: #5b6672; }
+    .cw .nm { width: 6em; font-weight: 700; font-size: 0.9rem; align-self: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ハミング符号（まちがいを直す符号）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="cw"><span class="nm">データ</span><span id="data" class="cw"></span></div>
+      <div class="cw" style="margin-top:6px"><span class="nm">送る符号</span><span id="sent" class="cw"></span></div>
+      <div class="cw" style="margin-top:6px"><span class="nm">とどいた符号<br><small>押すとこわれる</small></span><span id="recv" class="cw"></span></div>
+      <div class="row"><label class="check"><input type="checkbox" id="extC"> 全体の検査ビット（8 ビット目）も足す</label><button class="btn" id="fixBtn">こわれたのを直す</button></div>
+      <div class="stage"><canvas id="cv" aria-label="3 つの円のチェック。円の中の 1 の数が偶数なら OK、奇数なら × 。× の円が重なる場所がまちがい"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">受け取った側の判定</div>
+        <div class="stats"><div class="stat"><span class="k">シンドローム</span><span class="v" id="sS"></span></div><div class="stat"><span class="k">判定</span><span class="v" id="sJ"></span></div><div class="stat"><span class="k">取り出したデータ</span><span class="v mono" id="sD"></span></div></div>
+        <div class="readout calc mono" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">ノイズの多い通信で 1 万回送る</div>
+        <div class="slider"><span class="name">1 ビットが<br>こわれる確率</span><input type="range" id="pR" min="0" max="0.2" step="0.001" data-snap="0.01,0.05,0.1" aria-label="ビット誤り率"><span class="val" id="pV"></span></div>
+        <div class="readout calc" id="sim" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>7 ビットの符号の 1・2・4 番目が検査ビット（パリティ）、3・5・6・7 番目がデータ。検査ビットは、受け持つグループ（円）の中の 1 の数が偶数になるように決める。</li>
+          <li>受け取った側は 3 つの円をそれぞれ数える。奇数の円があれば、まちがいがある。× の円の組み合わせで場所が 1 つに決まる。</li>
+          <li>× になった検査の番号（1・2・4）を足すと、まちがった位置の番号になる（シンドローム）。その 1 ビットを反転すれば直る。</li>
+          <li>2 ビットこわれると、別の場所を「直して」しまう。全体の検査ビットを足すと、2 ビットの誤りは「直せないが、こわれたとわかる」ようになる。メモリ（ECC）や通信で使われる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

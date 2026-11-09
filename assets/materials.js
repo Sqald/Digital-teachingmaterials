@@ -19556,5 +19556,79 @@
           },
         ],
     },
+    {
+      id: 'hamming-code',
+      title: 'ハミング符号（まちがいを直す符号）',
+      path: '/simulations/hamming-code/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'd', label: 'データ（4 けたの 0・1）', type: 'text', default: '' },
+          { key: 'flip', label: 'こわす位置（例：5、2 つなら 3 6、なしは 0 以外の空）', type: 'text', default: '' },
+          { key: 'ext', label: '全体の検査ビット', type: 'select', default: '', choices: [['', 'そのまま'], ['off', 'なし（7 ビット）'], ['on', 'あり（8 ビット）']] },
+          { key: 'answer', label: '判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'まちがいを見つけて直す',
+            steps: [
+              { title: '符号を作る', message: 'データ 1011 に検査ビットをつける。どの円も 1 の数が偶数になっている？', values: { d: '1011', flip: ' ', ext: 'off' } },
+              { title: '予想', message: '5 番目がこわれた。3 つの円を数えて、場所を当てよう。', values: { flip: '5', answer: 'hide' } },
+              { title: '確かめる', message: '× の検査の番号を足すと、こわれた位置になる。', values: { answer: 'show' } },
+              { title: '2 ビット', message: '2 ビットこわれると？', values: { flip: '3 6' } },
+              { title: '全体の検査', message: '全体の検査ビットを足すと、2 ビットの誤りに気づける。ノイズの通信のくらべも見よう。', values: { flip: '3 6', ext: 'on' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'crc-check',
+      title: 'CRC の計算（誤りを見つける割り算）',
+      path: '/simulations/crc-check/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'kind', label: 'データの形', type: 'select', default: '', choices: [['', 'そのまま'], ['bits', '0 と 1'], ['text', '文字']] },
+          { key: 'm', label: 'データ', type: 'text', default: '' },
+          { key: 'g', label: '割る数（1011・10011・11・100000111）', type: 'text', default: '' },
+          { key: 'at', label: '筆算', type: 'select', default: '', choices: [['', '最後まで'], ['start', 'はじめから']] },
+          { key: 'flip', label: 'こわす位置（左から何番目、空白で区切る）', type: 'text', default: '' },
+          { key: 'answer', label: '余りと判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '割った余りで確かめる',
+            steps: [
+              { title: '筆算', message: '1101011011 を 1011 で割る。スライダーで 1 段ずつ進めよう。', values: { kind: 'bits', m: '1101011011', g: '1011', at: 'start', answer: 'hide' } },
+              { title: '余り', message: '最後まで進めて、余りを確かめよう。', values: { at: '', answer: 'show' } },
+              { title: 'こわす', message: '送るビットを 1 つこわすと、受け取った側の余りは？', values: { flip: '4' } },
+              { title: '見のがし', message: 'こわし方によっては見のがす？ 右の実験と、割る数のちがいを見よう。', values: { flip: '1 4', g: '11' } },
+              { title: '本物の CRC-8', message: '文字 "123456789" の CRC-8 は F4。本物と同じ計算になっている。', values: { kind: 'text', m: '123456789' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'utf8-bytes',
+      title: 'UTF-8 のしくみ',
+      path: '/simulations/utf8-bytes/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 't', label: '文字', type: 'text', default: '' },
+          { key: 'sel', label: '何文字目をくわしく見る', type: 'number', default: '' },
+          { key: 'hex', label: '読むバイト列（16 進）', type: 'text', default: '' },
+          { key: 'answer', label: 'バイトと読んだ結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '文字をバイトにする',
+            steps: [
+              { title: 'A', message: '「A」は U+0041。1 バイトの型にそのまま入る。', values: { t: 'Aあ€😀', sel: 1 } },
+              { title: '予想', message: '「あ」U+3042 は何バイト？ 型に流しこんで 16 進を予想しよう。', values: { sel: 2, answer: 'hide' } },
+              { title: '確かめる', message: 'E3 81 82 になった。ブラウザの結果とも同じ。', values: { sel: 2, answer: 'show' } },
+              { title: 'こわれた列', message: 'バイトの順番がずれると？ どこで、なぜエラーかを読もう。', values: { hex: 'E3 81 41 82' } },
+              { title: '自分の名前', message: '自分の名前を入れて、UTF-8 と UTF-16 で何バイトか比べよう。', values: { t: '' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
