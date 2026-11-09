@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ロードバランサの振り分け | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>ロードバランサの振り分け</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="algSeg"><button data-v="rr" class="active">順番（ラウンドロビン）</button><button data-v="lc">つながりが少ない所</button><button data-v="wrr">性能に合わせた順番</button><button data-v="rand">ランダム</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="左のロードバランサから各サーバへアクセスを振り分ける。棒は各サーバで処理中の数、色が赤いほど混んでいる"></canvas></div>
+      <div class="row"><button class="btn primary" id="runBtn">動かす</button><button class="btn" id="ffBtn">10 分間を計算</button><button class="btn" id="resetBtn">はじめから</button><span class="name">サーバを押すと、こわれる・直る</span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">アクセスとサーバ</div>
+        <div class="slider"><span class="name">1 秒のアクセス</span><input type="range" id="lamR" min="1" max="60" step="1" data-int data-snap="20,40" aria-label="1 秒あたりのアクセス数"><span class="val" id="lamV"></span></div>
+        <div class="slider"><span class="name">サーバ 1 の性能</span><input type="range" id="c0R" min="1" max="30" step="1" data-int data-snap="10" aria-label="サーバ 1 が 1 秒に処理できる数"><span class="val" id="c0V"></span></div>
+        <label class="check"><input type="checkbox" id="mixC" checked> サーバの性能をばらばらにする（10・10・5）</label>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">平均の応答時間</span><span class="v" id="sT"></span></div><div class="stat"><span class="k">一番おそい 5%</span><span class="v" id="sP"></span></div><div class="stat"><span class="k">失敗したアクセス</span><span class="v" id="sF"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ロードバランサ（負荷分散装置）は、アクセスを何台かのサーバに振り分けて、1 台に集中しないようにする。</li>
+          <li>順番（ラウンドロビン）：1 台目・2 台目・3 台目…と順に回す。かんたんだが、性能の低いサーバにも同じだけ回すので、そこが混む。</li>
+          <li>つながりが少ない所（最小コネクション）：今処理中の数が一番少ないサーバへ回す。混み具合に合わせて自動で調整される。性能に合わせた順番（重みつき）：性能の高いサーバに多く回す。</li>
+          <li>こわれたサーバに回すと失敗する。ロードバランサはサーバが生きているか定期的に確かめ（ヘルスチェック）、こわれたサーバには回さない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

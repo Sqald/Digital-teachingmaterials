@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MapReduce で分けて集める | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    .mr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mr .col { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: #fff; font: 0.8rem ui-monospace, monospace; max-height: 16em; overflow: auto; }
+    .mr .col h4 { margin: 0 0 4px; font: 700 0.8rem sans-serif; }
+    .mr .w { border-bottom: 1px dashed #e6e9ed; padding: 2px 0; }
+    @media (max-width: 600px) { .mr { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>MapReduce で分けて集める</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <textarea class="text" id="tIn" rows="4" style="width:100%" aria-label="数える文章"></textarea>
+      <div class="row"><span class="seg" id="unitSeg"><button data-v="word" class="active">単語（空白で区切る）</button><button data-v="char">文字</button></span><select id="preSel" aria-label="お手本の文章"></select></div>
+      <div class="mr" id="mr"></div>
+      <div class="stage" style="aspect-ratio: 16 / 5"><canvas id="cv" aria-label="台数と処理時間の目安のグラフ"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">台数</div>
+        <div class="slider"><span class="name">Map の台数</span><input type="range" id="mR" min="1" max="8" step="1" data-int aria-label="Map を受け持つ台数"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">Reduce の台数</span><input type="range" id="rR" min="1" max="4" step="1" data-int aria-label="Reduce を受け持つ台数"><span class="val" id="rV"></span></div>
+      </div>
+      <div class="panel"><div class="label">結果</div>
+        <div class="stats"><div class="stat"><span class="k">多い順</span><span class="v mono" id="sTop" style="font-size:0.95rem"></span></div><div class="stat"><span class="k">1 台で数えた結果と</span><span class="v" id="sOk"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>Map：文章をいくつかに分け、それぞれのコンピュータが自分の分だけ「（単語, 1）」の組を作る。おたがいに相談しなくてよいので、同時に進められる。</li>
+          <li>Shuffle：同じ単語の組が同じコンピュータに集まるように、単語ごとに送り先を決めて（ハッシュ）送る。</li>
+          <li>Reduce：集まった組の数を単語ごとに合計する。これも単語ごとに同時に進められる。</li>
+          <li>台数をふやすと速くなるが、分ける・送る手間があるので、何倍にもはならない。検索サービスなどの大量のデータの集計で使われてきた考え方。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

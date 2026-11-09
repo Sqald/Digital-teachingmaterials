@@ -20212,5 +20212,81 @@
           },
         ],
     },
+    {
+      id: 'mtbf-bathtub',
+      title: '故障の起こり方（MTBF・MTTR）',
+      path: '/simulations/mtbf-bathtub/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'e', label: '初期故障の多さ（0〜1）', type: 'number', default: '' },
+          { key: 'life', label: '寿命', type: 'number', default: '', unit: '年' },
+          { key: 'rep', label: '修理の時間', type: 'number', default: '', unit: '時間' },
+          { key: 'pm', label: '予防保守', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'する'], ['off', 'しない']] },
+          { key: 'pmY', label: '取りかえる年数', type: 'number', default: '', unit: '年' },
+          { key: 'answer', label: '故障率と MTBF（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'こわれやすさは時期で変わる',
+            steps: [
+              { title: '予想', message: '1,000 台を 20 年動かすと、こわれやすいのはいつ？', values: { e: 0.3, life: 8, pm: 'off', answer: 'hide' } },
+              { title: '確かめる', message: '初期・偶発・摩耗の 3 つの時期を確かめよう。', values: { answer: 'show' } },
+              { title: '記録から計算', message: '1 台の記録から MTBF・MTTR・稼働率を計算しよう。', values: {} },
+              { title: '早く直す', message: '修理の時間を 4 時間にすると、稼働率は？', values: { rep: 4 } },
+              { title: '予防保守', message: '6 年ごとに新品に取りかえると、故障の回数は？', values: { rep: 24, pm: 'on', pmY: 6 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'load-balancer',
+      title: 'ロードバランサの振り分け',
+      path: '/simulations/load-balancer/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'alg', label: '振り分け方', type: 'select', default: '', choices: [['', 'そのまま'], ['rr', 'ラウンドロビン'], ['lc', 'つながりが少ない所'], ['wrr', '性能に合わせた順番'], ['rand', 'ランダム']] },
+          { key: 'lam', label: '1 秒のアクセス', type: 'number', default: '' },
+          { key: 'mix', label: 'サーバの性能', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'ばらばら'], ['off', 'そろえる']] },
+          { key: 'dead', label: 'サーバ 3 をこわす', type: 'select', default: '', choices: [['', 'こわさない'], ['on', 'こわす']] },
+          { key: 'ff', label: '10 分間を計算しておく', type: 'bool', default: false },
+          { key: 'answer', label: '応答時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '手分けのしかた',
+            steps: [
+              { title: '順番', message: '性能 10・10・5 のサーバに順番に回す。「動かす」でようすを見よう。', values: { alg: 'rr', lam: 20, mix: 'on' } },
+              { title: '予想', message: '「つながりが少ない所」へ回すと、応答時間はどうなる？', values: { alg: 'lc', ff: true, answer: 'hide' } },
+              { title: '確かめる', message: '10 分間の結果をくらべよう。ラウンドロビンも 10 分間を計算してみよう。', values: { answer: 'show' } },
+              { title: 'こわれた', message: 'サーバ 3 がこわれたら？ 失敗したアクセスの数を見よう（ヘルスチェックは 2 秒おき）。', values: { alg: 'lc', dead: 'on', ff: true } },
+              { title: 'あふれる', message: 'アクセスを 30 回/秒にふやすと？', values: { lam: 30, ff: true } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'mapreduce',
+      title: 'MapReduce で分けて集める',
+      path: '/simulations/mapreduce/',
+      tag: '情報 発展・基本情報',
+      options: [
+          { key: 'pre', label: '文章', type: 'select', default: '', choices: [['', 'そのまま'], ['en', '英語の文'], ['ja', '日本語の文'], ['song', '早口ことば（文字）']] },
+          { key: 'M', label: 'Map の台数', type: 'number', default: '' },
+          { key: 'Rn', label: 'Reduce の台数', type: 'number', default: '' },
+          { key: 'answer', label: '数えた結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '分けて数えて集める',
+            steps: [
+              { title: 'Map', message: '5 行の文を 3 台で分けた。それぞれ何を作った？', values: { pre: 'en', M: 3, Rn: 2 } },
+              { title: '予想', message: '「the」の合計はいくつ？ どの Reduce に集まる？', values: { answer: 'hide' } },
+              { title: '確かめる', message: '1 台で数えた結果と同じになった。', values: { answer: 'show' } },
+              { title: '台数', message: 'Map の台数をふやすと、どれだけ速くなる？ グラフを見よう。', values: { M: 8 } },
+              { title: '自分の文章', message: '自分の文章を入れて、分けて数えよう。', values: { pre: 'ja', M: 2 } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -816,6 +816,9 @@ simulations/
   dining-philosophers/      食事する哲学者とデッドロック（情報 発展）
   raid-parity/              RAID とパリティ（情報 発展）
   disk-access/              ハードディスクのアクセス時間（情報 発展）
+  mtbf-bathtub/             故障の起こり方（MTBF・MTTR）（情報 発展）
+  load-balancer/            ロードバランサの振り分け（情報 発展）
+  mapreduce/                MapReduce で分けて集める（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

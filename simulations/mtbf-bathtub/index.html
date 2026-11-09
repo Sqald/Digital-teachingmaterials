@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>故障の起こり方（MTBF・MTTR） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>故障の起こり方（MTBF・MTTR）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><button class="btn primary" id="runBtn">1,000 台を動かす</button><label class="check"><input type="checkbox" id="pmC"> 決まった年数で新品に取りかえる（予防保守）</label></div>
+      <div class="stage"><canvas id="cv" aria-label="上：使った年数ごとの故障率（バスタブ曲線）。下：1 台の機械の動いた時間（緑）と修理の時間（赤）の記録"></canvas></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">機械の性質</div>
+        <div class="slider"><span class="name">初期故障の多さ</span><input type="range" id="eR" min="0" max="1" step="0.01" data-snap="0.3" aria-label="初期故障の多さ"><span class="val" id="eV"></span></div>
+        <div class="slider"><span class="name">寿命（年）</span><input type="range" id="lR" min="3" max="20" step="0.5" data-snap="8" aria-label="摩耗が始まる年数"><span class="val" id="lV"></span></div>
+        <div class="slider"><span class="name">修理の時間</span><input type="range" id="rR" min="1" max="200" step="1" data-snap="24,48" aria-label="1 回の修理にかかる平均時間（時間）"><span class="val" id="rV"></span></div>
+        <div class="slider"><span class="name">取りかえる年数</span><input type="range" id="pmR" min="1" max="20" step="0.5" data-snap="6" aria-label="予防保守で取りかえる年数"><span class="val" id="pmV"></span></div>
+      </div>
+      <div class="panel"><div class="label">1 台の 20 年の記録から</div>
+        <div class="stats"><div class="stat"><span class="k">MTBF</span><span class="v" id="sB"></span></div><div class="stat"><span class="k">MTTR</span><span class="v" id="sR"></span></div><div class="stat"><span class="k">稼働率</span><span class="v" id="sA"></span></div></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>故障率（その時期に、まだ動いている機械がこわれる割合）を年数ごとにかくと、おふろのような形（バスタブ曲線）になる。</li>
+          <li>使いはじめは、作るときの不良でこわれやすい（初期故障）。そのあとは、たまにこわれる（偶発故障）。古くなると、すり減ってまたこわれやすくなる（摩耗故障）。</li>
+          <li>MTBF（平均故障間隔）＝ 動いていた時間の合計 ÷ 故障の回数。MTTR（平均修復時間）＝ 修理の時間の合計 ÷ 故障の回数。</li>
+          <li>稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR)。こわれにくくする（MTBF を長く）か、すぐ直せるようにする（MTTR を短く）と上がる。古くなる前に取りかえる予防保守も効く。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
