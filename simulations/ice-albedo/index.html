@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>氷がとけると温暖化が進む | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 6; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>氷がとけると温暖化が進む</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="左上：地球（北半球）の緯度ごとの気温の色と氷。右上：緯度と気温のグラフ。下：太陽の強さと平均気温（全球凍結の行き帰り）"></canvas></div>
+      <div class="row"><button class="btn" id="fbBtn" aria-pressed="true">氷のフィードバック あり</button><button class="btn" id="resetBtn">今の地球にもどす</button></div>
+      <div class="readout" style="font-size:0.85rem">緯度ごとの熱のつり合いだけを考えた、とても簡単な気候のモデルです。雲・海・季節などは入っていないので、本当の地球の予測ではありません。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">二酸化炭素</span><input type="range" id="co2R" min="150" max="2000" step="1" data-snap="280,420,560,1120" aria-label="二酸化炭素の濃度（ppm）。産業革命前は 280"><span class="val" id="co2V"></span></div>
+        <div class="slider"><span class="name">太陽の強さ</span><input type="range" id="qR" min="85" max="140" step="0.1" data-snap="100,92" aria-label="太陽の光の強さ（今 ＝ 100%）"><span class="val" id="qV"></span></div>
+        <div class="slider"><span class="name">氷の反射率</span><input type="range" id="aR" min="0.32" max="0.85" step="0.01" data-snap="0.62" aria-label="氷や雪が光をはね返す割合"><span class="val" id="aV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>地球は太陽の光を受けて温まり、赤外線を出して冷える。二酸化炭素などの温室効果ガスがふえると、出ていく熱がへって温まる。</li>
+          <li>氷や雪は光をよくはね返す（反射率 約 0.6）。陸や海は 0.3 くらい。温まって氷がとけると、はね返す光がへり、吸収する熱がふえて、さらに温まる。これを<b>アイス・アルベド・フィードバック</b>という。</li>
+          <li>逆に、冷えて氷が広がると、さらに冷える。太陽が少し弱くなると、地球全体が凍る（<b>全球凍結</b>）ことがある。一度凍ると、太陽を元にもどしても、なかなかとけない。</li>
+          <li>熱は、温かい赤道から寒い極へ大気と海で運ばれる。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

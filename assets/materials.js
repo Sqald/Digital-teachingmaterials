@@ -21394,5 +21394,82 @@
           },
         ],
     },
+    {
+      id: 'ice-albedo',
+      title: '氷がとけると温暖化が進む',
+      path: '/simulations/ice-albedo/',
+      tag: '理科 発展・地球と宇宙',
+      options: [
+          { key: 'start', label: 'はじめの地球', type: 'select', default: '', choices: [['', 'そのまま'], ['now', '今の地球'], ['snowball', '全球凍結した地球']] },
+          { key: 'co2', label: '二酸化炭素（ppm）', type: 'number', default: '' },
+          { key: 'q', label: '太陽の強さ（%）', type: 'number', default: '' },
+          { key: 'aIce', label: '氷の反射率', type: 'number', default: '' },
+          { key: 'fb', label: '氷のフィードバック', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'あり'], ['off', 'なし（氷の場所を固定）']] },
+          { key: 'answer', label: '気温の変化（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '氷のフィードバックと全球凍結',
+            steps: [
+              { title: '予想', message: '二酸化炭素が 280 ppm から 2 倍の 560 ppm になると、何℃温まる？', values: { start: 'now', co2: 560, q: 100, aIce: 0.62, fb: 'on', answer: 'hide' } },
+              { title: '確かめる', message: '氷を固定したときとくらべよう。氷がとけると何倍になる？', values: { start: 'now', co2: 560, q: 100, aIce: 0.62, fb: 'on', answer: 'show' } },
+              { title: '太陽が弱くなる', message: '太陽が 8% 弱くなる（92%）と？', values: { start: 'now', co2: 280, q: 92, aIce: 0.62, fb: 'on', answer: 'show' } },
+              { title: 'もどす', message: '太陽を 100% にもどすと、氷はとける？', values: { start: 'snowball', co2: 280, q: 100, aIce: 0.62, fb: 'on', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'river-meander',
+      title: '川の蛇行と三日月湖',
+      path: '/simulations/river-meander/',
+      tag: '理科 発展・地球と宇宙',
+      options: [
+          { key: 'E', label: '岸のけずられやすさ（0.1〜1.5）', type: 'number', default: '' },
+          { key: 'a0', label: 'はじめの曲がり（川はばの何倍）', type: 'number', default: '' },
+          { key: 'seed', label: '川の種（同じ数なら同じ川）', type: 'number', default: '' },
+          { key: 'run', label: '開いたときに進めておく回数', type: 'number', default: '' },
+          { key: 'play', label: '開いたらすぐ動かす', type: 'bool', default: false },
+          { key: 'answer', label: '川の変化（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '曲がりはどうして大きくなる？',
+            steps: [
+              { title: '予想', message: '少しだけ曲がった川。時間がたつとどうなる？ 断面で流れが速いのはどっち？', values: { E: 0.6, a0: 1, seed: 3, run: 0, answer: 'hide' } },
+              { title: '動かす', message: '時間を進めよう。曲がりの外側・内側はどうなる？', values: { E: 0.6, a0: 1, seed: 3, run: 0, play: true, answer: 'show' } },
+              { title: '三日月湖', message: '曲がりどうしがくっつくと？', values: { E: 0.6, a0: 1, seed: 3, run: 600, answer: 'show' } },
+              { title: 'けずられやすさ', message: 'やわらかい土（けずられやすい）だと？', values: { E: 1.3, a0: 1, seed: 3, run: 300, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'crater-impact',
+      title: 'クレーターの大きさ',
+      path: '/simulations/crater-impact/',
+      tag: '理科 発展・地球と宇宙',
+      options: [
+          { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['space', '天体の衝突'], ['lab', 'ビー玉を砂に落とす実験']] },
+          { key: 'pre', label: '本物のクレーター', type: 'select', default: '', choices: [['', 'そのまま'], ['barringer', 'バリンジャー'], ['chicxulub', 'チクシュルーブ'], ['tycho', '月のティコ']] },
+          { key: 'body', label: 'ぶつかる天体', type: 'select', default: '', choices: [['', 'そのまま'], ['earth', '地球'], ['moon', '月'], ['mars', '火星']] },
+          { key: 'L', label: 'ぶつかる天体の直径（m）', type: 'number', default: '' },
+          { key: 'v', label: '速さ（km/秒）', type: 'number', default: '' },
+          { key: 'h', label: '実験：落とす高さ（cm）', type: 'number', default: '' },
+          { key: 'answer', label: 'クレーターの大きさ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'クレーターはどれくらい大きい？',
+            steps: [
+              { title: '予想', message: '直径 50 m の鉄のかたまりが秒速 12.8 km でぶつかった。クレーターの直径は？', values: { mode: 'space', pre: 'barringer', answer: 'hide' } },
+              { title: '確かめる', message: '本物のバリンジャー・クレーターは 1.2 km。天体の何倍？', values: { mode: 'space', pre: 'barringer', answer: 'show' } },
+              { title: '恐竜の絶滅', message: '直径 10 km の天体だと？', values: { mode: 'space', pre: 'chicxulub', answer: 'show' } },
+              { title: '月なら', message: '同じ天体が月にぶつかると？', values: { mode: 'space', pre: 'barringer', body: 'moon', answer: 'show' } },
+              { title: '実験', message: 'ビー玉を砂に落として、高さとクレーターの直径を測ろう。何乗に比例する？', values: { mode: 'lab', h: 50, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>川の蛇行と三日月湖 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>川の蛇行と三日月湖</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：上から見た川（左から右へ流れる）。うすい線は昔の川の道、緑がかった線は三日月湖。下：一番よく曲がっている所の川の断面"></canvas></div>
+      <div class="row"><button class="btn primary" id="playBtn">▶ 時間を進める</button><button class="btn" id="stepBtn">100 回進める</button><button class="btn" id="newBtn">新しい川</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">岸のけずられやすさ</span><input type="range" id="eR" min="0.1" max="1.5" step="0.01" data-snap="0.6" aria-label="岸のけずられやすさ（流れの強さと土のやわらかさ）"><span class="val" id="eV"></span></div>
+        <div class="slider"><span class="name">はじめの曲がり</span><input type="range" id="a0R" min="0" max="4" step="0.05" data-snap="0,1" aria-label="はじめの川の曲がりの大きさ（川はばの何倍）"><span class="val" id="a0V"></span></div>
+        <div class="slider"><span class="name">速さ</span><input type="range" id="spR" min="1" max="10" step="1" data-int data-snap="2" aria-label="1 コマに進めるくり返しの回数"><span class="val" id="spV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>川が曲がっていると、水は勢いで<b>外側</b>へおしつけられる。外側は流れが速く、岸がけずられて深くなる（<b>攻撃斜面</b>、がけ）。</li>
+          <li><b>内側</b>は流れがおそく、運ばれてきた砂や小石がたまる（<b>堆積</b>、河原）。</li>
+          <li>外側がけずられ、内側にたまるので、曲がりはだんだん大きくなり、下流へずれていく。これを<b>蛇行</b>という。</li>
+          <li>曲がりが大きくなると、となりの曲がりとくっついて、近道ができる。取り残された曲がりは<b>三日月湖</b>になる（北海道の石狩川などにたくさんある）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

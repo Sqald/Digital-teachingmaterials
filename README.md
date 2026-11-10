@@ -864,6 +864,9 @@ simulations/
   bmr-energy/               基礎代謝と運動のエネルギー（理科 発展）
   hearing-range/            聞こえる音の高さの範囲（理科 発展）
   wbgt-heat/                暑さ指数と熱中症（理科 発展）
+  ice-albedo/               氷がとけると温暖化が進む（理科 発展）
+  river-meander/            川の蛇行と三日月湖（理科 発展）
+  crater-impact/            クレーターの大きさ（理科 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

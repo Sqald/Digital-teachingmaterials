@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クレーターの大きさ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+    .only-space, .only-lab { display: none; }
+    body[data-mode="space"] .only-space, body[data-mode="lab"] .only-lab { display: block; }
+  </style>
+</head>
+<body data-mode="space">
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>クレーターの大きさ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="space" class="active">天体の衝突</button><button data-v="lab">ビー玉を砂に落とす実験</button></span>
+        <span class="seg only-space" id="preSeg"><button data-v="barringer">バリンジャー</button><button data-v="chicxulub">チクシュルーブ</button><button data-v="tycho">月のティコ</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="天体の衝突：クレーターの断面と、ぶつかった天体の大きさ。実験：落とした高さとクレーターの直径のグラフ（目もりは 10 倍ずつ）"></canvas></div>
+      <div class="only-lab">
+        <div class="label">自分の実験の結果（「落とした高さ cm 直径 cm」を 1 行ずつ）</div>
+        <textarea class="text mono" id="dIn" rows="5" style="width:100%" aria-label="落とした高さとクレーターの直径"></textarea>
+      </div>
+    </section>
+    <aside class="side">
+      <div class="panel only-space"><div class="label">ぶつかる天体</div>
+        <div class="slider"><span class="name">直径</span><input type="range" id="lR" min="0" max="4.5" step="0.01" data-snap="1.7,4" aria-label="ぶつかる天体の直径（10 の何乗 m か。2 は 100 m、4 は 10 km）"><span class="val" id="lV"></span></div>
+        <div class="slider"><span class="name">速さ</span><input type="range" id="vR" min="5" max="70" step="0.1" data-snap="12.8,17,20" aria-label="ぶつかる速さ（km/秒）"><span class="val" id="vV"></span></div>
+        <div class="slider"><span class="name">角度</span><input type="range" id="thR" min="10" max="90" step="1" data-snap="45,90" aria-label="ぶつかる角度（地面から測る、度）"><span class="val" id="thV"></span></div>
+        <div class="row"><span class="seg" id="rhoSeg"><button data-v="1000">氷</button><button data-v="3000" class="active">岩</button><button data-v="7800">鉄</button></span></div>
+        <div class="row"><span class="seg" id="bodySeg"><button data-v="earth" class="active">地球</button><button data-v="moon">月</button><button data-v="mars">火星</button></span></div>
+      </div>
+      <div class="panel only-lab"><div class="label">ビー玉と砂</div>
+        <div class="slider"><span class="name">ビー玉の直径</span><input type="range" id="dbR" min="0.5" max="5" step="0.01" data-snap="1.6,2.5" aria-label="落とす玉の直径（cm）"><span class="val" id="dbV"></span></div>
+        <div class="slider"><span class="name">ビー玉の密度</span><input type="range" id="rbR" min="1" max="8" step="0.01" data-snap="2.5,7.8" aria-label="玉の密度（g/cm³）。ガラス 2.5、鉄 7.8"><span class="val" id="rbV"></span></div>
+        <div class="slider"><span class="name">試しに落とす高さ</span><input type="range" id="hR" min="5" max="200" step="1" data-snap="50,100" aria-label="計算で試す、落とす高さ（cm）"><span class="val" id="hV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ぶつかる天体の運動エネルギー ½mv² は、速さの 2 乗に比例する。宇宙の天体は秒速 10〜70 km ととても速いので、小さくてもばく発のような大きなエネルギーになる。</li>
+          <li>クレーターの直径は、エネルギーが 2 倍になっても 2 倍にはならない。直径はエネルギーのおよそ 1/4 乗に比例する（体積はエネルギーに比例する）。</li>
+          <li>ぶつかった天体のおよそ 20〜30 倍の直径のクレーターができる。大きいクレーターは、中央が盛り上がった形（複雑クレーター）になる。</li>
+          <li>重力が小さい月では、同じ衝突でもクレーターが大きくなる。月には空気や水がないので、昔のクレーターが消えずに残っている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
