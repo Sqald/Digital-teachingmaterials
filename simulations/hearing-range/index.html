@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聞こえる音の高さの範囲 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 4; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>聞こえる音の高さの範囲</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="readout" style="font-size:0.9rem"><b>はじめに：</b>音量を小さくしてから始めよう。イヤホンは使わないか、ごく小さい音で。耳がいたい・気分が悪いときはすぐやめる。高い音はスピーカーによっては出ないこともある。</div>
+      <div class="stage"><canvas id="cv" aria-label="横が振動数（目もりは 10 倍ずつ）。人や動物の聞こえる範囲と、今の音・自分の結果"></canvas></div>
+      <div class="slider"><span class="name">音の高さ</span><input type="range" id="fR" min="1.3" max="4.32" step="0.001" data-snap="2.643,3,3.903,4,4.2" aria-label="振動数（10 の何乗 Hz か。3 は 1000 Hz、4 は 10000 Hz）"><span class="val" id="fV"></span></div>
+      <div class="row"><button class="btn primary" id="playBtn">♪ 鳴らす</button><button class="btn" id="stopBtn">止める</button><button class="btn" id="sweepBtn">8000 Hz から上げていく</button><button class="btn" id="lostBtn">聞こえなくなった！</button></div>
+      <div class="label">聞こえるかテスト（鳴らない回もまぜる）</div>
+      <div class="row"><button class="btn" id="trialBtn">テストの音を出す</button><button class="btn" id="yesBtn">聞こえた</button><button class="btn" id="noBtn">聞こえない</button></div>
+      <div class="readout" id="trial" style="font-size:0.85rem"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">音</div>
+        <div class="slider"><span class="name">音量</span><input type="range" id="gR" min="0" max="0.05" step="0.001" data-snap="0.01" aria-label="音量（小さめに制限）"><span class="val" id="gV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">クラスの結果（1 行に 1 人、聞こえた一番高い Hz）</div>
+        <textarea class="text mono" id="clsIn" rows="4" style="width:100%" aria-label="クラスの結果"></textarea>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>音は空気のふるえ。1 秒にふるえる回数（振動数、Hz）が多いほど高い音。人の耳は、およそ 20 Hz 〜 20,000 Hz の音を聞くことができる。</li>
+          <li>高い音が聞こえる限界は、年れいとともに下がる。10 代では 17,000 Hz 以上聞こえる人が多いが、大人では聞こえないことが多い（「モスキート音」）。</li>
+          <li>動物によって聞こえる範囲はちがう。イヌやネコは人より高い音、コウモリやイルカは 10 万 Hz 以上の超音波も聞く。ゾウは低い音で遠くと話す。</li>
+          <li>大きな音を長く聞くと、耳の中の細胞がこわれて元にもどらない。音量に気をつけよう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

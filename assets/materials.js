@@ -21322,5 +21322,77 @@
           },
         ],
     },
+    {
+      id: 'bmr-energy',
+      title: '基礎代謝と運動のエネルギー',
+      path: '/simulations/bmr-energy/',
+      tag: '理科 発展・からだと生き物',
+      options: [
+          { key: 'sex', label: '性別', type: 'select', default: '', choices: [['', 'そのまま'], ['m', '男子'], ['f', '女子']] },
+          { key: 'age', label: '年れい', type: 'number', default: '' },
+          { key: 'w', label: '体重（kg）', type: 'number', default: '' },
+          { key: 'day', label: '1 日の活動', type: 'select', default: '', choices: [['', 'そのまま'], ['default', '例（部活のある日）'], ['rest', '例（家ですごす休日）'], ['clear', '空にする（自分で入れる）']] },
+          { key: 'answer', label: '使うエネルギー（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '1 日のエネルギーのつり合い',
+            steps: [
+              { title: '予想', message: '13 才・45 kg。ねているだけで 1 日に何 kcal 使う？ 部活のある日は？', values: { sex: 'm', age: 13, w: 45, day: 'default', answer: 'hide' } },
+              { title: '確かめる', message: '基礎代謝と、活動ごとのエネルギーを見よう。', values: { sex: 'm', age: 13, w: 45, day: 'default', answer: 'show' } },
+              { title: '休日', message: '家ですごす休日だと？', values: { sex: 'm', age: 13, w: 45, day: 'rest', answer: 'show' } },
+              { title: '自分の 1 日', message: '昨日の自分の 1 日と、食べたものを入れてみよう。', values: { day: 'clear', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'hearing-range',
+      title: '聞こえる音の高さの範囲',
+      path: '/simulations/hearing-range/',
+      tag: '理科 発展・からだと生き物',
+      options: [
+          { key: 'freq', label: '音の高さ（Hz）', type: 'number', default: '' },
+          { key: 'cls', label: 'クラスの結果（Hz を / で区切る。- で空にする）', type: 'text', default: '' },
+          { key: 'answer', label: '動物の範囲・クラスの平均（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '自分の耳で確かめる',
+            steps: [
+              { title: '音量を確かめる', message: '音量を小さくして、1000 Hz を鳴らそう。', values: { freq: 1000, answer: 'hide' } },
+              { title: '上げていく', message: '「8000 Hz から上げていく」を押し、聞こえなくなったらボタンを押そう。', values: { freq: 8000, answer: 'hide' } },
+              { title: 'テスト', message: '限界の近くで「聞こえるかテスト」。本当に聞こえている？', values: { answer: 'hide' } },
+              { title: 'くらべる', message: 'クラスの結果を集めよう。動物とくらべると？', values: { answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'wbgt-heat',
+      title: '暑さ指数と熱中症',
+      path: '/simulations/wbgt-heat/',
+      tag: '理科 発展・からだと生き物',
+      options: [
+          { key: 'place', label: '場所', type: 'select', default: '', choices: [['', 'そのまま'], ['out', '外（日なた）'], ['in', '室内・日かげ']] },
+          { key: 'ta', label: '気温（℃）', type: 'number', default: '' },
+          { key: 'rh', label: '湿度（%）', type: 'number', default: '' },
+          { key: 'sr', label: '日ざし（kW/m²）', type: 'number', default: '' },
+          { key: 'ws', label: '風（m/秒）', type: 'number', default: '' },
+          { key: 'answer', label: '暑さ指数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '気温だけでは決まらない',
+            steps: [
+              { title: '予想', message: '気温 30℃・湿度 40% の日と、気温 28℃・湿度 85% の日。部活が危ないのは？', values: { place: 'out', ta: 30, rh: 40, sr: 0.6, ws: 1, answer: 'hide' } },
+              { title: '30℃ 40%', message: '暑さ指数は？', values: { place: 'out', ta: 30, rh: 40, sr: 0.6, ws: 1, answer: 'show' } },
+              { title: '28℃ 85%', message: '気温は低いのに？', values: { place: 'out', ta: 28, rh: 85, sr: 0.6, ws: 1, answer: 'show' } },
+              { title: '日かげ', message: '日かげや体育館の中では？', values: { place: 'in', ta: 28, rh: 85, ws: 1, answer: 'show' } },
+              { title: '今日の値', message: '今日の気温と湿度を測って入れよう。', values: { answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -861,6 +861,9 @@ simulations/
   guitar-fret/              ギターのフレットと音階（理科 発展）
   solar-panel/              ソーラーパネルの角度と発電量（理科 発展）
   bicycle-gear/             自転車のギア（理科 発展）
+  bmr-energy/               基礎代謝と運動のエネルギー（理科 発展）
+  hearing-range/            聞こえる音の高さの範囲（理科 発展）
+  wbgt-heat/                暑さ指数と熱中症（理科 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

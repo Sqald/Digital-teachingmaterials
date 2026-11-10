@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基礎代謝と運動のエネルギー | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 7; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 4; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips .btn { padding: 4px 10px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>基礎代謝と運動のエネルギー</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上の帯：1 日に使うエネルギーを活動ごとに。下の帯：食べたもののエネルギー"></canvas></div>
+      <div class="label">自分の 1 日（「活動 時間」を 1 行ずつ。下のボタンでも足せる）</div>
+      <textarea class="text mono" id="actIn" rows="6" style="width:100%" aria-label="活動の名前と時間"></textarea>
+      <div class="chips" id="actChips"></div>
+      <div class="label">食べたもの（「食べもの 数」を 1 行ずつ）</div>
+      <textarea class="text mono" id="foodIn" rows="5" style="width:100%" aria-label="食べものの名前と数"></textarea>
+      <div class="chips" id="foodChips"></div>
+      <div class="readout" style="font-size:0.85rem">数値は目安です。体重を気にしすぎず、成長期はしっかり食べることが大切。食事の量の判断は家の人や先生、医師と相談しよう。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">自分</div>
+        <div class="row"><span class="seg" id="sexSeg"><button data-v="m" class="active">男子</button><button data-v="f">女子</button></span></div>
+        <div class="slider"><span class="name">年れい</span><input type="range" id="ageR" min="6" max="75" step="1" data-int data-snap="13,16" aria-label="年れい"><span class="val" id="ageV"></span></div>
+        <div class="slider"><span class="name">体重</span><input type="range" id="wR" min="15" max="120" step="0.5" data-snap="45,55" aria-label="体重（kg）"><span class="val" id="wV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">これを使い切るには？</div>
+        <div class="row"><select id="exFood" class="text" aria-label="食べもの"></select><select id="exAct" class="text" aria-label="活動"></select></div>
+        <div class="readout calc" id="ex" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>何もしないでねていても、心臓・脳・体温を保つためにエネルギーを使う（<b>基礎代謝</b>）。体重 1 kg あたりの量（基礎代謝基準値）は、成長期ほど大きい。</li>
+          <li>体を動かすと、そのぶん多く使う。活動の強さを、すわって安静にしている時の何倍かで表したのが <b>METs（メッツ）</b>。使うエネルギー（kcal）≒ 1.05 × メッツ × 時間 × 体重。</li>
+          <li>食べもののエネルギーが使うエネルギーより多いと、あまりが体にたくわえられる（体の脂肪 1 kg は約 7,200 kcal）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
