@@ -21758,5 +21758,70 @@
           },
         ],
     },
+    {
+      id: 'simpson-paradox',
+      title: 'シンプソンのパラドックス',
+      path: '/simulations/simpson-paradox/',
+      tag: '情報 発展・データを読み解く',
+      options: [
+          { key: 'pre', label: 'データ', type: 'select', default: '', choices: [['', 'そのまま'], ['kidney', '結石の治療（実データ）'], ['batting', '2 人の打率（実データ）'], ['school', '2 つの塾（架空）']] },
+          { key: 'mix', label: 'A のうちむずかしい方の割合（0〜1）', type: 'number', default: '' },
+          { key: 'answer', label: '全体の割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '分けると逆になる',
+            steps: [
+              { title: '予想', message: '小さい石でも大きい石でも治療 A の方が成功率が高い。全部まとめると？', values: { pre: 'kidney', answer: 'hide' } },
+              { title: '確かめる', message: '全体では B が高い！ なぜ？ 人数の割合を見よう。', values: { pre: 'kidney', answer: 'show' } },
+              { title: 'しくみ', message: 'A で大きい石の人の割合を変えると、全体はどうなる？', values: { pre: 'kidney', mix: 0.25, answer: 'show' } },
+              { title: '打率', message: '2 年とも打率が低いのに、2 年合わせると高い選手がいる。', values: { pre: 'batting', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'microcontroller-led',
+      title: 'マイコンで LED を光らせる',
+      path: '/simulations/microcontroller-led/',
+      tag: '情報 発展・計測・制御と IoT',
+      options: [
+          { key: 'pre', label: 'プログラム', type: 'select', default: '', choices: [['', 'そのまま'], ['blink', '点めつ'], ['signal', '信号機'], ['button', 'ボタンで光る'], ['sos', 'SOS'], ['fast', 'とても速い点めつ']] },
+          { key: 'run', label: '開いたらすぐ動かす', type: 'bool', default: false },
+        ],
+        samples: [
+          {
+            title: '順番と待ち時間',
+            steps: [
+              { title: '点めつ', message: '1 秒に何回点めつする？ 「まつ」の数字を変えてみよう。', values: { pre: 'blink', run: true } },
+              { title: '信号機', message: '信号機のプログラム。黄色の時間を長くするには？', values: { pre: 'signal', run: true } },
+              { title: 'ボタン', message: 'ボタンを押している間だけ光る。「もし」のしくみ。', values: { pre: 'button', run: true } },
+              { title: '速い点めつ', message: 'とても速く点めつさせると、どう見える？', values: { pre: 'fast', run: true } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'contrast-checker',
+      title: '文字と背景のコントラスト比',
+      path: '/simulations/contrast-checker/',
+      tag: '情報 発展・デザインと人の感覚',
+      options: [
+          { key: 'pre', label: '色の組み合わせ（0〜6：よくある組み合わせの番号）', type: 'number', default: '' },
+          { key: 'cvd', label: '見え方', type: 'select', default: '', choices: [['', 'そのまま'], ['none', 'ふつう'], ['protan', 'P 型'], ['deutan', 'D 型'], ['gray', '白黒']] },
+          { key: 'answer', label: 'コントラスト比と判定（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '読みやすい色の組み合わせ',
+            steps: [
+              { title: '予想', message: '灰色の文字と白の背景。読みやすさの基準を満たしている？', values: { pre: 0, cvd: 'none', answer: 'hide' } },
+              { title: '確かめる', message: 'コントラスト比を見よう。どれくらい暗くすればいい？', values: { pre: 0, cvd: 'none', answer: 'show' } },
+              { title: '赤と緑', message: '赤と緑。色はちがうのに、P 型・D 型の見え方では？', values: { pre: 1, cvd: 'deutan', answer: 'show' } },
+              { title: '自分の作品', message: '自分のスライドやポスターの色を入れて調べよう。', values: { cvd: 'none', answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

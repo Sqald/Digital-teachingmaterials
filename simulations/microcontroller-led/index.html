@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マイコンで LED を光らせる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+    .code-wrap { display: grid; grid-template-columns: 2.2em 1fr; font-family: ui-monospace, Menlo, monospace; font-size: 0.95rem; line-height: 1.5; }
+    .code-wrap .ln { text-align: right; padding: 8px 6px 8px 0; color: #9aa5b1; white-space: pre; }
+    .code-wrap textarea { line-height: 1.5; font-size: 0.95rem; }
+    #cv { touch-action: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>マイコンで LED を光らせる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="preSeg"><button data-v="blink" class="active">点めつ</button><button data-v="signal">信号機</button><button data-v="button">ボタンで光る</button><button data-v="sos">SOS</button><button data-v="fast">とても速い点めつ</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="上：マイコンのボードと 3 つの LED とボタン（押せる）。下：ピンの電圧の記録（ロジックアナライザ）"></canvas></div>
+      <div class="row"><button class="btn primary" id="runBtn">▶ プログラムを書きこんで動かす</button><button class="btn" id="stopBtn">止める</button><span class="note">ボタンは図を押すか、スペースキー</span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">プログラム</div>
+        <div class="code-wrap"><div class="ln" id="ln"></div><textarea class="editor" id="code" rows="12" spellcheck="false" aria-label="プログラム"></textarea></div>
+        <div class="readout" id="msg" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">命令</div>
+        <ul class="note">
+          <li><code>つける 1</code>：1 番の LED（赤）をつける（2 は黄、3 は緑）　<code>けす 1</code>：消す</li>
+          <li><code>まつ 500</code>：500 ミリ秒（0.5 秒）待つ</li>
+          <li><code>くりかえす 3</code> 〜 <code>おわり</code>：3 回くり返す　<code>ずっと</code> 〜 <code>おわり</code>：ずっとくり返す</li>
+          <li><code>もし ボタン</code> 〜 <code>でなければ</code> 〜 <code>おわり</code>：ボタンが押されているかで分ける</li>
+        </ul>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li><b>マイコン</b>（マイクロコンピュータ）は、家電やおもちゃの中で動く小さなコンピュータ。ピンに電圧を出したり（出力）、ボタンやセンサの電圧を読んだり（入力）する。</li>
+          <li>プログラムは上から順に 1 つずつ実行される。とても速いので、人が見えるように点めつさせるには「まつ」が必要。</li>
+          <li>点めつがとても速い（1 秒に 50 回以上）と、目には光り続けているように見える。光っている時間の割合で明るさが変わる（次の PWM の教材）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

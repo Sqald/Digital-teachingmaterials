@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文字と背景のコントラスト比 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .prev { border-radius: 12px; padding: 16px 18px; border: 1px solid var(--line); }
+    .prev .s1 { font-size: 0.85rem; } .prev .s2 { font-size: 1.05rem; } .prev .s3 { font-size: 1.6rem; font-weight: 700; }
+    .pick { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+    .pick input[type=color] { width: 48px; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: #fff; }
+    .pick input.text { width: 7.5em; }
+    .pass { color: #23885b; font-weight: 700; } .fail { color: #b4471a; font-weight: 700; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips button { border-radius: 8px; padding: 6px 10px; border: 1px solid var(--line); cursor: pointer; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>文字と背景のコントラスト比</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">よくある組み合わせ</div>
+      <div class="chips" id="pre"></div>
+      <div class="pick"><span>文字の色</span><input type="color" id="fgC" aria-label="文字の色を選ぶ"><input class="text mono" id="fgT" aria-label="文字の色（16 進）"></div>
+      <div class="pick"><span>背景の色</span><input type="color" id="bgC" aria-label="背景の色を選ぶ"><input class="text mono" id="bgT" aria-label="背景の色（16 進）"></div>
+      <div class="row"><span class="seg" id="cvdSeg"><button data-v="none" class="active">ふつうの見え方</button><button data-v="protan">P 型（赤が見えにくい）</button><button data-v="deutan">D 型（緑が見えにくい）</button><button data-v="gray">白黒</button></span></div>
+      <div class="prev" id="prev"><div class="s1">小さい文字：授業のお知らせ 3 時間目は理科室に集まってください。</div><div class="s2">ふつうの文字：提出のしめ切りは金曜日です。</div><div class="s3">大きい文字：注意</div></div>
+      <div class="row"><button class="btn" id="fixBtn">基準を満たすように文字の色を直す</button><button class="btn" id="swapBtn">文字と背景を入れかえる</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>文字と背景の明るさの差が小さいと読みにくい。差の大きさは<b>コントラスト比</b>（1：1〜21：1）で表す。白と黒が 21：1 でいちばん大きい。</li>
+          <li>ウェブのアクセシビリティの基準（WCAG）では、ふつうの文字は 4.5：1 以上、大きい文字（約 24 px 以上、太字なら約 19 px 以上）は 3：1 以上がよいとされる（AA）。もっときびしい基準（AAA）は 7：1 と 4.5：1。</li>
+          <li>色の見え方は人によってちがう。赤と緑のように、明るさが近く色だけがちがう組み合わせは、見分けにくい人がいる。明るさの差をつけよう。</li>
+          <li>明るさは、赤・緑・青の光の強さに重み（緑がいちばん大きい）をつけて計算する（相対輝度）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

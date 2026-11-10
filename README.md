@@ -879,6 +879,9 @@ simulations/
   dft-spectrum/             音を周波数に分ける（フーリエ変換）（情報 発展）
   rainbow-table/            事前計算の攻撃（レインボーテーブル）（情報 発展）
   ping-measure/             通信の速さを自分で測る（情報 発展）
+  simpson-paradox/          シンプソンのパラドックス（情報 発展）
+  microcontroller-led/      マイコンで LED を光らせる（情報 発展）
+  contrast-checker/         文字と背景のコントラスト比（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
