@@ -21471,5 +21471,76 @@
           },
         ],
     },
+    {
+      id: 'calendar-weekday',
+      title: '何曜日？を計算する',
+      path: '/simulations/calendar-weekday/',
+      tag: '数学 発展・くらしの数学',
+      options: [
+          { key: 'date', label: '日付（例 2000-1-1）', type: 'text', default: '' },
+          { key: 'answer', label: '曜日（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（計算してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ツェラーの公式',
+            steps: [
+              { title: '自分の誕生日', message: '自分が生まれた日は何曜日？ 予想してから計算しよう。', values: { date: '2012-4-1', answer: 'hide' } },
+              { title: '確かめる', message: '公式の途中の計算を、1 つずつ確かめよう。', values: { date: '2012-4-1', answer: 'show' } },
+              { title: '1・2 月', message: '1 月や 2 月は、なぜ前の年の 13 月・14 月にする？', values: { date: '2000-2-29', answer: 'show' } },
+              { title: 'うるう年', message: '2100 年 2 月はうるう年？ 1900 年・2000 年とくらべよう。', values: { date: '2100-2-28', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'paper-fold',
+      title: '紙を折ると月まで届く？',
+      path: '/simulations/paper-fold/',
+      tag: '数学 発展・くらしの数学',
+      options: [
+          { key: 'n', label: '折った回数', type: 'number', default: '' },
+          { key: 't', label: '紙の厚さ（mm）', type: 'number', default: '' },
+          { key: 'scale', label: 'たての目もり', type: 'select', default: '', choices: [['', 'そのまま'], ['log', '10 倍ずつ'], ['lin', 'ふつう']] },
+          { key: 'answer', label: '厚さ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '2 倍のくり返し',
+            steps: [
+              { title: '予想', message: '厚さ 0.1 mm の紙を 42 回折ると、どれくらいの厚さ？', values: { n: 42, t: 0.1, scale: 'log', answer: 'hide' } },
+              { title: '確かめる', message: '月まで届く！ 2 倍をくり返すとこうなる。', values: { n: 42, t: 0.1, scale: 'log', answer: 'show' } },
+              { title: '足すのとくらべる', message: 'ふつうの目もりで、2 倍ずつと、足していくのをくらべよう。', values: { n: 10, t: 0.1, scale: 'lin', answer: 'show' } },
+              { title: '実際に折る', message: '紙を実際に折ってみよう。何回折れた？', values: { n: 7, t: 0.1, scale: 'lin', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'shot-angle',
+      title: 'バスケのシュートの角度',
+      path: '/simulations/shot-angle/',
+      tag: '数学 発展・くらしの数学',
+      options: [
+          { key: 'th', label: '角度（°）', type: 'number', default: '' },
+          { key: 'v', label: '速さ（m/秒）', type: 'number', default: '' },
+          { key: 'h0', label: '放す高さ（m）', type: 'number', default: '' },
+          { key: 'd', label: 'リングまでの距離（m）', type: 'number', default: '' },
+          { key: 'sv', label: '速さのぶれ（%）', type: 'number', default: '' },
+          { key: 'sa', label: '角度のぶれ（°）', type: 'number', default: '' },
+          { key: 'fit', label: 'その角度で入る速さにしておく', type: 'bool', default: false },
+          { key: 'answer', label: '入る速さ・グラフ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '入りやすい角度は？',
+            steps: [
+              { title: '予想', message: 'フリースロー。何度でうつと入りやすい？', values: { th: 45, h0: 2.1, d: 4.2, fit: true, answer: 'hide' } },
+              { title: '45°', message: '45° で入る速さで投げると？ 落ちてくる角度は？', values: { th: 45, h0: 2.1, d: 4.2, fit: true, answer: 'show' } },
+              { title: '浅い角度', message: '35° だと、リングのふちに当たりやすい。', values: { th: 35, h0: 2.1, d: 4.2, fit: true, answer: 'show' } },
+              { title: 'いちばんよい角度', message: 'オレンジの線（入る確率）がいちばん高い角度で、100 本うってみよう。', values: { th: 60, h0: 2.1, d: 4.2, sv: 1, sa: 1, fit: true, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>何曜日？を計算する | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+    .cal div { padding: 6px 0; border-radius: 8px; background: var(--bg); }
+    .cal .h { background: none; font-weight: 700; font-size: 0.85rem; color: var(--ink-soft); }
+    .cal .sun { color: #c0392b; } .cal .sat { color: #1f7ad1; }
+    .cal .on { background: #e2703a; color: #fff; font-weight: 700; }
+    .cal .no { background: none; }
+    .steps-box { font-size: 0.95rem; line-height: 1.9; }
+    .quiz { display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>何曜日？を計算する</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><input class="text mono" id="dateIn" style="max-width:14em" aria-label="日付（例 2010-4-1）" placeholder="例 2010-4-1"><button class="btn" id="todayBtn">今日</button></div>
+      <div class="slider"><span class="name">年</span><input type="range" id="yR" min="1583" max="2400" step="1" data-int data-snap="1900,2000,2024,2100" aria-label="年"><span class="val" id="yV"></span></div>
+      <div class="slider"><span class="name">月</span><input type="range" id="mR" min="1" max="12" step="1" data-int aria-label="月"><span class="val" id="mV"></span></div>
+      <div class="slider"><span class="name">日</span><input type="range" id="dR" min="1" max="31" step="1" data-int aria-label="日"><span class="val" id="dV"></span></div>
+      <div class="label" id="calTitle"></div>
+      <div class="cal" id="cal"></div>
+      <div class="label">曜日あてクイズ</div>
+      <div class="row"><button class="btn" id="quizBtn">問題を出す</button><span id="quizQ" class="mono"></span></div>
+      <div class="quiz" id="quizA"></div>
+      <div class="readout" id="quizR" style="font-size:0.85rem"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="panel"><div class="label">ツェラーの公式で計算</div>
+        <div class="readout calc steps-box" id="calc"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>1 週間は 7 日。何日あとかを 7 で割った余りだけ、曜日が進む。365 ＝ 7 × 52 ＋ 1 なので、ふつうの年は 1 年後に曜日が 1 つ進み、うるう年をはさむと 2 つ進む。</li>
+          <li><b>うるう年</b>：4 で割り切れる年。ただし 100 で割り切れる年はうるう年でなく、400 で割り切れる年はうるう年（グレゴリオ暦）。1 年 ＝ 365.2425 日になり、本当の 1 年 365.2422 日に近い。</li>
+          <li><b>ツェラーの公式</b>は、1 月・2 月を前の年の 13 月・14 月と考え（うるう日を年の最後にするため）、月ごとの日数のずれを ⌊13(m＋1)/5⌋ で表して、曜日を一気に計算する。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

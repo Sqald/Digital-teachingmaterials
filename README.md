@@ -867,6 +867,9 @@ simulations/
   ice-albedo/               氷がとけると温暖化が進む（理科 発展）
   river-meander/            川の蛇行と三日月湖（理科 発展）
   crater-impact/            クレーターの大きさ（理科 発展）
+  calendar-weekday/         何曜日？を計算する（数学 発展）
+  paper-fold/               紙を折ると月まで届く？（数学 発展）
+  shot-angle/               バスケのシュートの角度（数学 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
