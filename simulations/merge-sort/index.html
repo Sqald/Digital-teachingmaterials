@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マージソート（分割統治） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>マージソート（分割統治）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="initSeg"><button data-v="random" class="active">ばらばら</button><button data-v="reverse">逆の順</button><button data-v="almost">ほぼ並んでいる</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="上：並べかえ中の棒（高さが値）。色は今まとめている 2 つの組。下：分けたりまとめたりする木"></canvas></div>
+      <div class="row"><button class="btn" id="stepBtn">1 回くらべる</button><button class="btn primary" id="playBtn">▶ 動かす</button><button class="btn" id="finBtn">最後まで</button><button class="btn" id="newBtn">新しい数</button></div>
+      <div class="slider"><span class="name">速さ</span><input type="range" id="spR" min="1" max="60" step="1" data-int data-snap="5,20" aria-label="1 秒にくらべる回数"><span class="val" id="spV"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">数の個数</span><input type="range" id="nR" min="2" max="64" step="1" data-int data-snap="8,16,32,64" aria-label="並べかえる数の個数"><span class="val" id="nV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>大きな問題を半分に<b>分け</b>、それぞれを解いてから<b>合わせる</b>方法を<b>分割統治</b>という。</li>
+          <li>マージソートは、列を 1 こずつになるまで半分に分け、並んだ 2 つの列の先頭どうしをくらべて小さい方から取り出し、1 つの列に<b>まとめる（マージ）</b>。</li>
+          <li>まとめる段は約 log₂n 段あり、どの段でもくらべる回数は n 回以下。だから全部で約 n × log₂n 回。となりどうしをくらべるバブルソート（約 n²/2 回）より、数が多いほどずっと速い。</li>
+          <li>最初の並び方にほとんど関係なく、くらべる回数がほぼ同じなのも特ちょう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

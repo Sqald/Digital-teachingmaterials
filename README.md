@@ -873,6 +873,9 @@ simulations/
   cabbage-indicator/        紫キャベツの色と pH（理科 発展）
   food-calorimeter/         食べ物のカロリーをはかる（理科 発展）
   glow-stick/               ケミカルライトと温度（理科 発展）
+  perceptron/               パーセプトロンで線を引く（情報 発展）
+  merge-sort/               マージソート（分割統治）（情報 発展）
+  type-coercion/            型と型変換（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

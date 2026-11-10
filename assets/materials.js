@@ -21617,5 +21617,75 @@
           },
         ],
     },
+    {
+      id: 'perceptron',
+      title: 'パーセプトロンで線を引く',
+      path: '/simulations/perceptron/',
+      tag: '情報 発展・AI と機械学習',
+      options: [
+          { key: 'set', label: '点の集まり', type: 'select', default: '', choices: [['', 'そのまま'], ['easy', '分けられる'], ['close', '近い 2 つの集団'], ['xor', 'ななめにまじる（XOR）'], ['mine', '自分で置く']] },
+          { key: 'eta', label: '学習率', type: 'number', default: '' },
+          { key: 'epochs', label: '開いたときに学んでおく周回', type: 'number', default: '' },
+          { key: 'answer', label: '線とまちがい（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'まちがえて学ぶ',
+            steps: [
+              { title: '1 つずつ学ぶ', message: '「1 つ学ぶ」を押そう。まちがえたとき、線はどちらへ動く？', values: { set: 'easy', eta: 0.1 } },
+              { title: '全部分ける', message: '何周で全部正しく分けられる？', values: { set: 'easy', eta: 0.1, epochs: 0 } },
+              { title: '予想', message: 'ななめにまじった点（XOR）も分けられる？', values: { set: 'xor', eta: 0.1, answer: 'hide' } },
+              { title: '確かめる', message: '何周しても、1 本の線では分けられない。', values: { set: 'xor', eta: 0.1, epochs: 20, answer: 'show' } },
+              { title: '自分で置く', message: '自分で点を置いて、学ばせてみよう。', values: { set: 'mine', eta: 0.1 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'merge-sort',
+      title: 'マージソート（分割統治）',
+      path: '/simulations/merge-sort/',
+      tag: '情報 発展・アルゴリズムの世界',
+      options: [
+          { key: 'n', label: '数の個数', type: 'number', default: '' },
+          { key: 'init', label: 'はじめの並び', type: 'select', default: '', choices: [['', 'そのまま'], ['random', 'ばらばら'], ['reverse', '逆の順'], ['almost', 'ほぼ並んでいる']] },
+          { key: 'finish', label: '最後まで進めておく', type: 'bool', default: false },
+          { key: 'answer', label: 'くらべる回数の合計（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '分けて、まとめる',
+            steps: [
+              { title: '8 こ', message: '8 この数。まとめるときのくらべ方を、1 回ずつ見よう。', values: { n: 8, init: 'random' } },
+              { title: '予想', message: '64 こなら、くらべる回数は全部で何回くらい？ バブルソートは 2016 回。', values: { n: 64, init: 'random', answer: 'hide' } },
+              { title: '確かめる', message: 'n × log₂n とくらべよう。', values: { n: 64, init: 'random', finish: true, answer: 'show' } },
+              { title: '並び方', message: '逆の順・ほぼ並んでいるときは？', values: { n: 64, init: 'reverse', finish: true, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'type-coercion',
+      title: '型と型変換',
+      path: '/simulations/type-coercion/',
+      tag: '情報 発展・プログラミングのしくみ',
+      options: [
+          { key: 'pre', label: '問題（0〜9：よく出る問題の番号）', type: 'number', default: '' },
+          { key: 'fix', label: '入力らんの値を数値に変換', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '変換する'], ['off', '変換しない']] },
+          { key: 'answer', label: '計算の答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '"1" ＋ 1 は？',
+            steps: [
+              { title: '予想', message: '"1" ＋ 1 は、JavaScript と Python で何になる？', values: { pre: 0, answer: 'hide' } },
+              { title: '確かめる', message: 'JavaScript は文字列につなげ、Python はエラーにする。', values: { pre: 0, answer: 'show' } },
+              { title: 'かけ算', message: '"abc" × 2 は？', values: { pre: 3, answer: 'show' } },
+              { title: '== と ===', message: '1 == "1" と 1 === "1" のちがいは？', values: { pre: 6, answer: 'show' } },
+              { title: '入力らん', message: 'テストの点を足すアプリ。60 と 70 を足すと？ 直し方は？', values: { fix: 'off', answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
