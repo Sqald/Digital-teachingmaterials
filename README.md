@@ -858,6 +858,9 @@ simulations/
   hand-warmer/              使い捨てカイロが温かいわけ（理科 発展）
   soda-fizz/                炭酸が抜けるわけ（理科 発展）
   baking-co2/               ホットケーキがふくらむわけ（理科 発展）
+  guitar-fret/              ギターのフレットと音階（理科 発展）
+  solar-panel/              ソーラーパネルの角度と発電量（理科 発展）
+  bicycle-gear/             自転車のギア（理科 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

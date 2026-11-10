@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自転車のギア | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>自転車のギア</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="上：自転車の前のギア・後ろのギア・後ろの車輪と、坂のかたむき。下：ギアごとの速さと、坂をのぼるのに必要な力・ペダルで出せる力"></canvas></div>
+      <div class="row"><button class="btn primary" id="playBtn">▶ こぐ</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">自転車（自分の自転車の歯の数を数えて入れよう）</div>
+        <div class="slider"><span class="name">前のギアの歯</span><input type="range" id="nfR" min="20" max="60" step="1" data-int data-snap="32,34,50" aria-label="前のギア（チェーンリング）の歯の数"><span class="val" id="nfV"></span></div>
+        <div class="slider"><span class="name">後ろのギアの歯</span><input type="range" id="nrR" min="10" max="40" step="1" data-int data-snap="11,14,16,28" aria-label="後ろのギア（スプロケット）の歯の数"><span class="val" id="nrV"></span></div>
+        <div class="slider"><span class="name">車輪の外周</span><input type="range" id="cR" min="1000" max="2400" step="1" data-snap="1590,2070,2096,2168" aria-label="後ろの車輪の外周（mm）。27 インチは約 2168 mm、700×23C は約 2096 mm、20 インチは約 1590 mm"><span class="val" id="cV"></span></div>
+        <div class="slider"><span class="name">クランクの長さ</span><input type="range" id="krR" min="120" max="190" step="1" data-snap="165,170" aria-label="ペダルの軸までの長さ（mm）"><span class="val" id="krV"></span></div>
+      </div>
+      <div class="panel"><div class="label">こぐ人と道</div>
+        <div class="slider"><span class="name">1 分にこぐ回数</span><input type="range" id="rpmR" min="20" max="120" step="1" data-snap="60,90" aria-label="ペダルを 1 分間に回す回数"><span class="val" id="rpmV"></span></div>
+        <div class="slider"><span class="name">ペダルをふむ力</span><input type="range" id="fpR" min="50" max="800" step="1" data-snap="200,400" aria-label="ペダルをふむ力（N）。体重 50 kg の人が全体重をかけると約 490 N"><span class="val" id="fpV"></span></div>
+        <div class="slider"><span class="name">坂のかたむき</span><input type="range" id="slR" min="0" max="20" step="0.1" data-snap="0,5,10" aria-label="坂のかたむき（%：100 m 進むと何 m 上がるか）"><span class="val" id="slV"></span></div>
+        <div class="slider"><span class="name">人と自転車の重さ</span><input type="range" id="mR" min="30" max="120" step="1" data-snap="65" aria-label="人と自転車の重さの合計（kg）"><span class="val" id="mV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>ペダルを 1 回まわすと、チェーンは前のギアの歯の数だけ進み、後ろのギアは 前の歯 ÷ 後ろの歯 回まわる。<b>ギア比</b> ＝ 前の歯 ÷ 後ろの歯。</li>
+          <li>1 回こいで進む距離 ＝ 車輪の外周 × ギア比。ギア比が大きい（重い）ほど速く進むが、必要な力も大きい。</li>
+          <li>車輪が地面をおす力 ＝ ペダルの力 × クランクの長さ ÷ 車輪の半径 ÷ ギア比（てこと輪軸の考え方）。</li>
+          <li>坂をのぼる仕事（重さ × 上がる高さ）は、どのギアでも同じ。軽いギアは、小さい力でたくさんこいで、同じ仕事をする（仕事の原理）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

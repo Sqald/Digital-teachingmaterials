@@ -21245,5 +21245,82 @@
           },
         ],
     },
+    {
+      id: 'guitar-fret',
+      title: 'ギターのフレットと音階',
+      path: '/simulations/guitar-fret/',
+      tag: '理科 発展・身近な物理',
+      options: [
+          { key: 'str', label: '弦（0 ＝ 6 弦 E 〜 5 ＝ 1 弦 E）', type: 'number', default: '' },
+          { key: 'f', label: '押さえるフレット（0〜22）', type: 'number', default: '' },
+          { key: 'L', label: '弦の長さ（mm）', type: 'number', default: '' },
+          { key: 'T', label: '弦を張る力（N）', type: 'number', default: '' },
+          { key: 'answer', label: '振動数・音の名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'フレットの間かくがせまくなるわけ',
+            steps: [
+              { title: '12 フレット', message: '12 フレットはどこにある？ 弦の長さとくらべよう。音はどうなる？', values: { str: 5, f: 12, L: 648, T: 70, answer: 'hide' } },
+              { title: '確かめる', message: '弦の長さが半分で、振動数は 2 倍（1 オクターブ上）。', values: { str: 5, f: 12, L: 648, T: 70, answer: 'show' } },
+              { title: '1 フレットずつ', message: '1 フレット進むと、振動数は何倍？ フレットのはばは？', values: { str: 5, f: 1, L: 648, T: 70, answer: 'show' } },
+              { title: 'チューニング', message: '張る力を変えると？ 4 倍にすると振動数は何倍？', values: { str: 5, f: 0, L: 648, T: 35, answer: 'show' } },
+              { title: '平均律と純正律', message: 'ド・ミ・ソを、平均律と純正律でくらべて聞こう。', values: { str: 1, f: 3, L: 648, T: 70, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'solar-panel',
+      title: 'ソーラーパネルの角度と発電量',
+      path: '/simulations/solar-panel/',
+      tag: '理科 発展・身近な物理',
+      options: [
+          { key: 'city', label: '場所', type: 'select', default: '', choices: [['', 'そのまま'], ['sapporo', '札幌'], ['tokyo', '東京'], ['naha', '那覇']] },
+          { key: 'n', label: '日付（1 月 1 日からの日）', type: 'number', default: '' },
+          { key: 'b', label: 'かたむき（°）', type: 'number', default: '' },
+          { key: 'g', label: '向き（南 0、東 −90、西 90）', type: 'number', default: '' },
+          { key: 'kw', label: 'パネルの出力（kW）', type: 'number', default: '' },
+          { key: 'answer', label: '発電量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'いちばんよい角度は？',
+            steps: [
+              { title: '予想', message: '東京で 1 年にいちばん多く発電するのは、パネルを何度かたむけたとき？', values: { city: 'tokyo', n: 172, b: 0, g: 0, kw: 4, answer: 'hide' } },
+              { title: '確かめる', message: '右下のグラフで、いちばん高いところをさがそう。緯度とくらべると？', values: { city: 'tokyo', n: 172, b: 30, g: 0, kw: 4, answer: 'show' } },
+              { title: '夏と冬', message: '夏至と冬至で、1 日の発電の形はどうちがう？', values: { city: 'tokyo', n: 355, b: 30, g: 0, kw: 4, answer: 'show' } },
+              { title: 'かべにはる', message: 'パネルをかべ（90°）にはると？ 冬はどうなる？', values: { city: 'tokyo', n: 355, b: 90, g: 0, kw: 4, answer: 'show' } },
+              { title: '東向きの屋根', message: '屋根が東向きだと、どれくらいへる？', values: { city: 'tokyo', n: 172, b: 30, g: -90, kw: 4, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'bicycle-gear',
+      title: '自転車のギア',
+      path: '/simulations/bicycle-gear/',
+      tag: '理科 発展・身近な物理',
+      options: [
+          { key: 'nf', label: '前のギアの歯', type: 'number', default: '' },
+          { key: 'nr', label: '後ろのギアの歯', type: 'number', default: '' },
+          { key: 'c', label: '車輪の外周（mm）', type: 'number', default: '' },
+          { key: 'rpm', label: '1 分にこぐ回数', type: 'number', default: '' },
+          { key: 'fp', label: 'ペダルをふむ力（N）', type: 'number', default: '' },
+          { key: 'sl', label: '坂のかたむき（%）', type: 'number', default: '' },
+          { key: 'answer', label: '速さ・力（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '軽いギアと重いギア',
+            steps: [
+              { title: '平らな道', message: '前 34 枚・後ろ 16 枚。1 分に 60 回こぐと時速何 km？', values: { nf: 34, nr: 16, c: 2096, rpm: 60, fp: 300, sl: 0, answer: 'hide' } },
+              { title: '確かめる', message: '後ろのギアを 11 枚（重い）にすると、速さは？ 力は？', values: { nf: 34, nr: 11, c: 2096, rpm: 60, fp: 300, sl: 0, answer: 'show' } },
+              { title: '坂道', message: '8% の坂。今のギアでのぼれる？', values: { nf: 34, nr: 11, c: 2096, rpm: 60, fp: 300, sl: 8, answer: 'hide' } },
+              { title: '軽いギアへ', message: 'のぼれるのは後ろが何枚以上のとき？ そのかわり速さは？', values: { nf: 34, nr: 28, c: 2096, rpm: 60, fp: 300, sl: 8, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
