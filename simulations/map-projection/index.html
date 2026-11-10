@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地図の図法とゆがみ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 1 / 1; } }
+    #cv { touch-action: none; cursor: grab; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>地図の図法とゆがみ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="projSeg"><button data-v="merc" class="active">メルカトル図法</button><button data-v="eqc">正距円筒図法</button><button data-v="lam">正積円筒図法</button><button data-v="moll">モルワイデ図法</button><button data-v="azi">正距方位図法（東京中心）</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="世界地図。陸地をドラッグすると、本当の形と大きさのまま地球の上を動かせる。海を 2 回押すと、その 2 点を結ぶ一番近い道（大円）をかく"></canvas></div>
+      <div class="row"><button class="btn" id="tisBtn" aria-pressed="true">同じ大きさの円をかく</button><button class="btn" id="resetBtn">陸地を元の場所へ</button><button class="btn" id="routeBtn">道を消す</button></div>
+      <div class="readout" id="hint" style="font-size:0.85rem">陸地をドラッグして動かそう。海を 2 回押すと、2 点の間の一番近い道をかく。陸地の形はおおまかです（島などは省いた）。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">えらんだ陸地</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">2 点の間</div>
+        <div class="readout calc" id="route" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>丸い地球を平らな紙にうつすと、どこかが必ずゆがむ。面積・角度・距離・方位のどれを正しくするかで、図法がちがう。</li>
+          <li><b>メルカトル図法</b>は角度が正しく、航海に便利。でも高い緯度ほど横にも縦にも 1 ÷ cos(緯度) 倍に引きのばされ、面積は 1 ÷ cos²(緯度) 倍に見える。グリーンランドがアフリカと同じくらいに見えるのはこのため。</li>
+          <li><b>正積図法</b>（正積円筒・モルワイデ）は面積の比が正しいが、形がゆがむ。<b>正距方位図法</b>は、中心からの距離と方位が正しい。</li>
+          <li>同じ大きさの円（ティソーの指示楕円）をならべると、ゆがみ方が見える。</li>
+          <li>地球の上の 2 点を結ぶ一番近い道は<b>大円</b>。メルカトル図法では曲がって見える。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

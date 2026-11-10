@@ -852,6 +852,9 @@ simulations/
   day-length/               緯度と季節で変わる昼の長さ（理科 発展）
   exoplanet-transit/        系外惑星を見つける（理科 発展）
   snowflake-growth/         雪の結晶の形（理科 発展）
+  compound-loan/            複利とローン・リボ払い（数学 発展）
+  map-projection/           地図の図法とゆがみ（数学 発展）
+  phyllotaxis/              ひまわりの種の並び（数学 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

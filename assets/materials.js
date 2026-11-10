@@ -21088,5 +21088,83 @@
           },
         ],
     },
+    {
+      id: 'compound-loan',
+      title: '複利とローン・リボ払い',
+      path: '/simulations/compound-loan/',
+      tag: '数学 発展・くらしの数学',
+      options: [
+          { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['save', 'あずける（複利）'], ['loan', 'ローン'], ['revo', 'リボ払い']] },
+          { key: 'p', label: '元金・借りた額（万円）', type: 'number', default: '' },
+          { key: 'r', label: '年利（%）', type: 'number', default: '' },
+          { key: 'y', label: '年数', type: 'number', default: '' },
+          { key: 'cmp', label: '利息がつく間かく', type: 'select', default: '', choices: [['', 'そのまま'], ['1', '1 年ごと'], ['12', '1 か月ごと']] },
+          { key: 'add', label: '毎月つみ立て（万円）', type: 'number', default: '' },
+          { key: 'm', label: 'リボ：毎月の支払い（万円）', type: 'number', default: '' },
+          { key: 'buy', label: 'リボ：毎月の買い物（万円）', type: 'number', default: '' },
+          { key: 'answer', label: '計算の答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '利息が利息を生む',
+            steps: [
+              { title: '予想', message: '100 万円を年 7.2% であずける。2 倍になるのは何年後？ 単利と複利では？', values: { mode: 'save', p: 100, r: 7.2, y: 30, cmp: '1', add: 0, answer: 'hide' } },
+              { title: '確かめる', message: '複利は 10 年で 2 倍。72 の法則（72 ÷ 7.2 ＝ 10）とくらべよう。', values: { mode: 'save', p: 100, r: 7.2, y: 30, cmp: '1', add: 0, answer: 'show' } },
+              { title: 'リボ払い', message: '30 万円の買い物を、年 15%・毎月 1 万円のリボ払いにすると、何か月で終わる？', values: { mode: 'revo', p: 30, r: 15, m: 1, buy: 0, answer: 'hide' } },
+              { title: '確かめる', message: '利息の合計は？ 毎月 0.5 万円だと？', values: { mode: 'revo', p: 30, r: 15, m: 1, buy: 0, answer: 'show' } },
+              { title: '使い続けると', message: '毎月 0.7 万円ずつ新しく買い物をすると？', values: { mode: 'revo', p: 30, r: 15, m: 1, buy: 0.7, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'map-projection',
+      title: '地図の図法とゆがみ',
+      path: '/simulations/map-projection/',
+      tag: '数学 発展・くらしの数学',
+      options: [
+          { key: 'proj', label: '図法', type: 'select', default: '', choices: [['', 'そのまま'], ['merc', 'メルカトル'], ['eqc', '正距円筒'], ['lam', '正積円筒'], ['moll', 'モルワイデ'], ['azi', '正距方位（東京中心）']] },
+          { key: 'sel', label: 'えらぶ陸地', type: 'select', default: '', choices: [['', 'そのまま'], ['greenland', 'グリーンランド'], ['africa', 'アフリカ'], ['australia', 'オーストラリア'], ['japan', '日本']] },
+          { key: 'move', label: '陸地の場所', type: 'select', default: '', choices: [['', 'そのまま'], ['reset', '元の場所'], ['greenland-eq', 'グリーンランドを赤道へ']] },
+          { key: 'tis', label: '同じ大きさの円', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'かく'], ['off', 'かかない']] },
+          { key: 'route', label: '2 点の間の道', type: 'select', default: '', choices: [['', 'そのまま'], ['none', '消す'], ['tokyo-ny', '東京 → ニューヨーク'], ['tokyo-london', '東京 → ロンドン'], ['tokyo-sydney', '東京 → シドニー']] },
+          { key: 'answer', label: '本当の面積（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'グリーンランドは大きい？',
+            steps: [
+              { title: '予想', message: 'メルカトル図法の地図。グリーンランドとアフリカ、本当はどちらが何倍大きい？', values: { proj: 'merc', sel: 'greenland', move: 'reset', tis: 'off', route: 'none', answer: 'hide' } },
+              { title: '確かめる', message: 'アフリカはグリーンランドの約 14 倍。同じ大きさの円を出してみよう。', values: { proj: 'merc', sel: 'greenland', move: 'reset', tis: 'on', route: 'none', answer: 'show' } },
+              { title: '赤道へ動かす', message: 'グリーンランドを赤道まで動かすと？ 自分でも陸地をドラッグしてみよう。', values: { proj: 'merc', move: 'greenland-eq', tis: 'on', answer: 'show' } },
+              { title: '正積図法', message: '面積が正しい図法では？ そのかわり何がゆがむ？', values: { proj: 'moll', move: 'reset', tis: 'on', answer: 'show' } },
+              { title: '一番近い道', message: '東京からニューヨークへの一番近い道は？ 正距方位図法とメルカトル図法でくらべよう。', values: { proj: 'azi', move: 'reset', route: 'tokyo-ny', tis: 'off', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'phyllotaxis',
+      title: 'ひまわりの種の並び',
+      path: '/simulations/phyllotaxis/',
+      tag: '数学 発展・くらしの数学',
+      options: [
+          { key: 'angle', label: '回す角度（度、黄金角は 137.508）', type: 'number', default: '' },
+          { key: 'n', label: '種の数', type: 'number', default: '' },
+          { key: 'sp', label: 'らせんの色分け（0・8・13・21・34・55）', type: 'number', default: '' },
+          { key: 'answer', label: 'すき間の割合・列の数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '黄金角でつまる',
+            steps: [
+              { title: '1/4 回転', message: '90° ずつ回して種を置くと？', values: { angle: 90, n: 600, sp: 0, answer: 'show' } },
+              { title: '予想', message: '何度ずつ回すと、すき間なくつまる？ 角度を動かしてさがそう。', values: { angle: 135, n: 600, sp: 0, answer: 'hide' } },
+              { title: '黄金角', message: '137.5°（黄金角）。らせんは何本？ 色分けで数えよう。', values: { angle: 137.508, n: 600, sp: 13, answer: 'show' } },
+              { title: '少しずらす', message: '137.0° や 138.0° にすると？ 少しのちがいで並びが大きく変わる。', values: { angle: 137, n: 600, sp: 0, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

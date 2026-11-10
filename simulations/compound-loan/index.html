@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>複利とローン・リボ払い | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 4; } }
+    .only-save, .only-loan, .only-revo { display: none; }
+    body[data-mode="save"] .only-save, body[data-mode="loan"] .only-loan, body[data-mode="revo"] .only-revo { display: block; }
+  </style>
+</head>
+<body data-mode="save">
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>複利とローン・リボ払い</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="save" class="active">お金をあずける（複利）</button><button data-v="loan">ローンを返す</button><button data-v="revo">リボ払い</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="横が時間、たてが金額のグラフ"></canvas></div>
+      <div class="readout" style="font-size:0.85rem">金利や手数料は例です。実際の契約では、年率・手数料・返し方を必ず確かめよう。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name" id="pName">元金</span><input type="range" id="pR" min="1" max="1000" step="0.5" data-snap="10,30,100,300" aria-label="はじめの金額（万円）"><span class="val" id="pV"></span></div>
+        <div class="slider"><span class="name">年利</span><input type="range" id="rR" min="0" max="20" step="0.05" data-snap="1,3,7.2,15" aria-label="1 年の利率（%）"><span class="val" id="rV"></span></div>
+        <div class="only-save only-loan"><div class="slider"><span class="name">年数</span><input type="range" id="yR" min="1" max="50" step="1" data-int data-snap="10,20,35" aria-label="年数"><span class="val" id="yV"></span></div></div>
+        <div class="only-save"><div class="row"><span class="seg" id="cmpSeg"><button data-v="1" class="active">1 年ごとに利息</button><button data-v="12">1 か月ごとに利息</button></span></div>
+          <div class="slider"><span class="name">毎月つみ立て</span><input type="range" id="addR" min="0" max="10" step="0.1" data-snap="0,1,3" aria-label="毎月つみ立てる金額（万円）"><span class="val" id="addV"></span></div></div>
+        <div class="only-revo">
+          <div class="slider"><span class="name">毎月の支払い</span><input type="range" id="mR" min="0.1" max="10" step="0.05" data-snap="0.5,1,2" aria-label="毎月の支払いの金額（万円、利息こみ）"><span class="val" id="mV"></span></div>
+          <div class="slider"><span class="name">毎月の買い物</span><input type="range" id="buyR" min="0" max="5" step="0.05" data-snap="0,0.5" aria-label="毎月リボ払いで新しく買う金額（万円）"><span class="val" id="buyV"></span></div>
+        </div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li><b>単利</b>は、はじめの金額にだけ利息がつく。<b>複利</b>は、ついた利息にもまた利息がつく（利息が利息を生む）。複利の金額は 元金 × (1 ＋ 利率)^年数 で、指数関数のようにふえる。</li>
+          <li>年利 r% のとき、お金が 2 倍になるのはおよそ 72 ÷ r 年（<b>72 の法則</b>）。</li>
+          <li>借りたお金にも複利で利息がつく。ローンの毎月の返済額 ＝ 借りた額 × i ÷ (1 − (1 ＋ i)^(−回数))（i は 1 か月の利率）。</li>
+          <li><b>リボ払い</b>は、いくら使っても毎月の支払いが同じ。でも支払いの中から先に利息が引かれるので、元金がなかなかへらない。利息より支払いが少ないと、いつまでも終わらない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
