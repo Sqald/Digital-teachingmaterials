@@ -870,6 +870,9 @@ simulations/
   calendar-weekday/         何曜日？を計算する（数学 発展）
   paper-fold/               紙を折ると月まで届く？（数学 発展）
   shot-angle/               バスケのシュートの角度（数学 発展）
+  cabbage-indicator/        紫キャベツの色と pH（理科 発展）
+  food-calorimeter/         食べ物のカロリーをはかる（理科 発展）
+  glow-stick/               ケミカルライトと温度（理科 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

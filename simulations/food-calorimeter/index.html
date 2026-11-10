@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>食べ物のカロリーをはかる | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+    .mine { display: grid; grid-template-columns: 1fr 6em; gap: 6px 8px; align-items: center; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>食べ物のカロリーをはかる</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="foodSeg"><button data-v="peanut" class="active">ピーナッツ</button><button data-v="chip">ポテトチップス</button><button data-v="marsh">マシュマロ</button><button data-v="crouton">クルトン</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="左：燃える食べ物と、上の水の入った缶。温度計。右：時間と水の温度のグラフ"></canvas></div>
+      <div class="row"><button class="btn primary" id="burnBtn">▶ 火をつける</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="readout" style="font-size:0.85rem">火を使う実験は、必ず先生といっしょに。ナッツなどのアレルギーに注意。燃やした食べ物は食べない。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">食べ物の重さ</span><input type="range" id="mR" min="0.2" max="3" step="0.01" data-snap="0.5,1" aria-label="燃やす食べ物の重さ（g）"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">水の量</span><input type="range" id="wR" min="20" max="200" step="1" data-snap="50,100" aria-label="缶の水の量（g）"><span class="val" id="wV"></span></div>
+        <div class="slider"><span class="name">水に伝わる割合</span><input type="range" id="effR" min="0.05" max="1" step="0.01" data-snap="0.2,0.5,1" aria-label="出た熱のうち水に伝わる割合"><span class="val" id="effV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">自分の実験の結果</div>
+        <div class="mine">
+          <label for="myW">水の量（g）</label><input class="text mono" id="myW" placeholder="100">
+          <label for="myT0">はじめの水の温度（℃）</label><input class="text mono" id="myT0" placeholder="20">
+          <label for="myT1">いちばん上がった温度（℃）</label><input class="text mono" id="myT1" placeholder="45">
+          <label for="myM0">燃やす前の重さ（g）</label><input class="text mono" id="myM0" placeholder="0.80">
+          <label for="myM1">燃えたあとの重さ（g）</label><input class="text mono" id="myM1" placeholder="0.20">
+        </div>
+        <div class="readout calc" id="myOut" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>食べ物は、体の中でゆっくり酸素と反応してエネルギーを出す。燃やすと、同じ反応が一気に起こり、熱が出る。</li>
+          <li>水 1 g の温度を 1℃ 上げる熱は 4.2 J（1 cal）。水が受け取った熱 ＝ 4.2 × 水の重さ × 上がった温度。</li>
+          <li>燃えた重さで割ると、1 g あたりのエネルギーがわかる。食品の表示（kcal/g）とくらべよう。脂質が多いと 1 g あたりのエネルギーが大きい（脂質 9、炭水化物・たんぱく質 4 kcal/g）。</li>
+          <li>実験では、熱の多くがまわりの空気ににげるので、表示より小さく出る。にげる熱をへらす工夫を考えよう。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -21542,5 +21542,80 @@
           },
         ],
     },
+    {
+      id: 'cabbage-indicator',
+      title: '紫キャベツの色と pH',
+      path: '/simulations/cabbage-indicator/',
+      tag: '理科 発展・身近な化学',
+      options: [
+          { key: 'a', label: '液体 A', type: 'select', default: '', choices: [['', 'そのまま'], ['lemon', 'レモン汁'], ['vinegar', 'お酢'], ['soda', '炭酸水'], ['water', '水'], ['bicarb', '重曹水'], ['sesqui', 'セスキ炭酸ソーダ水'], ['soap', '石けん水']] },
+          { key: 'va', label: 'A の量（mL）', type: 'number', default: '' },
+          { key: 'b', label: '液体 B', type: 'select', default: '', choices: [['', 'そのまま'], ['lemon', 'レモン汁'], ['vinegar', 'お酢'], ['soda', '炭酸水'], ['water', '水'], ['bicarb', '重曹水'], ['sesqui', 'セスキ炭酸ソーダ水'], ['soap', '石けん水']] },
+          { key: 'vb', label: 'B の量（mL）', type: 'number', default: '' },
+          { key: 'answer', label: 'pH（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（色から予想する）']] },
+        ],
+        samples: [
+          {
+            title: '色で酸性・アルカリ性を見分ける',
+            steps: [
+              { title: '色をくらべる', message: '紫キャベツのしるを入れた色から、どれが酸性・アルカリ性か予想しよう。', values: { a: 'vinegar', va: 10, b: 'bicarb', vb: 0, answer: 'hide' } },
+              { title: 'pH', message: 'pH を見て確かめよう。pH が 1 ちがうと？', values: { a: 'vinegar', va: 10, b: 'bicarb', vb: 0, answer: 'show' } },
+              { title: '中和', message: 'お酢 10 mL に重曹水を少しずつ加えると、色はどこで変わる？', values: { a: 'vinegar', va: 10, b: 'bicarb', vb: 20, answer: 'show' } },
+              { title: '自分の実験', message: '家の液体で実験して、見た色をえらぼう。', values: { answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'food-calorimeter',
+      title: '食べ物のカロリーをはかる',
+      path: '/simulations/food-calorimeter/',
+      tag: '理科 発展・身近な化学',
+      options: [
+          { key: 'food', label: '食べ物', type: 'select', default: '', choices: [['', 'そのまま'], ['peanut', 'ピーナッツ'], ['chip', 'ポテトチップス'], ['marsh', 'マシュマロ'], ['crouton', 'クルトン']] },
+          { key: 'm', label: '食べ物の重さ（g）', type: 'number', default: '' },
+          { key: 'w', label: '水の量（g）', type: 'number', default: '' },
+          { key: 'eff', label: '水に伝わる割合（0〜1）', type: 'number', default: '' },
+          { key: 'done', label: '燃えきったところを見せる', type: 'bool', default: false },
+          { key: 'answer', label: '温度・熱（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '燃やしてエネルギーをはかる',
+            steps: [
+              { title: '予想', message: 'ピーナッツ 0.8 g を燃やして、水 100 g をあたためる。何℃上がる？', values: { food: 'peanut', m: 0.8, w: 100, eff: 0.25, done: false, answer: 'hide' } },
+              { title: '確かめる', message: '火をつけよう。はかった値は、表示（5.9 kcal/g）より小さい？', values: { food: 'peanut', m: 0.8, w: 100, eff: 0.25, done: true, answer: 'show' } },
+              { title: 'くらべる', message: 'マシュマロだと？ 1 g あたりのエネルギーがちがうのはなぜ？', values: { food: 'marsh', m: 0.8, w: 100, eff: 0.25, done: true, answer: 'show' } },
+              { title: '工夫', message: '熱をにがさない工夫をすると（伝わる割合 50%）？ 自分の実験の結果も入れよう。', values: { food: 'peanut', m: 0.8, w: 100, eff: 0.5, done: true, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'glow-stick',
+      title: 'ケミカルライトと温度',
+      path: '/simulations/glow-stick/',
+      tag: '理科 発展・身近な化学',
+      options: [
+          { key: 't1', label: '1 本目の温度（℃）', type: 'number', default: '' },
+          { key: 't2', label: '2 本目の温度（℃）', type: 'number', default: '' },
+          { key: 't3', label: '3 本目の温度（℃）', type: 'number', default: '' },
+          { key: 'ea', label: '活性化エネルギー（kJ/mol）', type: 'number', default: '' },
+          { key: 'time', label: '時間（分）', type: 'number', default: '' },
+          { key: 'data', label: '実験の結果（「温度 分」を / で区切る。- で空にする）', type: 'text', default: '' },
+          { key: 'answer', label: '明るさ・光る時間（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '温度と反応の速さ',
+            steps: [
+              { title: '予想', message: '氷水・部屋・お湯に入れたケミカルライト。どれが明るい？ どれが長く光る？', values: { t1: 0, t2: 25, t3: 55, ea: 50, time: 10, answer: 'hide' } },
+              { title: '確かめる', message: 'お湯は明るいけれど、すぐ暗くなる。グラフの面積は？', values: { t1: 0, t2: 25, t3: 55, ea: 50, time: 120, answer: 'show' } },
+              { title: '10℃ で何倍？', message: '25℃ と 35℃ で、反応の速さは何倍？', values: { t1: 15, t2: 25, t3: 35, ea: 50, time: 60, answer: 'show' } },
+              { title: '自分の実験', message: '温度を変えて光っていた時間を測り、入れてみよう。', values: { t1: 0, t2: 25, t3: 55, ea: 50, data: '-', answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
