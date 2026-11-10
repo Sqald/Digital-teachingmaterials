@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>炭酸が抜けるわけ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>炭酸が抜けるわけ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="左：ペットボトルの中のようす（とけている二酸化炭素の多さを泡で表す）と、中の気体の圧力。右上：とけている二酸化炭素の量の変化。右下：抜けた二酸化炭素の重さ"></canvas></div>
+      <div class="row"><button class="btn primary" id="runBtn">▶ 時間を進める</button><button class="btn" id="capBtn">ふたを開ける</button><button class="btn" id="shakeBtn">ふる</button><button class="btn" id="drinkBtn">100 mL 飲む</button><button class="btn" id="cupBtn">コップにうつす</button><button class="btn" id="resetBtn">新しいボトル</button></div>
+      <div class="slider"><span class="name">時間の速さ</span><input type="range" id="spR" min="1" max="120" step="1" data-snap="10,60" aria-label="1 秒で進む時間（分）"><span class="val" id="spV"></span></div>
+      <div class="label">自分で測った重さのへり方（ふたを開けてからの「分 へった g」を 1 行ずつ）</div>
+      <textarea class="text mono" id="dIn" rows="3" style="width:100%" aria-label="開けてからの時間（分）と、へった重さ（g）"></textarea>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">温度</span><input type="range" id="tR" min="0" max="40" step="0.5" data-snap="5,25" aria-label="炭酸飲料の温度（℃）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">はじめの炭酸の強さ</span><input type="range" id="c0R" min="2" max="10" step="0.1" data-snap="7.5" aria-label="はじめにとけている二酸化炭素（g/L）"><span class="val" id="c0V"></span></div>
+      </div>
+      <div class="panel"><div class="label">今のようす</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>炭酸飲料は、二酸化炭素を高い圧力でとかしこんである。とける量は、上の気体の二酸化炭素の圧力に比例する（<b>ヘンリーの法則</b>）。</li>
+          <li>ふたを開けると上の圧力が下がり、とけきれない分が泡になって出ていく。ふたをしめておくと、上に少したまった気体の圧力でつり合い、それ以上抜けにくい。</li>
+          <li>温度が高いほど、気体はとけにくい（とける量が少ない）。ぬるいと抜けやすく、ボトルの中の圧力も高くなる。</li>
+          <li>ふると、液と気体のふれる面が広がり、一気につり合いに近づく。ふったあとに開けるとふき出すのはこのため。コップにうつすと、空気にふれる面が広く、早く抜ける。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

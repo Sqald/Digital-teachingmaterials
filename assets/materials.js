@@ -21166,5 +21166,84 @@
           },
         ],
     },
+    {
+      id: 'hand-warmer',
+      title: '使い捨てカイロが温かいわけ',
+      path: '/simulations/hand-warmer/',
+      tag: '理科 発展・身近な化学',
+      options: [
+          { key: 'place', label: '使う場所', type: 'select', default: '', choices: [['', 'そのまま'], ['pocket', 'ポケットの中'], ['wind', '外の風の中'], ['shoe', 'くつの中'], ['bag', 'しめたふくろ']] },
+          { key: 'fe', label: '鉄の粉（g）', type: 'number', default: '' },
+          { key: 'perm', label: '空気の通りやすさ（ふつう 1）', type: 'number', default: '' },
+          { key: 'salt', label: '食塩水', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '入っている'], ['off', '入っていない']] },
+          { key: 'te', label: 'まわりの温度（℃）', type: 'number', default: '' },
+          { key: 'stop', label: 'ふくろに入れる時刻（時間、0 は入れない）', type: 'number', default: '' },
+          { key: 'data', label: '測った温度（「時間 温度」を / で区切る。- で空にする）', type: 'text', default: '' },
+          { key: 'answer', label: '温度の変化（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '鉄がさびると温かい',
+            steps: [
+              { title: '予想', message: 'カイロをポケットに入れる。何℃まで上がって、何時間温かい？', values: { place: 'pocket', fe: 30, perm: 1, salt: 'on', te: 10, stop: 0, answer: 'hide' } },
+              { title: '確かめる', message: '鉄 30 g がさびると、どれだけの熱が出る？', values: { place: 'pocket', fe: 30, perm: 1, salt: 'on', te: 10, stop: 0, answer: 'show' } },
+              { title: '空気の通りやすさ', message: 'ふくろの穴を大きくする（空気の通りやすさ 2）と？', values: { place: 'pocket', fe: 30, perm: 2, salt: 'on', te: 10, stop: 0, answer: 'show' } },
+              { title: 'ふくろに入れる', message: '2 時間使ってからふくろに入れてしめると？ もう一度出すとどうなる？', values: { place: 'pocket', fe: 30, perm: 1, salt: 'on', te: 10, stop: 2, answer: 'show' } },
+              { title: '食塩水なし', message: '食塩水がないと？ 鉄くぎがなかなかさびないのと同じ。', values: { place: 'pocket', fe: 30, perm: 1, salt: 'off', te: 10, stop: 0, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'soda-fizz',
+      title: '炭酸が抜けるわけ',
+      path: '/simulations/soda-fizz/',
+      tag: '理科 発展・身近な化学',
+      options: [
+          { key: 'temp', label: '温度（℃）', type: 'number', default: '' },
+          { key: 'c0', label: 'はじめの炭酸の強さ（g/L）', type: 'number', default: '' },
+          { key: 'plan', label: '開いたときの場面', type: 'select', default: '', choices: [['', 'そのまま'], ['new', '新しいボトル'], ['closed', 'しめたまま 3 時間'], ['open', '開けたまま 3 時間'], ['reclose', '1 時間ごとに開け閉め'], ['cup', 'コップにうつして 3 時間'], ['shake', 'ふってすぐ開ける']] },
+          { key: 'answer', label: 'とけている量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ふたをしめると抜けない？',
+            steps: [
+              { title: '予想', message: 'ペットボトルのふたを開けたままにする。3 時間後、炭酸はどれくらい残る？', values: { temp: 5, c0: 7.5, plan: 'new', answer: 'hide' } },
+              { title: '開けたまま', message: '開けたまま 3 時間。抜けた CO₂ は何 g？', values: { temp: 5, c0: 7.5, plan: 'open', answer: 'show' } },
+              { title: 'しめておく', message: '1 時間ごとに開けて、すぐしめると？', values: { temp: 5, c0: 7.5, plan: 'reclose', answer: 'show' } },
+              { title: 'ぬるい', message: '25℃ だと？ ボトルの中の圧力もくらべよう。', values: { temp: 25, c0: 7.5, plan: 'open', answer: 'show' } },
+              { title: 'ふる', message: 'ふってすぐ開けると？', values: { temp: 5, c0: 7.5, plan: 'shake', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'baking-co2',
+      title: 'ホットケーキがふくらむわけ',
+      path: '/simulations/baking-co2/',
+      tag: '理科 発展・身近な化学',
+      options: [
+          { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['cake', 'ホットケーキを焼く'], ['tube', '試験管で重曹を熱する']] },
+          { key: 'kind', label: 'ふくらませるもの', type: 'select', default: '', choices: [['', 'そのまま'], ['bp', 'ベーキングパウダー'], ['soda', '重曹だけ'], ['none', '入れない']] },
+          { key: 'g', label: '入れる量（g）', type: 'number', default: '' },
+          { key: 'pan', label: 'フライパンの温度（℃）', type: 'number', default: '' },
+          { key: 'm', label: '試験管の重曹（g）', type: 'number', default: '' },
+          { key: 't', label: '加熱した時間（分）', type: 'number', default: '' },
+          { key: 'answer', label: '計算の答え', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '気体の泡でふくらむ',
+            steps: [
+              { title: '試験管の実験', message: '重曹 2 g を熱する。何 mL の気体が出て、何 g の固体が残る？', values: { mode: 'tube', m: 2, t: 6, answer: 'hide' } },
+              { title: '確かめる', message: '自分の実験の結果を入れてくらべよう。', values: { mode: 'tube', m: 2, t: 6, answer: 'show' } },
+              { title: 'ホットケーキ', message: 'ベーキングパウダー 4 g。どれくらいふくらむ？', values: { mode: 'cake', kind: 'bp', g: 4, pan: 160, t: 6, answer: 'hide' } },
+              { title: '確かめる', message: '熱すると泡の体積も大きくなる。', values: { mode: 'cake', kind: 'bp', g: 4, pan: 160, t: 6, answer: 'show' } },
+              { title: '重曹だけ', message: '重曹だけだと、何が残る？', values: { mode: 'cake', kind: 'soda', g: 2, pan: 160, t: 6, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

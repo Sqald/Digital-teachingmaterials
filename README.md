@@ -855,6 +855,9 @@ simulations/
   compound-loan/            複利とローン・リボ払い（数学 発展）
   map-projection/           地図の図法とゆがみ（数学 発展）
   phyllotaxis/              ひまわりの種の並び（数学 発展）
+  hand-warmer/              使い捨てカイロが温かいわけ（理科 発展）
+  soda-fizz/                炭酸が抜けるわけ（理科 発展）
+  baking-co2/               ホットケーキがふくらむわけ（理科 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
