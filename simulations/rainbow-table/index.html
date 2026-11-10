@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事前計算の攻撃（レインボーテーブル） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    table.leak { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table.leak td, table.leak th { border-bottom: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+    table.leak td.h { font-family: ui-monospace, Menlo, monospace; overflow-wrap: anywhere; font-size: 0.75rem; }
+    .ok { color: #b4471a; font-weight: 700; } .safe { color: #23885b; font-weight: 700; }
+    .chain { font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; line-height: 1.7; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>事前計算の攻撃（レインボーテーブル）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="readout" style="font-size:0.85rem">ある会員サイトから、4 けたの暗証番号のハッシュ値（SHA-256）がもれてしまった、という想定です。実際の攻撃に使ってはいけません。</div>
+      <div class="row"><button class="btn primary" id="buildBtn">表を作る（攻撃の準備）</button><button class="btn" id="crackBtn">もれたハッシュを表で引く</button><button class="btn" id="saltBtn" aria-pressed="false">ソルトを付けて保存する</button></div>
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="full" class="active">全部の表</button><button data-v="rainbow">チェーンで小さくした表</button></span></div>
+      <table class="leak" id="leak"></table>
+      <div class="label">チェーンの例（暗証番号 → ハッシュ → 縮める → 暗証番号 …）</div>
+      <div class="chain" id="chain"></div>
+    </section>
+    <aside class="side">
+      <div class="panel only-r"><div class="label">チェーンの表</div>
+        <div class="slider"><span class="name">チェーンの数</span><input type="range" id="mR" min="10" max="2000" step="10" data-snap="200,500,1000" aria-label="チェーンの数（表に覚える行の数）"><span class="val" id="mV"></span></div>
+        <div class="slider"><span class="name">チェーンの長さ</span><input type="range" id="tR" min="2" max="100" step="1" data-int data-snap="10,20,50" aria-label="1 本のチェーンでたどる回数"><span class="val" id="tV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>サイトは、パスワードをそのまま保存せず、元にもどせない<b>ハッシュ値</b>にして保存する。でも、ありえるパスワード全部のハッシュ値を先に計算した表があれば、もれたハッシュ値を引くだけで元がわかる。</li>
+          <li>全部の表は大きすぎることがある。<b>レインボーテーブル</b>は、ハッシュ値を暗証番号の形に「縮める」関数でつないだチェーンの、最初と最後だけを覚える。表は小さくなるが、引くときの計算はふえる（時間と記憶のトレードオフ）。</li>
+          <li><b>ソルト</b>は、利用者ごとにちがうランダムな文字をパスワードに付けてからハッシュ値にする方法。ソルトの種類の数だけ表を作り直す必要があり、事前計算の攻撃が役に立たなくなる。</li>
+          <li>4 けたの数字はたった 1 万通りなので、ソルトがあっても 1 人ずつ総当たりすればすぐ破れる。長いパスワードと、わざと遅いハッシュ（パスワード用）を使うことも大切。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/cryptokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -21687,5 +21687,76 @@
           },
         ],
     },
+    {
+      id: 'dft-spectrum',
+      title: '音を周波数に分ける（フーリエ変換）',
+      path: '/simulations/dft-spectrum/',
+      tag: '情報 発展・画像・音・信号の処理',
+      options: [
+          { key: 'wave', label: '波', type: 'select', default: '', choices: [['', 'そのまま'], ['mix', '正弦波を重ねる'], ['square', '矩形波'], ['saw', 'のこぎり波'], ['tri', '三角波'], ['draw', '自分でかく']] },
+          { key: 'K', label: '作り直しに使う成分の数', type: 'number', default: '' },
+          { key: 'sel', label: '計算を見る成分（何倍音）', type: 'number', default: '' },
+          { key: 'answer', label: 'スペクトル（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '波を正弦波に分ける',
+            steps: [
+              { title: '重ねる', message: '1・3・5 倍音を重ねると、どんな形になる？ 音も聞こう。', values: { wave: 'mix', K: 3, sel: 3 } },
+              { title: '予想', message: '矩形波には、どの高さの成分がふくまれている？', values: { wave: 'square', K: 3, sel: 1, answer: 'hide' } },
+              { title: '確かめる', message: '奇数倍音だけ。大きさは 1/n。', values: { wave: 'square', K: 3, sel: 3, answer: 'show' } },
+              { title: '作り直す', message: '成分を 1 こ・5 こ・20 こで作り直して、形と音をくらべよう。', values: { wave: 'square', K: 5, sel: 5, answer: 'show' } },
+              { title: '自分でかく', message: '上の図をなぞって、自分の波のスペクトルを見よう。', values: { wave: 'draw', K: 5, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'rainbow-table',
+      title: '事前計算の攻撃（レインボーテーブル）',
+      path: '/simulations/rainbow-table/',
+      tag: '情報 発展・セキュリティを体験',
+      options: [
+          { key: 'mode', label: '表の作り方', type: 'select', default: '', choices: [['', 'そのまま'], ['full', '全部の表'], ['rainbow', 'チェーンで小さくした表']] },
+          { key: 'salt', label: 'ソルト', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '付ける'], ['off', '付けない']] },
+          { key: 'm', label: 'チェーンの数', type: 'number', default: '' },
+          { key: 't', label: 'チェーンの長さ', type: 'number', default: '' },
+          { key: 'run', label: '開いたときに', type: 'select', default: '', choices: [['', '何もしない'], ['build', '表を作っておく'], ['crack', '表を作って引いておく']] },
+          { key: 'answer', label: '引いた結果（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'ハッシュ値でも安心できない？',
+            steps: [
+              { title: '予想', message: 'ハッシュ値がもれた。元の暗証番号はばれる？', values: { mode: 'full', salt: 'off', run: 'build', answer: 'hide' } },
+              { title: '全部の表', message: '1 万通りの表で引こう。何人ばれた？', values: { mode: 'full', salt: 'off', run: 'crack', answer: 'show' } },
+              { title: 'チェーン', message: '表を小さくする工夫。何行で、どれだけ見つかる？', values: { mode: 'rainbow', salt: 'off', m: 500, t: 20, run: 'crack', answer: 'show' } },
+              { title: 'ソルト', message: 'ソルトを付けて保存していたら？', values: { mode: 'full', salt: 'on', run: 'crack', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'ping-measure',
+      title: '通信の速さを自分で測る',
+      path: '/simulations/ping-measure/',
+      tag: '情報 発展・ウェブとネットワークを測る',
+      options: [
+          { key: 'tgt', label: '取りに行くファイル', type: 'select', default: '', choices: [['', 'そのまま'], ['small', '小さいファイル'], ['big', '大きいファイル']] },
+          { key: 'd', label: 'サーバまでの距離（km）', type: 'number', default: '' },
+          { key: 'answer', label: '測った時間のまとめ（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '往復の時間とゆらぎ',
+            steps: [
+              { title: '予想', message: 'このサイトのファイルを取りに行くのに何ミリ秒かかる？', values: { tgt: 'small', answer: 'hide' } },
+              { title: '測る', message: '20 回測ろう。毎回同じ時間？', values: { tgt: 'small', answer: 'show' } },
+              { title: '大きいファイル', message: '大きいファイルだと？ 差から回線の速さを見つもろう。', values: { tgt: 'big', answer: 'show' } },
+              { title: '光の速さ', message: 'アメリカ（9000 km）のサーバだと、どんなに速い回線でも何ミリ秒かかる？', values: { d: 9000, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

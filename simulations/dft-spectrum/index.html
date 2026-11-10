@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音を周波数に分ける（フーリエ変換） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+    #cv { touch-action: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>音を周波数に分ける（フーリエ変換）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="waveSeg"><button data-v="mix" class="active">正弦波を重ねる</button><button data-v="square">矩形波</button><button data-v="saw">のこぎり波</button><button data-v="tri">三角波</button><button data-v="draw">自分でかく</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="上：音の波（1 周期分）。灰色は元の波、赤は大きい成分だけで作り直した波。下：周波数ごとの成分の大きさ（スペクトル）。上の図をなぞると波をかける"></canvas></div>
+      <div class="row"><button class="btn primary" id="playBtn">♪ 元の音</button><button class="btn" id="play2Btn">♪ 作り直した音</button><button class="btn" id="stopBtn">止める</button></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">重ねる正弦波（「正弦波を重ねる」のとき）</div>
+        <div class="slider"><span class="name">1 倍音の強さ</span><input type="range" id="a1R" min="0" max="1" step="0.01" data-snap="0,0.5,1" aria-label="基本の周波数の成分の強さ"><span class="val" id="a1V"></span></div>
+        <div class="slider"><span class="name">2 倍音の強さ</span><input type="range" id="a2R" min="0" max="1" step="0.01" data-snap="0,0.5" aria-label="2 倍の周波数の成分の強さ"><span class="val" id="a2V"></span></div>
+        <div class="slider"><span class="name">3 倍音の強さ</span><input type="range" id="a3R" min="0" max="1" step="0.01" data-snap="0,0.33" aria-label="3 倍の周波数の成分の強さ"><span class="val" id="a3V"></span></div>
+        <div class="slider"><span class="name">5 倍音の強さ</span><input type="range" id="a5R" min="0" max="1" step="0.01" data-snap="0,0.2" aria-label="5 倍の周波数の成分の強さ"><span class="val" id="a5V"></span></div>
+      </div>
+      <div class="panel"><div class="label">作り直す</div>
+        <div class="slider"><span class="name">使う成分の数</span><input type="range" id="kR" min="1" max="64" step="1" data-int data-snap="1,3,5,10" aria-label="大きい順にいくつの成分を使って波を作り直すか"><span class="val" id="kV"></span></div>
+        <div class="slider"><span class="name">調べる成分</span><input type="range" id="selR" min="1" max="32" step="1" data-int data-snap="1,3" aria-label="計算のしかたを見る成分の番号（何倍音か）"><span class="val" id="selV"></span></div>
+        <div class="slider"><span class="name">基本の高さ</span><input type="range" id="fR" min="110" max="880" step="1" data-snap="220,440" aria-label="鳴らすときの基本の周波数（Hz）"><span class="val" id="fV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>どんな形のくり返す波も、高さ（周波数）のちがう正弦波をいくつか重ねて作れる。どの高さの波がどれだけふくまれているかを求めるのが<b>フーリエ変換</b>。</li>
+          <li>楽器の音色のちがいは、倍音（2 倍・3 倍…の周波数）のふくまれ方のちがい。</li>
+          <li>コンピュータでは波を N 個の点で表し、k 番目の成分 ＝ Σ 波の値 × (k 倍の速さで回る cos・sin) を計算する（離散フーリエ変換）。その波とよく似た成分ほど、かけて足すと大きくなる。</li>
+          <li>小さい成分を捨てても、音や画像はあまり変わらない。これが MP3 や JPEG の圧縮の考え方。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
