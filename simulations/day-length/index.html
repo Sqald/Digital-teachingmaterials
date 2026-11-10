@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>緯度と季節で変わる昼の長さ | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+    .mine { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mine input { width: 6.5em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>緯度と季節で変わる昼の長さ</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="citySeg"><button data-v="sapporo">札幌</button><button data-v="tokyo" class="active">東京</button><button data-v="naha">那覇</button><button data-v="singapore">シンガポール</button><button data-v="london">ロンドン</button><button data-v="tromso">トロムソ</button><button data-v="syowa">昭和基地</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="左：1 年の昼の長さのグラフ（太い線が選んだ場所）。右：24 時間の時計で、昼（黄色）と夜（紺）"></canvas></div>
+      <div class="slider"><span class="name">日付</span><input type="range" id="nR" min="1" max="365" step="1" data-int data-snap="80,172,266,355" aria-label="1 月 1 日から数えた日（1〜365）"><span class="val" id="nV"></span></div>
+      <div class="row"><button class="btn" id="todayBtn">今日にする</button></div>
+      <div class="label">自分で調べた日の出・日の入り（くらべる）</div>
+      <div class="mine"><span>日の出</span><input class="text mono" id="myRise" placeholder="例 6:10" aria-label="調べた日の出の時刻"><span>日の入り</span><input class="text mono" id="mySet" placeholder="例 16:40" aria-label="調べた日の入りの時刻"><span id="myOut" class="note"></span></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">場所</div>
+        <div class="slider"><span class="name">緯度</span><input type="range" id="latR" min="-90" max="90" step="0.1" data-snap="0,23.4,35.7,66.6,-66.6" aria-label="緯度（北がプラス、南がマイナス、度）"><span class="val" id="latV"></span></div>
+        <div class="slider"><span class="name">経度</span><input type="range" id="lonR" min="-180" max="180" step="0.1" data-snap="0,135" aria-label="経度（東がプラス、度）"><span class="val" id="lonV"></span></div>
+        <div class="slider"><span class="name">時刻の基準</span><input type="range" id="tzR" min="-12" max="14" step="1" data-int data-snap="0,9" aria-label="その国の標準時（世界時から何時間進んでいるか）"><span class="val" id="tzV"></span></div>
+      </div>
+      <div class="panel"><div class="label">この日</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>地球は、地軸を 23.4° かたむけたまま太陽のまわりを回る。夏は北半球が太陽のほうを向き、太陽が高くのぼって昼が長くなる。</li>
+          <li>太陽が真上に来る緯度（太陽の赤緯 δ）は、夏至に北緯 23.4°、冬至に南緯 23.4°、春分・秋分は 0°（赤道）。</li>
+          <li>日の出から南中までの角度 H は cos H ＝ (sin(−0.83°) − sin φ sin δ) ÷ (cos φ cos δ) で求まり、昼の長さ ＝ 2H ÷ 15°（1 時間に 15° 回る）。−0.83° は、太陽の半径と大気による光の曲がりの分。</li>
+          <li>北緯 66.6° より北では、夏に太陽がしずまない日（<b>白夜</b>）、冬にのぼらない日（<b>極夜</b>）がある。赤道では 1 年中ほぼ 12 時間。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

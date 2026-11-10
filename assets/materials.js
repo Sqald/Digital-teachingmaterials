@@ -21012,5 +21012,81 @@
           },
         ],
     },
+    {
+      id: 'day-length',
+      title: '緯度と季節で変わる昼の長さ',
+      path: '/simulations/day-length/',
+      tag: '理科 発展・地球と宇宙',
+      options: [
+          { key: 'city', label: '場所', type: 'select', default: '', choices: [['', 'そのまま'], ['sapporo', '札幌'], ['tokyo', '東京'], ['naha', '那覇'], ['singapore', 'シンガポール'], ['london', 'ロンドン'], ['tromso', 'トロムソ'], ['syowa', '昭和基地']] },
+          { key: 'lat', label: '緯度（度、南はマイナス）', type: 'number', default: '' },
+          { key: 'n', label: '日付（1 月 1 日からの日、夏至 172・冬至 355）', type: 'number', default: '' },
+          { key: 'answer', label: '昼の長さ・日の出（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '夏至と冬至、北と南',
+            steps: [
+              { title: '予想', message: '東京の夏至（6 月 21 日）。昼は何時間？ 日の出は何時？', values: { city: 'tokyo', n: 172, answer: 'hide' } },
+              { title: '確かめる', message: '1 年のグラフで、いちばん長い日と短い日をさがそう。', values: { city: 'tokyo', n: 172, answer: 'show' } },
+              { title: '北へ', message: '札幌・トロムソでは？ 夏に太陽がしずまない日がある。', values: { city: 'tromso', n: 172, answer: 'show' } },
+              { title: '赤道', message: 'シンガポールでは、1 年で昼の長さはどれくらい変わる？', values: { city: 'singapore', n: 172, answer: 'show' } },
+              { title: '南半球', message: '同じ 6 月 21 日、南極の昭和基地では？', values: { city: 'syowa', n: 172, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'exoplanet-transit',
+      title: '系外惑星を見つける',
+      path: '/simulations/exoplanet-transit/',
+      tag: '理科 発展・地球と宇宙',
+      options: [
+          { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['make', '惑星をつくる'], ['find', 'なぞの星を調べる']] },
+          { key: 'star', label: 'なぞの星', type: 'select', default: '', choices: [['', 'そのまま'], ['A', '星 A'], ['B', '星 B'], ['C', '星 C']] },
+          { key: 'rs', label: '恒星の半径（太陽 ＝ 1）', type: 'number', default: '' },
+          { key: 'rp', label: '惑星の半径（地球 ＝ 1）', type: 'number', default: '' },
+          { key: 'p', label: '公転周期（日）', type: 'number', default: '' },
+          { key: 'b', label: '通る位置（0〜1.2）', type: 'number', default: '' },
+          { key: 't', label: '時刻（日、20 で全部見せる）', type: 'number', default: '' },
+          { key: 'check', label: 'なぞの星の答えを見せておく', type: 'bool', default: false },
+          { key: 'answer', label: '暗くなる割合（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '暗くなる割合から惑星の大きさ',
+            steps: [
+              { title: '予想', message: '太陽と同じ大きさの恒星の前を、木星くらいの惑星が通る。何 % 暗くなる？', values: { mode: 'make', rs: 1, rp: 11.2, p: 5, b: 0.2, t: 20, answer: 'hide' } },
+              { title: '確かめる', message: '約 1%。半径が 10 分の 1 なら、面積は 100 分の 1。', values: { mode: 'make', rs: 1, rp: 11.2, p: 5, b: 0.2, t: 20, answer: 'show' } },
+              { title: '地球', message: '地球くらいの惑星だと？ 見つけるのはむずかしい。', values: { mode: 'make', rs: 1, rp: 1, p: 5, b: 0.2, t: 20, answer: 'show' } },
+              { title: 'なぞの星', message: '星 A・B・C の光の記録から、周期と惑星の大きさを読みとろう。', values: { mode: 'find', star: 'A', t: 20 } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'snowflake-growth',
+      title: '雪の結晶の形',
+      path: '/simulations/snowflake-growth/',
+      tag: '理科 発展・地球と宇宙',
+      options: [
+          { key: 'temp', label: '気温（℃）', type: 'number', default: '' },
+          { key: 'sup', label: '余っている水蒸気（g/m³、0〜0.35）', type: 'number', default: '' },
+          { key: 'trip', label: '雲の中の旅', type: 'select', default: 'keep', choices: [['keep', 'そのまま'], ['', '条件はそのまま'], ['plate2dend', '板 → 枝'], ['dend2plate', '枝 → 板'], ['zigzag', '行ったり来たり']] },
+          { key: 'grow', label: '開いたらすぐ育てる', type: 'bool', default: false },
+          { key: 'answer', label: 'できる形の名前（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '雪は天からの手紙',
+            steps: [
+              { title: '−15℃・水蒸気多め', message: '−15℃ で水蒸気が多い雲。どんな形に育つ？', values: { temp: -15, sup: 0.22, trip: '', grow: true, answer: 'hide' } },
+              { title: '水蒸気が少ない', message: '同じ −15℃ で水蒸気が少ないと？', values: { temp: -15, sup: 0.04, trip: '', grow: true, answer: 'show' } },
+              { title: '−5℃', message: '−5℃ では、横ではなくたてにのびる。', values: { temp: -5, sup: 0.15, trip: '', grow: true, answer: 'show' } },
+              { title: '旅をする結晶', message: '育つとちゅうで雲の条件が変わると？「板 → 枝」をためそう。', values: { trip: 'plate2dend', grow: true, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

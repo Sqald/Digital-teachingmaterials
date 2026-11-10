@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雪の結晶の形 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 6; } }
+    #cv { cursor: crosshair; touch-action: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>雪の結晶の形</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="左：横が気温、たてが水蒸気の多さの図（中谷ダイヤグラム）。図を押すと条件を選べる。右：その条件で育つ雪の結晶"></canvas></div>
+      <div class="row"><button class="btn primary" id="growBtn">▶ 育てる</button><button class="btn" id="resetBtn">はじめから</button>
+        <span class="seg" id="tripSeg"><button data-v="" class="active">条件はそのまま</button><button data-v="plate2dend">板 → 枝</button><button data-v="dend2plate">枝 → 板</button><button data-v="zigzag">行ったり来たり</button></span></div>
+      <div class="readout" id="trip" style="font-size:0.85rem"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">雲の中の条件</div>
+        <div class="slider"><span class="name">気温</span><input type="range" id="tR" min="-30" max="0" step="0.1" data-snap="-2,-5,-8,-15,-25" aria-label="気温（℃）"><span class="val" id="tV"></span></div>
+        <div class="slider"><span class="name">水蒸気の多さ</span><input type="range" id="sR" min="0" max="0.35" step="0.005" data-snap="0.05,0.2" aria-label="氷に対して余っている水蒸気の量（g/m³）"><span class="val" id="sV"></span></div>
+        <div class="row"><button class="btn" id="wsBtn">水のほう和にする</button></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>雪の結晶は、雲の中で水蒸気が氷の粒に直接くっついて育つ。氷の分子の並び方から、形は六角形が基本になる。</li>
+          <li>気温によって、横（板）に育つか、たて（柱）に育つかが変わる。0〜−4℃ は板、−4〜−10℃ は柱や針、−10〜−22℃ は板、それより寒いと柱と板がまじる。</li>
+          <li>水蒸気が多いほど、角の先のほうが水蒸気にふれやすいので速くのび、枝分かれした形（樹枝状）になる。少ないと平らな角板のまま。</li>
+          <li>中谷宇吉郎は、雪の形から雲の中の気温と水蒸気がわかるので「雪は天から送られた手紙である」と言った。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

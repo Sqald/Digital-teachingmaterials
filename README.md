@@ -849,6 +849,9 @@ simulations/
   caffeine-halflife/        体の中の薬の量（理科 発展）
   antibiotic-resistance/    抗生物質と耐性菌（理科 発展）
   circadian-light/          体内時計と光（理科 発展）
+  day-length/               緯度と季節で変わる昼の長さ（理科 発展）
+  exoplanet-transit/        系外惑星を見つける（理科 発展）
+  snowflake-growth/         雪の結晶の形（理科 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
