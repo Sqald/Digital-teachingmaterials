@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>体内時計と光 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 10; }
+    .key { display: inline-block; width: 1em; height: 0.7em; border-radius: 3px; vertical-align: -0.02em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>体内時計と光</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="1 行が 1 日。横は夕方 6 時から次の日の夕方 6 時まで。灰色はねている時間、黄色は朝の外の光、水色は夜の画面の光、むらさきの帯は体内時計の「夜」、赤い点は体温が一番低い時刻"></canvas></div>
+      <div class="note"><span class="key" style="background:#cfd5dc"></span> ねている　<span class="key" style="background:#f4c430"></span> 朝の外の光　<span class="key" style="background:#7cc6f2"></span> 夜の画面の光　<span class="key" style="background:rgba(142,68,173,0.35)"></span> 体の「夜」（眠くなる〜自然に目がさめる）　<span style="color:#c0392b">●</span> 体温が一番低い</div>
+      <div class="readout" style="font-size:0.85rem">体内時計の動きを、光の当たり方だけで表した簡単なモデルです。眠りの悩みの診断には使えません。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">ふだんの 1 日</div>
+        <div class="slider"><span class="name">起きる時刻</span><input type="range" id="wakeR" min="4" max="12" step="0.25" data-snap="6,6.5,7" aria-label="起きる時刻"><span class="val" id="wakeV"></span></div>
+        <div class="slider"><span class="name">寝る時刻</span><input type="range" id="bedR" min="20" max="28" step="0.25" data-snap="22,23,24" aria-label="寝る時刻（25 は夜中の 1 時）"><span class="val" id="bedV"></span></div>
+        <div class="slider"><span class="name">朝に外の光をあびる</span><input type="range" id="sunR" min="0" max="120" step="1" data-snap="0,15,30,60" aria-label="起きてすぐ、外の光をあびる時間（分）"><span class="val" id="sunV"></span></div>
+        <div class="slider"><span class="name">寝る前の画面</span><input type="range" id="scrR" min="0" max="240" step="1" data-snap="0,60,120" aria-label="寝る前に画面を見る時間（分）"><span class="val" id="scrV"></span></div>
+        <div class="slider"><span class="name">週末の夜ふかし・寝坊</span><input type="range" id="wkR" min="0" max="5" step="0.25" data-snap="0,2" aria-label="金曜・土曜の夜に、いつもより何時間おそく寝て、おそく起きるか"><span class="val" id="wkV"></span></div>
+      </div>
+      <div class="panel"><div class="label">体内時計</div>
+        <div class="slider"><span class="name">体内時計の 1 日</span><input type="range" id="tauR" min="23.5" max="25" step="0.05" data-snap="24,24.2" aria-label="光がないときの体内時計の 1 日の長さ（時間）"><span class="val" id="tauV"></span></div>
+        <div class="slider"><span class="name">はじめの体温最低</span><input type="range" id="c0R" min="1" max="10" step="0.25" data-snap="5,7" aria-label="1 日目に体温が一番低くなる時刻"><span class="val" id="c0V"></span></div>
+        <div class="slider"><span class="name">日数</span><input type="range" id="daysR" min="7" max="28" step="1" data-int data-snap="14" aria-label="計算する日数"><span class="val" id="daysV"></span></div>
+      </div>
+      <div class="panel"><div class="label">最後の日</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>体の中には、だいたい 24 時間で 1 回まわる時計（<b>体内時計</b>）がある。体温やホルモンが 1 日のリズムで変わり、夜になると眠くなる。</li>
+          <li>多くの人の体内時計は 24 時間より少し長い。そのままだと毎日少しずつおそくなる。光があたると時計がずれて、24 時間にそろえられる。</li>
+          <li>体温が一番低い時刻（ふつうは起きる 2 時間くらい前）より<b>あと</b>の光（朝の光）は時計を早め、<b>前</b>の光（夜の光）は時計をおそくする。</li>
+          <li>夜に画面の光をあび、朝に光をあびないと、体内時計はおそいほうへずれていく。朝起きるのがつらく、夜は眠くならない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>体の中の薬の量 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 8; }
+    .only-drug, .only-caf { display: none; }
+    body[data-mode="drug"] .only-drug, body[data-mode="caf"] .only-caf { display: block; }
+  </style>
+</head>
+<body data-mode="drug">
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>体の中の薬の量</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="drug" class="active">くり返し飲む薬</button><button data-v="caf">1 日のカフェイン</button></span></div>
+      <div class="stage"><canvas id="cv" aria-label="横が時間、たてが体の中に残っている量（mg）。飲むたびに上がり、半減期ごとに半分にへる"></canvas></div>
+      <div class="only-caf">
+        <div class="label">飲んだもの（「時刻 mg」を 1 行ずつ。例：7:30 90）</div>
+        <textarea class="text mono" id="dIn" rows="4" style="width:100%" aria-label="飲んだ時刻とカフェインの量"></textarea>
+        <div class="slider"><span class="name">飲む時刻</span><input type="range" id="atR" min="6" max="24" step="0.25" data-snap="7,12,15,18,21" aria-label="次に足す飲み物を飲む時刻"><span class="val" id="atV"></span></div>
+        <div class="row"><button class="btn" data-add="90">＋コーヒー 1 杯（90 mg）</button><button class="btn" data-add="30">＋緑茶（30 mg）</button><button class="btn" data-add="45">＋紅茶（45 mg）</button><button class="btn" data-add="34">＋コーラ 350 mL（34 mg）</button><button class="btn" data-add="80">＋エナジードリンク（80 mg の例）</button><button class="btn" id="clrBtn">全部消す</button></div>
+      </div>
+      <div class="readout" style="font-size:0.85rem">体の量はモデルで計算した目安です。薬の飲み方や体調の判断には使わず、薬は医師・薬剤師の指示どおりに飲もう。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">条件</div>
+        <div class="slider"><span class="name">半減期</span><input type="range" id="hR" min="0.5" max="24" step="0.1" data-snap="2.5,5,6,8" aria-label="体の中の量が半分になるまでの時間（時間）"><span class="val" id="hV"></span></div>
+        <div class="slider"><span class="name">吸収の速さ</span><input type="range" id="kaR" min="0" max="2" step="0.05" data-snap="0,0.5" aria-label="飲んでから半分が吸収されるまでの時間（時間）。0 はすぐ吸収"><span class="val" id="kaV"></span></div>
+        <div class="only-drug">
+          <div class="slider"><span class="name">1 回の量</span><input type="range" id="dR" min="50" max="1000" step="5" data-snap="200,400,500" aria-label="1 回に飲む量（mg）"><span class="val" id="dV"></span></div>
+          <div class="slider"><span class="name">飲む間かく</span><input type="range" id="tauR" min="2" max="24" step="0.5" data-snap="4,6,8,12,24" aria-label="飲む間かく（時間）"><span class="val" id="tauV"></span></div>
+          <div class="slider"><span class="name">飲む回数</span><input type="range" id="nR" min="1" max="20" step="1" data-int data-snap="9" aria-label="飲む回数"><span class="val" id="nV"></span></div>
+          <div class="slider"><span class="name">飲み忘れる回</span><input type="range" id="skR" min="0" max="20" step="1" data-int data-snap="0" aria-label="何回目を飲み忘れるか（0 は忘れない）"><span class="val" id="skV"></span></div>
+          <div class="row"><button class="btn" id="dblBtn" aria-pressed="false">忘れた分を次にまとめて飲む</button></div>
+        </div>
+        <div class="only-caf">
+          <div class="slider"><span class="name">寝る時刻</span><input type="range" id="bedR" min="20" max="26" step="0.25" data-snap="22,23,24" aria-label="寝る時刻（26 は夜中の 2 時）"><span class="val" id="bedV"></span></div>
+          <div class="slider"><span class="name">体重</span><input type="range" id="wR" min="20" max="90" step="1" data-snap="50,60" aria-label="体重（kg）"><span class="val" id="wV"></span></div>
+        </div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>飲んだ薬やカフェインは、肝臓や腎臓のはたらきで少しずつ体の外へ出ていく。量が半分になるまでの時間を<b>半減期</b>という。同じ時間ごとに半分、そのまた半分…とへる。</li>
+          <li>まだ残っているうちに次を飲むと、残りに足されていく。でも、多いほど出ていく量も多いので、やがて「飲んだ量 ＝ 出ていく量」になり、山と谷がくり返す一定の形（<b>定常状態</b>）に落ち着く。半減期の 4〜5 倍の時間でほぼ落ち着く。</li>
+          <li>薬は、効く量より多く、多すぎる量より少ない範囲に入るように、量と間かくが決められている。飲み忘れや、まとめて飲むと、この範囲からはみ出す。</li>
+          <li>カフェインの半減期は大人で 4〜6 時間くらい（人や体調でちがう）。夕方のコーヒーは、寝る時刻にもかなり残っている。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

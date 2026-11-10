@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>抗生物質と耐性菌 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 16 / 9; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
+    .key { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; vertical-align: -0.05em; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>抗生物質と耐性菌</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="stage"><canvas id="cv" aria-label="左：日ごとの細菌の数（目もりは 10 倍ずつ）。青は薬がよく効く菌、オレンジは少し強い菌、赤は薬が効かない耐性菌。下の帯は体の中の薬の濃さ。右：見ている日の体の中の菌のようす"></canvas></div>
+      <div class="slider"><span class="name">見る日</span><input type="range" id="dayR" min="0" max="28" step="0.1" data-snap="7,14" aria-label="見る日（感染してから何日目）"><span class="val" id="dayV"></span></div>
+      <div class="row"><button class="btn primary" id="playBtn">▶ 28 日を見る</button>
+        <span class="note"><span class="key" style="background:#1f7ad1"></span> よく効く菌　<span class="key" style="background:#e2703a"></span> 少し強い菌　<span class="key" style="background:#c0392b"></span> 耐性菌</span></div>
+      <div class="readout" style="font-size:0.85rem">これは考えるためのモデルです。本物の薬は、医師・薬剤師に言われた日数と量を守って飲もう。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">薬の飲み方</div>
+        <div class="slider"><span class="name">飲む日数</span><input type="range" id="daysR" min="1" max="14" step="1" data-int data-snap="7" aria-label="薬を飲む日数（1 日 2 回）"><span class="val" id="daysV"></span></div>
+        <div class="slider"><span class="name">薬の強さ</span><input type="range" id="doseR" min="2" max="40" step="0.5" data-snap="8" aria-label="1 回に飲んだ直後の薬の濃さ（よく効く菌がふえなくなる濃さの何倍か）"><span class="val" id="doseV"></span></div>
+        <div class="row"><button class="btn" id="stopBtn" aria-pressed="false">よくなったらやめる</button><button class="btn" id="reBtn" aria-pressed="false">ぶり返したら同じ薬をもう一度</button></div>
+      </div>
+      <div class="panel"><div class="label">体と菌</div>
+        <div class="slider"><span class="name">免疫の強さ</span><input type="range" id="immR" min="0" max="2" step="0.05" data-snap="1" aria-label="免疫の強さ（1 がふつう）"><span class="val" id="immV"></span></div>
+        <div class="slider"><span class="name">変異の起きやすさ</span><input type="range" id="muR" min="0" max="8" step="0.1" data-snap="6" aria-label="菌がふえるときに、より強い菌に変わる確率（10 のマイナス何乗か。0 は変わらない）"><span class="val" id="muV"></span></div>
+      </div>
+      <div class="panel"><div class="label">けっか</div>
+        <div class="stats" id="stats"></div>
+        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>抗生物質は細菌をころす薬。でも、細菌の中には、たまたま薬が少し効きにくい菌がまじっている。ふえるときに遺伝子が変わって（変異）、もっと効きにくい菌も生まれる。</li>
+          <li>薬を飲むと、よく効く菌は先にへり、熱やいたみがおさまる。でも、効きにくい菌はまだ残っている。</li>
+          <li>ここで薬をやめると、残った効きにくい菌がふえてぶり返す。こんどは効きにくい菌ばかりなので、同じ薬が効かない（<b>耐性菌</b>）。薬が菌を「えらんで」残したことになる（自然選択）。</li>
+          <li>決められた日数を飲みきると、効きにくい菌もへり、少なくなった菌は免疫がかたづける。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

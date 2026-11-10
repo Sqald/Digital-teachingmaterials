@@ -843,9 +843,12 @@ simulations/
   dev-process/              ウォーターフォールとアジャイル（情報 発展）
   cloud-models/             クラウドの種類と費用（情報 発展）
   ppm-swot/                 SWOT 分析と PPM（情報 発展）
-  coffee-cooling/           コーヒーの冷め方（情報 発展）
-  car-braking/              車が止まるまでの距離（情報 発展）
-  beats-tuning/             うなりで音をそろえる（情報 発展）
+  coffee-cooling/           コーヒーの冷め方（理科 発展）
+  car-braking/              車が止まるまでの距離（理科 発展）
+  beats-tuning/             うなりで音をそろえる（理科 発展）
+  caffeine-halflife/        体の中の薬の量（理科 発展）
+  antibiotic-resistance/    抗生物質と耐性菌（理科 発展）
+  circadian-light/          体内時計と光（理科 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。

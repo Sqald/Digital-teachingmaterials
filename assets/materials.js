@@ -20918,5 +20918,99 @@
           },
         ],
     },
+    {
+      id: 'caffeine-halflife',
+      title: '体の中の薬の量',
+      path: '/simulations/caffeine-halflife/',
+      tag: '理科 発展・からだと生き物',
+      options: [
+          { key: 'mode', label: '場面', type: 'select', default: '', choices: [['', 'そのまま'], ['drug', 'くり返し飲む薬'], ['caf', '1 日のカフェイン']] },
+          { key: 'half', label: '半減期（時間）', type: 'number', default: '' },
+          { key: 'ta', label: '吸収の半分の時間（時間、0 はすぐ）', type: 'number', default: '' },
+          { key: 'd', label: '1 回の量（mg）', type: 'number', default: '' },
+          { key: 'tau', label: '飲む間かく（時間）', type: 'number', default: '' },
+          { key: 'n', label: '飲む回数', type: 'number', default: '' },
+          { key: 'skip', label: '飲み忘れる回（0 は忘れない）', type: 'number', default: '' },
+          { key: 'dbl', label: '忘れた分を次にまとめて飲む', type: 'bool', default: false },
+          { key: 'bed', label: '寝る時刻（時、26 は夜中の 2 時）', type: 'number', default: '' },
+          { key: 'drinks', label: '飲んだもの（「時刻 mg」を / で区切る。- で空にする）', type: 'text', default: '' },
+          { key: 'answer', label: '体の中の量（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'くり返し飲むとたまる？',
+            steps: [
+              { title: '予想', message: '8 時間ごとに 400 mg。半減期は 6 時間。体の中の量はどんどんふえる？', values: { mode: 'drug', half: 6, ta: 0.5, d: 400, tau: 8, n: 9, skip: 0, answer: 'hide' } },
+              { title: '確かめる', message: '山と谷がくり返して、ある形に落ち着く。何回目くらいで落ち着いた？', values: { mode: 'drug', half: 6, ta: 0.5, d: 400, tau: 8, n: 9, skip: 0, answer: 'show' } },
+              { title: '飲み忘れ', message: '4 回目を飲み忘れると？', values: { mode: 'drug', half: 6, ta: 0.5, d: 400, tau: 8, n: 9, skip: 4, answer: 'show' } },
+              { title: 'まとめて飲む', message: '忘れた分を次にまとめて飲むと？ 多すぎる線とくらべよう。', values: { mode: 'drug', half: 6, ta: 0.5, d: 400, tau: 8, n: 9, skip: 4, dbl: true, answer: 'show' } },
+            ],
+          },
+          {
+            title: '夕方のコーヒー',
+            steps: [
+              { title: '予想', message: '朝・昼・夕方にカフェインをとった。23 時に寝るとき、どれくらい残っている？', values: { mode: 'caf', half: 5, ta: 0.5, bed: 23, drinks: '7:30 90 / 12:30 45 / 16:00 90', answer: 'hide' } },
+              { title: '確かめる', message: '寝るときにも残っている。どの飲み物の分が多い？', values: { mode: 'caf', half: 5, ta: 0.5, bed: 23, drinks: '7:30 90 / 12:30 45 / 16:00 90', answer: 'show' } },
+              { title: '自分の 1 日', message: '昨日飲んだものを入れてみよう。', values: { mode: 'caf', half: 5, ta: 0.5, bed: 23, drinks: '-', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'antibiotic-resistance',
+      title: '抗生物質と耐性菌',
+      path: '/simulations/antibiotic-resistance/',
+      tag: '理科 発展・からだと生き物',
+      options: [
+          { key: 'days', label: '薬を飲む日数', type: 'number', default: '' },
+          { key: 'dose', label: '薬の強さ（倍）', type: 'number', default: '' },
+          { key: 'stop', label: 'よくなったらやめる', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'やめる'], ['off', '最後まで飲む']] },
+          { key: 're', label: 'ぶり返したら同じ薬をもう一度', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'もう一度飲む'], ['off', '飲まない']] },
+          { key: 'imm', label: '免疫の強さ（1 がふつう）', type: 'number', default: '' },
+          { key: 'mu', label: '変異の起きやすさ（0〜8）', type: 'number', default: '' },
+          { key: 'day', label: '見る日', type: 'number', default: '' },
+          { key: 'answer', label: '薬をやめたあと（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '薬を途中でやめると',
+            steps: [
+              { title: '飲みきる', message: '7 日分の薬を最後まで飲んだ。菌の数はどうなった？', values: { days: 7, dose: 8, stop: 'off', re: 'off', imm: 1, mu: 6, day: 28 } },
+              { title: '予想', message: '熱が下がったので 2 日目でやめた。このあと菌はどうなる？', values: { days: 7, dose: 8, stop: 'on', re: 'off', imm: 1, mu: 6, day: 3, answer: 'hide' } },
+              { title: '確かめる', message: 'ぶり返した。こんどはどの菌が多い？', values: { days: 7, dose: 8, stop: 'on', re: 'off', imm: 1, mu: 6, day: 28, answer: 'show' } },
+              { title: 'もう一度', message: '同じ薬をもう一度飲むと？', values: { days: 7, dose: 8, stop: 'on', re: 'on', imm: 1, mu: 6, day: 28, answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'circadian-light',
+      title: '体内時計と光',
+      path: '/simulations/circadian-light/',
+      tag: '理科 発展・からだと生き物',
+      options: [
+          { key: 'wake', label: '起きる時刻（時）', type: 'number', default: '' },
+          { key: 'bed', label: '寝る時刻（時、25 は夜中の 1 時）', type: 'number', default: '' },
+          { key: 'sun', label: '朝の外の光（分）', type: 'number', default: '' },
+          { key: 'scr', label: '寝る前の画面（分）', type: 'number', default: '' },
+          { key: 'wk', label: '週末の夜ふかし・寝坊（時間）', type: 'number', default: '' },
+          { key: 'tau', label: '体内時計の 1 日（時間）', type: 'number', default: '' },
+          { key: 'c0', label: 'はじめの体温最低（時）', type: 'number', default: '' },
+          { key: 'days', label: '日数', type: 'number', default: '' },
+          { key: 'answer', label: '体内時計の動き（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '朝の光と夜の画面',
+            steps: [
+              { title: '予想', message: '朝は光をあびず、寝る前 3 時間スマホ、夜 1 時に寝る。2 週間で体内時計はどうなる？', values: { wake: 7, bed: 25, sun: 0, scr: 180, wk: 0, c0: 5, days: 14, answer: 'hide' } },
+              { title: '確かめる', message: '体の「夜」が少しずつおそくなる。起きる 7 時に、体はまだ夜？', values: { wake: 7, bed: 25, sun: 0, scr: 180, wk: 0, c0: 5, days: 14, answer: 'show' } },
+              { title: '朝の光', message: '同じ生活で、起きてすぐ 30 分外の光をあびると？', values: { wake: 7, bed: 25, sun: 30, scr: 180, wk: 0, c0: 5, days: 14, answer: 'show' } },
+              { title: '休み明け', message: '休みでずれた時計（体温最低 7 時）を、朝の光でもどそう。何日かかる？', values: { wake: 7, bed: 23, sun: 60, scr: 60, wk: 0, c0: 7, days: 21, answer: 'show' } },
+              { title: '週末', message: '週末だけ 2 時間夜ふかし・寝坊すると？', values: { wake: 7, bed: 23, sun: 30, scr: 60, wk: 2, c0: 5, days: 21, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();
