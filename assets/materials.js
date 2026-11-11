@@ -21823,5 +21823,35 @@
           },
         ],
     },
+    {
+      id: 'blockchain-trust',
+      title: 'ブロックチェーンが信頼できるわけ',
+      path: '/simulations/blockchain-trust/',
+      tag: '情報 発展・セキュリティを体験',
+      options: [
+          { key: 'n', label: 'ノードの数（4〜16）', type: 'number', default: '' },
+          { key: 'delay', label: '伝わる時間（秒）', type: 'number', default: '' },
+          { key: 'q', label: '悪い人の計算力（0〜0.7）', type: 'number', default: '' },
+          { key: 'z', label: '店が待つ確認の数', type: 'number', default: '' },
+          { key: 'speed', label: '速さ（×1〜40）', type: 'number', default: '' },
+          { key: 'run', label: '開いたらすぐ動かす', type: 'bool', default: false },
+          { key: 'tamper', label: '開いたらノード 2 の台帳を書きかえる', type: 'bool', default: false },
+          { key: 'attack', label: '開いたら二重支払いをねらう', type: 'bool', default: false },
+          { key: 'answer', label: '成功する確率（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'だれも信じなくてよいしくみ',
+            steps: [
+              { title: 'みんなで持つ', message: '8 台が同じ台帳を 1 部ずつ持つ。新しいブロックはどう広がる？', values: { n: 8, delay: 1, q: 0, z: 1, speed: 10, run: true, answer: 'show' } },
+              { title: '書きかえる', message: 'ノード 2 が自分の台帳を書きかえて送った。まわりはどうする？', values: { n: 8, delay: 1, q: 0, z: 1, speed: 3, tamper: true, answer: 'show' } },
+              { title: '分かれた鎖', message: '伝わるのがおそいと、鎖が分かれる。最後に残るのはどっち？', values: { n: 8, delay: 8, q: 0, z: 1, speed: 10, run: true, answer: 'show' } },
+              { title: '二重支払い', message: '計算力 30% の悪い人が、確認 1 個で商品を送る店をだます。予想しよう。', values: { n: 8, delay: 1, q: 0.3, z: 1, speed: 10, attack: true, answer: 'hide' } },
+              { title: '確認を待つ', message: '確認を 6 個待つと？ グラフと「2000 回ずつ試す」で確かめよう。', values: { n: 8, delay: 1, q: 0.3, z: 6, speed: 20, attack: true, answer: 'show' } },
+              { title: '51%', message: '悪い人が計算力の半分以上を持つと？', values: { n: 8, delay: 1, q: 0.55, z: 6, speed: 20, attack: true, answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

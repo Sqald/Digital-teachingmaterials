@@ -882,6 +882,7 @@ simulations/
   simpson-paradox/          シンプソンのパラドックス（情報 発展）
   microcontroller-led/      マイコンで LED を光らせる（情報 発展）
   contrast-checker/         文字と背景のコントラスト比（情報 発展）
+  blockchain-trust/         ブロックチェーンが信頼できるわけ（情報 発展）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
