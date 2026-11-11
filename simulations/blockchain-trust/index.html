@@ -8,10 +8,40 @@
   <link rel="stylesheet" href="../../assets/sim.css">
   <link rel="stylesheet" href="../../assets/info.css">
   <style>
-    .stage { aspect-ratio: 16 / 9; }
-    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 5; } }
-    .stage.g { aspect-ratio: 16 / 8; }
-    .log { max-height: 9.5em; overflow-y: auto; font-size: 0.82rem; line-height: 1.5; }
+    .ch { display: none; flex-direction: column; gap: 12px; }
+    .ch.on { display: flex; }
+    .ch h2 { font-size: 1.15rem; margin: 0; }
+    .ch .lead { margin: 0; color: #3e4c59; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+    .box { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #fff; }
+    .box .ttl { font-weight: 700; font-size: 0.9rem; }
+    .ledgers { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+    .ledger { border: 1px solid var(--line); border-radius: 8px; padding: 6px; font-size: 0.78rem; line-height: 1.45; background: #fafbfc; }
+    .ledger .who { font-weight: 700; font-size: 0.75rem; color: #5b6672; }
+    .ledger.fake { background: #fdeee6; border-style: dashed; }
+    .diff { background: #fde4df; color: #b4471a; font-weight: 700; }
+    .chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+    .blk { border: 2px solid #23885b; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; background: #f3faf6; }
+    .blk.bad { border-color: #d0402b; background: #fdf1ee; }
+    .blk textarea { font-size: 0.85rem; }
+    .blk .h { font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; overflow-wrap: anywhere; }
+    .ok { color: #23885b; font-weight: 700; } .ng { color: #b4471a; font-weight: 700; }
+    .why { border: 2px solid #e8b74a; background: #fff8e6; border-radius: 12px; padding: 10px 14px; }
+    .why > .head { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .why .body { margin-top: 6px; line-height: 1.75; }
+    .why .body ol, .why .body ul { margin: 4px 0; padding-left: 1.4em; }
+    .why.closed .body { display: none; }
+    .live { background: #f4f6f8; border-radius: 8px; padding: 8px 10px; line-height: 1.7; font-size: 0.9rem; }
+    .stage { aspect-ratio: 16 / 7; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 4 / 3; } }
+    table.vote { border-collapse: collapse; font-size: 0.85rem; }
+    table.vote td, table.vote th { border: 1px solid var(--line); padding: 4px 8px; text-align: center; }
+    .road { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+    .road li { line-height: 1.55; color: #9aa5b1; }
+    .road li.seen { color: #1f2933; }
+    .road li.now { color: #1f2933; background: #fff8e6; border-radius: 6px; padding: 2px 6px; margin-left: -6px; }
+    .road b { color: inherit; }
   </style>
 </head>
 <body>
@@ -22,31 +52,93 @@
 
   <main class="sim">
     <section class="panel">
-      <div class="stage"><canvas id="cv" aria-label="左（スマホでは上）：台帳を持つコンピュータ（ノード）のつながりと、伝わっているブロック。右（下）：できたブロックの木。青は多くのノードが持つ鎖、だいだいは取り残された枝、赤はかくれて作った鎖"></canvas></div>
-      <div class="row"><button class="btn primary" id="runBtn">▶ 動かす</button><button class="btn" id="resetBtn">はじめから</button><button class="btn" id="tamperBtn">ノード 2 の台帳を書きかえる</button><button class="btn" id="atkBtn">二重支払いをねらう</button></div>
-      <div class="readout log" id="log" aria-live="polite"></div>
-      <div class="slider"><span class="name">ノードの数</span><input type="range" id="nR" min="4" max="16" step="1" data-int data-snap="8" aria-label="台帳を持つコンピュータの数"><span class="val" id="nV"></span></div>
-      <div class="slider"><span class="name">伝わる時間</span><input type="range" id="dR" min="0" max="15" step="0.1" data-snap="1,5,10" aria-label="ブロックがとなりのノードに伝わるまでの時間（秒）。ブロックは平均 10 秒に 1 個できる"><span class="val" id="dV"></span></div>
-      <div class="slider"><span class="name">悪い人の計算力</span><input type="range" id="qR" min="0" max="0.7" step="0.01" data-snap="0.1,0.3,0.5" aria-label="ノード 1（悪い人）の計算力が全体にしめる割合"><span class="val" id="qV"></span></div>
-      <div class="slider"><span class="name">店が待つ確認の数</span><input type="range" id="zR" min="0" max="10" step="1" data-int data-snap="1,6" aria-label="店が商品を送る前に、支払いのブロックの上に何個つながるのを待つか"><span class="val" id="zV"></span></div>
-      <div class="slider"><span class="name">速さ</span><input type="range" id="sR" min="1" max="40" step="1" data-int data-snap="10" aria-label="1 秒に進める時間"><span class="val" id="sV"></span></div>
+      <div class="row"><span class="seg" id="chSeg"><button data-v="1" class="active">1 みんなで持つ</button><button data-v="2">2 ハッシュの鎖</button><button data-v="3">3 計算の重さ</button><button data-v="4">4 確認を待つ</button><button data-v="5">5 51% と限界</button></span></div>
+
+      <!-- 1 -->
+      <div class="ch" id="c1">
+        <h2>なぜ、台帳を「みんなで」持つの？</h2>
+        <p class="lead">お金のやりとりの記録（台帳）を、だれかがこっそり書きかえたら、気づけるだろうか。</p>
+        <div class="cols">
+          <div class="box"><div class="ttl">ア　管理者が 1 人で持つ</div><div class="ledgers" id="c1a"></div><button class="btn" id="c1Admin">管理者がこっそり書きかえる</button><div class="live" id="c1aMsg"></div></div>
+          <div class="box"><div class="ttl">イ　参加者が 1 部ずつ持つ</div><div class="ledgers" id="c1b"></div><div class="row"><button class="btn" id="c1Node">参加者 3 がこっそり書きかえる</button><button class="btn" id="c1Fake">にせの参加者を 10 人つくる</button></div><div class="live" id="c1bMsg"></div></div>
+        </div>
+        <div class="why" id="w1"><div class="head">わけ <button class="btn" data-open="1">わけを見る</button></div><div class="body">
+          <ol>
+            <li><b>1 か所だけだと、くらべる相手がいない。</b>書きかえられても、元の内容を知る手がかりがないので気づけない。管理者を「信じる」しかない。</li>
+            <li><b>写しがたくさんあれば、くらべてちがいに気づける。</b>1 部だけちがえば、その部分が書きかえられたとわかる。</li>
+            <li>でも、<b>どれが正しいかを「人数の多数決」で決めると、だまされる。</b>インターネットでは 1 人がにせの参加者をいくらでも作れる（シビル攻撃）。</li>
+          </ol>
+          → 「ちがいに気づく」しくみ（2）と、「人数でなく、まねできないもので決める」しくみ（3）が必要になる。
+        </div></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="ch" id="c2">
+        <h2>なぜ、1 か所書きかえると、バレるの？</h2>
+        <p class="lead">ブロックには、自分の中身から計算したハッシュ（指紋のような値）と、1 つ前のブロックのハッシュが書いてある。中身を 1 文字変えてみよう。</p>
+        <div class="chain" id="chain2"></div>
+        <div class="row"><button class="btn" id="c2All">全部つじつまを合わせる（計算しなおす）</button><button class="btn" id="c2Reset">元にもどす</button></div>
+        <div class="live" id="c2Msg"></div>
+        <div class="why" id="w2"><div class="head">わけ <button class="btn" data-open="2">わけを見る</button></div><div class="body">
+          <ol>
+            <li>ハッシュ関数（SHA-256）は、中身が 1 文字変わるだけで、まったくちがう値になる。だから<b>中身と書いてあるハッシュが合わなくなる</b>。</li>
+            <li>ハッシュを書きなおすと、こんどは<b>次のブロックに書いてある「前のハッシュ」と合わなくなる</b>。それを直すと次のブロックの中身が変わり、そのハッシュも…と、<b>うしろが全部ずれていく</b>。</li>
+            <li>だから、<b>最後のブロックのハッシュ 1 つ</b>で、それまでの全部の中身をまとめて確かめられる。ほかの参加者が覚えている最後のハッシュとくらべれば、どこを書きかえても気づける。</li>
+            <li>ただし、計算しなおすのは一瞬なので、<b>書きかえた人も、自分の台帳の中ではつじつまを合わせられる</b>。「ちがう」ことはわかっても、どちらが正しいかは決められない。</li>
+          </ol>
+          → 作りなおすのを<b>とても大変にする</b>しくみ（3）が必要になる。
+        </div></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="ch" id="c3">
+        <h2>なぜ、作りなおすことができないの？</h2>
+        <p class="lead">きまりを 1 つ足す：「ハッシュの先頭に 0 が d 個ならんでいないブロックは、正しいと認めない」。0 が出るまで、ナンス（ただの数）を変えて計算をくり返すしかない。これを<b>プルーフ・オブ・ワーク（計算をした証拠）</b>という。</p>
+        <div class="slider"><span class="name">先頭の 0 の数 d</span><input type="range" id="dR" min="1" max="5" step="1" data-int data-snap="4" aria-label="ハッシュの先頭にならぶ 0 の数（難しさ）"><span class="val" id="dV"></span></div>
+        <div class="chain" id="chain3"></div>
+        <div class="row"><button class="btn" id="c3All">全部つじつまを合わせる（計算しなおす）</button><button class="btn primary" id="c3Mine">こわれたブロックをほりなおす</button><button class="btn" id="c3Reset">元にもどす</button></div>
+        <div class="live" id="c3Msg"></div>
+        <div class="box"><div class="ttl">どれが正しいかの決め方（1 章のにせの参加者）</div>
+          <table class="vote"><tr><th></th><th>人数</th><th>計算力</th></tr><tr><td>正直な参加者</td><td>5 人</td><td>5（1 人 1）</td></tr><tr><td>悪い人＋にせの参加者</td><td>11 人</td><td>1（にせは計算しない）</td></tr><tr><th>勝つのは</th><td class="ng">悪い人</td><td class="ok">正直な方</td></tr></table>
+        </div>
+        <div class="why" id="w3"><div class="head">わけ <button class="btn" data-open="3">わけを見る</button></div><div class="body" id="w3body"></div></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="ch" id="c4">
+        <h2>なぜ、確認を待つほど安全なの？</h2>
+        <p class="lead">悪い人が、店にはらったあとで、はらう前のブロックからかくれて鎖を作り、みんなの鎖を追いこそうとする（二重支払い）。店は支払いのあと、ブロックが z 個つながるのを待ってから商品を送る。悪い人は z 個おくれた所から追いかける。1 ブロックずつ進めてみよう。</p>
+        <div class="slider"><span class="name">悪い人の計算力 q</span><input type="range" id="qR4" min="0.01" max="0.7" step="0.01" data-snap="0.1,0.3,0.5" aria-label="悪い人の計算力の割合"><span class="val" id="qV4"></span></div>
+        <div class="slider"><span class="name">店が待つ確認の数 z</span><input type="range" id="zR" min="1" max="10" step="1" data-int data-snap="6" aria-label="店が待つブロックの数（悪い人のおくれ）"><span class="val" id="zV"></span></div>
+        <div class="stage"><canvas id="cv4" aria-label="ブロックごとの、悪い人のおくれ（差）の変化。0 にとどけば追いついた"></canvas></div>
+        <div class="row"><button class="btn primary" id="r4Step">次の 1 ブロック</button><button class="btn" id="r4End">最後まで</button><button class="btn" id="r4New">もう一度</button><button class="btn" id="r4MC">2000 回試す</button></div>
+        <div class="live" id="c4Msg"></div>
+        <div class="why" id="w4"><div class="head">わけ <button class="btn" data-open="4">わけを見る</button></div><div class="body" id="w4body"></div></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="ch" id="c5">
+        <h2>なぜ、計算力の半分をこえるとくずれるの？ 何は守れないの？</h2>
+        <p class="lead">悪い人の計算力を 0.5 より大きくすると、おくれ（差）はどう動くだろう。6 個おくれた所から 30 回ずつためす。</p>
+        <div class="slider"><span class="name">悪い人の計算力 q</span><input type="range" id="qR5" min="0.01" max="0.7" step="0.01" data-snap="0.3,0.5" aria-label="悪い人の計算力の割合"><span class="val" id="qV5"></span></div>
+        <div class="stage"><canvas id="cv5" aria-label="30 回分の、おくれ（差）の動き。赤は追いついたもの"></canvas></div>
+        <div class="row"><button class="btn" id="r5New">もう一度ためす</button></div>
+        <div class="live" id="c5Msg"></div>
+        <div class="why" id="w5"><div class="head">わけ <button class="btn" data-open="5">わけを見る</button></div><div class="body" id="w5body"></div></div>
+      </div>
     </section>
+
     <aside class="side">
-      <div class="panel"><div class="label">いまの台帳</div>
-        <div class="stats" id="stats"></div>
-      </div>
-      <div class="panel"><div class="label">二重支払いが成功する確率</div>
-        <div class="stage g"><canvas id="gv" aria-label="確認の数と、二重支払いが成功する確率のグラフ。線はナカモトの論文の式、点は 2000 回ずつ試した結果"></canvas></div>
-        <div class="row"><button class="btn" id="mcBtn">2000 回ずつ試す</button></div>
-        <div class="readout calc" id="calc" style="font-size:0.85rem"></div>
-      </div>
-      <div class="panel"><div class="label">かんがえかた</div>
-        <ul class="note">
-          <li>ブロックチェーンでは、取引の記録（台帳）を<b>みんなが 1 部ずつ持つ</b>。だれか 1 人を信じなくても、手元の台帳を自分で確かめられる。</li>
-          <li>ブロックには前のブロックのハッシュが入っている。1 か所でも書きかえると計算が合わなくなり、受け取ったノードがすぐ見ぬいて<b>はねる</b>。</li>
-          <li>ブロックを作るには大量の計算（プルーフ・オブ・ワーク）がいる。鎖が 2 つに分かれたら、<b>長い方（計算の多い方）</b>をみんなが正しいとする。</li>
-          <li>書きかえるには、後ろにつながったブロックを全部作りなおして、みんなの鎖を追いこす必要がある。確認を多く待つほど、追いつく確率はどんどん小さくなる。ただし、計算力の半分以上を持つ人には追いこされてしまう（51% 攻撃）。</li>
-        </ul>
+      <div class="panel"><div class="label">わけのつながり</div>
+        <p class="note" style="margin:0">問い：管理する人がいないのに、なぜ台帳を信じられるのか</p>
+        <ol class="road" id="road">
+          <li>みんなで写しを持つ → 書きかえに<b>気づける</b>。でも人数の多数決では、にせの参加者に負ける</li>
+          <li>ハッシュの鎖 → どこを書きかえても<b>最後のハッシュが変わる</b>。でも計算しなおせば、つじつまは合う</li>
+          <li>計算の重さ → 作りなおすには<b>ばくだいな計算</b>がいる。正しさは人数でなく<b>計算の量</b>で決める</li>
+          <li>確認を待つ → 追いつく確率は<b>(q/p)<sup>z</sup></b>。待つほどかけ算で小さくなる</li>
+          <li>限界 → 計算力の<b>半分以上</b>をにぎられると守れない。<b>中身のうそ・鍵の管理</b>も守れない</li>
+        </ol>
+        <p class="note" style="margin:0">信じているのは「だれか」ではなく、<b>だれでも確かめられる計算</b>と<b>確率</b>。</p>
       </div>
     </aside>
   </main>

@@ -1,206 +1,251 @@
 'use strict';
 
 /*
- * ブロックチェーンが信頼できるわけ。台帳を 1 部ずつ持つノードのネットワークを 0.05 秒きざみでシミュレーションする。
- *   ブロックは全体で平均 T ＝ 10 秒に 1 個できる。ノード i が dt 秒の間にブロックを作る確率は 1 − exp(−dt·hᵢ/T)（hᵢ は計算力の割合）。
- *   本当にナンスを探すかわりに、できる時刻を乱数で決める（本当の採掘は「ブロックチェーンをほる」）。ブロックのハッシュは本物の SHA-256。
- *   作ったブロックはとなりのノードへ「伝わる時間 ×(0.6〜1.4)」で届く。受け取ったノードはハッシュを計算しなおして確かめ、
- *   今の鎖より長ければ乗りかえて、となりへ回す（いちばん長い鎖のきまり）。
- *   二重支払い：ノード 1（悪い人）が店（ノード ⌊N/2⌋＋1）にはらう取引を出し、同時に「同じお金を自分へ」のブロックからかくれて鎖をのばす。
- *   店は支払いのブロックの上に z 個（支払いのブロックをふくむ）つながったら商品を送る。そのあと悪い人の鎖がみんなの鎖より長くなったら公開する。
- *   成功する確率は Nakamoto（2008）の式：λ ＝ z·q/p、P ＝ 1 − Σ_{k=0}^{z} (λᵏe^{−λ}/k!)·(1 − (q/p)^{z−k})（追いつけば成功と数える）。
+ * ブロックチェーンが信頼できるわけ。「なぜ？」を 5 つの章に分け、それぞれ 問い → 自分で試す → わけ（理由と途中の計算） の順にする。
+ *   1 みんなで持つ：1 か所の台帳と、写しの台帳。写しはくらべれば気づけるが、人数の多数決はにせの参加者に負ける
+ *   2 ハッシュの鎖：ハッシュ ＝ SHA-256(番号|中身|前のハッシュ|ナンス)。書いてあるハッシュ・前のハッシュとのずれを 1 つずつ直させる
+ *   3 計算の重さ：先頭に 0 が d 個のハッシュだけを認める。本当にナンスを探す。必要な回数の平均 16^d と、このブラウザの速さ、ビットコインの規模
+ *   4 確認を待つ：おくれ z からの追いかけっこ（1 ブロックごとに確率 q で −1、p で ＋1）。おくれ 1 から追いつく確率 a は a ＝ q ＋ p·a² の解 q/p、おくれ z からは (q/p)^z
+ *   5 51% と限界：q ≧ p だと a ＝ 1。おくれの平均の変化 p − q
  */
-const { $, canvas, range, rng, num, esc, chart } = window.Kit;
-const { redrawer, COLORS } = window.Plot;
+const { $, canvas, rng, num, esc, chart, seg, duration } = window.Kit;
+const { COLORS, redrawer } = window.Plot;
 const { sha256, hex } = window.Crypt;
-const T = 10, DT = 0.05, RED = '#d0402b', ORANGE = '#e2703a';
-const NAMES = ['A', 'B', 'C', 'D', 'E', 'F'];
-const state = { n: 8, delay: 1, q: 0, z: 1, speed: 10, t: 0, blocks: [], nodes: [], msgs: [], atk: null, rejects: 0, tally: { tries: 0, win: 0 }, mc: null, log: [], r: rng(1) };
-const lesson = { answer: 'show' };
-const cv = $('cv'), gv = $('gv');
-const hashOf = (b) => hex(sha256(`${b.parent < 0 ? '0'.repeat(64) : state.blocks[b.parent].hash}|${b.h}|${b.txs}|${b.nonce}`));
-const merchant = () => Math.floor(state.n / 2);
-const say = (s) => { state.log.unshift(`<div>${state.t.toFixed(0).padStart(4, ' ')} 秒：${s}</div>`); state.log.length = Math.min(state.log.length, 30); $('log').innerHTML = state.log.join(''); };
-function power(i) { const q = state.q; if (q <= 0) return 1 / state.n; return i === 0 ? q : (1 - q) / (state.n - 1); }
-function addBlock(parent, miner, txs, secret) {
-  const b = { id: state.blocks.length, parent, h: parent < 0 ? 0 : state.blocks[parent].h + 1, miner, txs, nonce: state.r.int(4294967296), secret, t: state.t };
-  b.hash = hashOf(b); state.blocks.push(b); return b;
+const TX = ['A → B 10 円', 'B → C 3 円', 'C → A 1 円', 'A → D 5 円'];
+const RED = '#d0402b';
+const state = { ch: 1, open: { 1: true, 2: true, 3: true, 4: true, 5: true }, seen: new Set([1]), q: 0.3, z: 6, d: 4, speed: null };
+const r = rng(Date.now() % 100000);
+const short = (h) => `${h.slice(0, 10)}…`;
+const pct = (v) => (v >= 0.0001 ? `${+(v * 100).toPrecision(3)}%` : v > 0 ? v.toExponential(2) : '0%');
+const isBad = (C, i) => { const c = C.check(i); return !(c.content && c.link && c.work); };
+
+// ---------- わけの箱 ----------
+function renderWhy() {
+  for (let i = 1; i <= 5; i++) { const w = $(`w${i}`), open = !!state.open[i]; w.classList.toggle('closed', !open); w.querySelector('[data-open]').textContent = open ? 'わけをかくす' : 'わけを見る'; }
+  [...$('road').children].forEach((li, i) => { li.className = i + 1 === state.ch ? 'now' : state.seen.has(i + 1) && state.open[i + 1] ? 'seen' : ''; });
 }
-function links(n) { const e = []; for (let i = 0; i < n; i++) { e.push([i, (i + 1) % n]); if (n > 5 && i % 3 === 0) e.push([i, (i + Math.floor(n / 2)) % n]); } return e; }
-function reset() {
-  state.t = 0; state.blocks = []; state.msgs = []; state.atk = null; state.rejects = 0; state.log = []; state.r = rng(1);
-  const g = addBlock(-1, -1, 'はじまりのブロック', false), E = links(state.n);
-  state.nodes = Array.from({ length: state.n }, (_, i) => ({ tip: g.id, known: new Set([g.id]), nbr: E.filter((e) => e.includes(i)).map((e) => (e[0] === i ? e[1] : e[0])), bad: null }));
-  for (let k = 0; k < 800; k++) tick(); // 40 秒先まで進めて、鎖を少し作っておく
-  $('log').innerHTML = '';
-  say(`${state.n} 台のノードが同じ台帳を 1 部ずつ持っている。▶ で動かそう。`);
+document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.open); state.open[i] = !state.open[i]; renderWhy(); }));
+
+// ---------- 1 みんなで持つ ----------
+const c1 = { admin: false, node: false, fake: false };
+const FORGED = 'A → B 1000 円';
+function renderC1() {
+  const line = (t, mark) => `<div class="${mark ? 'diff' : ''}">${esc(t)}</div>`;
+  const a = TX.map((t, i) => (i === 0 && c1.admin ? FORGED : t));
+  $('c1a').innerHTML = `<div class="ledger"><div class="who">管理者の台帳</div>${a.map((t) => line(t, false)).join('')}</div>`;
+  $('c1aMsg').innerHTML = c1.admin ? '1 行目が 1000 円に変わった。でも<b>くらべる写しがない</b>ので、ほかの人には<b>書きかえられたかどうかを確かめる方法がない</b>（どこにも印を付けられない）。' : '台帳は管理者だけが持っている。ほかの人は、管理者が見せる内容を信じるしかない。';
+  $('c1Admin').textContent = c1.admin ? '元にもどす' : '管理者がこっそり書きかえる';
+  const fakes = c1.fake ? 10 : 0, real = 5 - (c1.node ? 1 : 0), forged = (c1.node ? 1 : 0) + fakes, majorForged = forged > real;
+  const copies = Array.from({ length: 5 }, (_, k) => TX.map((t, i) => (i === 0 && c1.node && k === 2 ? FORGED : t)));
+  $('c1b').innerHTML = copies.map((c, k) => `<div class="ledger"><div class="who">参加者 ${k + 1}</div>${c.map((t, i) => line(t, i === 0 && c1.node && (t === FORGED) !== majorForged)).join('')}</div>`).join('')
+    + (fakes ? `<div class="ledger fake"><div class="who">にせの参加者 ×10</div>${TX.map((t, i) => line(i === 0 ? FORGED : t, i === 0 && !majorForged)).join('')}<div class="who">（悪い人が 1 人で作った）</div></div>` : '');
+  let m;
+  if (!c1.node && !fakes) m = '5 部の写しが全部同じ。だれでも自分の写しとくらべられる。';
+  else if (!fakes) m = `1 行目をくらべると「10 円」が <b>${real} 部</b>、「1000 円」が <b>${forged} 部</b>。<b>1 部だけちがうので、すぐ気づける</b>（赤）。人数の多数決なら正しい方が残る。`;
+  else m = `1 行目：「10 円」が <b>${real} 部</b>、「1000 円」が <b>${forged} 部</b>。<b>人数の多数決では、うその方が勝ってしまう！</b>（赤は少ない方）<br>にせの参加者を作るのはタダ。だから、人数で決めてはいけない。`;
+  $('c1bMsg').innerHTML = m;
+  $('c1Node').textContent = c1.node ? '参加者 3 を元にもどす' : '参加者 3 がこっそり書きかえる';
+  $('c1Fake').textContent = c1.fake ? 'にせの参加者を消す' : 'にせの参加者を 10 人つくる';
 }
-const sendTo = (from, to, bid, forged) => state.msgs.push({ from, to, bid, forged, sent: state.t, at: state.t + state.delay * (0.6 + 0.8 * state.r()) });
-const broadcast = (from, bid, forged, except = -1) => state.nodes[from].nbr.forEach((j) => { if (j !== except) sendTo(from, j, bid, forged); });
-function onMain(tip, bid) { const target = state.blocks[bid]; let b = state.blocks[tip]; while (b && b.h > target.h) b = state.blocks[b.parent]; return !!b && b.id === bid; }
-function receive(m) {
-  const node = state.nodes[m.to];
-  if (m.forged) { // 書きかえた台帳：ハッシュを計算しなおすと合わない
-    const real = hashOf(m.forged), ok = real === m.forged.hash;
-    if (!ok) { state.rejects++; state.lastCheck = { to: m.to, real, claim: m.forged.hash, txs: m.forged.txs, h: m.forged.h }; if (state.rejects <= 3 || state.rejects % 5 === 0) say(`ノード ${m.to + 1} が書きかえを見ぬいてはねた（計算しなおしたハッシュ ${real.slice(0, 8)}… ≠ 書いてあるハッシュ ${m.forged.hash.slice(0, 8)}…）`); }
-    return;
-  }
-  if (node.known.has(m.bid)) return;
-  const b = state.blocks[m.bid]; if (hashOf(b) !== b.hash) return;
-  for (let x = b; x && !node.known.has(x.id); x = state.blocks[x.parent]) node.known.add(x.id);
-  if (b.h > state.blocks[node.tip].h) node.tip = b.id; // いちばん長い鎖に乗りかえる（同じ長さなら先に来た方のまま）
-  broadcast(m.to, m.bid, null, m.from);
+$('c1Admin').addEventListener('click', () => { c1.admin = !c1.admin; renderC1(); });
+$('c1Node').addEventListener('click', () => { c1.node = !c1.node; if (!c1.node) c1.fake = false; renderC1(); });
+$('c1Fake').addEventListener('click', () => { c1.fake = !c1.fake; if (c1.fake) c1.node = true; renderC1(); });
+
+// ---------- 2・3 ハッシュの鎖 ----------
+const GENESIS = {};
+function makeChain(root, pow) {
+  const C = { blocks: [], remembered: '', busy: false, tries: 0, sec: 0, from: 0, progress: '' };
+  const hashOf = (i, b) => hex(sha256(`${i}|${b.data}|${b.prev}|${b.nonce}`));
+  C.hashOf = hashOf;
+  C.reset = () => { // 最初の鎖は d ごとに 1 回だけほって覚えておく（同じ中身なら答えも同じ）
+    const d = pow ? Math.min(state.d, 4) : 0, z = '0'.repeat(d);
+    if (!GENESIS[d]) {
+      const bs = [];
+      TX.forEach((data, i) => {
+        const b = { data, prev: i ? bs[i - 1].hash : '0'.repeat(64), nonce: 0, d };
+        for (;; b.nonce++) { b.hash = hashOf(i, b); if (b.hash.startsWith(z)) break; }
+        bs.push(b);
+      });
+      GENESIS[d] = bs;
+    }
+    C.blocks = GENESIS[d].map((b) => ({ ...b }));
+    C.remembered = C.blocks[C.blocks.length - 1].hash; C.tries = 0; C.sec = 0;
+  };
+  C.check = (i) => { const b = C.blocks[i], calc = hashOf(i, b); return { calc, content: calc === b.hash, link: i === 0 || b.prev === C.blocks[i - 1].hash, work: !pow || b.hash.startsWith('0'.repeat(b.d)) }; };
+  C.fixAll = () => C.blocks.forEach((b, i) => { if (i) b.prev = C.blocks[i - 1].hash; b.hash = hashOf(i, b); });
+  C.mine = (cb) => { // こわれた最初のブロックから、うしろを全部ほりなおす（画面を止めないように少しずつ）
+    const first = C.blocks.findIndex((_, i) => isBad(C, i));
+    if (first < 0) { cb(false); return; }
+    C.busy = true; C.from = first; C.tries = 0; C.sec = 0;
+    let i = first, n = 0; const t0 = performance.now(), z = '0'.repeat(state.d);
+    const chunk = () => {
+      const end = performance.now() + 30;
+      while (performance.now() < end) {
+        const b = C.blocks[i]; if (i) b.prev = C.blocks[i - 1].hash; b.nonce = n; const h = hashOf(i, b); C.tries++; n++;
+        if (h.startsWith(z)) { b.hash = h; b.d = state.d; i++; n = 0; if (i >= C.blocks.length) { C.busy = false; C.sec = (performance.now() - t0) / 1000; cb(false); return; } }
+      }
+      C.progress = `${C.tries.toLocaleString()} 回計算した… いまブロック ${i + 1} のナンスを探している（${((performance.now() - t0) / 1000).toFixed(1)} 秒）`; cb(true); setTimeout(chunk, 0);
+    };
+    chunk();
+  };
+  C.render = () => {
+    root.innerHTML = C.blocks.map((b, i) => {
+      const c = C.check(i), bad = !(c.content && c.link && c.work);
+      return `<div class="blk ${bad ? 'bad' : ''}"><b>ブロック ${i + 1}</b><textarea class="text" rows="1" data-i="${i}" aria-label="ブロック ${i + 1} の中身">${esc(b.data)}</textarea>`
+        + `<div>前のハッシュ（書いてある）：<span class="h">${short(b.prev)}</span> ${i ? (c.link ? '<span class="ok">✓ 前と一致</span>' : '<span class="ng">✕ 前のブロックとちがう</span>') : ''}</div>`
+        + `<div>書いてあるハッシュ：<span class="h">${short(b.hash)}</span></div>`
+        + `<div>中身から計算：<span class="h">${short(c.calc)}</span> ${c.content ? '<span class="ok">✓ 一致</span>' : '<span class="ng">✕ ちがう</span>'}</div>`
+        + (pow ? `<div>ナンス ${b.nonce.toLocaleString()}・先頭の 0 が ${b.d} 個 ${c.work ? '<span class="ok">✓</span>' : '<span class="ng">✕ 足りない</span>'}</div>` : '')
+        + `<div class="row" style="gap:4px">${!c.link ? `<button class="btn" data-fixprev="${i}">前のハッシュを書きなおす</button>` : ''}${!c.content ? `<button class="btn" data-rehash="${i}">ハッシュを計算しなおす</button>` : ''}</div></div>`;
+    }).join('');
+    root.querySelectorAll('textarea').forEach((t) => t.addEventListener('input', () => { C.blocks[Number(t.dataset.i)].data = t.value; C.onChange(Number(t.dataset.i), t.selectionStart); }));
+    root.querySelectorAll('[data-fixprev]').forEach((x) => x.addEventListener('click', () => { if (C.busy) return; const i = Number(x.dataset.fixprev); C.blocks[i].prev = C.blocks[i - 1].hash; C.onChange(); }));
+    root.querySelectorAll('[data-rehash]').forEach((x) => x.addEventListener('click', () => { if (C.busy) return; const i = Number(x.dataset.rehash); C.blocks[i].hash = hashOf(i, C.blocks[i]); C.onChange(); }));
+  };
+  C.update = (focus, pos) => { C.render(); if (focus !== undefined) { const t = root.querySelector(`textarea[data-i="${focus}"]`); if (t) { t.focus(); t.setSelectionRange(pos, pos); } } };
+  return C;
 }
-function mine(i) {
-  const node = state.nodes[i], A = state.atk, attacking = A && i === 0 && !A.done;
-  if (attacking) { const b = addBlock(A.tip, 0, A.tip === A.fork ? 'X → X 100 円（同じお金を自分へ）' : 'X のかくれたブロック', true); A.tip = b.id; node.known.add(b.id); return; }
-  let txs = `${state.r.pick(NAMES)} → ${state.r.pick(NAMES)} ${1 + state.r.int(30)} 円`;
-  if (A && A.pending && i !== 0) txs = 'X → 店 100 円';
-  const b = addBlock(node.tip, i, txs, false); node.known.add(b.id); node.tip = b.id; broadcast(i, b.id, null);
-  if (txs.startsWith('X → 店')) { A.pending = false; A.pay = b.id; say(`ノード ${i + 1} が「X → 店 100 円」をブロック #${b.h} に入れた`); }
+function chainStory(C, pow) { // こわれ方の説明を 1 文ずつ
+  const out = [];
+  C.blocks.forEach((b, i) => {
+    const c = C.check(i);
+    if (!c.content) out.push(`ブロック ${i + 1}：中身から計算したハッシュ ${short(c.calc)} が、書いてある ${short(b.hash)} と<b>ちがう</b> → 中身が変えられたとわかる`);
+    if (!c.link) out.push(`ブロック ${i + 1}：書いてある「前のハッシュ」${short(b.prev)} が、ブロック ${i} のハッシュ ${short(C.blocks[i - 1].hash)} と<b>ちがう</b>`);
+    if (pow && c.content && !c.work) out.push(`ブロック ${i + 1}：ハッシュの先頭に 0 が ${b.d} 個ない → <b>計算をした証拠がない</b>ので認められない`);
+  });
+  return out;
 }
-function attackStep() {
-  const A = state.atk; if (!A || A.done) return;
-  const M = state.nodes[merchant()], pay = A.pay;
-  if (pay !== null) {
-    const on = onMain(M.tip, pay), conf = on ? state.blocks[M.tip].h - state.blocks[pay].h + 1 : 0; A.conf = conf;
-    if (!on && !A.shipped && state.blocks[M.tip].h > state.blocks[pay].h + 2) { A.pay = null; A.pending = true; } // 支払いのブロックが枝に取り残されたら、入れなおす
-    if (!A.shipped && conf >= state.z) { A.shipped = true; say(`店は確認 ${conf} 個を見て、商品を送った`); }
-    if (A.shipped && A.published && !on) { A.done = 'win'; state.tally.tries++; state.tally.win++; say('<b style="color:#b4471a">店の台帳から支払いが消えた！ 商品は送ったのに、お金が入らない（二重支払いの成功）</b>'); return; }
-  }
-  const pub = state.blocks[state.nodes[0].tip].h, sec = state.blocks[A.tip].h;
-  if (A.shipped && !A.published && sec > pub) { A.published = true; A.pubAt = state.t; let x = state.blocks[A.tip]; for (; x.secret; x = state.blocks[x.parent]) x.secret = false; state.nodes[0].tip = A.tip; broadcast(0, A.tip, null); say(`悪い人がかくれた鎖（#${sec} まで）を公開した。みんなの鎖（#${pub}）より長い`); }
-  if (!A.published && state.q < 0.5 && pub - sec >= 8) { A.done = 'lose'; state.tally.tries++; say('悪い人は 8 個おくれて、追いつくのをあきらめた（作ったブロックはむだになった）'); }
-  if (A.published && state.t - A.pubAt > 300 && !A.done) { A.done = 'lose'; state.tally.tries++; }
+const ch2 = makeChain($('chain2'), false);
+ch2.onChange = (f, p) => { ch2.update(f, p); renderC2(); };
+function renderC2() {
+  const s = chainStory(ch2, false), last = ch2.blocks[3].hash, changed = ch2.blocks.some((b, i) => b.data !== TX[i]);
+  let m;
+  if (!s.length && !changed) m = '<span class="ok">全部そろっている。</span>どれかのブロックの中身を 1 文字だけ変えてみよう。';
+  else if (s.length) m = `<span class="ng">${s.length} か所でずれている</span><br>${s.join('<br>')}<br>赤いブロックのボタンで 1 つずつ直してみよう。直すと、こんどはどこがずれる？`;
+  else m = `<span class="ok">自分の台帳の中では、全部つじつまが合った！</span> 計算しなおすのは一瞬。<br>でも最後のハッシュは ${short(last)}。ほかの参加者が覚えている ${short(ch2.remembered)} と${last === ch2.remembered ? '同じ' : '<b class="ng">ちがう</b>'}。<br>→ ほかの人には「ちがう」ことはわかる。でも、<b>どちらの台帳が正しいか</b>は、これだけでは決められない。`;
+  $('c2Msg').innerHTML = m;
 }
-function tick() {
-  state.t += DT;
-  for (let k = state.msgs.length - 1; k >= 0; k--) if (state.msgs[k].at <= state.t) { const m = state.msgs.splice(k, 1)[0]; receive(m); }
-  for (let i = 0; i < state.n; i++) if (state.r() < 1 - Math.exp((-DT * power(i)) / T)) mine(i);
-  state.nodes.forEach((nd, i) => { if (nd.bad && state.t > nd.bad.until) { nd.bad = null; say(`ノード ${i + 1} はまわりから正しい台帳をもらいなおした`); } });
-  attackStep();
+$('c2All').addEventListener('click', () => { ch2.fixAll(); ch2.render(); renderC2(); });
+$('c2Reset').addEventListener('click', () => { ch2.reset(); ch2.render(); renderC2(); });
+
+const ch3 = makeChain($('chain3'), true);
+ch3.onChange = (f, p) => { ch3.tries = 0; ch3.update(f, p); renderC3(); };
+function measure() { if (state.speed) return state.speed; const t0 = performance.now(); let n = 0; while (performance.now() - t0 < 60) { hex(sha256(`0|x|y|${n}`)); n++; } state.speed = (n / 60) * 1000; return state.speed; }
+function renderC3() {
+  const s = chainStory(ch3, true), d = state.d, per = 16 ** d, sp = measure(), bad = ch3.blocks.findIndex((_, i) => isBad(ch3, i)), left = bad < 0 ? 0 : ch3.blocks.length - bad;
+  $('dR').value = d; $('dV').textContent = `${d} 個`;
+  let m;
+  if (ch3.busy) m = ch3.progress;
+  else if (s.length) m = `<span class="ng">${s.length} か所でずれている</span><br>${s.join('<br>')}${s.some((x) => x.includes('証拠')) ? '<br>→ つじつまを合わせても、0 がならぶまで計算しなければ認められない。「ほりなおす」を押してみよう。' : ''}`;
+  else if (ch3.tries) m = `<span class="ok">ほりなおせた。</span>ブロック ${ch3.from + 1}〜${ch3.blocks.length} の ${ch3.blocks.length - ch3.from} 個のために <b>${ch3.tries.toLocaleString()} 回</b> 計算した（${ch3.sec.toFixed(2)} 秒）。<br>平均の予想は ${ch3.blocks.length - ch3.from} × 16<sup>${d}</sup> ＝ ${((ch3.blocks.length - ch3.from) * per).toLocaleString()} 回。d を 1 ふやすと 16 倍になる。`;
+  else m = '<span class="ok">全部そろっている。</span>2 章と同じように中身を変えて、「つじつまを合わせる」を押してみよう。こんどは合わせられる？';
+  $('c3Msg').innerHTML = m;
+  $('w3body').innerHTML = `<ol>
+    <li>ハッシュは中身から決まり、前もって予想する方法がない。だから先頭に 0 が ${d} 個ならぶナンスを見つけるには、<b>当たるまで計算をくり返すしかない</b>。16 進の 1 けたが 0 になる確率は 1/16 なので、平均 16<sup>${d}</sup> ＝ <b>${per.toLocaleString()} 回</b>。</li>
+    <li>見つけた答えが正しいかは、<b>1 回の計算ですぐ確かめられる</b>。作るのは大変、確かめるのはかんたん。だから、だれもがほかの人のブロックを自分で確かめられる。</li>
+    <li>1 か所書きかえると、そのブロックから<b>うしろを全部ほりなおす</b>必要がある（2 章のずれが、うしろへ伝わるから）。${left ? `いまは ${left} 個 × ${per.toLocaleString()} 回 ＝ 平均 <b>${(left * per).toLocaleString()} 回</b>。` : ''}このブラウザは 1 秒に約 ${Math.round(sp).toLocaleString()} 回なので、1 個あたり平均 ${(per / sp).toFixed(2)} 秒。</li>
+    <li>本物のビットコインでは、世界中のコンピュータが合わせて 1 秒に約 10<sup>21</sup> 回（2025 年ごろ）計算して、やっと 10 分に 1 個できる難しさにしてある。1 個に約 6 × 10<sup>23</sup> 回。このブラウザ 1 台なら <b>${duration(6e23 / sp)}</b> かかる。しかも、ほりなおしている間にも、みんなの鎖は先へのびていく。</li>
+    <li>だから、どれが正しいかは<b>「計算の量がいちばん多い（いちばん長い）鎖」</b>で決める。にせの参加者を何人作っても計算力はふえないので、1 章のように、にせの参加者でだます方法は通じない（下の表）。</li>
+  </ol>→ でも、悪い人にも計算力があれば、<b>追いつく可能性</b>は 0 ではない。どれくらい？（4）`;
 }
-function tamper() {
-  const i = 1, nd = state.nodes[i], top = state.blocks[nd.tip]; let b = top; while (b.h > Math.max(1, top.h - 3)) b = state.blocks[b.parent];
-  const forged = { ...b, txs: `${b.txs.split(' ')[0]} → ノード${i + 1}の人 1000 円` };
-  nd.bad = { until: state.t + 40, bid: b.id, txs: forged.txs }; broadcast(i, b.id, forged);
-  say(`ノード ${i + 1} が自分の台帳のブロック #${b.h} を「${esc(forged.txs)}」に書きかえて、まわりに送った`);
-}
-function startAttack() {
-  if (state.atk && !state.atk.done) return;
-  if (state.q <= 0) { setQ(0.3); }
-  const tip = state.nodes[0].tip; state.atk = { fork: tip, tip, pending: true, pay: null, shipped: false, published: false, conf: 0, done: null, start: state.t };
-  say(`悪い人（ノード 1）が店に 100 円はらう取引を出した。同時に、ブロック #${state.blocks[tip].h} の上で、かくれて自分の鎖を作りはじめた`);
-}
-// ---------- 確率 ----------
-function nakamoto(q, z) { const p = 1 - q; if (q >= p) return 1; const lam = (z * q) / p; let s = 1; for (let k = 0, pk = Math.exp(-lam); k <= z; k++) { s -= pk * (1 - (q / p) ** (z - k)); pk *= lam / (k + 1); } return Math.max(0, s); }
-function trial(q, z, r) { let h = 0, k = 0; while (h < z) { if (r() < q) k++; else h++; } let d = z - k; for (let s = 0; d > 0 && d < 60 && s < 4000; s++) d += r() < q ? -1 : 1; return d <= 0; }
-function runMC() { const r = rng(7), N = 2000; state.mc = { q: state.q, pts: Array.from({ length: 11 }, (_, z) => { let w = 0; for (let i = 0; i < N; i++) if (trial(state.q, z, r)) w++; return [z, w / N, w]; }) }; renderSide(); }
-// ---------- かく ----------
-function mainTip() { const c = new Map(); state.nodes.forEach((nd, i) => { if (!(state.atk && i === 0 && state.q > 0 && !state.atk.published && !state.atk.done)) c.set(nd.tip, (c.get(nd.tip) || 0) + 1); }); let best = null; c.forEach((v, k) => { const h = state.blocks[k].h; if (!best || h > state.blocks[best[0]].h || (h === state.blocks[best[0]].h && v > best[1])) best = [k, v]; }); return best[0]; } // いちばん長い鎖（同じ長さなら持っているノードが多い方）
-function draw() {
+$('dR').addEventListener('input', () => { state.d = Math.round(Number($('dR').value)); renderC3(); });
+$('c3All').addEventListener('click', () => { if (ch3.busy) return; ch3.fixAll(); ch3.tries = 0; ch3.render(); renderC3(); });
+$('c3Mine').addEventListener('click', () => {
+  if (ch3.busy) return;
+  if (ch3.blocks.findIndex((_, i) => isBad(ch3, i)) < 0) { $('c3Msg').innerHTML = 'こわれたブロックはない。中身を書きかえてから押そう。'; return; }
+  ch3.mine((mid) => { if (mid) { $('c3Msg').innerHTML = ch3.progress; return; } ch3.render(); renderC3(); });
+});
+$('c3Reset').addEventListener('click', () => { if (ch3.busy) return; ch3.reset(); ch3.render(); renderC3(); });
+
+// ---------- 4 確認を待つ ----------
+const race = { gap: 0, hist: [], honest: 0, atk: 0, done: null, mc: null };
+const CAP = 30;
+function newRace() { race.gap = state.z; race.hist = [state.z]; race.honest = 0; race.atk = 0; race.done = null; }
+function stepRace() { if (race.done) return; if (r() < state.q) { race.gap--; race.atk++; } else { race.gap++; race.honest++; } race.hist.push(race.gap); if (race.gap <= 0) race.done = 'win'; else if (race.gap >= state.z + CAP) race.done = 'lose'; }
+function trial(q, z, rr) { let g = z; for (let s = 0; g > 0 && g < z + 80 && s < 20000; s++) g += rr() < q ? -1 : 1; return g <= 0; }
+const catchup = (q, z) => (q >= 1 - q ? 1 : (q / (1 - q)) ** z);
+function drawWalk(cv, walks, z, hot) {
   const { ctx, W, H } = canvas(cv); if (W < 40) return;
-  const tall = H > W, nb = tall ? { x: 0, y: 0, w: W, h: H * 0.46 } : { x: 0, y: 0, w: W * 0.4, h: H }, tb = tall ? { x: 0, y: H * 0.46, w: W, h: H * 0.54 } : { x: W * 0.4, y: 0, w: W * 0.6, h: H };
-  const mt = mainTip(), main = new Set(); for (let b = state.blocks[mt]; b; b = state.blocks[b.parent]) main.add(b.id);
-  // ネットワーク
-  const cx = nb.x + nb.w / 2, cy = nb.y + 20 + (nb.h - 20) / 2, R = Math.max(10, Math.min(nb.w, nb.h - 20) / 2 - 34), nr = Math.max(7, Math.min(16, (Math.PI * R) / state.n - 3));
-  const pos = state.nodes.map((_, i) => [cx + R * Math.sin((2 * Math.PI * i) / state.n), cy - R * Math.cos((2 * Math.PI * i) / state.n)]);
-  ctx.strokeStyle = '#d5dae0'; ctx.lineWidth = 1; links(state.n).forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(...pos[a]); ctx.lineTo(...pos[b]); ctx.stroke(); });
-  state.msgs.forEach((m) => { const f = Math.min(1, (state.t - m.sent) / Math.max(1e-6, m.at - m.sent)), [x0, y0] = pos[m.from], [x1, y1] = pos[m.to]; ctx.fillStyle = m.forged ? RED : state.blocks[m.bid].miner === 0 && state.atk && state.atk.published ? RED : COLORS.main; ctx.beginPath(); ctx.arc(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, 3, 0, 7); ctx.fill(); });
-  state.nodes.forEach((nd, i) => {
-    const [x, y] = pos[i], h = state.blocks[nd.tip].h, onm = main.has(nd.tip), evil = i === 0 && state.q > 0;
-    ctx.fillStyle = onm ? '#e3eefa' : '#fbe9df'; ctx.strokeStyle = evil ? RED : onm ? COLORS.main : ORANGE; ctx.lineWidth = evil ? 3 : 1.6; ctx.beginPath(); ctx.arc(x, y, nr, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1f2933'; ctx.font = `700 ${Math.round(nr * 0.85)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(i === merchant() ? '店' : String(i + 1), x, y + 1);
-    ctx.font = '10px sans-serif'; ctx.fillStyle = '#5b6672'; const out = y > cy ? nr + 9 : -nr - 8; ctx.fillText(`#${h}${evil ? `・${Math.round(state.q * 100)}%` : ''}`, x, y + out);
-    if (nd.bad) { ctx.strokeStyle = RED; ctx.lineWidth = 2.5; const s = nr * 0.75; ctx.beginPath(); ctx.moveTo(x - s, y - s); ctx.lineTo(x + s, y + s); ctx.moveTo(x + s, y - s); ctx.lineTo(x - s, y + s); ctx.stroke(); }
-    if (evil && state.atk && !state.atk.done && !state.atk.published) { ctx.fillStyle = RED; ctx.font = '700 10px sans-serif'; ctx.fillText(`かくれた #${state.blocks[state.atk.tip].h}`, x, y + out + (out > 0 ? 12 : -12)); }
-  });
-  ctx.fillStyle = '#1f2933'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; if (!tall) ctx.fillText('ノードと、伝わっているブロック', nb.x + 6, nb.y + 4); // スマホでは場所がないので出さない
-  // ブロックの木
-  ctx.strokeStyle = '#e6e9ed'; ctx.beginPath(); if (tall) { ctx.moveTo(0, tb.y); ctx.lineTo(W, tb.y); } else { ctx.moveTo(tb.x, 0); ctx.lineTo(tb.x, H); } ctx.stroke();
-  const cols = Math.max(5, Math.min(14, Math.floor(tb.w / 54))), top = Math.max(...state.blocks.map((b) => b.h)), h0 = Math.max(0, top - cols + 1), cw = (tb.w - 12) / cols;
-  const lanes = 4, lh = (tb.h - 30) / lanes, LY = (l) => tb.y + 24 + lh * l + lh / 2, bx = (h) => tb.x + 6 + (h - h0) * cw + cw / 2;
-  const lane = new Map(), branchLane = new Map(); let nextL = 0;
-  state.blocks.forEach((b) => { if (main.has(b.id)) { lane.set(b.id, 0); return; } if (b.secret || (b.miner === 0 && state.atk && b.t >= state.atk.start && !main.has(b.id) && b.txs.startsWith('X'))) { lane.set(b.id, 3); return; } let r = b; while (r.parent >= 0 && !main.has(r.parent) && lane.get(r.parent) !== 3) r = state.blocks[r.parent]; if (!branchLane.has(r.id)) branchLane.set(r.id, 1 + (nextL++ % 2)); lane.set(b.id, branchLane.get(r.id)); });
-  ctx.fillStyle = '#1f2933'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('ブロックの木（右ほど新しい）', tb.x + 8, tb.y + 4);
-  ctx.font = '10px sans-serif'; ctx.fillStyle = '#9aa5b1'; ctx.textBaseline = 'middle'; [['みんなの鎖', 0], ['取り残された枝', 1], ['', 2], ['かくれた鎖', 3]].forEach(([s, l]) => { if (s) ctx.fillText(s, tb.x + 8, LY(l) - lh / 2 + 6); });
-  const bw = Math.min(cw * 0.78, 60), bh = Math.min(lh * 0.62, 34), vis = state.blocks.filter((b) => b.h >= h0);
-  ctx.lineWidth = 1.4; vis.forEach((b) => { if (b.parent < 0) return; const p = state.blocks[b.parent]; const x0 = p.h >= h0 ? bx(p.h) + bw / 2 : tb.x + 4, y0 = LY(lane.get(p.id) ?? 0); ctx.strokeStyle = '#9aa5b1'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(bx(b.h) - bw / 2, LY(lane.get(b.id))); ctx.stroke(); });
-  vis.forEach((b) => {
-    const l = lane.get(b.id), x = bx(b.h) - bw / 2, y = LY(l) - bh / 2, pay = b.txs.startsWith('X → 店'), ds = b.txs.startsWith('X → X');
-    ctx.fillStyle = l === 0 ? '#e3eefa' : l === 3 ? '#fde4df' : '#fbe9df'; ctx.strokeStyle = l === 0 ? COLORS.main : l === 3 ? RED : ORANGE; ctx.lineWidth = pay || ds ? 2.6 : 1.2;
-    ctx.beginPath(); ctx.rect(x, y, bw, bh); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1f2933'; ctx.textAlign = 'center'; ctx.font = '700 10px sans-serif'; ctx.textBaseline = 'top'; ctx.fillText(`#${b.h}`, x + bw / 2, y + 2);
-    if (bh > 24) { ctx.font = '9px ui-monospace, monospace'; ctx.fillStyle = '#5b6672'; ctx.fillText(b.hash.slice(0, Math.max(3, Math.floor(bw / 7))), x + bw / 2, y + 14); }
-    if (pay || ds) { ctx.font = '700 10px sans-serif'; ctx.fillStyle = pay ? '#1f5c99' : RED; ctx.textBaseline = 'bottom'; ctx.fillText(pay ? '店へ 100' : '自分へ 100', x + bw / 2, y - 1); }
-    const bad = state.nodes.find((nd) => nd.bad && nd.bad.bid === b.id); if (bad) { ctx.fillStyle = RED; ctx.font = '700 10px sans-serif'; ctx.textBaseline = 'top'; ctx.fillText('書きかえ', x + bw / 2, y + bh + 1); }
-  });
+  const all = walks.flat(), len = Math.max(20, ...walks.map((w) => w.length - 1)), ymax = Math.max(z + 4, ...all) + 1;
+  const c = chart(ctx, { x: 0, y: 0, w: W, h: H }, { x: [0, len], y: [Math.min(-1, ...all), ymax], xLabel: 'できたブロックの数', yLabel: '悪い人のおくれ（差）', padL: 34, series: [] });
+  ctx.save(); ctx.beginPath(); ctx.rect(c.x0, c.y1, c.x1 - c.x0, c.y0 - c.y1); ctx.clip();
+  ctx.fillStyle = 'rgba(208,64,43,0.08)'; ctx.fillRect(c.x0, c.Y(0), c.x1 - c.x0, c.y0 - c.Y(0));
+  ctx.strokeStyle = RED; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(c.x0, c.Y(0)); ctx.lineTo(c.x1, c.Y(0)); ctx.stroke(); ctx.setLineDash([]);
+  walks.forEach((w) => { const won = w[w.length - 1] <= 0; ctx.strokeStyle = won ? RED : COLORS.main; ctx.globalAlpha = hot ? 1 : 0.5; ctx.lineWidth = hot ? 2.4 : 1.4; ctx.beginPath(); w.forEach((g, i) => (i ? ctx.lineTo(c.X(i), c.Y(g)) : ctx.moveTo(c.X(i), c.Y(g)))); ctx.stroke(); });
+  if (hot && walks[0].length < 60) { ctx.fillStyle = '#1f2933'; walks[0].forEach((g, i) => { ctx.beginPath(); ctx.arc(c.X(i), c.Y(g), 2.6, 0, 7); ctx.fill(); }); }
+  ctx.restore(); ctx.globalAlpha = 1; ctx.fillStyle = RED; ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText('0 にとどく ＝ 追いついた', c.x1 - 4, c.Y(0) - 2);
 }
-function drawG() {
-  const { ctx, W, H } = canvas(gv); if (W < 40) return;
-  const hide = lesson.answer !== 'show', q = state.q;
-  const ints = Array.from({ length: 11 }, (_, z) => [z, nakamoto(q, z)]);
-  const c = chart(ctx, { x: 0, y: 0, w: W, h: H }, { x: [0, 10], xTicks: 1, y: [1e-4, 1], log: true, xLabel: '確認の数 z', yLabel: '成功する確率', padL: 46, yFmt: (v) => `${+(v * 100).toPrecision(1)}%`, series: hide || q <= 0 ? [] : [{ data: ints.filter(([, v]) => v > 0), color: COLORS.main, dots: 3 }] });
-  if (state.mc && Math.abs(state.mc.q - q) < 1e-9) state.mc.pts.forEach(([z, v]) => { if (v <= 0) return; ctx.fillStyle = ORANGE; ctx.fillRect(c.X(z) - 3.5, c.Y(v) - 3.5, 7, 7); });
-  ctx.strokeStyle = '#1f2933'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(c.X(state.z), c.y0); ctx.lineTo(c.X(state.z), c.y1); ctx.stroke(); ctx.setLineDash([]);
-  if (!hide && q <= 0) { ctx.fillStyle = '#5b6672'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('悪い人の計算力を 0% より大きくしよう', (c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2); }
-  if (hide) { ctx.fillStyle = '#5b6672'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('確認を多く待つと、どう変わる？', (c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2); }
+const redraw4 = redrawer(() => drawWalk($('cv4'), [race.hist], state.z, true));
+function renderC4() {
+  const q = state.q, p = 1 - q, z = state.z, a = q / p;
+  $('qR4').value = q; $('qV4').textContent = `${Math.round(q * 100)}%`; $('zR').value = z; $('zV').textContent = `${z} 個`;
+  $('c4Msg').innerHTML = `${race.hist.length - 1} ブロック目：みんなが ${race.honest} 個、悪い人が ${race.atk} 個 → おくれ <b>${race.gap}</b>　`
+    + (race.done === 'win' ? '<span class="ng">追いついた！ 二重支払いの成功</span>' : race.done === 'lose' ? `<span class="ok">${z + CAP} 個までおくれた（ここで打ち切り。ほぼ追いつけない）</span>` : '')
+    + (race.mc && race.mc.q === q && race.mc.z === z ? `<br>2000 回試すと <b>${race.mc.w} 回</b> 追いついた（${pct(race.mc.w / 2000)}）。わけの式では ${pct(catchup(q, z))}` : '');
+  const ex = q >= p ? `<li>q ＝ ${q.toFixed(2)} が p ＝ ${p.toFixed(2)} 以上になっている。このときどうなるかは 5 章へ。</li>` : `
+    <li>1 ブロックできるごとに、悪い人が見つける確率は計算力の割合 <b>q ＝ ${q.toFixed(2)}</b>、みんなが見つける確率は <b>p ＝ 1 − q ＝ ${p.toFixed(2)}</b>。おくれは確率 q で 1 へり、確率 p で 1 ふえる。</li>
+    <li>おくれ 1 から、いつか追いつく確率を <b>a</b> とする。次のブロックを悪い人が見つければ、すぐ追いつく（確率 q）。みんなが見つけるとおくれ 2 になり、そこから追いつくには「1 つちぢめる」を 2 回しなければならない（確率 a × a）。<br>だから <b>a ＝ q ＋ p × a²</b>。</li>
+    <li>これを解くと p·a² − a ＋ q ＝ 0 → (a − 1)(p·a − q) ＝ 0 → a ＝ 1 か a ＝ q/p。q が p より小さいとき、おくれは平均して広がっていくので、答えは小さい方の <b>a ＝ q/p ＝ ${q.toFixed(2)} ÷ ${p.toFixed(2)} ＝ ${a.toFixed(3)}</b>。</li>
+    <li>おくれ z からは「1 つちぢめる」を z 回 → <b>(q/p)<sup>z</sup> ＝ ${a.toFixed(3)}<sup>${z}</sup> ＝ ${pct(a ** z)}</b>。</li>
+    <li>確認を 1 個ふやすたびに <b>${a.toFixed(3)} 倍</b>になる（かけ算で小さくなる）。z ＝ 1, 3, 6, 10 なら ${[1, 3, 6, 10].map((k) => pct(a ** k)).join('、')}。だから「6 個待てば安心」のように、<b>待つ数で安全さを決められる</b>。</li>`;
+  $('w4body').innerHTML = `<ol>${ex}</ol><span class="note">（もっとくわしく：店が待っている間に悪い人も少し進んでいることを入れると、ナカモトの論文の式になり、少し大きくなる。）</span><br>→ では、q が p より大きいと？（5）`;
+  redraw4();
 }
-const redraw = redrawer(draw), redrawG = redrawer(drawG);
-const pct = (v) => (v >= 0.0001 ? `${(v * 100).toFixed(2)}%` : v > 0 ? `${v.toExponential(2)}` : '0%');
-function renderStats() {
-  const mt = mainTip(), agree = state.nodes.filter((nd) => nd.tip === mt).length, main = new Set(); for (let b = state.blocks[mt]; b; b = state.blocks[b.parent]) main.add(b.id);
-  const orphan = state.blocks.filter((b) => !main.has(b.id) && !b.secret && b.h < state.blocks[mt].h - 1).length, A = state.atk;
-  const st = !A ? '—' : A.done === 'win' ? '成功（支払いが消えた）' : A.done === 'lose' ? '失敗（あきらめた）' : A.published ? '公開した' : A.shipped ? `商品を送った・かくれた鎖 #${state.blocks[A.tip].h}` : A.pay !== null ? `確認 ${A.conf} / ${state.z} 個` : '支払いを出した';
-  $('stats').innerHTML = [['時刻', `${state.t.toFixed(0)} 秒`], ['みんなの鎖の長さ', `#${state.blocks[mt].h}`], ['いちばん長い鎖を持つノード', `${agree} / ${state.n} 台`], ['取り残されたブロック', `${orphan} 個（${(orphan / Math.max(1, state.blocks.length - 1) * 100).toFixed(0)}%）`], ['はねた書きかえ', `${state.rejects} 回`], ['二重支払い', st], ['これまでの攻撃', `${state.tally.win} 回成功 / ${state.tally.tries} 回`]].map(([k, v]) => `<div class="stat"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join('');
+function setQ(v) { state.q = Math.max(0.01, Math.min(0.7, v)); race.mc = null; newRace(); newWalks(); renderC4(); renderC5(); }
+$('qR4').addEventListener('input', () => setQ(Number($('qR4').value)));
+$('zR').addEventListener('input', () => { state.z = Math.round(Number($('zR').value)); race.mc = null; newRace(); renderC4(); });
+$('r4Step').addEventListener('click', () => { stepRace(); renderC4(); });
+$('r4End').addEventListener('click', () => { while (!race.done) stepRace(); renderC4(); });
+$('r4New').addEventListener('click', () => { newRace(); renderC4(); });
+$('r4MC').addEventListener('click', () => { const rr = rng(7); let w = 0; for (let i = 0; i < 2000; i++) if (trial(state.q, state.z, rr)) w++; race.mc = { q: state.q, z: state.z, w }; renderC4(); });
+
+// ---------- 5 51% と限界 ----------
+let walks = [];
+function newWalks() { walks = Array.from({ length: 30 }, () => { let g = 6; const w = [g]; for (let s = 0; s < 200 && g > 0; s++) { g += r() < state.q ? -1 : 1; w.push(g); } return w; }); }
+const redraw5 = redrawer(() => drawWalk($('cv5'), walks, 6, false));
+function renderC5() {
+  const q = state.q, p = 1 - q, won = walks.filter((w) => w[w.length - 1] <= 0).length, drift = p - q;
+  $('qR5').value = q; $('qV5').textContent = `${Math.round(q * 100)}%`;
+  $('c5Msg').innerHTML = `30 回のうち <b>${won} 回</b>、200 ブロック以内に追いついた（赤）。`;
+  $('w5body').innerHTML = `<ol>
+    <li>1 ブロックごとのおくれの変化の平均は (＋1)×p ＋ (−1)×q ＝ p − q ＝ ${p.toFixed(2)} − ${q.toFixed(2)} ＝ <b>${drift.toFixed(2).replace("-", "−")}</b>。${drift > 0.0001 ? '正なので、おくれは平均して<b>広がっていく</b>。だから追いつくのはまれ。' : drift < -0.0001 ? '負なので、おくれは平均して<b>ちぢんでいく</b>。時間をかければ<b>いつか必ず 0 にとどく</b>。' : 'ちょうど 0。それでも、ゆらぎでいつかは 0 にとどく。'}</li>
+    <li>4 章の式 a ＝ q ＋ p·a² の 2 つの答えは 1 と q/p ＝ ${(q / p).toFixed(2)}。${q >= p ? 'q/p が 1 以上なので、確率として正しいのは <b>a ＝ 1</b>（必ず追いつく）。確認をいくつ待っても 1<sup>z</sup> ＝ 1 で、<b>待っても安全にならない</b>。' : 'q/p が 1 より小さいので a ＝ q/p。q を 0.5 より大きくしてみよう。'}</li>
+    <li>つまりブロックチェーンの安全は、<b>「計算力の半分より多くを、正直な参加者が持っている」</b>という前提の上にある（51% 攻撃）。参加者が少なく、計算力の合計が小さいブロックチェーンでは、実際にこの攻撃が起きたことがある。</li>
+    <li>ほかにも、ブロックチェーンが<b>守らないもの</b>がある。
+      <ul><li><b>中身のうそ</b>：書きこむ前の内容がうそなら、うそが正しく記録されるだけ（「本物の商品です」という記録が本当かどうかは別の話）。</li>
+      <li><b>鍵の管理</b>：取引には自分だけの秘密の鍵で署名する。鍵をなくしたり盗まれたりすると、取りもどせない。</li>
+      <li><b>まわりのしくみ</b>：取引所やアプリがだまされたり、こわれたりすることは防げない。</li></ul></li>
+  </ol>`;
+  redraw5();
 }
-function renderSide() {
-  const hide = lesson.answer !== 'show', q = state.q, p = 1 - q, z = state.z, lam = (z * q) / p, P = nakamoto(q, z);
-  $('nR').value = state.n; $('nV').textContent = `${state.n} 台`; $('dR').value = state.delay; $('dV').textContent = `${state.delay.toFixed(1)} 秒`; $('qR').value = q; $('qV').textContent = `${Math.round(q * 100)}%`; $('zR').value = z; $('zV').textContent = `${z} 個`; $('sR').value = state.speed; $('sV').textContent = `×${state.speed}`;
-  let html;
-  if (hide) html = `悪い人の計算力 ${Math.round(q * 100)}%、確認 ${z} 個のとき、二重支払いはどれくらい成功する？`;
-  else if (q <= 0) html = '悪い人の計算力が 0% なので、かくれた鎖は作れない。';
-  else if (q >= p) html = `q ＝ ${q.toFixed(2)} ≧ p ＝ ${p.toFixed(2)}：悪い人の方が速くブロックを作れるので、いつかは<b>必ず追いこす</b>（成功 100%）。これが 51% 攻撃。`;
-  else {
-    const terms = []; let pk = Math.exp(-lam); for (let k = 0; k <= z; k++) { terms.push([k, pk, 1 - (q / p) ** (z - k)]); pk *= lam / (k + 1); }
-    html = `q ＝ ${q.toFixed(2)}（悪い人）、p ＝ 1 − q ＝ ${p.toFixed(2)}（みんな）<br>店が待つ間に悪い人が作れる数の平均 λ ＝ z × q ÷ p ＝ ${z} × ${q.toFixed(2)} ÷ ${p.toFixed(2)} ＝ ${lam.toFixed(3)}<br>`
-      + `k 個作れていたとき、残り z − k 個の差から追いつく確率は (q/p)<sup>z−k</sup> ＝ (${(q / p).toFixed(3)})<sup>z−k</sup><br>`
-      + `P ＝ 1 − Σ (λ<sup>k</sup>e<sup>−λ</sup>/k!)(1 − (q/p)<sup>z−k</sup>) ＝ 1 − (${terms.slice(0, 4).map(([, a, b]) => `${a.toFixed(3)}×${b.toFixed(3)}`).join(' ＋ ')}${terms.length > 4 ? ' ＋ …' : ''})<br>＝ <b>${pct(P)}</b>`;
-    if (state.mc && Math.abs(state.mc.q - q) < 1e-9) { const m = state.mc.pts[z]; html += `<br>2000 回試した結果：${m[2]} 回成功（${pct(m[1])}）。論文の式は悪い人が作る数をポアソン分布で近似しているので、少し小さめに出る`; }
-    html += `<br>確認を 1 個ふやすと、およそ ${(nakamoto(q, z + 1) / Math.max(P, 1e-300)).toFixed(2)} 倍になる。`;
-  }
-  $('calc').innerHTML = html; redrawG();
+$('qR5').addEventListener('input', () => setQ(Number($('qR5').value)));
+$('r5New').addEventListener('click', () => { newWalks(); renderC5(); });
+
+// ---------- 章の切りかえ ----------
+function show(ch) {
+  state.ch = ch; state.seen.add(ch);
+  for (let i = 1; i <= 5; i++) $(`c${i}`).classList.toggle('on', i === ch);
+  renderWhy(); redraw4(); redraw5();
 }
-// ---------- 動かす ----------
-let acc = 0;
-const L = window.Kit.loop((ms) => { acc += (ms / 1000) * state.speed; let k = 0; while (acc >= DT && k < 2000) { tick(); acc -= DT; k++; } renderStats(); redraw(); });
-const setRun = (on) => { if (on) L.start(); else L.stop(); $('runBtn').textContent = on ? '❚❚ 止める' : '▶ 動かす'; };
-$('runBtn').addEventListener('click', () => setRun(!L.running));
-$('resetBtn').addEventListener('click', () => { reset(); renderStats(); redraw(); });
-$('tamperBtn').addEventListener('click', () => { tamper(); setRun(true); renderStats(); redraw(); });
-$('atkBtn').addEventListener('click', () => { startAttack(); setRun(true); renderStats(); redraw(); });
-$('mcBtn').addEventListener('click', runMC);
-range('nR', (v) => { state.n = Math.round(v); reset(); renderSide(); renderStats(); redraw(); });
-range('dR', (v) => { state.delay = v; renderSide(); });
-const setQ = (v) => { state.q = v; renderSide(); renderStats(); redraw(); };
-range('qR', setQ);
-range('zR', (v) => { state.z = Math.round(v); renderSide(); });
-range('sR', (v) => { state.speed = Math.round(v); renderSide(); });
-window.addEventListener('keydown', (e) => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); setRun(!L.running); } });
-new ResizeObserver(() => { redraw(); redrawG(); }).observe(cv);
-reset(); renderSide(); renderStats(); redraw();
+const setCh = seg('chSeg', (v) => show(Number(v)));
+new ResizeObserver(() => { redraw4(); redraw5(); }).observe(document.querySelector('main'));
+
+ch2.reset(); ch2.render(); ch3.reset(); ch3.render(); newRace(); newWalks();
+renderC1(); renderC2(); renderC3(); renderC4(); renderC5(); show(1);
+
 window.Steps.init('blockchain-trust', (v, { entered }) => {
-  lesson.answer = v.answer;
-  if (entered) {
-    if (num(v.n) !== null) state.n = Math.max(4, Math.min(16, Math.round(num(v.n))));
-    if (num(v.delay) !== null) state.delay = Math.max(0, Math.min(15, num(v.delay)));
-    if (num(v.q) !== null) state.q = Math.max(0, Math.min(0.7, num(v.q)));
-    if (num(v.z) !== null) state.z = Math.max(0, Math.min(10, Math.round(num(v.z))));
-    if (num(v.speed) !== null) state.speed = Math.max(1, Math.min(40, Math.round(num(v.speed))));
-    state.mc = null; reset();
-    if (v.tamper) tamper();
-    if (v.attack) startAttack();
-    setRun(!!v.run || !!v.tamper || !!v.attack);
-  }
-  renderSide(); renderStats(); redraw();
+  if (!entered) return;
+  const ch = Math.max(1, Math.min(5, Math.round(num(v.ch) ?? state.ch)));
+  if (num(v.q) !== null) state.q = Math.max(0.01, Math.min(0.7, num(v.q)));
+  if (num(v.z) !== null) state.z = Math.max(1, Math.min(10, Math.round(num(v.z))));
+  if (num(v.d) !== null) state.d = Math.max(1, Math.min(5, Math.round(num(v.d))));
+  c1.admin = !!v.admin; c1.node = !!v.node || !!v.fake; c1.fake = !!v.fake;
+  ch2.reset(); ch3.reset();
+  if (v.edit && v.edit !== '-') { ch2.blocks[1].data = v.edit; ch3.blocks[1].data = v.edit; }
+  if (v.fix) { ch2.fixAll(); ch3.fixAll(); }
+  ch2.render(); ch3.render();
+  race.mc = null; newRace(); newWalks();
+  const open = v.answer !== 'hide'; for (let i = 1; i <= 5; i++) state.open[i] = open;
+  setCh(String(ch)); show(ch);
+  renderC1(); renderC2(); renderC3(); renderC4(); renderC5();
 });
