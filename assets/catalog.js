@@ -8,12 +8,8 @@
  *         計算ツールはどの学年にも入るが、学年でしぼるときは「計算ツール」を選んだときだけ出す（一覧の先頭がツールでうまらないように）
  * 条件は URL（?q=…&k=…&g=…&s=…）に入れるので、しぼりこんだ状態をそのまま共有できる。
  */
+// 先生の授業パネル（teacher/teacher.js）でも同じ分け方を使えるように、読みとりの関数を window.CatalogKit に出す
 (function () {
-  const $ = (id) => document.getElementById(id);
-  const main = document.querySelector('main.section');
-  const bar = $('finder');
-  if (!main || !bar) return;
-
   // 検索用に文字をそろえる：全角半角（NFKC）・大文字小文字・カタカナ→ひらがな・空白
   const norm = (s) => s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, ' ').trim();
 
@@ -46,6 +42,17 @@
     if (!k.size) k.add(/数/.test(tag) ? '数学' : '理科');
     return k;
   }
+
+  window.CatalogKit = { norm, GRADES, gradesOf, kindsOf };
+})();
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const main = document.querySelector('main.section');
+  const bar = $('finder');
+  if (!main || !bar) return;
+
+  const { norm, GRADES, gradesOf, kindsOf } = window.CatalogKit;
 
   // カードを集める
   const groups = [];

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時計の上で見る 鍵交換と公開鍵暗号 | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 5 / 4; }
+    .stage.scatter { aspect-ratio: 16 / 6; }
+    @media (max-width: 600px) { .stage { aspect-ratio: 1 / 1; } .stage.scatter { aspect-ratio: 16 / 9; } }
+    .phases { display: flex; flex-wrap: wrap; gap: 6px; }
+    .phases button { border: 2px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; font-size: 0.9rem; cursor: pointer; }
+    .phases button.done { border-color: #b9c4cf; color: #5b6672; }
+    .phases button.now { border-color: var(--warm); background: #fdf0e8; color: #b4471a; font-weight: 700; }
+    .phases button.eve { border-style: dashed; }
+    .cap { background: #f4f6f8; border-radius: 8px; padding: 8px 12px; line-height: 1.7; min-height: 3.4em; }
+    .side .slider { grid-template-columns: 8.2em minmax(0, 1fr) 3.6em; }
+    .side .slider .name { font-style: normal; font-size: 0.92rem; font-family: inherit; }
+    .seq { font-family: ui-monospace, Menlo, monospace; font-size: 0.85rem; line-height: 1.7; overflow-wrap: anywhere; }
+    .seq .hit { background: #fde4df; color: #b4471a; font-weight: 700; border-radius: 4px; padding: 0 3px; }
+    table.know { border-collapse: collapse; width: 100%; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    table.know th, table.know td { border: 1px solid #e6e9ed; padding: 4px 6px; text-align: center; }
+    table.know th { background: var(--bg); }
+    table.know td.item { text-align: left; white-space: nowrap; }
+    table.know td.yes { background: #e7f5ee; color: #1d6b48; font-weight: 700; }
+    table.know td.not { color: #b0b8c0; }
+    table.know td.never { color: #9aa5b1; }
+    table.know td.leak { background: #fde4df; color: #b4471a; font-weight: 700; }
+    .tagpub { font-size: 0.72rem; color: #5b6672; border: 1px solid #c3ccd5; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+    .tagsec { font-size: 0.72rem; color: #b4471a; border: 1px solid #f1c4bf; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+    .letters { display: flex; flex-wrap: wrap; gap: 4px; }
+    .letters button { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 2px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem; cursor: pointer; line-height: 1.35; }
+    .letters button.on { border-color: #d0402b; background: #fde4df; }
+    .letters small { display: block; color: #5b6672; }
+    .hid { cursor: pointer; display: inline-block; min-width: 2em; text-align: center; border-radius: 6px; background: repeating-linear-gradient(45deg, #f3f4f6, #f3f4f6 6px, #fff 6px, #fff 12px); border: 1px dashed #b9c4cf; }
+    .warnbox { background: #fdeee6; border-radius: 8px; padding: 6px 10px; color: #8a3a12; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>時計の上で見る 鍵交換と公開鍵暗号</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row"><span class="seg" id="modeSeg"><button data-v="dh" class="active">DH 鍵交換</button><button data-v="rsa">RSA 公開鍵暗号</button></span>
+        <label class="check" id="multLbl"><input type="checkbox" id="multChk"> べき乗のかわりに「かけ算」にしてみる</label>
+        <label class="check" id="allLbl"><input type="checkbox" id="allChk"> すべての数の矢印を見る</label>
+      </div>
+      <div class="phases" id="phases" role="group" aria-label="場面"></div>
+      <div class="stage"><canvas id="clock" aria-label="mod の時計。数を円の上にならべ、かけ算のたびに矢印で進む"></canvas></div>
+      <div class="row"><button class="btn" id="backBtn" title="1 歩もどる">◀ 1 歩</button><button class="btn primary" id="playBtn">▶ 再生</button><button class="btn" id="stepBtn" title="1 歩進む">1 歩 ▶</button><button class="btn" id="endBtn">この場面を最後まで ⏭</button><button class="btn" id="resetBtn">はじめから</button></div>
+      <div class="cap" id="cap"></div>
+      <div class="label" id="scLabel"></div>
+      <div class="stage scatter"><canvas id="scatter" aria-label="入れた数と、計算した結果の関係のグラフ"></canvas></div>
+      <p class="note" id="scNote"></p>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="dhBox">
+        <div class="label">決める数（スライダーか、右の数を押して入力）</div>
+        <div class="slider"><span class="name">素数 p <span class="tagpub">公開</span></span><input type="range" id="dpR" min="5" max="211" step="1" data-int data-snap="11,23,47,101" aria-label="素数 p"><span class="val" id="dpV"></span></div>
+        <div class="slider"><span class="name">もとの数 g <span class="tagpub">公開</span></span><input type="range" id="dgR" min="2" max="21" step="1" data-int aria-label="もとの数 g"><span class="val" id="dgV"></span></div>
+        <div class="slider"><span class="name">A の秘密 a <span class="tagsec">秘密</span></span><input type="range" id="daR" min="1" max="21" step="1" data-int aria-label="A さんの秘密の数 a"><span class="val" id="daV"></span></div>
+        <div class="slider"><span class="name">B の秘密 b <span class="tagsec">秘密</span></span><input type="range" id="dbR" min="1" max="21" step="1" data-int aria-label="B さんの秘密の数 b"><span class="val" id="dbV"></span></div>
+        <div class="note" id="ordNote"></div>
+      </div>
+
+      <div class="panel" id="rsaBox" hidden>
+        <div class="label">決める数（スライダーか、右の数を押して入力）</div>
+        <div class="slider"><span class="name">素数 p <span class="tagsec">秘密</span></span><input type="range" id="rpR" min="3" max="31" step="1" data-int data-snap="5,11" aria-label="素数 p"><span class="val" id="rpV"></span></div>
+        <div class="slider"><span class="name">素数 q <span class="tagsec">秘密</span></span><input type="range" id="rqR" min="3" max="31" step="1" data-int data-snap="5,11" aria-label="素数 q"><span class="val" id="rqV"></span></div>
+        <div class="slider"><span class="name">公開する e <span class="tagpub">公開</span></span><input type="range" id="reR" min="2" max="39" step="1" data-int data-snap="3,7" aria-label="公開する数 e"><span class="val" id="reV"></span></div>
+        <div class="slider"><span class="name">送る数 m <span class="tagsec">秘密</span></span><input type="range" id="rmR" min="0" max="54" step="1" data-int aria-label="送る数 m"><span class="val" id="rmV"></span></div>
+        <div class="label" style="margin-top:4px">文字で送る（A＝1 … Z＝26。押すと m になる）</div>
+        <input class="text mono" id="wordIn" value="HELLO" maxlength="12" aria-label="送ることば（ローマ字）">
+        <div class="letters" id="letters"></div>
+      </div>
+
+      <div class="panel"><div class="label">だれが、何を知っている？</div><table class="know" id="know"></table>
+        <p class="note">緑は知っている数、赤は盗聴者にばれた数。</p></div>
+
+      <div class="panel"><div class="label">計算（途中の式）</div><div class="calc" id="calc"></div></div>
+
+      <div class="panel" style="background:#fdf6ee"><div class="label">盗聴者は破れる？</div><div class="calc" id="eve"></div></div>
+
+      <div class="panel"><div class="label">かんがえかた</div><ul class="note" id="idea"></ul></div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

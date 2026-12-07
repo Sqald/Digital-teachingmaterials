@@ -21855,5 +21855,53 @@
           },
         ],
     },
+    {
+      id: 'pubkey-clock',
+      title: '時計の上で見る 鍵交換と公開鍵暗号',
+      path: '/simulations/pubkey-clock/',
+      tag: '情報 発展・セキュリティを体験',
+      options: [
+          { key: 'mode', label: '方式', type: 'select', default: '', choices: [['', 'そのまま'], ['dh', 'DH 鍵交換'], ['rsa', 'RSA 公開鍵暗号']] },
+          { key: 'ph', label: '場面の番号（DH：1 公開〜6 盗聴者、RSA：1 鍵〜5 盗聴者。空欄でそのまま）', type: 'number', default: '' },
+          { key: 'from', label: '場面の見せ方', type: 'select', default: 'end', choices: [['end', '最後まで進めた形で見せる'], ['start', '場面の最初から（再生ボタンで動かす）']] },
+          { key: 'dp', label: 'DH：素数 p（5〜211）', type: 'number', default: '' },
+          { key: 'dg', label: 'DH：もとの数 g', type: 'number', default: '' },
+          { key: 'da', label: 'DH：A の秘密 a', type: 'number', default: '' },
+          { key: 'db', label: 'DH：B の秘密 b', type: 'number', default: '' },
+          { key: 'mult', label: 'DH：べき乗のかわりにかけ算', type: 'select', default: '', choices: [['', 'そのまま'], ['on', 'かけ算にする'], ['off', 'べき乗にもどす']] },
+          { key: 'rp', label: 'RSA：素数 p（3〜31）', type: 'number', default: '' },
+          { key: 'rq', label: 'RSA：素数 q（3〜31）', type: 'number', default: '' },
+          { key: 're', label: 'RSA：公開する e', type: 'number', default: '' },
+          { key: 'rm', label: 'RSA：送る数 m', type: 'number', default: '' },
+          { key: 'all', label: 'RSA：すべての数の矢印', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '見せない']] },
+          { key: 'word', label: 'RSA：文字で送ることば（A〜Z。空欄でそのまま）', type: 'text', default: '' },
+          { key: 'answer', label: '共有した鍵・元にもどした数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'DH：ちがう道を通って同じ点へ',
+            steps: [
+              { title: '時計', message: '23 でわったあまりの時計。1 から 5 を 1 回ずつかけると、矢印はどう動く？', values: { mode: 'dh', ph: 2, from: 'start', dp: 23, dg: 5, da: 6, db: 15, mult: 'off', answer: 'hide' } },
+              { title: '交換', message: 'A と B だけを交換した。盗聴者は何を知っている？ 右の表で確かめよう。', values: { mode: 'dh', ph: 4, answer: 'hide' } },
+              { title: '鍵', message: '2 人がもらった数を秘密の回数だけかけると、どこに着く？ 予想してから再生しよう。', values: { mode: 'dh', ph: 5, from: 'start', answer: 'hide' } },
+              { title: 'なぜ同じ', message: 'ちがう道なのに同じ点に着くのはなぜ？ 指数法則で説明しよう。', values: { mode: 'dh', ph: 5, answer: 'show' } },
+              { title: '盗聴者', message: '盗聴者は a を当てられる？ 下のグラフで、点の散らばり方を見よう。', values: { mode: 'dh', ph: 6, from: 'start', answer: 'show' } },
+              { title: 'かけ算なら', message: 'べき乗のかわりにかけ算にすると？ グラフと盗聴者の計算を見くらべよう。', values: { mode: 'dh', ph: 6, mult: 'on', answer: 'show' } },
+              { title: '原始根', message: 'g を 2 にすると、通る点はいくつ？ 盗聴者にとって何が楽になる？', values: { mode: 'dh', ph: 2, dg: 2, mult: 'off', answer: 'show' } },
+            ],
+          },
+          {
+            title: 'RSA：一回りして元にもどる',
+            steps: [
+              { title: '鍵', message: 'B さんが鍵をつくる。公開するのはどれ？ 秘密にするのはどれ？', values: { mode: 'rsa', ph: 1, rp: 5, rq: 11, re: 3, rm: 8, all: 'off', answer: 'hide' } },
+              { title: '暗号', message: '8 を 3 回かけると、どこに着く？', values: { mode: 'rsa', ph: 2, from: 'start', answer: 'hide' } },
+              { title: '元にもどす', message: 'c を d = 27 回かけると、どこに着く？ 予想してから再生しよう。', values: { mode: 'rsa', ph: 4, from: 'start', answer: 'hide' } },
+              { title: '並べかえ', message: 'すべての数の矢印を見よう。どの点にも矢印が 1 本ずつ来ている？', values: { mode: 'rsa', ph: 4, all: 'on', answer: 'show' } },
+              { title: '使えない e', message: 'e を 4 にすると？ 赤い点は何を表している？', values: { mode: 'rsa', ph: 1, re: 4, all: 'on', answer: 'show' } },
+              { title: '破る', message: '盗聴者は n を分解して d を作る。n が 600 けたなら？', values: { mode: 'rsa', ph: 5, from: 'start', re: 3, all: 'off', answer: 'show' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

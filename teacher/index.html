@@ -138,6 +138,36 @@
       white-space: nowrap;
     }
 
+
+    /* 教材をさがす・しぼりこむ */
+    .finder { display: grid; gap: 8px; margin-bottom: 10px; }
+    .finder input[type="search"] { width: 100%; box-sizing: border-box; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+    .finder input[type="search"]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .finder-row { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+    .finder .group { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .finder .group-label { font-size: 0.78rem; color: var(--ink-soft); margin-right: 2px; }
+    .finder select { font: inherit; font-size: 0.88rem; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); max-width: 100%; }
+    .finder label { font-size: 0.86rem; display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+    .chip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 0.84rem; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .finder-count { font-size: 0.82rem; color: var(--ink-soft); }
+    .finder-clear { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: 0.82rem; cursor: pointer; color: var(--ink-soft); }
+    .recent { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .recent .group-label { font-size: 0.78rem; color: var(--ink-soft); }
+    .recent button { padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 0.84rem; cursor: pointer; max-width: 16em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .recent button.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+    .now-showing { font-size: 0.88rem; padding: 6px 10px; border-radius: 8px; background: var(--accent-soft); margin-bottom: 8px; }
+    .now-showing a { margin-left: 6px; font-size: 0.82rem; }
+    .materials { max-height: min(62vh, 640px); overflow-y: auto; padding: 2px 4px 2px 2px; }
+    .material .star { flex: 0 0 auto; border: 0; background: none; font-size: 1.15rem; line-height: 1; padding: 2px; cursor: pointer; color: #c3ccd5; }
+    .material .star.on { color: #e8a317; }
+    .material .star:hover { color: #e8a317; }
+    .material .title { min-width: 0; }
+    .material .title small { display: block; font-size: 0.75rem; color: var(--ink-soft); font-weight: 400; }
+    .material .flowmark { font-size: 0.72rem; color: #b4471a; border: 1px solid #f1c4bf; border-radius: 4px; padding: 0 4px; font-weight: 400; white-space: nowrap; }
+    .material mark { background: #fff1b8; color: inherit; border-radius: 2px; }
+    .materials .empty { padding: 20px; text-align: center; color: var(--ink-soft); font-size: 0.9rem; }
+
     .flow-head { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; }
     .flow-link { margin-left: auto; font-size: 0.85rem; }
     .flows { display: grid; gap: 8px; }
@@ -210,6 +240,24 @@
         <div class="focus-note" id="focusNote">押すと、生徒の画面がかくれて「前を向こう！」と表示されます</div>
 
         <div class="label">生徒に出す教材</div>
+        <div class="now-showing" id="nowShowing"></div>
+        <div class="finder" id="finder" role="search">
+          <input type="search" id="matQ" placeholder="教材をさがす（例：二次関数、暗号、中2 電流）　「/」キーでここへ" aria-label="教材をさがす" autocomplete="off">
+          <div class="finder-row">
+            <div class="group"><span class="group-label">教科</span><span class="group" id="kindChips"></span></div>
+            <div class="group"><span class="group-label">学年</span><span class="group" id="gradeChips"></span></div>
+          </div>
+          <div class="finder-row">
+            <select id="secSel" aria-label="分野"></select>
+            <label><input type="checkbox" id="favOnly"> ★ お気に入りだけ</label>
+            <label><input type="checkbox" id="flowOnly"> 授業の流れがあるものだけ</label>
+          </div>
+          <div class="finder-row">
+            <span class="finder-count" id="matCount"></span>
+            <button type="button" class="finder-clear" id="matClear" hidden>条件をクリア</button>
+          </div>
+          <div class="recent" id="recent" hidden></div>
+        </div>
         <div class="materials" id="materials"></div>
 
         <div class="flow-head">
@@ -225,6 +273,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="/assets/materials.js"></script>
   <script src="/assets/steps.js"></script>
+  <script src="/assets/catalog.js"></script>
   <script src="/teacher/teacher.js"></script>
 </body>
 </html>

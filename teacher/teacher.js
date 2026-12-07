@@ -75,6 +75,7 @@ function render() {
   document.querySelectorAll('.material').forEach((b) => {
     b.classList.toggle('active', (b.dataset.id || null) === state.material);
   });
+  renderNow();
   renderFlows();
 }
 
@@ -169,19 +170,251 @@ function note(text) {
   return p;
 }
 
+// ---------- 生徒に出す教材：さがす・しぼりこむ ----------
+// 教科・学年・分野はトップページと同じ分け方（assets/catalog.js の CatalogKit）。分野と説明文はトップページのカードから読む。
+// お気に入り（★）・最近出した教材・しぼりこみの条件は、この端末に保存する。
+const FAV_KEY = 'dtm-teacher-favs';
+const RECENT_KEY = 'dtm-teacher-recent';
+const FIND_KEY = 'dtm-teacher-finder';
+const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 保存できなくても使える */ } };
+const CK = window.CatalogKit;
+const norm = CK ? CK.norm : (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+const KINDS = ['数学', '理科', '情報', '計算ツール'];
+const GRADE_GROUPS = ['小学校', '中1', '中2', '中3', '高校'];
+const favs = new Set(readJSON(FAV_KEY, []));
+let recent = readJSON(RECENT_KEY, []).filter((id) => typeof id === 'string');
+const find = { q: '', k: '', g: '', s: '', fav: false, flow: false, ...readJSON(FIND_KEY, {}) };
+let items = [];
+let sections = [];
+const idOf = (m) => String(m.path || '').replace(/^\/?simulations\//, '').replace(/\/$/, '') || m.id;
+
+function classify(it, info) {
+  const tag = it.m.tag || '';
+  const section = info ? info.section : '';
+  it.section = section;
+  it.kinds = CK ? CK.kindsOf(tag, section || tag) : new Set();
+  const grades = CK ? CK.gradesOf(tag, section) : new Set();
+  it.gradeGroups = new Set([...grades].map((g) => (g.startsWith('小') ? '小学校' : g)));
+  it.text = norm([it.m.title, tag, it.m.id, section, info ? info.desc : ''].join(' '));
+  it.sub.textContent = section;
+}
+
+// トップページのカードから、分野（見出し）と説明文を読む。読めなければ札だけで分ける
+async function loadCatalog() {
+  try {
+    const res = await fetch('/', { cache: 'force-cache' });
+    if (!res.ok) return null;
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const main = doc.querySelector('main.section');
+    if (!main) return null;
+    const map = new Map(), order = [];
+    let sec = '';
+    for (const el of Array.from(main.children)) {
+      if (el.tagName === 'H2') { sec = el.textContent.trim(); continue; }
+      if (!el.classList.contains('cards')) continue;
+      for (const c of el.querySelectorAll('a.card')) {
+        const id = (c.getAttribute('href') || '').replace(/^\/?simulations\//, '').replace(/\/$/, '');
+        if (!id || map.has(id)) continue;
+        map.set(id, { section: sec, desc: (c.querySelector('p') || {}).textContent || '' });
+        if (!order.includes(sec)) order.push(sec);
+      }
+    }
+    return { map, order };
+  } catch { return null; }
+}
+
+function chips(box, list, key) {
+  box.textContent = '';
+  for (const [v, label] of [['', 'すべて'], ...list.map((x) => [x, x])]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset[key] = v;
+    b.textContent = label;
+    box.append(b);
+  }
+}
+
+function fillSections() {
+  const sel = $('secSel');
+  const count = (s) => items.filter((it) => it.section === s).length;
+  sel.innerHTML = '';
+  const all = document.createElement('option');
+  all.value = '';
+  all.textContent = 'すべての分野';
+  sel.append(all);
+  for (const s of sections) {
+    const n = count(s);
+    if (!n) continue;
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = `${s}（${n}）`;
+    sel.append(o);
+  }
+  if (find.s && !sections.includes(find.s)) find.s = '';
+}
+
+// 見つかったことばに色をつける（そのままの文字で見つかるときだけ）
+function markTitle(el, title, words) {
+  el.textContent = '';
+  const low = title.toLowerCase();
+  const hits = [];
+  for (const w of words) {
+    const i = low.indexOf(w);
+    if (i >= 0) hits.push([i, i + w.length]);
+  }
+  hits.sort((a, b) => a[0] - b[0]);
+  let at = 0;
+  for (const [a, b] of hits) {
+    if (a < at) continue;
+    el.append(title.slice(at, a));
+    const mk = document.createElement('mark');
+    mk.textContent = title.slice(a, b);
+    el.append(mk);
+    at = b;
+  }
+  el.append(title.slice(at));
+}
+
+function applyFind() {
+  const words = norm(find.q).split(' ').filter(Boolean);
+  const rawWords = find.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const flowIds = new Set(window.Steps.loadFlows().map((f) => f.material));
+  let n = 0, total = 0;
+  for (const it of items) {
+    if (!it.m.id) continue;
+    total++;
+    const id = it.m.id;
+    const ok = (!find.s || it.section === find.s)
+      && (!find.k || it.kinds.has(find.k))
+      && (!find.g || (it.gradeGroups.has(find.g) && (!it.kinds.has('計算ツール') || find.k === '計算ツール')))
+      && (!find.fav || favs.has(id))
+      && (!find.flow || flowIds.has(id))
+      && words.every((w) => it.text.includes(w));
+    it.el.hidden = !ok;
+    if (ok) n++;
+    it.flowEl.hidden = !flowIds.has(id);
+    it.star.classList.toggle('on', favs.has(id));
+    it.star.setAttribute('aria-pressed', String(favs.has(id)));
+    markTitle(it.titleText, it.m.title, rawWords);
+  }
+  const filtering = !!(words.length || find.k || find.g || find.s || find.fav || find.flow);
+  $('matCount').textContent = filtering ? `${n} 件見つかりました（全 ${total} 件）` : `全 ${total} 件`;
+  $('matClear').hidden = !filtering;
+  $('matEmpty').hidden = !(filtering && n === 0);
+  document.querySelectorAll('#kindChips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === find.k)));
+  document.querySelectorAll('#gradeChips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === find.g)));
+  $('secSel').value = find.s;
+  $('favOnly').checked = find.fav;
+  $('flowOnly').checked = find.flow;
+  if ($('matQ').value !== find.q) $('matQ').value = find.q;
+  writeJSON(FIND_KEY, find);
+}
+
+function chooseMaterial(id) {
+  if (!state) return;
+  if ((id || null) !== state.material) update({ material: id || null, view: null });
+}
+function pushRecent(id) {
+  if (!id) return;
+  recent = [id, ...recent.filter((x) => x !== id)].slice(0, 8);
+  writeJSON(RECENT_KEY, recent);
+}
+
+// いま出している教材と、最近出した教材
+function renderNow() {
+  const box = $('nowShowing');
+  box.textContent = '';
+  const mat = state && window.Steps.material(state.material);
+  const b = document.createElement('b');
+  b.textContent = mat ? mat.title : 'なし（待機）';
+  box.append('いま生徒に出している教材：', b);
+  if (mat) {
+    const it = items.find((x) => x.m.id === mat.id);
+    if (it && it.el.hidden) {
+      const a = document.createElement('a');
+      a.href = '#';
+      a.textContent = '一覧で見る';
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        Object.assign(find, { q: '', k: '', g: '', s: '', fav: false, flow: false });
+        applyFind();
+        renderNow();
+        it.el.scrollIntoView({ block: 'nearest' });
+      });
+      box.append(a);
+    }
+  }
+  const rb = $('recent');
+  rb.textContent = '';
+  const list = recent.map((id) => window.Steps.material(id)).filter(Boolean);
+  rb.hidden = !list.length;
+  if (!list.length) return;
+  const lab = document.createElement('span');
+  lab.className = 'group-label';
+  lab.textContent = '最近出した：';
+  rb.append(lab);
+  for (const m of list) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = m.title;
+    btn.title = `${m.title}${m.tag ? `（${m.tag}）` : ''}を生徒に出す`;
+    btn.classList.toggle('active', !!state && state.material === m.id);
+    btn.addEventListener('click', () => chooseMaterial(m.id));
+    rb.append(btn);
+  }
+}
+
 function buildMaterials() {
   const list = $('materials');
-  const items = [{ id: '', title: '何も出さない（待機）', tag: '' }, ...(window.MATERIALS || [])];
-  for (const m of items) {
+  const mats = [{ id: '', title: '何も出さない（待機）', tag: '' }, ...(window.MATERIALS || [])];
+  for (const m of mats) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'material';
     b.dataset.id = m.id;
     const dot = document.createElement('span');
     dot.className = 'dot';
+    b.append(dot);
+    const it = { m, el: b };
+    if (m.id) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      star.setAttribute('role', 'button');
+      star.tabIndex = 0;
+      star.textContent = '★';
+      star.title = 'お気に入りにする（この端末に保存）';
+      star.setAttribute('aria-label', `${m.title}をお気に入りにする`);
+      const toggle = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        if (favs.has(m.id)) favs.delete(m.id); else favs.add(m.id);
+        writeJSON(FAV_KEY, [...favs]);
+        applyFind();
+      };
+      star.addEventListener('click', toggle);
+      star.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
+      b.append(star);
+      it.star = star;
+    }
     const title = document.createElement('span');
-    title.textContent = m.title;
-    b.append(dot, title);
+    title.className = 'title';
+    const tt = document.createElement('span');
+    tt.textContent = m.title;
+    const sub = document.createElement('small');
+    title.append(tt, sub);
+    b.append(title);
+    it.titleText = tt;
+    it.sub = sub;
+    if (m.id) {
+      const fm = document.createElement('span');
+      fm.className = 'flowmark';
+      fm.textContent = '流れあり';
+      fm.hidden = true;
+      b.append(fm);
+      it.flowEl = fm;
+    }
     if (m.tag) {
       const tag = document.createElement('span');
       tag.className = 'tag';
@@ -198,11 +431,51 @@ function buildMaterials() {
       open.addEventListener('click', (e) => e.stopPropagation());
       b.append(open);
     }
-    b.addEventListener('click', () => {
-      if ((m.id || null) !== state.material) update({ material: m.id || null, view: null });
-    });
+    b.addEventListener('click', () => chooseMaterial(m.id));
     list.append(b);
+    if (m.id) classify(it, null);
+    items.push(it);
   }
+  const empty = document.createElement('p');
+  empty.className = 'empty';
+  empty.id = 'matEmpty';
+  empty.hidden = true;
+  empty.textContent = '見つかりませんでした。ことばを短くするか、条件をクリアしてください。';
+  list.append(empty);
+
+  chips($('kindChips'), KINDS, 'k');
+  chips($('gradeChips'), GRADE_GROUPS, 'g');
+  fillSections();
+  applyFind();
+
+  $('matQ').addEventListener('input', (e) => { find.q = e.target.value; applyFind(); renderNow(); });
+  $('matQ').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && find.q) { find.q = ''; applyFind(); renderNow(); }
+    // 1 件にしぼれたら Enter でそのまま出せる
+    if (e.key === 'Enter') {
+      const shown = items.filter((it) => it.m.id && !it.el.hidden);
+      if (shown.length === 1) chooseMaterial(shown[0].m.id);
+    }
+  });
+  $('kindChips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) { find.k = c.dataset.k; applyFind(); renderNow(); } });
+  $('gradeChips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) { find.g = c.dataset.g; applyFind(); renderNow(); } });
+  $('secSel').addEventListener('change', (e) => { find.s = e.target.value; applyFind(); renderNow(); });
+  $('favOnly').addEventListener('change', (e) => { find.fav = e.target.checked; applyFind(); renderNow(); });
+  $('flowOnly').addEventListener('change', (e) => { find.flow = e.target.checked; applyFind(); renderNow(); });
+  $('matClear').addEventListener('click', () => { Object.assign(find, { q: '', k: '', g: '', s: '', fav: false, flow: false }); applyFind(); renderNow(); $('matQ').focus(); });
+  // 「/」キーで検索らんへ
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('classView').hidden) { e.preventDefault(); $('matQ').focus(); }
+  });
+
+  loadCatalog().then((cat) => {
+    if (!cat) return;
+    sections = cat.order;
+    for (const it of items) if (it.m.id) classify(it, cat.map.get(idOf(it.m)) || null);
+    fillSections();
+    applyFind();
+    renderNow();
+  });
 }
 
 async function api(method, body) {
@@ -231,6 +504,7 @@ async function update(patch) {
     const r = await api('PUT', patch);
     if (r.gone) { showStart('授業コードの有効期限が切れました。新しく発行してください。'); return; }
     state = { material: r.material, focus: r.focus, view: r.view || null };
+    if ('material' in patch) pushRecent(r.material);
     render();
     setStatus('生徒の画面には数秒で反映されます');
   } catch {
@@ -321,7 +595,7 @@ $('startBtn').addEventListener('click', async () => {
 
 // 別のタブで流れを作り直したら、すぐ反映する
 window.addEventListener('storage', (e) => {
-  if (e.key === 'dtm-flows' && state) renderFlows();
+  if (e.key === 'dtm-flows' && state) { renderFlows(); applyFind(); }
 });
 
 $('focusBtn').addEventListener('click', () => {
