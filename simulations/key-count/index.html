@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鍵は何本いる？（共通鍵と公開鍵） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .stage { aspect-ratio: 1 / 1; max-height: 520px; }
+    #gcv { width: 100%; aspect-ratio: 16 / 10; display: block; }
+    .big { font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
+    .two { display: flex; gap: 10px; flex-wrap: wrap; }
+    .two > div { flex: 1; min-width: 150px; border-radius: 10px; padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>鍵は何本いる？（共通鍵と公開鍵）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="row">
+        <span class="seg" id="modeSeg"><button data-v="common" class="active">共通鍵暗号</button><button data-v="public">公開鍵暗号</button></span>
+        <button class="btn" id="addBtn">1 人ふやす</button>
+        <label class="check"><input type="checkbox" id="leakChk"> 1 人の鍵がもれたら？</label>
+      </div>
+      <div class="slider"><span class="name">人数 n</span><input type="range" id="nR" min="2" max="60" step="1" data-int data-snap="4 10 40" aria-label="秘密の通信をする人数"><span class="val" id="nV"></span></div>
+      <div class="stage"><canvas id="cv" aria-label="人を円にならべ、必要な鍵を線や鍵の印で表した図"></canvas></div>
+      <div class="note" id="hint">人をおすと、その人が持つ鍵が色でわかる。</div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">必要な鍵の本数</div>
+        <div class="two">
+          <div style="background:#fdeee6"><div class="note">共通鍵暗号（2 人に 1 本）</div><div class="big" id="cBig" style="color:#b4471a"></div><div class="calc" id="cCalc"></div></div>
+          <div style="background:#e7f5ee"><div class="note">公開鍵暗号（1 人に 1 組）</div><div class="big" id="pBig" style="color:#23885b"></div><div class="calc" id="pCalc"></div></div>
+        </div>
+        <div class="readout calc" id="msg" style="margin-top:8px"></div>
+      </div>
+      <div class="panel"><div class="label">人数と鍵の本数（グラフ）</div><canvas id="gcv" aria-label="人数と鍵の本数のグラフ"></canvas>
+        <div class="legend"><span><i style="border-color:#d0402b"></i>共通鍵 n(n−1)÷2</span><span><i style="border-color:#23885b"></i>公開鍵 2n</span></div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>共通鍵暗号では、通信する 2 人の組ごとに別の鍵がいる。n 人から 2 人を選ぶ組の数は n(n−1)÷2。</li>
+          <li>公開鍵暗号では、1 人が「公開鍵」と「秘密鍵」の 1 組を持てばよい。公開鍵はみんなに見せてよいので、こっそり配る必要もない。</li>
+          <li>1 人ふえると、共通鍵は今いる人数 n 本ふえるが、公開鍵は 2 本しかふえない。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

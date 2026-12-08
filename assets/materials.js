@@ -21903,5 +21903,56 @@
           },
         ],
     },
+    {
+      id: 'key-count',
+      title: '鍵は何本いる？（共通鍵と公開鍵）',
+      path: '/simulations/key-count/',
+      tag: '情報 発展・セキュリティを体験',
+      options: [
+          { key: 'mode', label: '方式', type: 'select', default: '', choices: [['', 'そのまま'], ['common', '共通鍵暗号'], ['public', '公開鍵暗号']] },
+          { key: 'n', label: '人数 n（2〜60。空欄でそのまま）', type: 'number', default: '' },
+          { key: 'leak', label: '1 人の鍵がもれたら', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '見せる'], ['off', '見せない']] },
+          { key: 'answer', label: '鍵の本数（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: 'クラス 40 人なら何本？（スライド「鍵が多すぎる！」に合わせて）',
+            steps: [
+              { title: '4 人で数える', message: '4 人が 1 対 1 で秘密の話をする。共通鍵は何本いる？ 線を数えよう。', values: { mode: 'common', n: 4, leak: 'off', answer: 'hide' } },
+              { title: '40 人なら', message: 'クラス 40 人なら？ 予想してから数字をおそう。', values: { mode: 'common', n: 40, answer: 'hide' } },
+              { title: '1 人ふえると', message: '「1 人ふやす」をおそう。何本ふえる？ なぜ？', values: { mode: 'common', n: 40, answer: 'show' } },
+              { title: '公開鍵なら', message: '公開鍵暗号にすると、40 人で何本？ 公開鍵はこっそり配る必要がある？', values: { mode: 'public', n: 40, answer: 'show' } },
+              { title: 'もれたら', message: '1 人の鍵がもれたら、何人が鍵を作り直す？ 2 つの方式でくらべよう。', values: { mode: 'common', n: 10, leak: 'on', answer: 'show' } },
+            ],
+          },
+        ],
+    },
+    {
+      id: 'security-trio',
+      title: '通信を守る 3 点セット（暗号化・MAC・デジタル署名）',
+      path: '/simulations/security-trio/',
+      tag: '情報 発展・セキュリティを体験',
+      options: [
+          { key: 'msg', label: 'A さんが送る文（空欄でそのまま）', type: 'text', default: '' },
+          { key: 'enc', label: '① 暗号化', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'mac', label: '② MAC', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'sig', label: '③ デジタル署名', type: 'select', default: '', choices: [['', 'そのまま'], ['on', '使う'], ['off', '使わない']] },
+          { key: 'atk', label: '盗聴者 E さんがすること', type: 'select', default: '', choices: [['', 'そのまま'], ['none', '何もしない'], ['read', '盗み見る'], ['tamper', '書きかえる'], ['fake', 'なりすます'], ['deny', '（A が）送ってないと言いはる']] },
+          { key: 'answer', label: 'B さんの結果・表（答え）', type: 'select', default: 'show', choices: [['show', '見せる'], ['hide', '隠す（予想してから開く）']] },
+        ],
+        samples: [
+          {
+            title: '3 つの技術の役割を実験で確かめる（スライド「セキュリティ 3 点セット」に合わせて）',
+            steps: [
+              { title: '盗み見', message: '暗号化しないで送ると、E さんには何が見える？ 暗号化すると？', values: { enc: 'off', mac: 'off', sig: 'off', atk: 'read', answer: 'show' } },
+              { title: '書きかえ', message: '暗号化した文を、E さんが書きかえた。B さんは気づける？', values: { enc: 'on', mac: 'off', sig: 'off', atk: 'tamper', answer: 'hide' } },
+              { title: 'MAC', message: 'MAC を足すと、書きかえに気づける？ なりすましは？', values: { enc: 'on', mac: 'on', sig: 'off', atk: 'tamper', answer: 'hide' } },
+              { title: '言いのがれ', message: 'A さんが「送ってない」と言いだした。MAC だけで、先生は決められる？', values: { enc: 'on', mac: 'on', sig: 'off', atk: 'deny', answer: 'hide' } },
+              { title: '署名', message: '署名にすると？ 暗号化と鍵の使い方が逆になっていることを、右の表で確かめよう。', values: { enc: 'on', mac: 'off', sig: 'on', atk: 'deny', answer: 'show' } },
+              { title: 'まとめ', message: '右の表の ？ を予想してからおして、スライドのまとめ表とくらべよう。', values: { enc: 'on', mac: 'off', sig: 'on', atk: 'none', answer: 'hide' } },
+            ],
+          },
+        ],
+    },
   ];
 })();

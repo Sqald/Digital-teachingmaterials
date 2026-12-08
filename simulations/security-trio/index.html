@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通信を守る 3 点セット（暗号化・MAC・デジタル署名） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="../../assets/info.css">
+  <style>
+    .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 760px) { .lanes { grid-template-columns: 1fr; } }
+    .lane { border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .lane h3 { margin: 0 0 4px; font-size: 0.95rem; }
+    .laneA { background: #fff8ef; } .laneE { background: #f6eefa; } .laneB { background: #f0f6fc; }
+    .fld { margin: 4px 0; } .fld .k { font-size: 0.78rem; color: var(--ink-soft); display: block; }
+    .fld .v { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.82rem; }
+    .changed { background: #fdeee6; color: #b4471a; border-radius: 4px; padding: 0 3px; }
+    .chk-ok { color: #23885b; font-weight: 700; } .chk-ng { color: #b4471a; font-weight: 700; }
+    .toggles { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    table.dt td.mid, table.dt th.mid { text-align: center; }
+    #judge { display: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>通信を守る 3 点セット（暗号化・MAC・デジタル署名）</h1>
+  </header>
+
+  <main class="sim">
+    <section class="panel">
+      <div class="label">A さんが B さんに送る文</div>
+      <input class="text" id="msgIn" aria-label="A さんが送る文">
+      <div class="label">使う技術（いくつでも）</div>
+      <div class="toggles">
+        <label class="check"><input type="checkbox" id="encChk"> ① 暗号化</label>
+        <label class="check"><input type="checkbox" id="macChk"> ② メッセージ認証コード（MAC）</label>
+        <label class="check"><input type="checkbox" id="sigChk"> ③ デジタル署名</label>
+      </div>
+      <div class="label">盗聴者 E さんがすること</div>
+      <span class="seg" id="atkSeg"><button data-v="none" class="active">何もしない</button><button data-v="read">盗み見る</button><button data-v="tamper">書きかえる</button><button data-v="fake">なりすます</button><button data-v="deny">（A が）送ってないと言いはる</button></span>
+      <div id="eveRow" class="row"><span class="note" id="eveLbl"></span><input class="text" id="eveIn" style="flex:1;min-width:200px" aria-label="E さんが作る文"></div>
+      <div class="lanes">
+        <div class="lane laneA" id="laneA"></div>
+        <div class="lane laneE" id="laneE"></div>
+        <div class="lane laneB" id="laneB"></div>
+      </div>
+      <div class="panel" id="judge" style="box-shadow:none;background:#fffbe8"></div>
+      <div class="readout calc" id="msg"></div>
+    </section>
+    <aside class="side">
+      <div class="panel"><div class="label">1 つだけ使ったとき、防げる？（本当に試した結果）</div>
+        <div class="table-wrap"><table class="dt" id="mat"></table></div>
+        <div class="note">○ 防げる　× 防げない。セルをおすと、その組み合わせを上で試せる。</div>
+      </div>
+      <div class="panel"><div class="label">鍵の使い方</div>
+        <div class="table-wrap"><table class="dt" id="keys"></table></div>
+        <div class="note">暗号化と署名は、公開鍵と秘密鍵の使い方が逆になる。</div>
+      </div>
+      <div class="panel"><div class="label">かんがえかた</div>
+        <ul class="note">
+          <li>暗号化は「中身を読ませない」（機密性）。でも、読めなくても書きかえることはできる。</li>
+          <li>MAC は、2 人だけが持つ共通鍵とハッシュで作る「しるし」。書きかえやなりすましに気づける（完全性）。</li>
+          <li>ただし MAC の鍵は B さんも持っているので、「B さんが作ったのでは？」と言われると、第三者には決められない。</li>
+          <li>デジタル署名は A さんの秘密鍵でしか作れない。だから本人が送ったことを、だれにでも示せる（真正性・否認防止）。</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../../assets/plot.js"></script>
+  <script src="../../assets/infokit.js"></script>
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

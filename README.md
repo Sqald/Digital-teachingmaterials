@@ -884,6 +884,8 @@ simulations/
   contrast-checker/         文字と背景のコントラスト比（情報 発展）
   blockchain-trust/         ブロックチェーンが信頼できるわけ（情報 発展）
   pubkey-clock/             時計の上で見る 鍵交換と公開鍵暗号（mod の時計の上の矢印で DH・RSA・一方向性）
+  key-count/                鍵は何本いる？（共通鍵 n(n−1)÷2 本と公開鍵 2n 本を図とグラフで）
+  security-trio/            通信を守る 3 点セット（暗号化・MAC・署名を 4 つの攻撃で本当に試す）
 ```
 
 新しいシミュレーションは `simulations/<名前>/` にフォルダを作り、`index.html` のカードを1つ追加します。
