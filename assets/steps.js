@@ -119,7 +119,7 @@
     }
 
     set(null);
-    if (window.parent === window) designNotes(materialId);
+    if (window.parent === window) { designNotes(materialId); favButton(materialId); }
 
     // 授業モード：生徒ページ（親）から設定が届く
     if (window.parent !== window) {
@@ -139,6 +139,20 @@
     }
 
     return { set };
+  }
+
+  // ---------- お気に入り（assets/favs.js）：教材ページの上に ★ ボタンを出す ----------
+  // 生徒の授業画面（iframe）には出さない。保存はこの端末のブラウザの中だけ。
+  const favsSrc = (() => { const s = document.currentScript; return s && s.src ? s.src.replace(/steps\.js(\?.*)?$/, 'favs.js') : null; })();
+  function favButton(materialId) {
+    const header = document.querySelector('.site-header');
+    if (!header || !favsSrc || !/^[a-z0-9][a-z0-9-]*$/.test(materialId)) return;
+    const put = () => { if (!window.Favs) return; const h1 = header.querySelector('h1'); header.append(window.Favs.starButton(materialId, { label: true, className: 'fav-head-btn', name: h1 ? h1.textContent : materialId })); };
+    if (window.Favs) { put(); return; }
+    const sc = document.createElement('script');
+    sc.src = favsSrc;
+    sc.onload = put;
+    document.head.append(sc);
   }
 
   // ---------- 先生向け：この教材のねらいと工夫（assets/notes.js） ----------

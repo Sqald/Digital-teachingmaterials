@@ -65,7 +65,7 @@
         const tag = (c.querySelector('.card-tag') || {}).textContent || '';
         const title = (c.querySelector('h3') || {}).textContent || '';
         const id = (c.getAttribute('href') || '').replace(/^simulations\/|\/$/g, '');
-        cur.cards.push({ el: c, title, grades: gradesOf(tag, cur.name), kinds: kindsOf(tag, cur.name), text: norm([title, tag, cur.name, (c.querySelector('p') || {}).textContent || '', id].join(' ')) });
+        cur.cards.push({ el: c, id, title, grades: gradesOf(tag, cur.name), kinds: kindsOf(tag, cur.name), text: norm([title, tag, cur.name, (c.querySelector('p') || {}).textContent || '', id].join(' ')) });
       }
     }
   }
@@ -82,20 +82,35 @@
   chips($('gradeChips'), gradeList, 'g');
   $('secSel').innerHTML = '<option value="">すべての分野</option>' + groups.filter((g) => g.cards.length).map((g) => `<option value="${g.name}">${g.name}（${g.cards.length}）</option>`).join('');
 
-  const state = { q: '', k: '', g: '', s: '' };
+  const state = { q: '', k: '', g: '', s: '', fav: '' };
   try { const p = new URLSearchParams(location.search); for (const key of Object.keys(state)) state[key] = p.get(key) || ''; } catch (e) { /* そのまま */ }
   if (state.k && !KINDS.includes(state.k)) state.k = '';
   if (state.g && !gradeList.includes(state.g)) state.g = '';
   if (state.s && !groups.some((g) => g.name === state.s)) state.s = '';
+  if (state.fav !== '1') state.fav = '';
+
+  // お気に入り（assets/favs.js）。保存はこの端末のブラウザの中だけ
+  const Favs = window.Favs;
+  if (Favs) {
+    for (const c of all) c.el.append(Favs.starButton(c.id, { name: c.title }));
+    $('favOnly').hidden = false;
+    $('favPanelBtn').hidden = false;
+    const openPanel = (open) => { $('favPanel').hidden = !open; $('favPanelBtn').setAttribute('aria-expanded', String(open)); };
+    Favs.panel($('favPanel'), { link: `${location.origin}${location.pathname}`, onIncoming: () => openPanel(true) });
+    $('favPanelBtn').addEventListener('click', () => openPanel($('favPanel').hidden));
+    $('favOnly').addEventListener('click', () => { state.fav = state.fav ? '' : '1'; apply(); });
+    Favs.on(() => apply());
+  }
 
   function apply() {
     const words = norm(state.q).split(' ').filter(Boolean);
-    const filtering = words.length || state.k || state.g || state.s;
+    const favOn = !!(state.fav && window.Favs);
+    const filtering = words.length || state.k || state.g || state.s || favOn;
     let n = 0;
     for (const g of groups) {
       let shown = 0;
       for (const c of g.cards) {
-        const ok = (!state.s || g.name === state.s) && (!state.k || c.kinds.has(state.k)) && (!state.g || (c.grades.has(state.g) && (!c.kinds.has('計算ツール') || state.k === '計算ツール'))) && words.every((w) => c.text.includes(w));
+        const ok = (!state.s || g.name === state.s) && (!state.k || c.kinds.has(state.k)) && (!state.g || (c.grades.has(state.g) && (!c.kinds.has('計算ツール') || state.k === '計算ツール'))) && (!favOn || window.Favs.has(c.id)) && words.every((w) => c.text.includes(w));
         c.el.hidden = !ok;
         if (ok) shown++;
       }
@@ -106,6 +121,8 @@
     if (soon) soon.hidden = !!filtering;
     $('finderCount').textContent = filtering ? `${n} 件見つかりました（全 ${all.length} 件）` : `全 ${all.length} 件`;
     $('finderEmpty').hidden = !(filtering && n === 0);
+    $('finderEmpty').textContent = favOn && !words.length && !state.k && !state.g && !state.s && n === 0 ? 'お気に入りはまだありません。カードの右上の ☆ をおすと追加できます。' : '見つかりませんでした。ことばを変えるか、条件をクリアしてください。';
+    if (window.Favs) { $('favOnly').setAttribute('aria-pressed', String(favOn)); $('favOnly').textContent = `★ お気に入りだけ（${window.Favs.count()}）`; }
     $('finderClear').hidden = !filtering;
     document.querySelectorAll('#kindChips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === state.k)));
     document.querySelectorAll('#gradeChips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === state.g)));
@@ -115,7 +132,7 @@
       const p = new URLSearchParams();
       for (const [key, v] of Object.entries(state)) if (v) p.set(key, v);
       const qs = p.toString();
-      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+      history.replaceState(null, '', (qs ? `?${qs}` : location.pathname) + location.hash);
     } catch (e) { /* そのまま */ }
   }
 
@@ -123,7 +140,7 @@
   $('kindChips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.k = b.dataset.k; apply(); } });
   $('gradeChips').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (b) { state.g = b.dataset.g; apply(); } });
   $('secSel').addEventListener('change', (e) => { state.s = e.target.value; apply(); });
-  $('finderClear').addEventListener('click', () => { state.q = state.k = state.g = state.s = ''; apply(); $('finderQ').focus(); });
+  $('finderClear').addEventListener('click', () => { state.q = state.k = state.g = state.s = state.fav = ''; apply(); $('finderQ').focus(); });
   // 「/」キーで検索らんへ、Esc で検索のことばを消す
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('finderQ').focus(); }

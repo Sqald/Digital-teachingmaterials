@@ -249,13 +249,15 @@
           </div>
           <div class="finder-row">
             <select id="secSel" aria-label="分野"></select>
-            <label><input type="checkbox" id="favOnly"> ★ お気に入りだけ</label>
+            <label><input type="checkbox" id="favOnly"> ★ お気に入りだけ<span id="favCount"></span></label>
             <label><input type="checkbox" id="flowOnly"> 授業の流れがあるものだけ</label>
           </div>
           <div class="finder-row">
             <span class="finder-count" id="matCount"></span>
             <button type="button" class="finder-clear" id="matClear" hidden>条件をクリア</button>
+            <button type="button" class="finder-clear" id="favPanelBtn" aria-expanded="false" aria-controls="favPanel" hidden>★ お気に入りの引き継ぎ</button>
           </div>
+          <div id="favPanel" hidden></div>
           <div class="recent" id="recent" hidden></div>
         </div>
         <div class="materials" id="materials"></div>
@@ -273,6 +275,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="/assets/materials.js"></script>
   <script src="/assets/steps.js"></script>
+  <script src="/assets/favs.js"></script>
   <script src="/assets/catalog.js"></script>
   <script src="/teacher/teacher.js"></script>
 </body>

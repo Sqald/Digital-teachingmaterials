@@ -58,6 +58,7 @@
     }
 
     .card {
+      position: relative;
       display: flex;
       flex-direction: column;
       background: var(--panel);
@@ -152,6 +153,13 @@
     .finder-count { font-size: 0.85rem; color: var(--ink-soft); }
     .finder-clear { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: 0.85rem; cursor: pointer; color: var(--ink-soft); }
     .finder-empty { padding: 40px 0; text-align: center; color: var(--ink-soft); }
+    /* お気に入り（assets/favs.js） */
+    .card > .fav-star { position: absolute; top: 6px; right: 6px; background: rgba(255, 255, 255, 0.85); font-size: 1.3rem; }
+    .card > .fav-star.on { background: #fff8dc; }
+    .chip.fav[aria-pressed="true"] { background: #e0a800; border-color: #e0a800; }
+    .finder-fav-btn { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 0.85rem; cursor: pointer; }
+    .finder-fav-btn[aria-expanded="true"] { background: var(--bg); font-weight: 700; }
+    #favPanel { margin-top: 10px; max-height: 60vh; overflow: auto; }
     @media (max-width: 600px) {
       .finder { position: static; padding: 10px 16px; }
       .hero, .section { padding-left: 16px; padding-right: 16px; }
@@ -184,7 +192,10 @@
       <div class="group"><span class="group-label">教科</span><span class="group" id="kindChips"></span></div>
       <div class="group"><span class="group-label">学年</span><span class="group" id="gradeChips"></span></div>
       <select id="secSel" aria-label="分野"></select>
+      <button type="button" class="chip fav" id="favOnly" aria-pressed="false" hidden>★ お気に入りだけ</button>
+      <button type="button" class="finder-fav-btn" id="favPanelBtn" aria-expanded="false" aria-controls="favPanel" hidden>★ お気に入りの引き継ぎ</button>
     </div>
+    <div id="favPanel" hidden></div>
   </div>
 
   <main class="section">
@@ -11487,6 +11498,7 @@
 
   </main>
 
+  <script src="assets/favs.js"></script>
   <script src="assets/catalog.js"></script>
   <footer>Digital Teaching Materials ・ <a href="teacher/">先生用 授業パネル</a> ・ <a href="board/">板書計画</a></footer>
 </body>

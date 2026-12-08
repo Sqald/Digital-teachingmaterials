@@ -172,8 +172,7 @@ function note(text) {
 
 // ---------- 生徒に出す教材：さがす・しぼりこむ ----------
 // 教科・学年・分野はトップページと同じ分け方（assets/catalog.js の CatalogKit）。分野と説明文はトップページのカードから読む。
-// お気に入り（★）・最近出した教材・しぼりこみの条件は、この端末に保存する。
-const FAV_KEY = 'dtm-teacher-favs';
+// お気に入り（★）はトップページ・教材ページと共通（assets/favs.js）。最近出した教材・しぼりこみの条件と同じく、この端末のブラウザの中だけに保存する。
 const RECENT_KEY = 'dtm-teacher-recent';
 const FIND_KEY = 'dtm-teacher-finder';
 const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
@@ -182,7 +181,8 @@ const CK = window.CatalogKit;
 const norm = CK ? CK.norm : (s) => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
 const KINDS = ['数学', '理科', '情報', '計算ツール'];
 const GRADE_GROUPS = ['小学校', '中1', '中2', '中3', '高校'];
-const favs = new Set(readJSON(FAV_KEY, []));
+// favs.js が読めないときも動くように、この画面だけのお気に入りにする
+const favs = window.Favs || (() => { const set = new Set(); return { has: (id) => set.has(id), toggle: (id) => (set.has(id) ? set.delete(id) : set.add(id)), count: () => set.size, on: () => {} }; })();
 let recent = readJSON(RECENT_KEY, []).filter((id) => typeof id === 'string');
 const find = { q: '', k: '', g: '', s: '', fav: false, flow: false, ...readJSON(FIND_KEY, {}) };
 let items = [];
@@ -307,6 +307,7 @@ function applyFind() {
   document.querySelectorAll('#gradeChips .chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === find.g)));
   $('secSel').value = find.s;
   $('favOnly').checked = find.fav;
+  $('favCount').textContent = `（${favs.count()}）`;
   $('flowOnly').checked = find.flow;
   if ($('matQ').value !== find.q) $('matQ').value = find.q;
   writeJSON(FIND_KEY, find);
@@ -389,8 +390,7 @@ function buildMaterials() {
       const toggle = (e) => {
         e.stopPropagation();
         e.preventDefault();
-        if (favs.has(m.id)) favs.delete(m.id); else favs.add(m.id);
-        writeJSON(FAV_KEY, [...favs]);
+        favs.toggle(m.id);
         applyFind();
       };
       star.addEventListener('click', toggle);
@@ -461,6 +461,18 @@ function buildMaterials() {
   $('gradeChips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) { find.g = c.dataset.g; applyFind(); renderNow(); } });
   $('secSel').addEventListener('change', (e) => { find.s = e.target.value; applyFind(); renderNow(); });
   $('favOnly').addEventListener('change', (e) => { find.fav = e.target.checked; applyFind(); renderNow(); });
+  // ほかの画面（トップページ・教材ページ・ほかのタブ）で ★ を変えたときも合わせる
+  favs.on(() => { applyFind(); renderNow(); });
+  if (window.Favs) {
+    let made = false;
+    $('favPanelBtn').hidden = false;
+    $('favPanelBtn').addEventListener('click', () => {
+      const open = $('favPanel').hidden;
+      if (open && !made) { made = true; window.Favs.panel($('favPanel'), { link: `${location.origin}/`, hash: false, countNote: 'トップページ・教材ページの ★ と同じものです。' }); }
+      $('favPanel').hidden = !open;
+      $('favPanelBtn').setAttribute('aria-expanded', String(open));
+    });
+  }
   $('flowOnly').addEventListener('change', (e) => { find.flow = e.target.checked; applyFind(); renderNow(); });
   $('matClear').addEventListener('click', () => { Object.assign(find, { q: '', k: '', g: '', s: '', fav: false, flow: false }); applyFind(); renderNow(); $('matQ').focus(); });
   // 「/」キーで検索らんへ
