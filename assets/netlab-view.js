@@ -85,6 +85,9 @@ export class NetMap {
         const wide = [...name].reduce((s, ch) => s + (ch.charCodeAt(0) < 256 ? 0.6 : 1), 0);
         t.append(el('text', { x: cx, y: cy + 18, 'text-anchor': 'middle', 'font-size': Math.min(14, (TILE.w - 8) / wide), fill: '#3e4c59' }, name));
       }
+      if (m.gwOk) { // 出口の番号が正しく入っている
+        t.append(el('circle', { cx: cx + TILE.w / 2 - 4, cy: cy - TILE.h / 2 + 4, r: 9, fill: '#23885b', stroke: '#fff', 'stroke-width': 2 }), el('path', { d: `M${cx + TILE.w / 2 - 8} ${cy - TILE.h / 2 + 4}l3 3l5 -6`, stroke: '#fff', 'stroke-width': 2, fill: 'none' }));
+      }
       this.pos.set(m.id, { x: cx, y: cy, w: TILE.w, h: TILE.h });
       return t;
     };
@@ -107,6 +110,23 @@ export class NetMap {
         const cy = p.y - p.h / 2 + TILE.title + 5 + TILE.h / 2 + row * (TILE.h + TILE.gap);
         g.append(tile(m, cx, cy, col));
       });
+    }
+
+    // ルーターの番号。つながっているネットワークごとに 1 つなので、線のネットワーク側に書く
+    for (const [k, num] of Object.entries(topo.ports || {})) {
+      const [p, b] = k.split('-').map((id) => this.pos.get(id));
+      if (!p || !b) continue;
+      const dx = p.x - b.x, dy = p.y - b.y, len = Math.hypot(dx, dy) || 1;
+      const edge = Math.min(dx ? b.w / 2 / Math.abs(dx) : 9, dy ? b.h / 2 / Math.abs(dy) : 9) * len; // 箱のふちまでの長さ
+      const d = Math.min(edge + (Math.abs(dx) / b.w > Math.abs(dy) / b.h ? 36 : 22), Math.max(edge, len - 52));
+      const x = b.x + (dx / len) * d, y = b.y + (dy / len) * d, w = num.length * 11 + 18;
+      const c = off.has(k.split('-')[0]) ? '#7b8794' : '#1f2933';
+      const tag = el('g', { 'data-port': k, 'pointer-events': 'none' });
+      tag.append(
+        el('rect', { x: x - w / 2, y: y - 13, width: w, height: 26, rx: 6, fill: c, stroke: '#fff', 'stroke-width': 2 }),
+        el('text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#fff' }, num),
+      );
+      g.append(tag);
     }
 
     for (const r of topo.routers) {
@@ -263,6 +283,7 @@ export class NetMap {
       move(d.el);
       if (d.kind === 'net') for (const [m, n] of Object.entries(this.data.topo.place)) if (n === d.id) move(this.back.querySelector(`[data-kind="pc"][data-id="${m}"]`));
       if (d.kind !== 'pc') {
+        this.back.querySelectorAll('[data-port]').forEach((v) => { if (v.dataset.port.split('-').includes(d.id)) v.remove(); }); // はなしたときに書き直す
         const at = this.pos.get(d.id);
         this.back.querySelectorAll('[data-kind="link"]').forEach((l) => {
           const ends = l.dataset.id.split('|');

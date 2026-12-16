@@ -4,6 +4,7 @@
  *
  *   POST   /api/net/:code/join        生徒が参加 body: { name, r, c } → { id, token }
  *   GET    /api/net/:code/me          生徒の画面の中身（変わるまで最長 20 秒待ってから返す）
+ *   POST   /api/net/:code/gateway     自分の出口の番号を決める body: { num }（空なら消す）
  *   POST   /api/net/:code/send        番号あてに送る body: { to, text }
  *   GET    /api/net/:code/all         先生の画面の中身（同じく待ってから返す）
  *   PUT    /api/net/:code/topo        つながりを変える（先生）
@@ -44,6 +45,8 @@ function ensureNet(db) {
       // あとから足した列（すでにあればエラーになるので無視する）。info は ARP と経路表のようす、arp_key は覚えた住所
       .then(async () => {
         for (const col of ['info', 'arp_key']) await db.prepare(`ALTER TABLE net_messages ADD COLUMN ${col} TEXT`).run().catch(() => {});
+        // gw は '番号をくばった回:出口の番号'、gw_at は決めた時刻
+        for (const col of ['gw TEXT', 'gw_at INTEGER']) await db.prepare(`ALTER TABLE net_members ADD COLUMN ${col}`).run().catch(() => {});
       }).catch((err) => { ready = null; throw err; });
   }
   return ready;
@@ -57,7 +60,7 @@ async function loadRoom(db, code) {
   return row ? { topo: { ...emptyTopo(), ...JSON.parse(row.topo) }, rev: row.rev } : { topo: emptyTopo(), rev: 0 };
 }
 async function loadMembers(db, code) {
-  const { results } = await db.prepare('SELECT id, name, r, c, bot, seen, at FROM net_members WHERE code = ? ORDER BY at, id').bind(code).all();
+  const { results } = await db.prepare('SELECT id, name, r, c, bot, seen, at, gw, gw_at FROM net_members WHERE code = ? ORDER BY at, id').bind(code).all();
   return results;
 }
 
@@ -161,6 +164,15 @@ async function me(db, request, code, member) {
   });
 }
 
+async function gateway(db, request, code, member) {
+  const b = await readBody(request);
+  const num = String((b && b.num) ?? '');
+  if (!/^\d{0,8}$/.test(num)) return json({ error: '出口の番号は数字で入れてください。' }, 400);
+  const { topo, rev } = await loadRoom(db, code);
+  await db.prepare('UPDATE net_members SET gw = ?, gw_at = ? WHERE id = ?').bind(num ? `${topo.gen}:${num}` : null, Date.now(), member.id).run();
+  return json({ rev, state: studentView(topo, await loadMembers(db, code), member.id) });
+}
+
 async function send(db, request, code, member) {
   const b = await readBody(request);
   const to = String((b && b.to) ?? '');
@@ -173,7 +185,7 @@ async function send(db, request, code, member) {
 
   const [{ topo }, members] = await Promise.all([loadRoom(db, code), loadMembers(db, code)]);
   const res = deliver(topo, members, member.id, to);
-  if (!res.ok && ['paused', 'nonum', 'self', 'nonet'].includes(res.reason)) {
+  if (!res.ok && ['paused', 'nonum', 'self', 'nonet', 'router'].includes(res.reason)) {
     return json({ error: reasonText(res.reason, to) }, 409);
   }
   const put = async (r, src, dest, body) => {
@@ -201,16 +213,17 @@ async function all(db, request, code) {
   const url = new URL(request.url);
   const rev = num(url, 'rev'), last = num(url, 'last'), cu = num(url, 'cls');
   const tag = url.searchParams.get('mem') || '';
-  const memTag = (n, at) => `${n}.${at || 0}`;
+  const memTag = (n, at, gw) => `${n}.${at || 0}.${gw || 0}`;
   await waitFor(async () => {
     const s = await db.prepare(
       `SELECT (SELECT updated_at FROM classes WHERE code = ?1) AS cu,
               (SELECT rev FROM net_rooms WHERE code = ?1) AS rev,
               (SELECT MAX(id) FROM net_messages WHERE code = ?1) AS mx,
               (SELECT COUNT(*) FROM net_members WHERE code = ?1) AS n,
-              (SELECT MAX(at) FROM net_members WHERE code = ?1) AS at`
+              (SELECT MAX(at) FROM net_members WHERE code = ?1) AS at,
+              (SELECT MAX(gw_at) FROM net_members WHERE code = ?1) AS gw`
     ).bind(code).first();
-    return s.cu !== cu || (s.rev || 0) !== rev || (s.mx || 0) > last || memTag(s.n, s.at) !== tag;
+    return s.cu !== cu || (s.rev || 0) !== rev || (s.mx || 0) > last || memTag(s.n, s.at, s.gw) !== tag;
   }, request);
   const cls = await findClass(db, code);
   if (!cls) return json({ error: 'not found' }, 404);
@@ -225,9 +238,9 @@ async function all(db, request, code) {
     rev: room.rev,
     topo: room.topo,
     cls: publicState(cls),
-    mem: memTag(members.length, Math.max(0, ...members.map((m) => m.at))),
+    mem: memTag(members.length, Math.max(0, ...members.map((m) => m.at)), Math.max(0, ...members.map((m) => m.gw_at || 0))),
     last: list.length ? list[list.length - 1].id : Math.max(0, last),
-    members: members.map(({ seen, bot, ...m }) => ({ ...m, bot: !!bot, online: !!bot || now - seen < ONLINE_MS })),
+    members: members.map(({ seen, bot, gw_at, ...m }) => ({ ...m, bot: !!bot, online: !!bot || now - seen < ONLINE_MS })),
     msgs: list,
   });
 }
@@ -268,9 +281,10 @@ export async function onRequest({ request, env, params }) {
   const op = `${request.method} ${what}`;
 
   if (op === 'POST join') return join(db, request, code);
-  if (op === 'GET me' || op === 'POST send') {
+  if (op === 'GET me' || op === 'POST send' || op === 'POST gateway') {
     const member = await findMember(db, request, code);
     if (!member) return json({ error: 'removed' }, 410);
+    if (op === 'POST gateway') return gateway(db, request, code, member);
     return op === 'GET me' ? me(db, request, code, member) : send(db, request, code, member);
   }
 

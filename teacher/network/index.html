@@ -84,7 +84,17 @@
       </div>
 
       <div class="panel">
-        <div class="label">4. くわしいしくみ（発展）</div>
+        <div class="label">4. 出口の番号（デフォルトゲートウェイ）</div>
+        <select id="gw" aria-label="出口の番号の使い方">
+          <option value="off">使わない（外へは自動でルーターにわたす）</option>
+          <option value="hand">生徒が自分で入れる</option>
+          <option value="auto">全員に自動で設定する</option>
+        </select>
+        <p class="note" id="gwNote" role="status"></p>
+      </div>
+
+      <div class="panel">
+        <div class="label">5. くわしいしくみ（発展）</div>
         <label class="check"><input type="checkbox" id="arpChk"> ARP：「◯番はだれ？」と呼びかけて、機械の住所を聞く</label>
         <label class="check"><input type="checkbox" id="rtChk"> 経路表：ルーターが知っている行き先にだけとどく</label>
         <div id="rtRow" hidden>

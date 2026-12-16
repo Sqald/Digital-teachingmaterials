@@ -4,7 +4,7 @@
  *  ・ひとりのとき … 相手をロボットにして、段階のボタンで先生の操作を自分でする
  * どちらも studentView() の形の state と msgs を受け取って、同じ画面を書く。
  */
-import { assignNums, botReply, deliver, emptyTopo, exchange, explain, joinStep, label, makeNets, peerPaths, reasonText, studentView, syncDirect, tableRows } from '../../assets/netlab.js';
+import { assignNums, botReply, deliver, emptyTopo, exchange, explain, joinStep, label, makeNets, peerPaths, reasonText, settle, studentView, tableRows } from '../../assets/netlab.js';
 import { NetMap } from '../../assets/netlab-view.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,6 +30,7 @@ const map = new NetMap($('map'), {
 // ---------- 画面 ----------
 
 function show(state) {
+  const fresh = state.gen !== ui.gen || !ui.state || (ui.state.gw || {}).num !== (state.gw || {}).num;
   if (state.gen !== ui.gen) { // 番号がくばり直されたら、前の番号でのやりとりはしまう
     if (ui.gen) { ui.peer = ''; $('toIn').value = ''; }
     ui.gen = state.gen;
@@ -52,10 +53,47 @@ function show(state) {
   $('mapNote').textContent = solo
     ? `コンピュータを押すと、その番号が「相手の番号」に入ります。同じ色は、つながっている範囲です。${state.know ? 'ルーターを押すと、その経路表が見えます。' : ''}`
     : 'あなたからたどれる範囲だけが見えています。相手の番号は、本人に聞こう。';
+  renderGateway(state, fresh);
   $('rtNote').hidden = !state.know;
   renderTables();
   renderChat();
 }
+
+// 出口の番号（デフォルトゲートウェイ）。fresh でなければ、書いているとちゅうの数字を消さない
+function renderGateway({ gw, net }, fresh) {
+  $('gwPanel').hidden = !gw;
+  if (!gw) return;
+  const auto = gw.mode === 'auto';
+  if (fresh || auto) $('gwIn').value = gw.num || '';
+  $('gwIn').readOnly = auto;
+  $('gwBtn').hidden = auto;
+  $('gwNote').textContent = !gw.some ? 'あなたのネットワークには、まだルーターがつながっていません。'
+    : auto ? '設定ずみです。外の相手あてのメッセージは、この番号のルーターにわたします。'
+      : !gw.num ? `図の黒い札が、ルーターの番号です。${net}につながる線の番号を入れよう。`
+        : gw.ok ? '✓ 外の相手あてのメッセージは、この番号のルーターにわたします。'
+          : `✕ ${gw.num} 番で動いているルーターは、あなたのネットワークにいません。`;
+}
+
+$('gwIn').addEventListener('input', () => { $('gwIn').value = $('gwIn').value.normalize('NFKC').replace(/\D/g, ''); });
+$('gwPanel').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const num = $('gwIn').value;
+  if (solo) {
+    soloSet.gwNum = num;
+    solo.members.find((m) => m.id === 'me').gw = num ? `${solo.topo.gen}:${num}` : null;
+    show(studentView(solo.topo, solo.members, 'me'));
+    return;
+  }
+  $('gwBtn').disabled = true;
+  try {
+    const d = await (await api('gateway', { method: 'POST', body: JSON.stringify({ num }) })).json();
+    if (d.state) show(d.state);
+    else $('gwNote').textContent = d.error === 'removed' ? '登録がはずれました。' : d.error;
+  } catch {
+    $('gwNote').textContent = '決められませんでした。もう一度ためしてね。';
+  }
+  $('gwBtn').disabled = false;
+});
 
 // 経路表（出口のルーター。ひとりのときは、押したルーター）
 function renderTables() {
@@ -109,6 +147,7 @@ function sayText(s) {
   if (!s.num) return 'ネットワークに入りました。番号がくばられるまで待ってね。';
   if (!s.net) return '番号をもらいました。でも、まだだれともつながっていません。';
   if (s.nets === 1) return '同じネットワークの人と番号を教え合って、話してみよう。';
+  if (s.gw && !s.gw.ok) return s.gw.num ? `${s.gw.num} 番は、あなたのネットワークの出口ではありません。ルーターの番号をたしかめよう。` : 'ルーターにつながりました。外の人と話すには、「出口の番号」を決めよう。';
   if (s.known < s.nets) return `線は ${s.nets} 個のネットワークにつながっていますが、行き方がわかるのは ${s.known} 個だけです。ルーターどうしが教え合うまで待とう。`;
   if (s.nets < s.allNets) return `ルーターで ${s.nets} 個のネットワークがつながりました。となりのネットワークの人の番号を聞いて、送ってみよう。`;
   return `${s.allNets} 個のネットワークが全部つながりました。これがインターネット＝「ネットワークのネットワーク」です。`;
@@ -335,7 +374,7 @@ async function classSend(to, text) {
 
 const STAGES = ['ばらばら', 'となり同士', 'ルーター 1 段目', 'ルーター 2 段目', '全部つながる'];
 
-const soloSet = { arp: false, rt: false };
+const soloSet = { arp: false, rt: false, gw: 'off', gwNum: '' };
 
 function soloStart(stage, full = false) {
   const members = Array.from({ length: 16 }, (_, i) => ({ id: i === 4 ? 'me' : `b${i}`, name: i === 4 ? '' : `ロボ${i < 4 ? i + 1 : i}`, at: i, bot: i !== 4 }));
@@ -345,24 +384,29 @@ function soloStart(stage, full = false) {
   topo.arp = soloSet.arp;
   topo.rt = soloSet.rt && stage > 0;
   if (stage >= 1) makeNets(topo, members, 2);
-  if (topo.rt) assignNums(topo, members, { digits: 3, mode: 'net' }); // 経路表は、番号の頭がネットワークの番号のときに使える
+  topo.gw = stage > 0 ? soloSet.gw : 'off';
+  const byNet = topo.rt || topo.gw !== 'off';
+  if (byNet) assignNums(topo, members, { digits: 3, mode: 'net' }); // 出口の番号と経路表は、番号の頭がネットワークの番号のときに使える
   for (let i = 1; i < stage; i++) joinStep(topo, 2);
-  topo.gen = topo.rt ? 2 : 1;
-  syncDirect(topo);
+  topo.gen = byNet ? 2 : 1;
+  settle(topo);
+  if (topo.gw === 'hand' && soloSet.gwNum) members[4].gw = `${topo.gen}:${soloSet.gwNum}`;
   if (full) while (exchange(topo).length);
   solo = { members, topo, stage, id: solo ? solo.id : 1, look: null };
   $('soloBar').hidden = false;
   $('mainView').hidden = false;
   [...$('stageSeg').children].forEach((b, i) => b.classList.toggle('active', i === stage));
+  $('gwChk').checked = soloSet.gw !== 'off';
   $('arpChk').checked = soloSet.arp;
   $('rtChk').checked = soloSet.rt;
   $('teachBtn').hidden = !topo.rt || stage < 2;
-  $('soloNote').textContent = soloSet.rt ? '番号は「ネットワークの番号＋機械の番号」です（例：301 はネットワーク 3 の 1 番目）。' : '';
+  $('soloNote').textContent = soloSet.rt || soloSet.gw !== 'off' ? '番号は「ネットワークの番号＋機械の番号」です（例：301 はネットワーク 3 の 1 番目）。' : '';
   show(studentView(topo, members, 'me'));
   if (stage === 0) $('say').textContent = '番号はあるけれど、まだだれともつながっていません。「となり同士」を押してみよう。';
 }
 
 $('arpChk').addEventListener('change', () => { soloSet.arp = solo.topo.arp = $('arpChk').checked; show(studentView(solo.topo, solo.members, 'me')); });
+$('gwChk').addEventListener('change', () => { soloSet.gw = $('gwChk').checked ? 'hand' : 'off'; soloSet.gwNum = ''; soloStart(solo.stage); });
 $('rtChk').addEventListener('change', () => { soloSet.rt = $('rtChk').checked; soloStart(solo.stage); });
 $('teachBtn').addEventListener('click', () => {
   const n = exchange(solo.topo).length;
@@ -380,7 +424,7 @@ async function soloSend(to, text) {
     return { ...r, msg: { id: ++solo.id, gen: topo.gen, at: Date.now(), by: src, key: r.arpKey, src, dst: r.dst, from: topo.nums[src], to: dest, text: body, info: r.info, reason: r.reason, path: r.path.map((id) => [id, label(topo, id)]), mine: src === 'me' } };
   };
   const r = post('me', to, text);
-  if (!r.ok && ['self', 'nonet'].includes(r.reason)) return { error: reasonText(r.reason, to) };
+  if (!r.ok && ['self', 'nonet', 'router'].includes(r.reason)) return { error: reasonText(r.reason, to) };
   if (r.ok) {
     const now = solo;
     setTimeout(() => {
@@ -412,7 +456,8 @@ if (room.code) {
 
 window.Steps.init('net-of-nets', (v, { entered }) => {
   if (room.code || !entered) return; // 授業モードでは、つながりは先生用ページで変える
-if (v.arp) soloSet.arp = v.arp === 'on';
+if (v.gw && v.gw !== soloSet.gw) { soloSet.gw = v.gw; soloSet.gwNum = ''; }
+  if (v.arp) soloSet.arp = v.arp === 'on';
   if (v.rt) soloSet.rt = v.rt !== 'off';
   const stage = v.stage === '' ? (solo ? solo.stage : 0) : Number(v.stage);
   soloStart(stage, v.rt === 'full');

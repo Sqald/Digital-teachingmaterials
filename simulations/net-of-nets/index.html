@@ -21,6 +21,7 @@
         <p class="note">ひとりで体験中：相手はロボットです。クラス全員でやるときは、先生が <a href="/teacher/network/">先生用ページ</a> を開きます。</p>
         <div class="row"><span class="seg" id="stageSeg"></span></div>
         <div class="row">
+          <label class="check"><input type="checkbox" id="gwChk"> 出口の番号を自分で決める</label>
           <label class="check"><input type="checkbox" id="arpChk"> ARP（機械の住所を聞く）</label>
           <label class="check"><input type="checkbox" id="rtChk"> ルーターの経路表を使う</label>
           <button class="btn" type="button" id="teachBtn" hidden>📒 ルーターどうしで 1 回教え合う</button>
@@ -38,6 +39,14 @@
     </section>
 
     <aside class="side">
+      <form class="panel" id="gwPanel" autocomplete="off" hidden>
+        <label class="label" for="gwIn">出口の番号（デフォルトゲートウェイ）</label>
+        <div class="send-row">
+          <input class="field to" id="gwIn" inputmode="numeric" maxlength="8" placeholder="ルーターの番号">
+          <button class="btn primary" id="gwBtn">決める</button>
+        </div>
+        <p class="note" id="gwNote" role="status"></p>
+      </form>
       <form class="panel" id="chat" autocomplete="off">
         <label class="label" for="toIn">相手の番号</label>
         <input class="field to" id="toIn" inputmode="numeric" maxlength="8" placeholder="となりの人に聞こう">
