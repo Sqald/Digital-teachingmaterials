@@ -3,7 +3,8 @@
  * つながり（topo）はこのページが持っていて、変えるたびにサーバへ送る（assets/netlab.js に形の説明）。
  */
 import {
-  addNet, addRouter, assignNums, canLink, clone, emptyTopo, islands, joinStep, label, makeNets, minDigits, moveMember, removeNode, toggleLink,
+  addNet, addRouter, assignNums, canLink, clone, emptyTopo, exchange, islands, joinStep, label, makeNets, minDigits, moveMember, peerPaths, reasonText, removeNode,
+  syncDirect, tableRows, tablesDone, toggleLink,
 } from '../../assets/netlab.js';
 import { NetMap } from '../../assets/netlab-view.js';
 
@@ -105,7 +106,7 @@ async function poll() {
     }
     render();
     if (d.msgs.length) renderLog();
-    if (!first) for (const m of d.msgs.slice(-8)) map.fly(m.path.map(([id]) => id), { from: m.src, to: m.dst, ok: !m.reason });
+    if (!first) for (const m of d.msgs.slice(-8)) map.send(m, m.src, m.dst);
   } catch (err) {
     if (err.status === 404 || err.status === 403) {
       sync.busy = false;
@@ -150,6 +151,7 @@ function edit(change) {
   const before = clone(topo);
   if (change() === false) { topo = before; render(); return; }
   prune();
+  syncDirect(topo);
   undo = [...undo, before].slice(-40);
   save();
   render();
@@ -204,6 +206,15 @@ function renderSide() {
   const gone = members.filter((m) => !m.online).length;
   $('goneBtn').hidden = !gone;
   $('goneBtn').textContent = `接続が切れている ${gone} 台を消す`;
+  $('arpChk').checked = topo.arp;
+  $('rtChk').checked = topo.rt;
+  $('rtRow').hidden = !topo.rt;
+  if (topo.rt) {
+    const done = !topo.routers.length || tablesDone(topo);
+    $('teachBtn').disabled = $('teachAllBtn').disabled = done;
+    $('rtNote').textContent = !topo.routers.length ? 'ルーターを置くと、直接つながるネットワークだけを表に入れます。'
+      : done ? '全部のルーターの表が、今のつながりとそろっています。' : '表がまだそろっていません。教え合うと、行き方が広がります。';
+  }
   renderPick();
 }
 
@@ -214,6 +225,20 @@ function button(text, onClick) {
   b.textContent = text;
   b.addEventListener('click', onClick);
   return b;
+}
+
+// えらんだルーターの経路表
+function tableOf(id) {
+  const wrap = document.createElement('div');
+  wrap.className = 'rt-table';
+  const t = document.createElement('table');
+  for (const [i, cells] of [['行き先', 'つぎに渡す相手', '通るルーター'], ...tableRows(topo, id)].entries()) {
+    const tr = document.createElement('tr');
+    for (const c of cells) { const d = document.createElement(i ? 'td' : 'th'); d.textContent = c; tr.append(d); }
+    t.append(tr);
+  }
+  wrap.append(t);
+  return wrap;
 }
 
 let pickKey = '';
@@ -265,7 +290,7 @@ function renderPick() {
     }
     row.append(button(kind === 'router' ? 'ルーターを消す' : 'ネットワークを消す', () => edit(() => { removeNode(topo, id); })));
   }
-  box.append(h, row, button('閉じる', () => { pick = null; render(); }));
+  box.append(h, row, ...(kind === 'router' && topo.rt ? [tableOf(id)] : []), button('閉じる', () => { pick = null; render(); }));
 }
 
 function renderLog() {
@@ -278,7 +303,7 @@ function renderLog() {
     const p = document.createElement('p');
     p.classList.toggle('ng', !!m.reason);
     const time = new Date(m.at).toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' });
-    const to = m.dst ? `${name(m.dst)}（${m.to}）` : `${m.to} 番：とどかず`;
+    const to = m.dst ? `${name(m.dst)}（${m.to}）` : `${m.to} 番：とどかず（${reasonText(m.reason, m.to, (m.path[m.path.length - 1] || [])[1])}）`;
     p.textContent = `${time}　${name(m.src)}（${m.from}）→ ${to}　「${m.text}」`;
     box.append(p);
   }
@@ -364,11 +389,42 @@ $('wideBtn').addEventListener('click', () => {
   $('wideBtn').setAttribute('aria-pressed', $('labView').classList.toggle('wide'));
 });
 
+// ---------- くわしいしくみ（ARP・経路表） ----------
+
+$('arpChk').addEventListener('change', () => edit(() => { topo.arp = $('arpChk').checked; }));
+$('rtChk').addEventListener('change', () => {
+  const on = $('rtChk').checked;
+  if (on && !topo.nets.length) { $('rtChk').checked = false; hint('経路表は、先に「2. ネットワークを作る」をしてから使います。', true); return; }
+  const renum = on && topo.mode !== 'net';
+  edit(() => {
+    topo.rt = on;
+    if (renum) assignNums(topo, members, { mode: 'net' }); // 番号を見れば行き先のネットワークがわかるようにする
+  });
+  if (renum) {
+    $('mode').value = 'net';
+    $('digits').value = String(topo.digits);
+    hint('番号を「ネットワークの番号＋機械の番号」にくばり直しました。ルーターは、番号の頭を見て行き先を決めます。', true);
+  }
+});
+$('teachBtn').addEventListener('click', () => {
+  let n = 0;
+  edit(() => { n = exchange(topo).length; return n > 0; });
+  for (const p of peerPaths(topo)) map.fly(p, { icon: '📒', endIcon: '📒' });
+  hint(`${n} 台のルーターの経路表が変わりました。ルーターを押すと、表が見えます。`, true);
+});
+$('teachAllBtn').addEventListener('click', () => {
+  let n = 0;
+  edit(() => { while (n < 100 && exchange(topo).length) n++; return n > 0; });
+  for (const p of peerPaths(topo)) map.fly(p, { icon: '📒', endIcon: '📒' });
+  hint(`${n} 回教え合って、全部のルーターに行きわたりました。`, true);
+});
+
 // ---------- 手順のボタン ----------
 
 $('numBtn').addEventListener('click', () => {
   const mode = $('mode').value, digits = Number($('digits').value);
   if (mode === 'net' && !topo.nets.length) { hint('このくばり方は、先に「2. ネットワークを作る」をしてから使います。', true); return; }
+  if (topo.rt && mode !== 'net') { hint('経路表を使うときは、番号の頭がネットワークの番号になるくばり方だけが使えます。', true); return; }
   const need = minDigits(topo, members, mode);
   edit(() => { assignNums(topo, members, { digits, mode }); });
   if (need > digits) { $('digits').value = String(need); hint(`台数が多いので、${need} けたにしました。`, true); }

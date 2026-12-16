@@ -8,7 +8,7 @@
  * onTap(hit) と onDrop(hit, point, over) の hit は { kind: 'pc'|'net'|'router'|'link'|'bg', id, x, y }。
  * onDrop を渡したときだけ、つかんで動かせる。
  */
-import { TILE, boxSize, islands, seatOrder } from './netlab.js';
+import { TILE, boxSize, islands, knowCounts, seatOrder } from './netlab.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 // かたまりの色 [うすい色, こい色]。色だけにたよらないよう、線と文字でもわかるようにしている
@@ -41,6 +41,7 @@ export class NetMap {
     if (this.drag && this.drag.moved) { this.pending = data; return; } // つかんでいる間は書きかえない
     this.data = data;
     const { topo, members, showNum = true, selected = null, showTray = true } = data;
+    const know = data.know || (topo.rt ? knowCounts(topo) : null);
     const g = el('g');
     this.pos = new Map();
 
@@ -116,6 +117,13 @@ export class NetMap {
         el('path', { d: `M${r.x - 17} ${r.y - 9}h34m-8-6l8 6l-8 6M${r.x + 17} ${r.y + 5}h-34m8-6l-8 6l8 6`, stroke: '#fff', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
         el('text', { x: r.x, y: r.y + 52, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#1f2933', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, r.off ? `ルーター${r.no}（停止中）` : `ルーター${r.no}`),
       );
+      if (know) { // 経路表で行き方を知っているネットワークの数
+        const [a, b] = know[r.id].split('/');
+        k.append(
+          el('rect', { x: r.x + 8, y: r.y - 46, width: 56, height: 24, rx: 12, fill: a === b ? '#23885b' : '#fff', stroke: a === b ? '#fff' : col[1], 'stroke-width': 2 }),
+          el('text', { x: r.x + 36, y: r.y - 28, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: a === b ? '#fff' : '#1f2933' }, know[r.id]),
+        );
+      }
       g.append(k);
     }
 
@@ -173,11 +181,11 @@ export class NetMap {
   }
 
   // メッセージが path（ネットワークとルーターの id）を通って動く
-  fly(path, { from = null, to = null, ok = true } = {}) {
+  fly(path, { from = null, to = null, ok = true, icon = '✉️', endIcon = ok ? '✅' : '❌' } = {}) {
     const pts = [from, ...path, ok ? to : null].map((id) => id && this.pos.get(id)).filter(Boolean).map(({ x, y }) => ({ x, y }));
     if (!pts.length) return;
     const mark = el('g');
-    mark.append(el('circle', { r: 17, fill: '#fff', stroke: ok ? '#e2703a' : '#b42318', 'stroke-width': 3 }), el('text', { 'text-anchor': 'middle', y: 7, 'font-size': 19 }, '✉️'));
+    mark.append(el('circle', { r: 17, fill: '#fff', stroke: ok ? '#e2703a' : '#b42318', 'stroke-width': 3 }), el('text', { 'text-anchor': 'middle', y: 7, 'font-size': 19 }, icon));
     this.front.append(mark);
     const at = (p) => mark.setAttribute('transform', `translate(${p.x} ${p.y})`);
     const seg = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : Math.max(220, Math.min(520, 2600 / pts.length));
@@ -185,7 +193,7 @@ export class NetMap {
     const t0 = performance.now();
     const end = () => {
       at(pts[pts.length - 1]);
-      mark.lastChild.textContent = ok ? '✅' : '❌';
+      mark.lastChild.textContent = endIcon;
       setTimeout(() => mark.remove(), ok ? 900 : 1800);
     };
     const tick = (now) => {
@@ -196,6 +204,28 @@ export class NetMap {
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+  }
+
+  // メッセージを動かす。はじめて話す相手なら、先に ARP の呼びかけを見せる
+  send(m, from, to) {
+    const path = m.path.map(([id]) => id);
+    const go = () => this.fly(path, { from, to, ok: !m.reason });
+    const arp = m.info && m.info.arp;
+    if (!arp || arp.hit || !this.pos.has(arp.net)) { go(); return; }
+    const { topo, members } = this.data;
+    const here = members.filter((v) => topo.place[v.id] === arp.net && v.id !== from).map((v) => v.id);
+    const gates = topo.links.filter((l) => l.includes(arp.net)).map((l) => (l[0] === arp.net ? l[1] : l[0]));
+    for (const id of [...here, ...gates]) this.fly([], { from, to: id, icon: '❓', endIcon: id === arp.who ? '🙋' : '❓' });
+    const b = this.pos.get(arp.net);
+    const say = el('g');
+    const text = `「${arp.ask}はだれ？」`;
+    say.append(
+      el('rect', { x: b.x - text.length * 8.5 - 8, y: b.y - b.h / 2 - 34, width: text.length * 17 + 16, height: 30, rx: 10, fill: '#fff8e6', stroke: '#b98900', 'stroke-width': 2 }),
+      el('text', { x: b.x, y: b.y - b.h / 2 - 13, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#1f2933' }, text),
+    );
+    this.front.append(say);
+    setTimeout(() => { say.lastChild.textContent = arp.mac ? `「私。${arp.mac}」` : '（返事がない）'; }, 1100);
+    setTimeout(() => { say.remove(); go(); }, 2500);
   }
 
   // ---------- 押す・つかむ ----------

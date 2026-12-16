@@ -17,7 +17,7 @@
 import {
   CODE_RE, ensureSchema, findClass, isTeacher, json, publicState, randomHex, sha256,
 } from '../classes/[[path]].js';
-import { TEXT_MAX, attempt, botReply, cleanTopo, emptyTopo, label, reasonText, signature, studentView } from '../../../assets/netlab.js';
+import { TEXT_MAX, deliver, botReply, cleanTopo, emptyTopo, label, reasonText, signature, studentView } from '../../../assets/netlab.js';
 
 const WAIT_MS = 20000;
 const TICK_MS = 1500;
@@ -40,7 +40,11 @@ function ensureNet(db) {
         text TEXT NOT NULL, path TEXT NOT NULL, reason TEXT NOT NULL, at INTEGER NOT NULL)`,
       `CREATE INDEX IF NOT EXISTS net_messages_dst ON net_messages (code, dst)`,
       `CREATE INDEX IF NOT EXISTS net_messages_src ON net_messages (code, src)`,
-    ].map((q) => db.prepare(q))).catch((err) => { ready = null; throw err; });
+    ].map((q) => db.prepare(q)))
+      // あとから足した列（すでにあればエラーになるので無視する）。info は ARP と経路表のようす、arp_key は覚えた住所
+      .then(async () => {
+        for (const col of ['info', 'arp_key']) await db.prepare(`ALTER TABLE net_messages ADD COLUMN ${col} TEXT`).run().catch(() => {});
+      }).catch((err) => { ready = null; throw err; });
   }
   return ready;
 }
@@ -50,7 +54,7 @@ const bearer = (request) => ((request.headers.get('Authorization') || '').match(
 
 async function loadRoom(db, code) {
   const row = await db.prepare('SELECT topo, rev FROM net_rooms WHERE code = ?').bind(code).first();
-  return row ? { topo: JSON.parse(row.topo), rev: row.rev } : { topo: emptyTopo(), rev: 0 };
+  return row ? { topo: { ...emptyTopo(), ...JSON.parse(row.topo) }, rev: row.rev } : { topo: emptyTopo(), rev: 0 };
 }
 async function loadMembers(db, code) {
   const { results } = await db.prepare('SELECT id, name, r, c, bot, seen, at FROM net_members WHERE code = ? ORDER BY at, id').bind(code).all();
@@ -60,8 +64,15 @@ async function loadMembers(db, code) {
 function publicMessage(m) {
   return {
     id: m.id, gen: m.gen, src: m.src, dst: m.dst, from: m.src_num, to: m.dst_num,
-    text: m.text, path: JSON.parse(m.path), reason: m.reason, at: m.at,
+    text: m.text, path: JSON.parse(m.path), reason: m.reason, at: m.at, info: m.info ? JSON.parse(m.info) : {},
   };
+}
+
+// 生徒に返す形。相手のコンピュータの id は出さず、自分が送ったものかどうかだけ知らせる
+function forStudent({ src, dst, info, ...m }, me) {
+  const out = { ...info };
+  if (out.arp) { out.arp = { ...out.arp }; if (!/^r/.test(out.arp.who || '')) delete out.arp.who; }
+  return { ...m, info: out, mine: src === me };
 }
 
 async function readBody(request) {
@@ -140,14 +151,13 @@ async function me(db, request, code, member) {
     ).bind(code, member.id, last).all(),
   ]);
   if (!members.some((m) => m.id === member.id)) return json({ error: 'removed' }, 410);
-  // 相手の id は出さない。自分が送ったものかどうかだけ知らせる
   const list = msgs.results.reverse().map(publicMessage);
   return json({
     rev: room.rev,
     last: list.length ? list[list.length - 1].id : last,
     cls: publicState(cls),
     state: studentView(room.topo, members, member.id),
-    msgs: list.map(({ src, dst, ...m }) => ({ ...m, mine: src === member.id })),
+    msgs: list.map((m) => forStudent(m, member.id)),
   });
 }
 
@@ -162,21 +172,29 @@ async function send(db, request, code, member) {
   if (many.n >= 12) return json({ error: '少し待ってから送ってください。' }, 429);
 
   const [{ topo }, members] = await Promise.all([loadRoom(db, code), loadMembers(db, code)]);
-  const res = attempt(topo, members, member.id, to);
+  const res = deliver(topo, members, member.id, to);
   if (!res.ok && ['paused', 'nonum', 'self', 'nonet'].includes(res.reason)) {
     return json({ error: reasonText(res.reason, to) }, 409);
   }
-  const path = res.path.map((id) => [id, label(topo, id)]);
-  const put = (src, dst, from, dest, body, p) => db.prepare(
-    `INSERT INTO net_messages (code, gen, src, dst, src_num, dst_num, text, path, reason, at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`
-  ).bind(code, topo.gen, src, dst, from, dest, body, JSON.stringify(p), res.reason, now).first();
+  const put = async (r, src, dest, body) => {
+    if (r.info.arp) { // 前に同じ相手の住所を聞いていれば、もう聞かない
+      r.info.arp.hit = !!r.arpKey && !!(await db.prepare('SELECT 1 AS x FROM net_messages WHERE code = ? AND src = ? AND gen = ? AND arp_key = ? LIMIT 1')
+        .bind(code, src, topo.gen, r.arpKey).first());
+    }
+    return db.prepare(
+      `INSERT INTO net_messages (code, gen, src, dst, src_num, dst_num, text, path, reason, at, info, arp_key)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`
+    ).bind(code, topo.gen, src, r.dst, topo.nums[src], dest, body, JSON.stringify(r.path.map((id) => [id, label(topo, id)])), r.reason, now,
+      JSON.stringify(r.info), r.arpKey || null).first();
+  };
 
-  const row = await put(member.id, res.dst, topo.nums[member.id], to, text, path);
+  const row = await put(res, member.id, to, text);
   const dst = res.ok && members.find((m) => m.id === res.dst);
-  if (dst && dst.bot) await put(dst.id, member.id, to, topo.nums[member.id], botReply(to, text), [...path].reverse());
-  const { src, dst: d, ...m } = publicMessage(row);
-  return json({ msg: { ...m, mine: true } });
+  if (dst && dst.bot) { // 返事も同じように道をたどる。帰り道を知らないルーターがあれば、返事はとどかない
+    const mine = topo.nums[member.id];
+    await put(deliver(topo, members, dst.id, mine), dst.id, mine, botReply(to, text));
+  }
+  return json({ msg: forStudent(publicMessage(row), member.id) });
 }
 
 async function all(db, request, code) {

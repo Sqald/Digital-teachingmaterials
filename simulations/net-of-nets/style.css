@@ -35,3 +35,9 @@
 .msg.ng .via { color: #b42318; }
 .send-row { display: flex; gap: 8px; }
 .send-row .btn { flex: 0 0 auto; }
+.msg .steps { font-size: 0.8rem; margin-top: 2px; }
+.msg .steps summary { cursor: pointer; color: var(--accent); }
+.msg .steps ol { margin: 4px 0 0; padding-left: 1.6em; }
+.mini { border-collapse: collapse; width: 100%; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.mini th, .mini td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; white-space: nowrap; }
+#rtBox { max-height: 300px; overflow-y: auto; }

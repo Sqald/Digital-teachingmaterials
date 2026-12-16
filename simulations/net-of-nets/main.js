@@ -4,18 +4,24 @@
  *  ・ひとりのとき … 相手をロボットにして、段階のボタンで先生の操作を自分でする
  * どちらも studentView() の形の state と msgs を受け取って、同じ画面を書く。
  */
-import { assignNums, attempt, botReply, emptyTopo, joinStep, label, makeNets, reasonText, studentView } from '../../assets/netlab.js';
+import { assignNums, botReply, deliver, emptyTopo, exchange, explain, joinStep, label, makeNets, peerPaths, reasonText, studentView, syncDirect, tableRows } from '../../assets/netlab.js';
 import { NetMap } from '../../assets/netlab-view.js';
 
 const $ = (id) => document.getElementById(id);
 
-const ui = { state: null, msgs: [], peer: '', read: new Map(), gen: 0 };
+const ui = { state: null, msgs: [], peer: '', read: new Map(), open: new Set(), gen: 0 };
 let solo = null;
 let sending = false;
 
 const map = new NetMap($('map'), {
-  onTap: (hit) => { // ひとりのとき：コンピュータを押すと、その番号が入る
-    if (!solo || hit.kind !== 'pc' || hit.id === 'me') return;
+  onTap: (hit) => { // ひとりのとき：コンピュータを押すと番号が入り、ルーターを押すと経路表が出る
+    if (!solo) return;
+    if (hit.kind === 'router' && solo.topo.rt) {
+      solo.look = hit.id;
+      show(studentView(solo.topo, solo.members, 'me'));
+      $('rtPanel').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    if (hit.kind !== 'pc' || hit.id === 'me') return;
     const num = solo.topo.nums[hit.id];
     if (num) pickPeer(num);
   },
@@ -38,15 +44,63 @@ function show(state) {
   reach.append(b, ` ／ 自分以外の ${state.total} 台`);
   $('say').textContent = sayText(state);
   $('textIn').disabled = $('sendBtn').disabled = state.paused || !state.num || !state.net;
-  if (solo) map.render({ topo: solo.topo, members: solo.members });
+  if (solo) map.render({ topo: solo.topo, members: solo.members, selected: solo.topo.rt ? solo.look : null });
   else {
     const alone = !state.net;
-    map.render({ topo: state.topo, members: alone ? [{ id: 'me', name: '' }] : state.members });
+    map.render({ topo: state.topo, members: alone ? [{ id: 'me', name: '' }] : state.members, know: state.know });
   }
   $('mapNote').textContent = solo
-    ? 'コンピュータを押すと、その番号が「相手の番号」に入ります。同じ色は、つながっている範囲です。'
+    ? `コンピュータを押すと、その番号が「相手の番号」に入ります。同じ色は、つながっている範囲です。${state.know ? 'ルーターを押すと、その経路表が見えます。' : ''}`
     : 'あなたからたどれる範囲だけが見えています。相手の番号は、本人に聞こう。';
+  $('rtNote').hidden = !state.know;
+  renderTables();
   renderChat();
+}
+
+// 経路表（出口のルーター。ひとりのときは、押したルーター）
+function renderTables() {
+  const s = ui.state;
+  let gates = s.gates;
+  if (solo && solo.topo.rt && solo.look && solo.topo.routers.some((r) => r.id === solo.look)) {
+    gates = [{ name: label(solo.topo, solo.look), rows: tableRows(solo.topo, solo.look) }];
+  }
+  $('rtPanel').hidden = !s.know || !gates.length;
+  const box = $('rtBox');
+  box.textContent = '';
+  for (const g of gates) {
+    const h = document.createElement('div');
+    h.className = 'label';
+    h.textContent = `${g.name} の経路表`;
+    box.append(h, table(['行き先', 'つぎに渡す相手', '通るルーター'], g.rows));
+  }
+}
+
+function table(head, rows) {
+  const wrap = document.createElement('div');
+  wrap.className = 'table-wrap';
+  const t = document.createElement('table');
+  t.className = 'mini';
+  const line = (cells, tag) => {
+    const tr = document.createElement('tr');
+    for (const c of cells) { const d = document.createElement(tag); d.textContent = c; tr.append(d); }
+    t.append(tr);
+  };
+  line(head, 'th');
+  rows.forEach((r) => line(r, 'td'));
+  wrap.append(t);
+  return wrap;
+}
+
+// ARP 表：これまでの呼びかけで覚えた、機械の住所
+function renderArp() {
+  const on = !!(ui.state && ui.state.topo.arp);
+  $('arpPanel').hidden = !on;
+  if (!on) return;
+  const rows = new Map();
+  for (const m of current()) if (m.mine && m.info && m.info.arp && m.info.arp.mac) rows.set(m.info.arp.ask, m.info.arp.mac);
+  $('arpBox').textContent = '';
+  if (rows.size) $('arpBox').append(table(['相手', '機械の住所'], [...rows]));
+  else $('arpBox').textContent = 'まだ何も覚えていません。送ると、はじめに「だれ？」と呼びかけて住所を聞きます。';
 }
 
 function sayText(s) {
@@ -55,6 +109,7 @@ function sayText(s) {
   if (!s.num) return 'ネットワークに入りました。番号がくばられるまで待ってね。';
   if (!s.net) return '番号をもらいました。でも、まだだれともつながっていません。';
   if (s.nets === 1) return '同じネットワークの人と番号を教え合って、話してみよう。';
+  if (s.known < s.nets) return `線は ${s.nets} 個のネットワークにつながっていますが、行き方がわかるのは ${s.known} 個だけです。ルーターどうしが教え合うまで待とう。`;
   if (s.nets < s.allNets) return `ルーターで ${s.nets} 個のネットワークがつながりました。となりのネットワークの人の番号を聞いて、送ってみよう。`;
   return `${s.allNets} 個のネットワークが全部つながりました。これがインターネット＝「ネットワークのネットワーク」です。`;
 }
@@ -71,6 +126,7 @@ function pickPeer(num) {
 }
 
 function renderChat() {
+  renderArp();
   const list = current();
   const peers = [...new Set(list.map(peerOf))];
   const lastId = (p) => Math.max(0, ...list.filter((m) => peerOf(m) === p).map((m) => m.id));
@@ -111,9 +167,22 @@ function renderChat() {
     const via = document.createElement('div');
     via.className = 'via';
     const names = m.path.map(([, l]) => l).join(' → ');
-    via.textContent = m.reason ? `✕ とどきませんでした。${reasonText(m.reason, m.to)}`
+    via.textContent = m.reason ? `✕ とどきませんでした。${reasonText(m.reason, m.to, (m.path[m.path.length - 1] || [])[1])}`
       : m.path.length === 1 ? `同じ${names}の中` : `通った道：${names}`;
     d.append(body, via);
+    const steps = explain(m);
+    if (steps.length) {
+      const more = document.createElement('details');
+      more.className = 'steps';
+      more.open = ui.open.has(m.id);
+      more.addEventListener('toggle', () => { if (more.open) ui.open.add(m.id); else ui.open.delete(m.id); });
+      const sum = document.createElement('summary');
+      sum.textContent = 'とどくまでのようす';
+      const ol = document.createElement('ol');
+      for (const t of steps) { const li = document.createElement('li'); li.textContent = t; ol.append(li); }
+      more.append(sum, ol);
+      d.append(more);
+    }
     log.append(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -130,8 +199,7 @@ function addMessages(list, animate = true) {
   renderChat();
   if (!animate) return;
   for (const m of fresh.slice(-3)) {
-    const path = m.path.map(([id]) => id);
-    map.fly(path, m.mine ? { from: 'me', to: m.dst, ok: !m.reason } : { from: m.src, to: 'me' });
+    map.send(m, m.mine ? 'me' : m.src, m.mine ? m.dst : 'me');
   }
 }
 
@@ -267,40 +335,62 @@ async function classSend(to, text) {
 
 const STAGES = ['ばらばら', 'となり同士', 'ルーター 1 段目', 'ルーター 2 段目', '全部つながる'];
 
-function soloStart(stage) {
+const soloSet = { arp: false, rt: false };
+
+function soloStart(stage, full = false) {
   const members = Array.from({ length: 16 }, (_, i) => ({ id: i === 4 ? 'me' : `b${i}`, name: i === 4 ? '' : `ロボ${i < 4 ? i + 1 : i}`, at: i, bot: i !== 4 }));
   const topo = emptyTopo();
   let seed = 11; // 番号はいつも同じになるようにする（段階を行き来しても変わらない）
   assignNums(topo, members, { digits: 3, mode: 'random' }, () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; });
-  topo.gen = 1;
+  topo.arp = soloSet.arp;
+  topo.rt = soloSet.rt && stage > 0;
   if (stage >= 1) makeNets(topo, members, 2);
+  if (topo.rt) assignNums(topo, members, { digits: 3, mode: 'net' }); // 経路表は、番号の頭がネットワークの番号のときに使える
   for (let i = 1; i < stage; i++) joinStep(topo, 2);
-  solo = { members, topo, stage, id: solo ? solo.id : 1 };
+  topo.gen = topo.rt ? 2 : 1;
+  syncDirect(topo);
+  if (full) while (exchange(topo).length);
+  solo = { members, topo, stage, id: solo ? solo.id : 1, look: null };
   $('soloBar').hidden = false;
   $('mainView').hidden = false;
   [...$('stageSeg').children].forEach((b, i) => b.classList.toggle('active', i === stage));
-  const st = studentView(topo, members, 'me');
-  show(st);
+  $('arpChk').checked = soloSet.arp;
+  $('rtChk').checked = soloSet.rt;
+  $('teachBtn').hidden = !topo.rt || stage < 2;
+  $('soloNote').textContent = soloSet.rt ? '番号は「ネットワークの番号＋機械の番号」です（例：301 はネットワーク 3 の 1 番目）。' : '';
+  show(studentView(topo, members, 'me'));
   if (stage === 0) $('say').textContent = '番号はあるけれど、まだだれともつながっていません。「となり同士」を押してみよう。';
 }
 
+$('arpChk').addEventListener('change', () => { soloSet.arp = solo.topo.arp = $('arpChk').checked; show(studentView(solo.topo, solo.members, 'me')); });
+$('rtChk').addEventListener('change', () => { soloSet.rt = $('rtChk').checked; soloStart(solo.stage); });
+$('teachBtn').addEventListener('click', () => {
+  const n = exchange(solo.topo).length;
+  show(studentView(solo.topo, solo.members, 'me'));
+  for (const p of peerPaths(solo.topo)) map.fly(p, { icon: '📒', endIcon: '📒' });
+  $('soloNote').textContent = n ? `${n} 台のルーターの経路表が変わりました。` : 'もう新しく覚えることはありません。全部のルーターが、行き方を知っています。';
+});
+
 async function soloSend(to, text) {
   const { topo, members } = solo;
-  const r = attempt(topo, members, 'me', to);
+  // 前に同じ相手の住所を聞いていれば、もう聞かない
+  const post = (src, dest, body) => {
+    const r = deliver(topo, members, src, dest);
+    if (r.info && r.info.arp) r.info.arp.hit = !!r.arpKey && ui.msgs.some((m) => m.by === src && m.gen === topo.gen && m.key === r.arpKey);
+    return { ...r, msg: { id: ++solo.id, gen: topo.gen, at: Date.now(), by: src, key: r.arpKey, src, dst: r.dst, from: topo.nums[src], to: dest, text: body, info: r.info, reason: r.reason, path: r.path.map((id) => [id, label(topo, id)]), mine: src === 'me' } };
+  };
+  const r = post('me', to, text);
   if (!r.ok && ['self', 'nonet'].includes(r.reason)) return { error: reasonText(r.reason, to) };
-  const path = r.path.map((id) => [id, label(topo, id)]);
-  const base = { gen: topo.gen, at: Date.now() };
   if (r.ok) {
-    const id = ++solo.id + 1;
-    solo.id = id;
     const now = solo;
     setTimeout(() => {
       if (solo !== now) return; // 段階を変えたら、返事はとどかない
-      addMessages([{ ...base, id, mine: false, from: to, to: topo.nums.me, src: r.dst, text: botReply(to, text), path: [...path].reverse(), reason: '' }]);
-    }, 900 + path.length * 350);
-    return { msg: { ...base, id: id - 1, mine: true, from: topo.nums.me, to, dst: r.dst, text, path, reason: '' } };
+      const back = post(r.dst, topo.nums.me, botReply(to, text));
+      if (back.ok) addMessages([back.msg]);
+      else $('sendErr').textContent = `${to} 番にはとどきましたが、返事が帰ってこられませんでした。${reasonText(back.reason, topo.nums.me, back.msg.path[back.msg.path.length - 1][1])}`;
+    }, 900 + r.path.length * 350 + (r.info.arp && !r.info.arp.hit ? 2500 : 0));
   }
-  return { msg: { ...base, id: ++solo.id, mine: true, from: topo.nums.me, to, dst: null, text, path, reason: r.reason } };
+  return { msg: r.msg };
 }
 
 STAGES.forEach((name, i) => {
@@ -322,5 +412,8 @@ if (room.code) {
 
 window.Steps.init('net-of-nets', (v, { entered }) => {
   if (room.code || !entered) return; // 授業モードでは、つながりは先生用ページで変える
-  soloStart(v.stage === '' ? (solo ? solo.stage : 0) : Number(v.stage));
+if (v.arp) soloSet.arp = v.arp === 'on';
+  if (v.rt) soloSet.rt = v.rt !== 'off';
+  const stage = v.stage === '' ? (solo ? solo.stage : 0) : Number(v.stage);
+  soloStart(stage, v.rt === 'full');
 });

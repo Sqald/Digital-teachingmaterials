@@ -20,6 +20,12 @@
       <div id="soloBar" hidden>
         <p class="note">ひとりで体験中：相手はロボットです。クラス全員でやるときは、先生が <a href="/teacher/network/">先生用ページ</a> を開きます。</p>
         <div class="row"><span class="seg" id="stageSeg"></span></div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="arpChk"> ARP（機械の住所を聞く）</label>
+          <label class="check"><input type="checkbox" id="rtChk"> ルーターの経路表を使う</label>
+          <button class="btn" type="button" id="teachBtn" hidden>📒 ルーターどうしで 1 回教え合う</button>
+        </div>
+        <p class="note" id="soloNote" role="status"></p>
       </div>
       <div class="me-row">
         <div class="me-num"><span class="label">あなたの番号</span><b id="myNum">—</b></div>
@@ -28,6 +34,7 @@
       <p class="say" id="say" aria-live="polite"></p>
       <svg class="map" id="map" role="img" aria-label="あなたのコンピュータからたどれる範囲のネットワークとルーターの図"></svg>
       <p class="note" id="mapNote"></p>
+      <p class="note" id="rtNote" hidden>ルーターについている数字は「行き方を知っているネットワークの数／全部の数」です。</p>
     </section>
 
     <aside class="side">
@@ -42,6 +49,8 @@
         </div>
         <p class="err" id="sendErr" role="alert"></p>
       </form>
+      <div class="panel" id="arpPanel" hidden><div class="label">あなたの ARP 表（番号 → 機械の住所）</div><div class="note" id="arpBox"></div></div>
+      <div class="panel" id="rtPanel" hidden><div id="rtBox"></div></div>
     </aside>
   </main>
 

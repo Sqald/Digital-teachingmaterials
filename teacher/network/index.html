@@ -84,6 +84,20 @@
       </div>
 
       <div class="panel">
+        <div class="label">4. くわしいしくみ（発展）</div>
+        <label class="check"><input type="checkbox" id="arpChk"> ARP：「◯番はだれ？」と呼びかけて、機械の住所を聞く</label>
+        <label class="check"><input type="checkbox" id="rtChk"> 経路表：ルーターが知っている行き先にだけとどく</label>
+        <div id="rtRow" hidden>
+          <div class="row">
+            <button class="btn primary" type="button" id="teachBtn">📒 となりと 1 回教え合う</button>
+            <button class="btn" type="button" id="teachAllBtn">全部に行きわたるまで</button>
+          </div>
+          <p class="note" id="rtNote"></p>
+          <p class="note">ルーターの数字は「行き方を知っているネットワークの数／全部の数」。線を切ったり故障させたりすると、教え合うまで表は古いままです。</p>
+        </div>
+      </div>
+
+      <div class="panel">
         <div class="label">授業の操作</div>
         <div class="row">
           <button class="btn" type="button" id="focusBtn" aria-pressed="false">👀 前に集中</button>

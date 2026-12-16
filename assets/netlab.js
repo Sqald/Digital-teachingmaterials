@@ -11,13 +11,16 @@
  *   links   [['r1','n1'], …]                 ルーターとネットワーク、ルーターとルーターの線
  *   place   { コンピュータのid: ネットワークのid }
  *   nums    { コンピュータのid: '123' }
+ *   arp     ARP（番号から機械の住所を聞く）を見せるか
+ *   rt      経路表を使うか。false なら、線がつながっていれば必ずとどく
+ *   tables  { ルーターのid: { ネットワークのid: 'r2.r5' } }  そこへ行くまでに通るルーター。'' は直接つながっている
  */
 
 export const TILE = { w: 84, h: 50, gap: 6, pad: 10, title: 24 };
 export const TEXT_MAX = 100;
 
 export function emptyTopo() {
-  return { gen: 1, digits: 3, mode: 'random', paused: false, nets: [], routers: [], links: [], place: {}, nums: {} };
+  return { gen: 1, digits: 3, mode: 'random', paused: false, nets: [], routers: [], links: [], place: {}, nums: {}, arp: false, rt: false, tables: {} };
 }
 export const clone = (t) => JSON.parse(JSON.stringify(t));
 
@@ -32,6 +35,8 @@ export function cleanTopo(raw) {
   t.digits = int(raw.digits, 1, 6, 3);
   t.mode = ['random', 'seq', 'net'].includes(raw.mode) ? raw.mode : 'random';
   t.paused = !!raw.paused;
+  t.arp = !!raw.arp;
+  t.rt = !!raw.rt;
   const nodes = (list, re) => {
     const seen = new Set();
     return (Array.isArray(list) ? list : []).slice(0, 80)
@@ -50,6 +55,14 @@ export function cleanTopo(raw) {
   const MID = /^[0-9a-f]{12}$/;
   for (const [k, v] of Object.entries(raw.place || {}).slice(0, 200)) if (MID.test(k) && known.has(v) && v[0] === 'n') t.place[k] = v;
   for (const [k, v] of Object.entries(raw.nums || {}).slice(0, 200)) if (MID.test(k) && /^\d{1,8}$/.test(v)) t.nums[k] = v;
+  if (t.rt) {
+    for (const r of t.routers) {
+      t.tables[r.id] = {};
+      for (const [n, path] of Object.entries((raw.tables || {})[r.id] || {}).slice(0, 80)) {
+        if (known.has(n) && n[0] === 'n' && typeof path === 'string' && path.length < 400 && /^(r\d{1,5}(\.r\d{1,5})*)?$/.test(path)) t.tables[r.id][n] = path;
+      }
+    }
+  }
   return t;
 }
 
@@ -115,6 +128,121 @@ export function label(t, id) {
   return (id[0] === 'n' ? 'ネットワーク' : 'ルーター') + (n ? n.no : '?');
 }
 
+// ---------- 経路表（BGP を簡単にしたもの） ----------
+
+const linked = (t, a, b) => t.links.some((l) => l.includes(a) && l.includes(b));
+const isOff = (t, id) => t.routers.some((r) => r.id === id && r.off);
+
+// となりのルーター。線で直接つながっているか、同じネットワークにつながっているもの。[id, 間のネットワーク|null]
+function peers(t, adj, r) {
+  const out = new Map();
+  for (const a of adj.get(r) || []) if (a[0] === 'r') out.set(a, null);
+  for (const n of adj.get(r) || []) if (n[0] === 'n') for (const a of adj.get(n)) if (a !== r && !out.has(a)) out.set(a, n);
+  return out;
+}
+
+// 自分に直接つながるネットワークは、教わらなくてもわかる。つながりを変えたあとに必ず呼ぶ
+export function syncDirect(t) {
+  if (!t.rt) { t.tables = {}; return; }
+  const old = t.tables;
+  t.tables = {};
+  for (const r of t.routers) {
+    const tab = {};
+    for (const n of t.nets) {
+      if (linked(t, r.id, n.id)) tab[n.id] = '';
+      else if (old[r.id] && old[r.id][n.id]) tab[n.id] = old[r.id][n.id]; // 教わった道は、古くなっていても残る
+    }
+    t.tables[r.id] = tab;
+  }
+}
+
+// すべてのルーターが同時に 1 回ずつ、となりのルーターに自分の表を教える。変わったルーターの id を返す
+export function exchange(t) {
+  const adj = neighbors(t);
+  const next = {};
+  const changed = [];
+  for (const r of t.routers) {
+    const old = t.tables[r.id] || {};
+    if (r.off) { next[r.id] = old; continue; }
+    const tab = {};
+    for (const n of adj.get(r.id)) if (n[0] === 'n') tab[n] = '';
+    for (const q of peers(t, adj, r.id).keys()) {
+      for (const [n, path] of Object.entries(t.tables[q] || {})) {
+        const full = path ? `${q}.${path}` : q;
+        if (full.split('.').includes(r.id)) continue; // 自分を通る道は、ぐるぐる回るので使わない
+        const len = (v) => (v ? v.split('.').length : 0);
+        const now = tab[n];
+        if (now === undefined || len(full) < len(now) || (len(full) === len(now) && full === old[n])) tab[n] = full;
+      }
+    }
+    const key = (o) => JSON.stringify(Object.entries(o).sort());
+    if (key(tab) !== key(old)) changed.push(r.id);
+    next[r.id] = tab;
+  }
+  t.tables = next;
+  return changed;
+}
+
+// 動いているルーターの表が、線のつながりのとおりにそろっているか
+export function tablesDone(t) {
+  return exchange(clone(t)).length === 0;
+}
+
+// となり合うルーターの組（教え合うようすを図で動かすため） [[r1, 間のネットワーク?, r2], …]
+export function peerPaths(t) {
+  const adj = neighbors(t);
+  const out = [];
+  for (const r of t.routers) {
+    if (r.off) continue;
+    for (const [q, n] of peers(t, adj, r.id)) out.push(n ? [r.id, n, q] : [r.id, q]);
+  }
+  return out;
+}
+
+// 画面に出す経路表の行 [行き先, つぎに渡す相手, 通るルーター]
+export function tableRows(t, r) {
+  const tab = t.tables[r] || {};
+  return t.nets.filter((n) => tab[n.id] !== undefined).map((n) => {
+    const path = tab[n.id] ? tab[n.id].split('.') : [];
+    return [label(t, n.id), path.length ? label(t, path[0]) : '直接つながっている', path.map((id) => label(t, id).replace('ルーター', '')).join(' → ')];
+  });
+}
+
+// 番号の頭から、行き先のネットワークを決める
+function netOf(t, members, num) {
+  const fit = t.nets.filter((n) => num.startsWith(String(n.no)) && num.length > String(n.no).length);
+  const held = fit.find((n) => members.some((m) => t.nums[m.id] === num && t.place[m.id] === n.id));
+  return held || fit.sort((a, b) => b.no - a.no)[0] || null;
+}
+
+// ネットワーク from から dst まで、ルーターの経路表だけをたよりに進む
+function forward(t, from, dst) {
+  const gates = t.links.filter((l) => l.includes(from)).map((l) => (l[0] === from ? l[1] : l[0])).filter((r) => !isOff(t, r));
+  if (!gates.length) return { reason: 'local', path: [from] };
+  const steps = (r) => { const p = dst && (t.tables[r] || {})[dst]; return p === undefined || p === null ? 999 : p ? p.split('.').length : 0; };
+  let cur = [...gates].sort((a, b) => steps(a) - steps(b))[0]; // 出口がいくつかあるときは、近い道を知っているほう
+  const path = [from, cur];
+  const seen = new Set();
+  for (;;) {
+    seen.add(cur);
+    const way = dst ? (t.tables[cur] || {})[dst] : undefined;
+    if (way === undefined) return { reason: 'noroute', path };
+    if (way === '') {
+      if (!linked(t, cur, dst)) return { reason: 'broken', path };
+      path.push(dst);
+      return { reason: '', path };
+    }
+    const next = way.split('.')[0];
+    const mid = t.nets.find((n) => linked(t, cur, n.id) && linked(t, next, n.id));
+    if (isOff(t, next) || !(linked(t, cur, next) || mid) || seen.has(next)) return { reason: 'broken', path };
+    if (!linked(t, cur, next)) path.push(mid.id);
+    path.push(next);
+    cur = next;
+  }
+}
+
+// ---------- 送る ----------
+
 // src のコンピュータから、番号 to へ送ってみる
 export function attempt(t, members, src, to) {
   const fail = (reason, path = []) => ({ ok: false, reason, dst: null, path });
@@ -123,6 +251,13 @@ export function attempt(t, members, src, to) {
   if (!t.nums[src]) return fail('nonum');
   if (t.nums[src] === to) return fail('self');
   if (!net) return fail('nonet');
+  if (t.rt) {
+    const dst = netOf(t, members, to);
+    const way = dst && dst.id === net ? { reason: '', path: [net] } : forward(t, net, dst && dst.id);
+    if (way.reason) return fail(way.reason, way.path);
+    const host = members.find((m) => t.nums[m.id] === to && t.place[m.id] === dst.id);
+    return host ? { ok: true, reason: '', dst: host.id, path: way.path } : fail('nohost', way.path);
+  }
   const hit = members.filter((m) => t.nums[m.id] === to && t.place[m.id])
     .map((m) => ({ m, path: route(t, net, t.place[m.id]) }))
     .filter((v) => v.path)
@@ -131,7 +266,31 @@ export function attempt(t, members, src, to) {
   return fail(walk(t, net).size > 1 ? 'unreach' : 'local', [net]);
 }
 
-export function reasonText(reason, to) {
+// 機械の住所（MAC アドレスを短くしたもの）。番号とちがい、引っこしても変わらない
+export function mac(id) {
+  const hex = /^[0-9a-f]{12}$/.test(id) ? id.slice(0, 6) : [...id].reduce((h, ch) => (h * 131 + ch.charCodeAt(0) * 40503) % 16777216, id[0] === 'r' ? 9001 : 77).toString(16).padStart(6, '0');
+  return hex.toUpperCase().match(/../g).join('-');
+}
+
+// 送ってみた結果に、ARP と経路表のようすをつける。arp.key が同じなら、住所をもう覚えている
+export function deliver(t, members, src, to) {
+  const res = attempt(t, members, src, to);
+  const { path } = res;
+  res.info = { rt: t.rt };
+  if (!t.arp || !path.length || res.reason === 'unreach') return res;
+  const net = path[0];
+  const near = path.length === 1; // 同じネットワークの中
+  const who = near ? res.dst : path[1];
+  const addr = who ? mac(who) : null;
+  const ask = near ? `${to} 番` : label(t, path[1]);
+  res.info.arp = { net, ask, mac: addr, who };
+  res.arpKey = addr ? `${net}:${ask}:${addr}` : null;
+  if (!near && path[path.length - 1][0] === 'n') res.info.last = { ask: `${to} 番`, mac: res.dst ? mac(res.dst) : null };
+  return res;
+}
+
+// at は、とどかなかったときに最後にいた所の名前
+export function reasonText(reason, to, at = 'ルーター') {
   return {
     paused: '今はチャットが止まっています。',
     nonum: 'あなたのコンピュータには、まだ番号がありません。',
@@ -139,11 +298,42 @@ export function reasonText(reason, to) {
     nonet: 'あなたのコンピュータは、まだどのネットワークにもつながっていません。',
     local: `あなたのネットワークの中に ${to} 番はいません。外へ出るルーターもありません。`,
     unreach: `ルーターをたどってさがしましたが、つながっている範囲に ${to} 番はいません。`,
+    nohost: `${at} まで行きましたが、${to} 番のコンピュータはいませんでした。`,
+    noroute: `${at} の経路表に、${to} 番のネットワークへの行き方がありません。`,
+    broken: `${at} の経路表が古く、その先の道が切れていました。`,
   }[reason] || '送れませんでした。';
+}
+
+// メッセージがとどくまでのようすを、順に文にする。m は { to, path: [[id, 名前]], reason, info }
+export function explain(m) {
+  const { arp, last, rt } = m.info || {};
+  const name = m.path.map(([, l]) => l);
+  const out = [];
+  if (!m.path.length || (!arp && !rt)) return out;
+  if (m.path.length > 1) out.push(`${m.to} 番は ${name[0]} の外。出口の ${name[1]} にわたす。`);
+  const asked = (a, where) => (a.mac ? `ARP：${where}の全員に「${a.ask}はだれ？」→「私です。機械の住所は ${a.mac}」` : `ARP：${where}の全員に「${a.ask}はだれ？」→ だれも答えない`);
+  if (arp) out.push(arp.hit ? `${arp.ask}の住所 ${arp.mac} は、前に聞いて覚えている（ARP 表）。` : asked(arp, name[0]));
+  if (rt) {
+    for (let i = 1; i < m.path.length; i++) {
+      if (m.path[i][0][0] !== 'r') continue;
+      if (i + 1 < m.path.length) {
+        const via = m.path[i + 1][0][0] === 'n' && i + 2 < m.path.length ? i + 2 : i + 1;
+        out.push(`${name[i]} の経路表：${via === m.path.length - 1 && m.path[via][0][0] === 'n' ? `${name[via]} は直接つながっている` : `つぎは ${name[via]} へ`}。`);
+      }
+    }
+  }
+  if (last) out.push(asked(last, name[name.length - 1]));
+  if (m.reason) out.push(`✕ ${reasonText(m.reason, m.to, name[name.length - 1])}`);
+  return out;
 }
 
 export function botReply(num, text) {
   return `ロボット ${num} 番です。「${[...text].slice(0, 30).join('')}」がとどきました！`;
+}
+
+// ルーターが行き方を知っているネットワークの数 { r1: '3/20' }
+export function knowCounts(t, routers = t.routers) {
+  return Object.fromEntries(routers.map((r) => [r.id, `${Object.keys(t.tables[r.id] || {}).length}/${t.nets.length}`]));
 }
 
 // 生徒ひとりに見せる分だけを取り出す。ほかの人の番号と名前は入れない（となりの人に聞いてもらうため）
@@ -152,6 +342,8 @@ export function studentView(t, members, id) {
   const reach = net ? new Set(walk(t, net).keys()) : new Set();
   const me = members.find((m) => m.id === id);
   const placed = members.filter((m) => reach.has(t.place[m.id]));
+  // 経路表を使うときは、線がつながっていても、ルーターが行き方を知らなければとどかない
+  const ok = new Set([...reach].filter((n) => n[0] === 'n' && (!t.rt || n === net || !forward(t, net, n).reason)));
   const sub = emptyTopo();
   sub.nets = t.nets.filter((n) => reach.has(n.id));
   sub.routers = t.routers.filter((r) => reach.has(r.id));
@@ -159,6 +351,9 @@ export function studentView(t, members, id) {
   const anon = placed.map((m, i) => ({ id: m.id === id ? 'me' : `p${i}`, name: '' }));
   placed.forEach((m, i) => { sub.place[anon[i].id] = t.place[m.id]; });
   if (t.nums[id]) sub.nums.me = t.nums[id];
+  sub.rt = t.rt;
+  sub.arp = t.arp;
+  const gates = sub.links.filter((l) => l.includes(net)).map((l) => (l[0] === net ? l[1] : l[0]));
   return {
     name: me ? me.name : '',
     num: t.nums[id] || null,
@@ -166,11 +361,14 @@ export function studentView(t, members, id) {
     gen: t.gen,
     paused: t.paused,
     net: net ? label(t, net) : null,
-    reach: Math.max(0, placed.length - 1),
+    reach: Math.max(0, placed.filter((m) => ok.has(t.place[m.id])).length - 1),
+    known: ok.size,
     total: Math.max(0, members.length - 1),
     nets: sub.nets.length,
     allNets: t.nets.length,
     topo: sub,
+    know: t.rt ? knowCounts(t, sub.routers) : null,
+    gates: t.rt ? gates.map((r) => ({ name: label(t, r), rows: tableRows(t, r) })) : [], // 自分の出口のルーターの表だけ見せる
     members: anon,
   };
 }
@@ -269,11 +467,12 @@ export function arrange(t) {
     t.nets.forEach((n, i) => { n.x = N === 1 ? 0 : (i ? 1 : -1) * (W / 2 + 110); n.y = 0; });
     return;
   }
+  const room = Math.min(560, 240 + N * 22); // まん中の空き。ルーターの数だけ広くする
   let best = null;
   for (let top = 1; top <= Math.ceil(N / 2); top++) {
     const side = Math.ceil((N - 2 * top) / 2);
-    const w = Math.max(top * W, side ? 2 * W + 340 : 0);
-    const h = Math.max((side + 2) * H, 2 * H + 280);
+    const w = Math.max(top * W, side ? 2 * W + room * 1.5 : 0);
+    const h = Math.max((side + 2) * H, 2 * H + room);
     const score = Math.abs(Math.log(w / h / 1.75)) + (w * h) / 6e6;
     if (!best || score < best.score) best = { score, top, side, w, h };
   }
@@ -296,7 +495,7 @@ export function arrange(t) {
 // ルーターを置ける所（ほかのルーターやネットワークと重ならない所）を、近い順にさがす
 function freeSpot(t, x, y) {
   const c = counts(t);
-  const hit = (px, py) => t.routers.some((r) => Math.hypot(r.x - px, r.y - py) < 92)
+  const hit = (px, py) => t.routers.some((r) => Math.hypot(r.x - px, r.y - py) < 112)
     || t.nets.some((n) => { const s = boxSize(c[n.id] || 0); return Math.abs(n.x - px) < s.w / 2 + 40 && py - n.y < s.h / 2 + 44 && n.y - py < s.h / 2 + 66; }); // 下には名前を書く分もあける
   for (let d = 0; d < 900; d += 24) {
     for (let a = 0; a < (d ? 12 : 1); a++) {
