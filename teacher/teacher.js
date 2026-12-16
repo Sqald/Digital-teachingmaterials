@@ -331,6 +331,12 @@ function renderNow() {
   const b = document.createElement('b');
   b.textContent = mat ? mat.title : 'なし（待機）';
   box.append('いま生徒に出している教材：', b);
+  if (mat && mat.teacherPage) { // 先生用の操作ページがある教材
+    const a = document.createElement('a');
+    a.href = mat.teacherPage;
+    a.textContent = '先生用の操作ページを開く';
+    box.append(a);
+  }
   if (mat) {
     const it = items.find((x) => x.m.id === mat.id);
     if (it && it.el.hidden) {

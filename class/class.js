@@ -3,6 +3,7 @@
 // 生徒側：授業の状態を数秒おきに確認して、先生が選んだ教材を表示する。
 
 const POLL_MS = 3000;
+const FED_MS = 25000; // 教材のほうから授業の状態がとどいている間
 const CODE_RE = /^\d{6}$/;
 
 const $ = (id) => document.getElementById(id);
@@ -13,6 +14,7 @@ const room = {
   material: undefined, // 表示中の教材 id（null は待機）
   view: null,          // 授業の流れの今のステップ（教材ページに渡す）
   viewKey: '',
+  updatedAt: 0,        // 最後に受け取った授業の状態の時刻
   timer: 0,
   failures: 0,
 };
@@ -73,6 +75,7 @@ async function join(code) {
 }
 
 function apply(state) {
+  room.updatedAt = state.updatedAt || 0;
   if (state.material !== room.material) {
     room.material = state.material;
     const m = (window.MATERIALS || []).find((x) => x.id === state.material);
@@ -112,6 +115,18 @@ function sendView() {
 window.addEventListener('message', (e) => {
   if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
   if (e.data && e.data.type === 'dtm-ready') sendView();
+  // サーバとやりとりする教材（net-of-nets）は、授業の状態もいっしょに受け取って渡してくれる。
+  // その間は、ここから聞きに行く回数をへらす（教材が止まっても 25 秒後にはもとのやり方にもどる）
+  if (e.data && e.data.type === 'dtm-class-state' && room.code) {
+    const state = e.data.state;
+    if (!state) { schedule(0); return; }
+    if (state.code !== room.code || state.updatedAt < room.updatedAt) return;
+    const before = room.material;
+    room.failures = 0;
+    setStatus('');
+    apply(state);
+    schedule(room.material === before ? FED_MS : POLL_MS);
+  }
 });
 
 function setStatus(text, bad = false) {
@@ -137,7 +152,7 @@ async function poll() {
     }
     room.failures = 0;
     setStatus('');
-    apply(state);
+    if ((state.updatedAt || 0) >= room.updatedAt) apply(state);
   } catch {
     room.failures++;
     if (room.failures >= 2) setStatus('接続をやり直しています…', true);

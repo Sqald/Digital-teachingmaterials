@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>インターネットをつくろう（ネットワークのネットワーク） | デジタル教材</title>
+  <link rel="stylesheet" href="../../assets/base.css">
+  <link rel="stylesheet" href="../../assets/sim.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="../../">← もくじ</a>
+    <h1>インターネットをつくろう</h1>
+    <span class="conn" id="conn" role="status"></span>
+  </header>
+
+  <main class="sim" id="mainView" hidden>
+    <section class="panel">
+      <div id="soloBar" hidden>
+        <p class="note">ひとりで体験中：相手はロボットです。クラス全員でやるときは、先生が <a href="/teacher/network/">先生用ページ</a> を開きます。</p>
+        <div class="row"><span class="seg" id="stageSeg"></span></div>
+      </div>
+      <div class="me-row">
+        <div class="me-num"><span class="label">あなたの番号</span><b id="myNum">—</b></div>
+        <div class="me-info"><div id="myNet"></div><div id="myReach"></div></div>
+      </div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <svg class="map" id="map" role="img" aria-label="あなたのコンピュータからたどれる範囲のネットワークとルーターの図"></svg>
+      <p class="note" id="mapNote"></p>
+    </section>
+
+    <aside class="side">
+      <form class="panel" id="chat" autocomplete="off">
+        <label class="label" for="toIn">相手の番号</label>
+        <input class="field to" id="toIn" inputmode="numeric" maxlength="8" placeholder="となりの人に聞こう">
+        <div class="peers" id="peers"></div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="send-row">
+          <input class="field" id="textIn" maxlength="100" placeholder="メッセージ" aria-label="メッセージ">
+          <button class="btn primary" id="sendBtn">送る</button>
+        </div>
+        <p class="err" id="sendErr" role="alert"></p>
+      </form>
+    </aside>
+  </main>
+
+  <!-- 授業で使うとき：名前と席を入れて参加する -->
+  <main class="join-wrap" id="joinView" hidden>
+    <form class="panel join-form" id="joinForm" autocomplete="off">
+      <h2>コンピュータを登録しよう</h2>
+      <label>ニックネームか出席番号（10 文字まで）
+        <input class="field" id="nameIn" maxlength="10" required>
+      </label>
+      <fieldset>
+        <legend>席の場所（わからなければ空欄でよい）</legend>
+        <label>前から <input class="field short" id="rowIn" type="number" min="1" max="12" inputmode="numeric"> 列目</label>
+        <label>左から <input class="field short" id="colIn" type="number" min="1" max="12" inputmode="numeric"> 番目</label>
+      </fieldset>
+      <p class="note">「左」は、黒板を向いたときの左です。名前は先生の画面に出ます。送ったメッセージは先生も見ることができ、授業が終わると消えます。</p>
+      <button class="btn primary" id="joinBtn">参加する</button>
+      <p class="err" id="joinErr" role="alert"></p>
+    </form>
+  </main>
+
+  <script src="../../assets/materials.js"></script>
+  <script src="../../assets/steps.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

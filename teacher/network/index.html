@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>インターネットをつくろう（先生用） | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/sim.css">
+  <link rel="stylesheet" href="/teacher/network/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="/teacher/">← 授業パネル</a>
+    <h1>インターネットをつくろう（先生用）</h1>
+    <span class="conn" id="conn" role="status"></span>
+  </header>
+
+  <main class="start panel" id="startView" hidden>
+    <h2>クラス全員のコンピュータで、インターネットを組み立てます</h2>
+    <p>授業をはじめると、6 けたの授業コードが出ます。生徒は「授業に参加する」からコードを入れて参加します。</p>
+    <button class="btn primary" id="startBtn" type="button">授業をはじめる</button>
+    <p class="err" id="startErr" role="alert"></p>
+  </main>
+
+  <main class="lab" id="labView" hidden>
+    <section class="panel">
+      <div class="top">
+        <div class="code-box"><span class="label">授業コード</span> <b id="code"></b><span class="note" id="url"></span></div>
+        <div class="sum" id="sum" aria-live="polite"></div>
+      </div>
+      <svg class="map" id="map" role="img" aria-label="参加しているコンピュータ、ネットワーク、ルーターの図"></svg>
+      <div class="row tools">
+        <span class="seg" id="toolSeg">
+          <button type="button" data-v="move" class="active">えらぶ・動かす</button>
+          <button type="button" data-v="router">ルーターを置く</button>
+          <button type="button" data-v="net">ネットワークを置く</button>
+          <button type="button" data-v="link">線をつなぐ・切る</button>
+        </span>
+        <button class="btn" type="button" id="undoBtn">↶ ひとつもどす</button>
+        <label class="check"><input type="checkbox" id="showNum"> 番号を見せる</label>
+        <button class="btn" type="button" id="wideBtn" aria-pressed="false">図を大きく</button>
+      </div>
+      <p class="note" id="hint" role="status"></p>
+    </section>
+
+    <aside class="side">
+      <div class="panel" id="outPanel" hidden>
+        <p class="note">生徒の画面には、まだこの教材が出ていません。</p>
+        <button class="btn primary" type="button" id="outBtn">生徒の画面に出す</button>
+      </div>
+
+      <div class="panel" id="pick" hidden></div>
+
+      <div class="panel">
+        <div class="label">1. 番号を一括でくばる（IP アドレスのかわり）</div>
+        <div class="row">
+          <label>けた数 <select id="digits"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+          <label>くばり方 <select id="mode">
+            <option value="random">ばらばらの番号</option>
+            <option value="seq">続き番号</option>
+            <option value="net">ネットワークの番号＋機械の番号</option>
+          </select></label>
+        </div>
+        <button class="btn primary" type="button" id="numBtn">全員に番号をくばる</button>
+        <button class="btn" type="button" id="numNewBtn" hidden></button>
+      </div>
+
+      <div class="panel">
+        <div class="label">2. となり同士でネットワークを作る</div>
+        <div class="row">
+          <label><select id="size"><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option></select> 人ずつ</label>
+          <button class="btn primary" type="button" id="netBtn">ネットワークを作る</button>
+        </div>
+        <p class="note">席の順に分けます。ルーターはいったんなくなります。</p>
+      </div>
+
+      <div class="panel">
+        <div class="label">3. ルーターでつなぐ（くり返す）</div>
+        <div class="row">
+          <label><select id="joinK"><option selected>2</option><option>3</option><option>4</option><option value="99">全部</option></select> つずつ</label>
+          <button class="btn primary" type="button" id="joinBtn">1 段つなぐ</button>
+        </div>
+        <button class="btn" type="button" id="unjoinBtn">ルーターを全部はずす</button>
+      </div>
+
+      <div class="panel">
+        <div class="label">授業の操作</div>
+        <div class="row">
+          <button class="btn" type="button" id="focusBtn" aria-pressed="false">👀 前に集中</button>
+          <button class="btn" type="button" id="pauseBtn" aria-pressed="false">チャットを止める</button>
+        </div>
+        <div class="row">
+          <button class="btn" type="button" id="botBtn">🤖 ロボットを足す</button>
+          <label><select id="botN" aria-label="足すロボットの数"><option>1</option><option>4</option><option>10</option><option>20</option></select> 台</label>
+        </div>
+        <button class="btn" type="button" id="goneBtn" hidden></button>
+        <p class="note">ロボットは、人数合わせや授業前の練習に使えます。送ると返事をします。</p>
+      </div>
+
+      <details class="panel" id="logBox">
+        <summary>やりとりの記録（<span id="logN">0</span> 件）</summary>
+        <p class="note">名前と中身が出ます。前に映しているときは気をつけてください。</p>
+        <div class="log" id="log"></div>
+      </details>
+    </aside>
+  </main>
+
+  <script type="module" src="/teacher/network/network.js"></script>
+</body>
+</html>
