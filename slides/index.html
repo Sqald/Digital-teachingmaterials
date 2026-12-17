@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>授業スライド | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/deck.css">
+  <link rel="stylesheet" href="/slides/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back-link" href="/">← もくじ</a>
+    <h1>授業スライド</h1>
+    <a class="back-link" href="/teacher/" style="margin-left: auto">授業パネル →</a>
+  </header>
+
+  <main class="lib">
+    <section>
+      <p class="lead">教材をえらぶと、スライドができます。そのまま授業で見せることも、自分用に直すこともできます。</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="units">単元（組み合わせ）</button>
+        <button type="button" role="tab" data-tab="tools">教材ごと</button>
+        <button type="button" role="tab" data-tab="mine">自分のスライド</button>
+        <button type="button" role="tab" data-tab="tpls">テンプレート</button>
+      </div>
+
+      <div class="find" id="findRow">
+        <input type="search" id="q" placeholder="ことばでさがす（例：一次関数、光、暗号）" aria-label="ことばでさがす">
+        <select id="kind" aria-label="教科"></select>
+        <select id="grade" aria-label="学年"></select>
+        <select id="sec" aria-label="分野"></select>
+        <span id="count" role="status"></span>
+      </div>
+      <div class="mine-row" id="mineRow" hidden>
+        <button type="button" class="btn primary" id="newDeck">＋ 白紙から作る</button>
+        <label class="btn" for="file">ファイルを読みこむ</label>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <span class="note">この端末のブラウザの中だけに保存されます。ほかの端末へは、ファイルに書き出して運べます。</span>
+      </div>
+      <div id="list"></div>
+      <button type="button" class="btn more" id="more" hidden>もっと見る</button>
+      <p id="status" class="note" role="status"></p>
+    </section>
+
+    <aside class="panel" id="side"></aside>
+  </main>
+
+  <script src="/assets/materials.js"></script>
+  <script src="/assets/steps.js"></script>
+  <script src="/assets/catalog.js"></script>
+  <script src="/assets/deck-templates.js"></script>
+  <script src="/assets/deck-units.js"></script>
+  <script src="/assets/deck.js"></script>
+  <script src="/slides/library.js"></script>
+</body>
+</html>

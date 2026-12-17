@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スライド | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/deck.css">
+  <link rel="stylesheet" href="/slides/show/style.css">
+</head>
+<body class="show">
+  <div id="view">
+    <div id="stage"></div>
+    <div id="black" hidden></div>
+  </div>
+
+  <nav id="bar" aria-label="スライドの操作">
+    <button type="button" id="prevBtn" title="前へ（←）" aria-label="前へ">◀</button>
+    <button type="button" id="pageBtn" title="一覧（O）" aria-label="スライドの一覧">1 / 1</button>
+    <button type="button" id="nextBtn" title="次へ（→）" aria-label="次へ">▶</button>
+    <button type="button" id="toolBtn" title="教材を全面に（T）" hidden>教材を大きく</button>
+    <button type="button" id="penBtn" title="ペン（P）" aria-pressed="false">ペン</button>
+    <button type="button" id="clearBtn" title="このスライドの書きこみを消す" hidden>消す</button>
+    <label id="syncWrap" hidden><input type="checkbox" id="sync"> <span id="syncText"></span></label>
+    <span id="syncStatus" role="status"></span>
+    <span class="gap"></span>
+    <button type="button" id="presBtn" title="メモ・次のスライド・時間を別の窓に出す">発表者の画面</button>
+    <button type="button" id="fullBtn" title="全画面（F）">全画面</button>
+    <button type="button" id="helpBtn" title="キーの説明（?）" aria-label="キーの説明">?</button>
+    <a id="closeBtn" href="/slides/" title="終わる">終わる</a>
+  </nav>
+
+  <div id="over" hidden></div>
+  <dialog id="help">
+    <h2>キーの操作</h2>
+    <dl>
+      <dt>→ / スペース / PageDown</dt><dd>次へ（答えがあれば、1 つずつ開く）</dd>
+      <dt>← / PageUp</dt><dd>前へ</dd>
+      <dt>O</dt><dd>スライドの一覧</dd>
+      <dt>T</dt><dd>教材を全面に</dd>
+      <dt>P</dt><dd>ペン（もう一度でやめる）</dd>
+      <dt>B</dt><dd>画面を黒くする</dd>
+      <dt>F</dt><dd>全画面</dd>
+    </dl>
+    <p>教材の中を操作したあとは、PageDown・PageUp か、下の ▶ ◀ で進めます。矢印キーは教材のスライダーに使われます。</p>
+    <form method="dialog"><button class="btn">とじる</button></form>
+  </dialog>
+
+  <script src="/assets/materials.js"></script>
+  <script src="/assets/steps.js"></script>
+  <script src="/assets/deck-templates.js"></script>
+  <script src="/assets/deck-units.js"></script>
+  <script src="/assets/deck.js"></script>
+  <script src="/slides/show/show.js"></script>
+</body>
+</html>

@@ -186,7 +186,7 @@
     const sum = el('summary', '', '先生向け：この教材のねらいと工夫');
     const box = el('div', 'design-notes-body');
     d.append(sum, box);
-    d.addEventListener('toggle', () => { if (d.open && !box.dataset.done) { box.dataset.done = '1'; box.textContent = '読みこみ中…'; loadNotes().then((all) => renderNotes(box, all[id])); } });
+    d.addEventListener('toggle', () => { if (d.open && !box.dataset.done) { box.dataset.done = '1'; box.textContent = '読みこみ中…'; loadNotes().then((all) => { renderNotes(box, all[id]); const a = el('a', '', 'この教材の授業スライドを作る・見せる →'); a.href = `/slides/?t=${id}`; box.append(a); }); } });
     const main = document.querySelector('main');
     if (main) main.after(d); else document.body.append(d);
   }

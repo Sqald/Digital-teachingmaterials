@@ -1,0 +1,61 @@
+body.show { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #0e1116; display: flex; flex-direction: column; }
+#view { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#stage { position: absolute; width: 1280px; height: 720px; transform-origin: 0 0; overflow: hidden; background: #fff; }
+#stage.fade > .dk-slide { animation: dk-in .25s ease-out; }
+@keyframes dk-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #stage.fade > .dk-slide { animation: none; } }
+#stage > svg.pen { position: absolute; inset: 0; width: 1280px; height: 720px; z-index: 950; pointer-events: none; }
+#stage > svg.pen.on { pointer-events: auto; cursor: crosshair; touch-action: none; }
+#stage > svg.pen path { fill: none; stroke: #e0312d; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.dk-frame.big { z-index: 940 !important; border-radius: 0; border: 0; }
+#black { position: absolute; inset: 0; background: #000; z-index: 5; cursor: pointer; }
+
+#bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 12px; background: #171c24; color: #e8ecf2; font-size: .9rem; }
+#bar button, #bar a { font: inherit; color: inherit; background: #2a323e; border: 1px solid #3d4756; border-radius: 8px; padding: 6px 12px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+#bar button:hover, #bar a:hover { background: #3a4555; }
+#bar button:disabled { opacity: .4; cursor: default; }
+#bar button[aria-pressed="true"] { background: #b3322f; border-color: #b3322f; }
+#bar button:focus-visible, #bar a:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 1px; }
+#nextBtn, #prevBtn { min-width: 52px; }
+#bar .gap { flex: 1; }
+#syncWrap { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+#syncStatus { font-size: .82rem; color: #aab6ca; }
+#syncStatus.bad { color: #ffb38a; }
+:fullscreen #bar { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; transition: opacity .2s; z-index: 20; }
+:fullscreen.active #bar, :fullscreen #bar:focus-within, :fullscreen #bar:hover { opacity: 1; }
+
+#over { position: fixed; inset: 0; overflow: auto; background: rgba(14, 17, 22, .96); z-index: 30; padding: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; align-content: start; }
+#over button { padding: 0; border: 3px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; }
+#over button.now { border-color: #7cc4ff; }
+#over button:focus-visible { outline: 3px solid #fff; }
+#help { border: 0; border-radius: 14px; padding: 24px 28px; max-width: 560px; color: var(--ink); }
+#help h2 { margin: 0 0 10px; font-size: 1.2rem; }
+#help dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+#help dt { font-weight: 700; } #help dd { margin: 0; }
+#help .btn { padding: 8px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+.msg { color: #e8ecf2; max-width: 36em; margin: 18vh auto; padding: 0 24px; text-align: center; font-size: 1.1rem; }
+.msg a { color: #7cc4ff; }
+
+/* 発表者の画面 */
+body.presenter { background: #171c24; color: #e8ecf2; height: 100vh; overflow: hidden; display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: auto 1fr auto; gap: 14px; padding: 14px; box-sizing: border-box; }
+.presenter .now, .presenter .nxt { min-height: 0; }
+.presenter h2 { margin: 0 0 6px; font-size: .9rem; color: #aab6ca; font-weight: 400; }
+.presenter .notes { grid-column: 1 / -1; overflow: auto; white-space: pre-wrap; font-size: 1.3rem; line-height: 1.7; background: #212c43; border-radius: 10px; padding: 14px 18px; min-height: 0; }
+.presenter .ctl { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.presenter .ctl button { font: inherit; font-size: 1rem; padding: 10px 22px; border-radius: 10px; border: 1px solid #3d4756; background: #2a323e; color: inherit; cursor: pointer; }
+.presenter .ctl .time { font-size: 2rem; font-weight: 700; }
+.presenter .ctl .gap { flex: 1; }
+
+/* 印刷 */
+body.print { display: block; height: auto; overflow: visible; background: #777; }
+.print-head { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 18px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .3); }
+.print-head button { font: inherit; font-weight: 700; padding: 8px 20px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+.sheet { position: relative; width: 1280px; height: 720px; margin: 16px auto; overflow: hidden; break-after: page; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.sheet:last-child { break-after: auto; }
+.memo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; width: 190mm; margin: 0 auto; padding: 6mm 0; background: #fff; border-bottom: 1px solid #bbb; break-inside: avoid; font-size: 10.5pt; white-space: pre-wrap; }
+.memo .dk-mini { border: 1px solid #999; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+@media print {
+  .print-head { display: none; }
+  body.print { background: none; }
+  .sheet { margin: 0; }
+}

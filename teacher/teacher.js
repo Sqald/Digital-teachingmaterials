@@ -85,6 +85,7 @@ function renderFlows() {
   box.textContent = '';
   const mat = window.Steps.material(state.material);
   $('flowEditLink').href = mat ? `/teacher/flows/?material=${mat.id}` : '/teacher/flows/';
+  $('slideLink').href = mat ? `/slides/?t=${mat.id}` : '/slides/';
   if (!mat) {
     box.append(note('教材を選ぶと、その教材の流れを使えます。'));
     return;

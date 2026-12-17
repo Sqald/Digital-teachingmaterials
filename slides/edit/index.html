@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>スライドを直す | デジタル教材</title>
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/deck.css">
+  <link rel="stylesheet" href="/slides/edit/style.css">
+</head>
+<body class="ed">
+  <header class="top">
+    <a class="b" href="/slides/?tab=mine">← 一覧</a>
+    <input type="text" id="title" aria-label="題名" maxlength="100">
+    <span id="saved" role="status"></span>
+    <span class="gap"></span>
+    <button type="button" class="b" id="undo" title="元にもどす（Ctrl / ⌘ + Z）">元にもどす</button>
+    <button type="button" class="b" id="redo" title="やり直す（Ctrl / ⌘ + Shift + Z）">やり直す</button>
+    <button type="button" class="b" id="export">書き出す</button>
+    <a class="b" id="print" href="#">印刷・PDF</a>
+    <a class="b main" id="show" href="#">見せる ▶</a>
+  </header>
+  <div class="bar" id="insert" role="toolbar" aria-label="入れる">
+    <button type="button" class="b" data-add="text">文字</button>
+    <select id="shape" class="b" aria-label="図形を入れる"></select>
+    <label class="b" for="image">画像</label>
+    <input type="file" id="image" accept="image/*" hidden>
+    <button type="button" class="b" data-add="table">表</button>
+    <button type="button" class="b" data-add="tool">教材</button>
+    <button type="button" class="b" data-add="thumb">教材の図</button>
+    <select id="key" class="b" aria-label="差しこみを入れる" hidden></select>
+    <span class="tip">ダブルクリックで文字を直す。<b>**太字**</b>　<b>==マーカー==</b>　<b>[[次へで開く答え]]</b></span>
+  </div>
+
+  <main>
+    <nav class="left" aria-label="スライドの並び">
+      <div class="left-top">
+        <button type="button" class="b main" id="add">＋ スライド</button>
+      </div>
+      <ol id="slides"></ol>
+    </nav>
+    <section class="mid">
+      <div id="area" tabindex="0" aria-label="スライド"><div id="stage"></div></div>
+      <label class="notes"><span>先生用のメモ（発表者の画面に出る）</span><textarea id="notes" rows="4"></textarea></label>
+    </section>
+    <aside class="right" id="props" aria-label="設定"></aside>
+  </main>
+
+  <dialog id="layouts"><h2>スライドを足す</h2><div class="lay"></div><form method="dialog"><button class="b">とじる</button></form></dialog>
+  <dialog id="picker">
+    <h2 id="pickTitle">教材をえらぶ</h2>
+    <input type="search" id="pickQ" placeholder="ことばでさがす" aria-label="ことばでさがす">
+    <div id="pickList"></div>
+    <div class="pick-foot"><span id="pickNow"></span><button type="button" class="b main" id="pickOk" hidden>これで作る</button><button type="button" class="b" id="pickNo">やめる</button></div>
+  </dialog>
+
+  <script src="/assets/materials.js"></script>
+  <script src="/assets/steps.js"></script>
+  <script src="/assets/deck-templates.js"></script>
+  <script src="/assets/deck-units.js"></script>
+  <script src="/assets/deck.js"></script>
+  <script src="/slides/edit/edit.js"></script>
+</body>
+</html>

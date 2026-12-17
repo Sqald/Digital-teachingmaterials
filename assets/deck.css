@@ -1,0 +1,37 @@
+/* 授業スライド（assets/deck.js）：1280×720 のスライド 1 枚の見た目 */
+.dk-slide {
+  position: absolute; inset: 0 auto auto 0; width: 1280px; height: 720px; overflow: hidden;
+  background: var(--dk-bg); color: var(--dk-ink);
+  font-family: "Hiragino Sans", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.45; text-align: left;
+}
+.dk-slide * { box-sizing: border-box; }
+.dk-el { position: absolute; }
+.dk-text { display: flex; flex-direction: column; overflow: hidden; overflow-wrap: anywhere; line-break: strict; }
+.dk-text.mid { justify-content: center; }
+.dk-text.end { justify-content: flex-end; }
+.dk-text p { margin: 0; min-height: 1.45em; white-space: pre-wrap; }
+.dk-text.list p { position: relative; padding-left: 1.1em; margin-bottom: .35em; }
+.dk-text.list p:not(.blank)::before { content: ""; position: absolute; left: .2em; top: .58em; width: .34em; height: .34em; border-radius: 50%; background: var(--dk-accent); }
+.dk-text mark, .dk-table mark { background: var(--dk-mark); color: inherit; padding: 0 .1em; border-radius: .12em; }
+.dk-blank { border-bottom: .08em solid var(--dk-warm); color: var(--dk-warm); font-weight: 700; padding: 0 .25em; }
+.dk-blank.closed { color: transparent; background: var(--dk-soft-bg); cursor: pointer; border-radius: .15em .15em 0 0; }
+.dk-key { background: var(--dk-soft-bg); color: var(--dk-accent); border-radius: .2em; padding: 0 .2em; }
+.dk-off { visibility: hidden; }
+.dk-shape svg, .dk-thumb svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dk-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dk-thumb { background: #e3effb; border-radius: 18px; overflow: hidden; }
+.dk-thumb svg { padding: 4%; }
+.dk-table table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }
+.dk-table td, .dk-table th { border: 2px solid var(--dk-line); padding: .2em .5em; overflow-wrap: anywhere; }
+.dk-table th { background: var(--dk-soft-bg); color: var(--dk-ink); text-align: inherit; }
+.dk-tool { background: #f5f3ee; border: 2px solid var(--dk-line); border-radius: 12px; overflow: hidden; color: #1f2933; }
+.dk-tool .ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 24px; font-weight: 700; text-align: center; }
+.dk-tool .ph svg { width: min(46%, 480px); height: auto; max-height: 62%; background: #e3effb; border-radius: 14px; }
+.dk-tool .ph small { font-size: 18px; font-weight: 400; color: #5b6672; }
+.dk-frame { position: absolute; border: 2px solid #dcd8cf; border-radius: 12px; overflow: hidden; background: #f5f3ee; }
+.dk-frame iframe { position: absolute; inset: 0 auto auto 0; border: 0; transform-origin: 0 0; }
+.dk-num { position: absolute; right: 22px; bottom: 4px; font-size: 16px; color: var(--dk-soft); z-index: 900; }
+/* 縮小して見せる枠 */
+.dk-mini { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; background: #fff; }
+.dk-mini > .dk-slide { transform-origin: 0 0; pointer-events: none; }
