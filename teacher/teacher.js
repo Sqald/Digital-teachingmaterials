@@ -542,7 +542,7 @@ function scheduleSync() {
 // 別のタブで操作したときや、有効期限切れに気づけるように時々読み直す
 async function sync() {
   if (!cls) return;
-  if (!busy) {
+  if (!busy && document.visibilityState === 'visible') {
     try {
       const r = await api('GET');
       if (r.gone) { showStart('授業コードの有効期限が切れました。新しく発行してください。'); return; }

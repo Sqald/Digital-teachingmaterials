@@ -86,7 +86,8 @@ async function setClass(patch) {
 }
 
 async function poll() {
-  if (sync.busy || !cls) return;
+  // 裏に置いたタブでは聞きに行かない（授業のあと開いたままでも、データベースを読み続けないように）
+  if (sync.busy || !cls || document.hidden) return;
   sync.busy = true;
   let wait = 600; // メッセージが続いても、聞きに行く回数がふえすぎないように
   try {
@@ -120,6 +121,7 @@ async function poll() {
   sync.busy = false;
   setTimeout(poll, wait);
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 
 async function save() {
   dirty = true;

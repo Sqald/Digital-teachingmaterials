@@ -3,6 +3,7 @@
  *
  *   POST   /api/classes          授業をはじめる → { code, token }
  *   GET    /api/classes/:code    授業の状態     → { code, material, focus, view, updatedAt }
+ *                                ?since=<updatedAt> を付けると、変わるまで最長 20 秒待ってから返す
  *   PUT    /api/classes/:code    状態を変える（先生のみ） body: { material?, focus?, view? }
  *
  * view は「授業の流れ」の今のステップ（assets/steps.js の viewOf の形）。
@@ -17,6 +18,8 @@
 export const CLASS_TTL_MS = 12 * 60 * 60 * 1000; // 授業コードの有効期限
 export const CODE_RE = /^\d{6}$/;
 const MATERIAL_RE = /^[a-z0-9-]{1,64}$/;
+const WAIT_MS = 20000; // ?since を付けたときに待つ時間
+const TICK_MS = 2000;
 const VIEW_MAX = 8000; // view を JSON にしたときの最大の長さ
 
 let schemaReady = null;
@@ -178,6 +181,18 @@ async function deleteClass(db, request, row) {
   return json({ ok: true });
 }
 
+// 40 人が 3 秒おきに聞きに来ると、50 分で 4 万回（無料枠は 1 日 10 万回）になる。
+// 変わるまで待ってから返して、回数を 6 分の 1 ほどにへらす
+async function waitForChange(db, request, row, since) {
+  const end = Date.now() + WAIT_MS;
+  let now = row;
+  while (now && now.updated_at === since && Date.now() < end && !request.signal?.aborted) {
+    await new Promise((r) => setTimeout(r, TICK_MS));
+    now = await findClass(db, row.code);
+  }
+  return now;
+}
+
 export async function onRequest({ request, env, params }) {
   if (!env.DB) return json({ error: 'D1 binding "DB" is not configured' }, 500);
   await ensureSchema(env.DB);
@@ -194,7 +209,9 @@ export async function onRequest({ request, env, params }) {
   const code = parts[0];
   if (parts.length !== 1 || !CODE_RE.test(code)) return json({ error: 'not found' }, 404);
 
-  const row = await findClass(env.DB, code);
+  let row = await findClass(env.DB, code);
+  const since = Number(new URL(request.url).searchParams.get('since'));
+  if (row && method === 'GET' && since) row = await waitForChange(env.DB, request, row, since);
   if (!row) return json({ error: 'not found' }, 404);
 
   if (method === 'GET') return json(publicState(row));

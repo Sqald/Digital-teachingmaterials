@@ -13,6 +13,10 @@
  *
  * とどくかどうかは、送るたびにサーバがつながり（topo）をたどって決める。
  * 待ってから返すのは、40 人が数秒おきに聞きに来るとリクエストの数が多くなりすぎるため。
+ *
+ * D1 は「読んだ行の数」に 1 日の上限がある。待っている間は 1.5 秒ごとに確かめるので、
+ * 確かめる文（waitFor の中）では、人数やメッセージの数だけ行を読む COUNT・MAX を使わないこと。
+ * メンバーが変わったかどうかは、net_rooms の mv（変わるたびに 1 ふえる数）だけを見る。
  * 名前とやりとりは、授業を終わるとき（または 12 時間後）に消える。
  */
 import {
@@ -34,19 +38,23 @@ function ensureNet(db) {
       `CREATE TABLE IF NOT EXISTS net_members (
         id TEXT PRIMARY KEY, code TEXT NOT NULL, token_hash TEXT, name TEXT NOT NULL,
         r INTEGER, c INTEGER, bot INTEGER NOT NULL DEFAULT 0, seen INTEGER NOT NULL, at INTEGER NOT NULL)`,
-      `CREATE INDEX IF NOT EXISTS net_members_code ON net_members (code)`,
+      `CREATE INDEX IF NOT EXISTS net_members_auth ON net_members (code, token_hash)`,
+      'DROP INDEX IF EXISTS net_members_code', // net_members_auth でまかなえる
       `CREATE TABLE IF NOT EXISTS net_messages (
         id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, gen INTEGER NOT NULL,
         src TEXT NOT NULL, dst TEXT, src_num TEXT, dst_num TEXT NOT NULL,
         text TEXT NOT NULL, path TEXT NOT NULL, reason TEXT NOT NULL, at INTEGER NOT NULL)`,
       `CREATE INDEX IF NOT EXISTS net_messages_dst ON net_messages (code, dst)`,
       `CREATE INDEX IF NOT EXISTS net_messages_src ON net_messages (code, src)`,
+      `CREATE INDEX IF NOT EXISTS net_messages_code ON net_messages (code)`,
     ].map((q) => db.prepare(q)))
       // あとから足した列（すでにあればエラーになるので無視する）。info は ARP と経路表のようす、arp_key は覚えた住所
       .then(async () => {
         for (const col of ['info', 'arp_key']) await db.prepare(`ALTER TABLE net_messages ADD COLUMN ${col} TEXT`).run().catch(() => {});
         // gw は '番号をくばった回:出口の番号'、gw_at は決めた時刻
         for (const col of ['gw TEXT', 'gw_at INTEGER']) await db.prepare(`ALTER TABLE net_members ADD COLUMN ${col}`).run().catch(() => {});
+        // mv はメンバーが変わった回数
+        await db.prepare('ALTER TABLE net_rooms ADD COLUMN mv INTEGER').run().catch(() => {});
       }).catch((err) => { ready = null; throw err; });
   }
   return ready;
@@ -56,12 +64,30 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const bearer = (request) => ((request.headers.get('Authorization') || '').match(/^Bearer ([0-9a-f]{64})$/) || [])[1];
 
 async function loadRoom(db, code) {
-  const row = await db.prepare('SELECT topo, rev FROM net_rooms WHERE code = ?').bind(code).first();
-  return row ? { topo: { ...emptyTopo(), ...JSON.parse(row.topo) }, rev: row.rev } : { topo: emptyTopo(), rev: 0 };
+  const row = await db.prepare('SELECT topo, rev, mv FROM net_rooms WHERE code = ?').bind(code).first();
+  return row ? { topo: { ...emptyTopo(), ...JSON.parse(row.topo) }, rev: row.rev, mv: row.mv || 0 } : { topo: emptyTopo(), rev: 0, mv: 0 };
 }
 async function loadMembers(db, code) {
   const { results } = await db.prepare('SELECT id, name, r, c, bot, seen, at, gw, gw_at FROM net_members WHERE code = ? ORDER BY at, id').bind(code).all();
   return results;
+}
+
+// メンバーが変わったしるし。メンバーを書きかえる文といっしょに batch で実行する
+const bumpMembers = (db, code) => db.prepare(
+  `INSERT INTO net_rooms (code, topo, rev, mv) VALUES (?, '{}', 0, 1) ON CONFLICT (code) DO UPDATE SET mv = COALESCE(mv, 0) + 1`
+).bind(code);
+
+// 同じ顔ぶれなら読み直さない（生徒 40 人が同時に取りに来ると、40 人 × 40 行になるため）。
+// 最後に来た時刻（seen）は古いことがあるので、先生の画面には使わない
+const kept = new Map();
+async function keptMembers(db, cls, mv) {
+  const key = `${cls.code}:${cls.created_at}`;
+  const had = kept.get(key);
+  if (had && had.mv === mv) return had.members;
+  const members = await loadMembers(db, cls.code);
+  if (kept.size > 20) kept.clear();
+  kept.set(key, { mv, members });
+  return members;
 }
 
 function publicMessage(m) {
@@ -92,10 +118,10 @@ const cleanText = (v, max) => [...String(v ?? '').replace(/[\u0000-\u001f\u007f�
 async function insertMember(db, code, { name, r = null, c = null, bot = 0, tokenHash = null, at = Date.now() }) {
   const id = randomHex(6);
   // 人数の上限は、数えるのと入れるのを 1 つの文でおこなう（同時に参加してもこえない）
-  const res = await db.prepare(
+  const [res] = await db.batch([db.prepare(
     `INSERT INTO net_members (id, code, token_hash, name, r, c, bot, seen, at)
      SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?8 WHERE (SELECT COUNT(*) FROM net_members WHERE code = ?2) < ?9`
-  ).bind(id, code, tokenHash, name, r, c, bot, at, MEMBERS_MAX).run();
+  ).bind(id, code, tokenHash, name, r, c, bot, at, MEMBERS_MAX), bumpMembers(db, code)]);
   return res.meta.changes ? id : null;
 }
 
@@ -145,14 +171,14 @@ async function me(db, request, code, member) {
 
   const cls = await findClass(db, code);
   if (!cls) return json({ error: 'not found' }, 404);
-  const [room, members, msgs] = await Promise.all([
+  const [room, msgs] = await Promise.all([
     loadRoom(db, code),
-    loadMembers(db, code),
     db.prepare(
       `SELECT * FROM (SELECT * FROM net_messages WHERE code = ?1 AND dst = ?2 AND id > ?3
        UNION SELECT * FROM net_messages WHERE code = ?1 AND src = ?2 AND id > ?3) ORDER BY id DESC LIMIT 200`
     ).bind(code, member.id, last).all(),
   ]);
+  const members = await keptMembers(db, cls, room.mv);
   if (!members.some((m) => m.id === member.id)) return json({ error: 'removed' }, 410);
   const list = msgs.results.reverse().map(publicMessage);
   return json({
@@ -169,11 +195,15 @@ async function gateway(db, request, code, member) {
   const num = String((b && b.num) ?? '');
   if (!/^\d{0,8}$/.test(num)) return json({ error: '出口の番号は数字で入れてください。' }, 400);
   const { topo, rev } = await loadRoom(db, code);
-  await db.prepare('UPDATE net_members SET gw = ?, gw_at = ? WHERE id = ?').bind(num ? `${topo.gen}:${num}` : null, Date.now(), member.id).run();
+  await db.batch([
+    db.prepare('UPDATE net_members SET gw = ?, gw_at = ? WHERE id = ?').bind(num ? `${topo.gen}:${num}` : null, Date.now(), member.id),
+    bumpMembers(db, code),
+  ]);
   return json({ rev, state: studentView(topo, await loadMembers(db, code), member.id) });
 }
 
-async function send(db, request, code, member) {
+async function send(db, request, cls, member) {
+  const { code } = cls;
   const b = await readBody(request);
   const to = String((b && b.to) ?? '');
   const text = cleanText(b && b.text, TEXT_MAX);
@@ -183,7 +213,8 @@ async function send(db, request, code, member) {
     .bind(code, member.id, now - 10000).first();
   if (many.n >= 12) return json({ error: '少し待ってから送ってください。' }, 429);
 
-  const [{ topo }, members] = await Promise.all([loadRoom(db, code), loadMembers(db, code)]);
+  const { topo, mv } = await loadRoom(db, code);
+  const members = await keptMembers(db, cls, mv);
   const res = deliver(topo, members, member.id, to);
   if (!res.ok && ['paused', 'nonum', 'self', 'nonet', 'router'].includes(res.reason)) {
     return json({ error: reasonText(res.reason, to) }, 409);
@@ -211,24 +242,20 @@ async function send(db, request, code, member) {
 
 async function all(db, request, code) {
   const url = new URL(request.url);
-  const rev = num(url, 'rev'), last = num(url, 'last'), cu = num(url, 'cls');
-  const tag = url.searchParams.get('mem') || '';
-  const memTag = (n, at, gw) => `${n}.${at || 0}.${gw || 0}`;
+  const rev = num(url, 'rev'), last = num(url, 'last'), cu = num(url, 'cls'), mem = num(url, 'mem');
   await waitFor(async () => {
     const s = await db.prepare(
       `SELECT (SELECT updated_at FROM classes WHERE code = ?1) AS cu,
               (SELECT rev FROM net_rooms WHERE code = ?1) AS rev,
-              (SELECT MAX(id) FROM net_messages WHERE code = ?1) AS mx,
-              (SELECT COUNT(*) FROM net_members WHERE code = ?1) AS n,
-              (SELECT MAX(at) FROM net_members WHERE code = ?1) AS at,
-              (SELECT MAX(gw_at) FROM net_members WHERE code = ?1) AS gw`
+              (SELECT mv FROM net_rooms WHERE code = ?1) AS mv,
+              (SELECT MAX(id) FROM net_messages WHERE code = ?1) AS mx`
     ).bind(code).first();
-    return s.cu !== cu || (s.rev || 0) !== rev || (s.mx || 0) > last || memTag(s.n, s.at, s.gw) !== tag;
+    return s.cu !== cu || (s.rev || 0) !== rev || (s.mx || 0) > last || (s.mv || 0) !== mem;
   }, request);
   const cls = await findClass(db, code);
   if (!cls) return json({ error: 'not found' }, 404);
-  const [room, members, msgs] = await Promise.all([
-    loadRoom(db, code),
+  const room = await loadRoom(db, code); // mv を先に読む（あとから変わった分は、次の確認で気づく）
+  const [members, msgs] = await Promise.all([
     loadMembers(db, code),
     db.prepare('SELECT * FROM net_messages WHERE code = ? AND id > ? ORDER BY id DESC LIMIT 200').bind(code, Math.max(0, last)).all(),
   ]);
@@ -238,7 +265,7 @@ async function all(db, request, code) {
     rev: room.rev,
     topo: room.topo,
     cls: publicState(cls),
-    mem: memTag(members.length, Math.max(0, ...members.map((m) => m.at)), Math.max(0, ...members.map((m) => m.gw_at || 0))),
+    mem: room.mv,
     last: list.length ? list[list.length - 1].id : Math.max(0, last),
     members: members.map(({ seen, bot, gw_at, ...m }) => ({ ...m, bot: !!bot, online: !!bot || now - seen < ONLINE_MS })),
     msgs: list,
@@ -285,7 +312,7 @@ export async function onRequest({ request, env, params }) {
     const member = await findMember(db, request, code);
     if (!member) return json({ error: 'removed' }, 410);
     if (op === 'POST gateway') return gateway(db, request, code, member);
-    return op === 'GET me' ? me(db, request, code, member) : send(db, request, code, member);
+    return op === 'GET me' ? me(db, request, code, member) : send(db, request, cls, member);
   }
 
   if (!(await isTeacher(request, cls))) return json({ error: 'forbidden' }, 403);
@@ -293,7 +320,7 @@ export async function onRequest({ request, env, params }) {
   if (op === 'PUT topo') return putTopo(db, request, code);
   if (op === 'POST bots') return addBots(db, request, code);
   if (op === 'DELETE members' && /^[0-9a-f]{12}$/.test(id || '')) {
-    await db.prepare('DELETE FROM net_members WHERE code = ? AND id = ?').bind(code, id).run();
+    await db.batch([db.prepare('DELETE FROM net_members WHERE code = ? AND id = ?').bind(code, id), bumpMembers(db, code)]);
     return json({ ok: true });
   }
   return json({ error: 'not found' }, 404);

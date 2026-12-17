@@ -43,8 +43,9 @@ function showJoin(message = '') {
   $('codeInput').focus();
 }
 
-async function fetchState(code) {
-  const res = await fetch(`/api/classes/${code}`, { cache: 'no-store' });
+// since を付けると、サーバは変わるまで（最長 20 秒）待ってから返す
+async function fetchState(code, since, signal) {
+  const res = await fetch(`/api/classes/${code}${since ? `?since=${since}` : ''}`, { cache: 'no-store', signal });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
@@ -137,15 +138,20 @@ function setStatus(text, bad = false) {
 
 function schedule(delay = POLL_MS) {
   clearTimeout(room.timer);
+  if (room.waiting) { room.waiting.abort(); room.waiting = null; }
   room.timer = setTimeout(poll, delay);
 }
 
 async function poll() {
   const code = room.code;
-  if (!code) return;
+  // 画面が見えていない間は聞きに行かない（見えたときに、すぐ聞き直す）
+  if (!code || document.visibilityState === 'hidden') return;
+  const ctl = room.waiting = new AbortController();
+  const began = Date.now(), since = room.updatedAt;
   try {
-    const state = await fetchState(code);
-    if (code !== room.code) return;
+    const state = await fetchState(code, since, ctl.signal);
+    if (code !== room.code || ctl !== room.waiting) return;
+    room.waiting = null;
     if (!state) {
       showJoin('授業が終わりました。');
       return;
@@ -154,10 +160,14 @@ async function poll() {
     setStatus('');
     if ((state.updatedAt || 0) >= room.updatedAt) apply(state);
   } catch {
+    if (ctl !== room.waiting) return; // 自分でやめた分
+    room.waiting = null;
     room.failures++;
     if (room.failures >= 2) setStatus('接続をやり直しています…', true);
   }
-  schedule(room.failures ? Math.min(POLL_MS * (1 + room.failures), 15000) : POLL_MS);
+  // すぐ返ってきたのに変わっていなければ、待ってくれないサーバなので間をあける
+  const quick = Date.now() - began < 1000 && room.updatedAt === since;
+  schedule(room.failures ? Math.min(POLL_MS * (1 + room.failures), 15000) : quick ? POLL_MS : 200);
 }
 
 // 教材ページの「← もくじ」は授業中は不要なので隠す（同じサイト内なので触れる）
